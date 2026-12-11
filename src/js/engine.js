@@ -211,6 +211,11 @@ function ballEvents(sc) {
   if (!sc.noSnap) { ev.push({ t: -60, hold: sc.snapFrom || 'C' }); ev.push({ t: 0, pass: 'QB', at: sc.gun ? 0.32 : 0.1, snap: 1 }); }
   return ev.concat(sc.ball || []).sort((a, b) => a.t - b.t);
 }
+// Use the same point on the marker for possession and both ends of a throw.
+function ballAnchor(player, t) {
+  const [x,y] = posAt(player.kf,t);
+  return [x+.75,y+.55];
+}
 function ballAt(sc, P, t) {
   const ev = sc._ev; let holder = null, fl = null;
   for (const e of ev) {
@@ -219,12 +224,13 @@ function ballAt(sc, P, t) {
     if (e.pass) { if (t < e.at) { fl = e; } else { holder = e.pass; fl = null; } }
   }
   if (fl) {
-    const from = posAt(P[fl.from || holder].kf, fl.t), to = posAt(P[fl.pass].kf, fl.at);
+    const from = ballAnchor(P[fl.from || holder], fl.t), to = ballAnchor(P[fl.pass], fl.at);
     const u = (t - fl.t) / (fl.at - fl.t);
     return { x: from[0] + (to[0] - from[0]) * u, y: from[1] + (to[1] - from[1]) * u, air: !fl.snap, u };
   }
   if (!holder || !P[holder]) return null;
-  const p = posAt(P[holder].kf, t); return { x: p[0] + 0.75, y: p[1] + 0.55, air: false };
+  const [x,y] = ballAnchor(P[holder],t);
+  return {x,y,air:false};
 }
 
 /* ---------- Board: one animated diagram ---------- */
@@ -363,7 +369,7 @@ function Board(host, scene, o) {
       if (e.pass && !e.snap && P[e.pass]) {
         const holderAt = (() => { let h = null; for (const x of sc._ev) { if (x.t > e.t) break; if (x.hold != null) h = x.hold; if (x.pass && x !== e && x.at <= e.t) h = x.pass; } return e.from || h; })();
         if (!holderAt || !P[holderAt]) return;
-        const a = posAt(P[holderAt].kf, e.t), b = posAt(P[e.pass].kf, e.at);
+        const a = ballAnchor(P[holderAt], e.t), b = ballAnchor(P[e.pass], e.at);
         if (Math.hypot(a[0] - b[0], a[1] - b[1]) > 3) sv('line', { x1: X(a[0]), y1: Y(a[1]), x2: X(b[0]), y2: Y(b[1]), class: 'ballpath' }, gBallP);
       }
     });
@@ -445,7 +451,14 @@ function Board(host, scene, o) {
       // Wait until the ball reaches the left third. Panning during the
       // bootleg makes Henry appear to accelerate in the opposite direction.
       const left = Math.max(0,Math.min(x0,b.x-width/3));
-      const top = Math.min(sc.view.y1,Math.max(y1,b.y+height/2));
+      // Ease from pass speed to runner speed. Sample by play time so a scrub
+      // lands on exactly the same framing as uninterrupted playback.
+      let top = 0;
+      for (let i=-5; i<=5; i++) {
+        const sample = i === 0 ? b : ballAt(sc,P,Math.max(self.t0,Math.min(self.stop,t+i*.05)));
+        top += Math.min(sc.view.y1,Math.max(y1,sample.y+height/2));
+      }
+      top /= 11;
       svg.setAttribute('viewBox',[X(left),Y(top),width*S,height*S].join(' '));
     }
     if (b) { self.ballEl.style.display = ''; self.ballEl.setAttribute('cx', X(b.x)); self.ballEl.setAttribute('cy', Y(b.y)); const s = b.air ? 1 + Math.sin(Math.PI * b.u) * .45 : 1; self.ballEl.setAttribute('rx', 4.2 * s); self.ballEl.setAttribute('ry', 2.8 * s); }

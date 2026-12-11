@@ -1623,6 +1623,11 @@ function ballEvents(sc) {
   if (!sc.noSnap) { ev.push({ t: -60, hold: sc.snapFrom || 'C' }); ev.push({ t: 0, pass: 'QB', at: sc.gun ? 0.32 : 0.1, snap: 1 }); }
   return ev.concat(sc.ball || []).sort((a, b) => a.t - b.t);
 }
+// Use the same point on the marker for possession and both ends of a throw.
+function ballAnchor(player, t) {
+  const [x,y] = posAt(player.kf,t);
+  return [x+.75,y+.55];
+}
 function ballAt(sc, P, t) {
   const ev = sc._ev; let holder = null, fl = null;
   for (const e of ev) {
@@ -1631,12 +1636,13 @@ function ballAt(sc, P, t) {
     if (e.pass) { if (t < e.at) { fl = e; } else { holder = e.pass; fl = null; } }
   }
   if (fl) {
-    const from = posAt(P[fl.from || holder].kf, fl.t), to = posAt(P[fl.pass].kf, fl.at);
+    const from = ballAnchor(P[fl.from || holder], fl.t), to = ballAnchor(P[fl.pass], fl.at);
     const u = (t - fl.t) / (fl.at - fl.t);
     return { x: from[0] + (to[0] - from[0]) * u, y: from[1] + (to[1] - from[1]) * u, air: !fl.snap, u };
   }
   if (!holder || !P[holder]) return null;
-  const p = posAt(P[holder].kf, t); return { x: p[0] + 0.75, y: p[1] + 0.55, air: false };
+  const [x,y] = ballAnchor(P[holder],t);
+  return {x,y,air:false};
 }
 
 /* ---------- Board: one animated diagram ---------- */
@@ -1775,7 +1781,7 @@ function Board(host, scene, o) {
       if (e.pass && !e.snap && P[e.pass]) {
         const holderAt = (() => { let h = null; for (const x of sc._ev) { if (x.t > e.t) break; if (x.hold != null) h = x.hold; if (x.pass && x !== e && x.at <= e.t) h = x.pass; } return e.from || h; })();
         if (!holderAt || !P[holderAt]) return;
-        const a = posAt(P[holderAt].kf, e.t), b = posAt(P[e.pass].kf, e.at);
+        const a = ballAnchor(P[holderAt], e.t), b = ballAnchor(P[e.pass], e.at);
         if (Math.hypot(a[0] - b[0], a[1] - b[1]) > 3) sv('line', { x1: X(a[0]), y1: Y(a[1]), x2: X(b[0]), y2: Y(b[1]), class: 'ballpath' }, gBallP);
       }
     });
@@ -1857,7 +1863,14 @@ function Board(host, scene, o) {
       // Wait until the ball reaches the left third. Panning during the
       // bootleg makes Henry appear to accelerate in the opposite direction.
       const left = Math.max(0,Math.min(x0,b.x-width/3));
-      const top = Math.min(sc.view.y1,Math.max(y1,b.y+height/2));
+      // Ease from pass speed to runner speed. Sample by play time so a scrub
+      // lands on exactly the same framing as uninterrupted playback.
+      let top = 0;
+      for (let i=-5; i<=5; i++) {
+        const sample = i === 0 ? b : ballAt(sc,P,Math.max(self.t0,Math.min(self.stop,t+i*.05)));
+        top += Math.min(sc.view.y1,Math.max(y1,sample.y+height/2));
+      }
+      top /= 11;
       svg.setAttribute('viewBox',[X(left),Y(top),width*S,height*S].join(' '));
     }
     if (b) { self.ballEl.style.display = ''; self.ballEl.setAttribute('cx', X(b.x)); self.ballEl.setAttribute('cy', Y(b.y)); const s = b.air ? 1 + Math.sin(Math.PI * b.u) * .45 : 1; self.ballEl.setAttribute('rx', 4.2 * s); self.ballEl.setAttribute('ry', 2.8 * s); }
@@ -1994,7 +2007,9 @@ const sc_boot = {
     ],{kind:'fake',name:'Derrick Henry'}),
     pB('Y','89',35.3,-.9,[[34,1.9,1.2],[31,5,2],[27,6.1,2.8],[24.6,7,3.3],[14,13,5.1],[10,23,6.5],[11,35.8,8.1],[12,42,9.2],[15,49.5,10.8]],{name:'Mark Andrews'}),
     pB('U','80',25.2,-1.9,[[29,0,1.2],[31,2,2],[26,4,3.3],[21,6,5.1],[16,18,7.3],[13,32,9.5],[16,39,10.8]],{name:'Durham Smythe'}),
-    pB('X','4',21.9,-.8,[[22.5,1.1,.65],[23.4,2.7,1.2],[24.9,6.5,1.9],[23.2,10.6,2.5],[19.1,15.2,3.3],[12,19,4.3],[6.4,21,5.1],[4.6,22.4,5.6],[5.3,24,6.1],[8.6,29,6.9],[11.3,35,7.8],[14.5,41,9],[16.4,46,10],[16.7,49,10.8]],{name:'Zay Flowers',pathUntil:5.1,keepTrail:true}),
+    pB('X','4',21.9,-.8,[[22.5,1.1,.65],[23.4,2.7,1.2],[24.9,6.5,1.9],[23.2,10.6,2.5],[19.1,15.2,3.3],[12,19,4.3],
+      [7.6,20.5,4.9],[6.4,21,5.1],[5.4,21.55,5.3],[4.78,22.1,5.5],
+      [4.6,22.65,5.7],[4.8,23.25,5.9],[5.3,24,6.1],[6.02,25.05,6.3],[8.6,29,6.9],[11.3,35,7.8],[14.5,41,9],[16.4,46,10],[16.7,49,10.8]],{name:'Zay Flowers',pathUntil:5.1,keepTrail:true}),
     pB('Z','7',20.2,-2.2,[[20.1,.8,1.2],[16.8,3,2],[9.4,4.6,3.3],[3,8.3,4.4],[1.3,11.8,5.1],[2,18.5,6.5],[5,26,7.8],[9,36,9.2],[13,44,10.8]],{name:'Rashod Bateman'}),
     pOD('E1','98',23.3,1,[[26,-1.2,1.2],[29,-3,2],[25,-2.7,3.3],[17,1.7,5.1],[12,15,7.5],[15,30,10.8]],{kind:'rush'}),
     pOD('T1','90',27.8,1,[[30,.4,1.2],[32,2,2.4],[33,2.7,3.3],[30,5.8,5.1],[23,14,8],[20,21,10.8]],{kind:'rush'}),

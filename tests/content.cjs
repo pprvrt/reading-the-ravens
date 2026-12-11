@@ -32,6 +32,11 @@ for (let i=1;i<25;i++) assert(Math.abs(step(i/10)-step((i-1)/10))<.2,
   'Abrupt change in Henry’s stride at '+i/10);
 const pass = boot.ball[0];
 assert.equal(pass.pass,'X');
+const markers = Object.fromEntries(boot.players.map(p=>[p.id,p]));
+for (const time of [pass.t,pass.at]) {
+  const before = ballAt(boot,markers,time-.0001), after = ballAt(boot,markers,time);
+  assert(Math.hypot(after.x-before.x,after.y-before.y)<.005,'Ball jumped at '+time);
+}
 const [catchX,catchY]=at('X',pass.at);
 const [endX,endY]=at('X',boot.end);
 assert(catchX<9 && endX>catchX+7);
