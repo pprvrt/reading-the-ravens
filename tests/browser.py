@@ -51,11 +51,18 @@ def interact():
         def click(selector, label):
             pg.locator(selector).get_by_role('button', name=label, exact=True).click()
 
+        portraits = pg.locator('img.portrait')
+        assert portraits.count() == 3
+        for portrait in portraits.all():
+            portrait.scroll_into_view_if_needed()
+            portrait.evaluate('img => img.decode()')
         click('#f-boot','Watch the snap')
         pg.wait_for_function("document.querySelector('#f-boot .scrub').value === '1.05'")
         click('#f-boot','Jackson')
         assert pg.is_visible('#f-boot .beats')
         click('#f-boot','Run reaction')
+        click('#f-boot .chapters-strip','Release')
+        assert pg.locator('#f-boot .scrub').input_value() == '3.3'
         click('#f-boot','Expand')
         click('#f-boot','Zoom in')
         pg.keyboard.press('Escape')
@@ -63,6 +70,7 @@ def interact():
         for i in range(1,8):
             q = pg.locator(f'#q{i}')
             assert q.locator('.blind').count()==1
+            assert not q.locator('.chapters-strip').is_visible()
             assert not q.locator('.tag').is_visible()
             assert not q.locator('.ghost').is_visible()
             assert not q.locator('.zones').is_visible()
@@ -78,6 +86,9 @@ def interact():
         assert 'Your throw to Y' in pg.inner_text('#lab .drill')
         click('#lab .drill','New defense')
         click('#lab .drill','Return to lab')
+        for style in ('Playbook','Film'):
+            click('#f-lines .palettes',style)
+            assert pg.locator('#f-lines .deck').get_attribute('data-surface') == style
         scrub(pg,'#f-lines',.45)
         click('#f-lines','Pass')
         assert pg.locator('#f-lines .scrub').input_value()=='0.45'

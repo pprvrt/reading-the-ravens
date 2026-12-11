@@ -20,14 +20,16 @@ Interactive elements: animated boards with play, pause, scrub and speed controls
 
 ```
 src/
-  head.html        <title>, meta, fonts, all CSS (theme tokens on :root, dark mode)
+  head.html        <title>, meta, fonts, base CSS (theme tokens on :root, dark mode)
+  editorial.css    cover, chapter spreads, responsive typography and field palettes
+  art/             original AI-generated WebP illustrations embedded at build time
   statistics.json  historical chart values, comparison groups and sources
   body.html        the article: chapters, figure mount points, glossary/sources sections
   js/
     engine.js      field geometry, path timing, after-path simulation, spacing, Board and Figure UI
     scenes.js      animated plays (film reconstructions and generic illustrations), lab data, fronts, personnel
     plates.js      static playbook plates (PLATES), quarterback progression scene, glossary additions
-    film.js        viewing controls, opening, scored reads and quarterback practice
+    film.js        Film and Playbook palettes, event shortcuts, opening, scored reads and quarterback practice
     init.js        glossary, quizzes, lab mounting, boot(): mounts every figure, numbers chapters, builds the TOC
 scripts/
   charts.mjs       renders the three historical charts

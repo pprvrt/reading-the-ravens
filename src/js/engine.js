@@ -281,7 +281,7 @@ function Board(host, scene, o) {
     const defs = sv('defs', null, svg);
     const mk = (n, cls, sz) => {
       const m = sv('marker', { id: id + n, viewBox: '0 0 10 10', refX: '6', refY: '5', markerWidth: sz, markerHeight: sz, orient: 'auto-start-reverse', markerUnits: 'userSpaceOnUse' }, defs);
-      sv('path', { d: 'M0,0 L10,5 L0,10 Z', style: 'fill:var(' + cls + ')' }, m);
+      sv('path', { d: 'M0,0 L10,5 L0,10 L2.7,5 Z', style: 'fill:var(' + cls + ')' }, m);
     };
     mk('aB', '--purple', 11); mk('aO', '--opp', 11); mk('aR', '--rush', 9); mk('aG', '--gold-bright', 13);
     // field
@@ -294,6 +294,8 @@ function Board(host, scene, o) {
     for (let a = a0; a <= a1; a++) {
       if (a < 0 || a > 100) continue;
       const yy = Y(a - los);
+      if (a % 10 === 0 && a<100)
+        sv('rect',{x:v.x0*S,y:yy-5*S,width:(v.x1-v.x0)*S,height:5*S,class:'field-stripe'},fg);
       if (a % 5 === 0) {
         sv('line', { x1: 0, x2: FW * S, y1: yy, y2: yy, class: (a === 0 || a === 100) ? 'f-goal' : (a % 10 === 0 ? 'f-line5' : 'f-line') }, fg);
         if (a % 10 === 0 && a > 0 && a < 100) {
@@ -358,6 +360,7 @@ function Board(host, scene, o) {
       const tx = sv('text', { y: .5 }, g); tx.textContent = lab;
       if (lab.length > 2) tx.style.fontSize = '7.2px';
       if (p.name && !sc.generic) { const ti = sv('title', null, g); ti.textContent = (p.pos ? p.pos + ' · ' : '') + p.name; }
+      if (!sc.static) P0.heading = sv('path',{class:'heading',d:'M-3.5 -11.8 L0 -16 L3.5 -11.8Z'},g);
       P0.g = g; P[p.id] = P0;
     });
     // ball path ghosts
@@ -420,6 +423,14 @@ function Board(host, scene, o) {
       const p = P[k], q = posAt(p.kf, t);
       p.g.setAttribute('transform', `translate(${X(q[0])},${Y(q[1])}) scale(${sc.spacing ? sc.spacing/2.04 : 1})`);
       p.pos = q;
+      if (p.heading) {
+        // Use only movement already seen, including when a read is frozen.
+        const prev = posAt(p.kf, Math.max(self.t0,t-.14));
+        const dx=q[0]-prev[0], dy=q[1]-prev[1];
+        const moving = Math.hypot(dx,dy)>.38;
+        p.heading.style.display = moving ? '' : 'none';
+        if (moving) p.heading.setAttribute('transform','rotate('+Math.atan2(dx,dy)*180/Math.PI+')');
+      }
       if (p.kind !== 'none') {
         const d = Math.max(0, p.spec.d || 0, sc.trailSeconds && !p.spec.keepTrail ? t-sc.trailSeconds : 0);
         if (t > d) { const pts = ptsBetween(p.kf, d, t); p.live.setAttribute('points', pts.map(r => X(r[0]) + ',' + Y(r[1])).join(' ')); }

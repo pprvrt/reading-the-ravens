@@ -11,6 +11,16 @@ function filmTools(B, host, board, svg, ctrl) {
   viewport.append(board);
   if (ctrl) deck.append(ctrl);
   const tools = hx('div', { class:'tools' }, deck);
+  // The field palette is independent of the page's reading theme.
+  const palettes = hx('div',{class:'palettes',role:'group','aria-label':'Field style'},deck);
+  const modes = ['Film','Playbook'];
+  const selectStyle = name => {
+    deck.dataset.surface = name;
+    for (const button of palettes.children)
+      button.setAttribute('aria-pressed',String(button.textContent===name));
+  };
+  for (const name of modes) action(palettes,name,()=>selectStyle(name));
+  selectStyle(ctrl ? 'Film' : 'Playbook');
   const layer = hx('select', {'aria-label':'Diagram layer'}, tools);
   for (const name of ['Coach','Clean','Routes','Coverage','Protection'])
     hx('option', {value:name}, layer, name);
@@ -26,6 +36,7 @@ function filmTools(B, host, board, svg, ctrl) {
   events.onchange = () => {
     if (events.value) { B.pause(); B.seek(+events.value); events.selectedIndex = 0; }
   };
+  const strip = hx('div',{class:'chapters-strip','aria-label':'Play events',role:'group'},deck);
   const caption = hx('div', {class:'live-note'}, deck);
   const modal = hx('dialog', {class:'cinema','aria-label':'Expanded play diagram'}, host);
   const bar = hx('div', {class:'tools'}, modal);
@@ -43,6 +54,7 @@ function filmTools(B, host, board, svg, ctrl) {
     expand.hidden = false;
     expand.focus();
   };
+  expand.insertAdjacentHTML('afterbegin','<svg aria-hidden="true" viewBox="0 0 16 16"><path d="M1 6V1h5m4 0h5v5m0 4v5h-5m-4 0H1v-5"/></svg>');
   B.resetTools = sc => {
     B.tight = false;
     B.fullView = svg.getAttribute('viewBox');
@@ -62,11 +74,30 @@ function filmTools(B, host, board, svg, ctrl) {
     moments.set(B.t1,'Finish');
     for (const [time,name] of [...moments].sort(([a],[b])=>a-b)) hx('option',{value:time},events,name);
     events.hidden = !!sc.static;
+    strip.replaceChildren();
+    // Only named events are useful shortcuts. Numeric beats remain in the menu.
+    const cues = [...moments].filter(([t,label])=>t>=0 && !label.startsWith('+')).sort(([a],[b])=>a-b);
+    strip.hidden = sc.static || cues.length<3;
+    if (!strip.hidden) for (const [t,label] of cues) {
+      const jump = action(strip,label,()=>{B.pause(); B.seek(t);});
+      jump.dataset.time = t;
+      jump.title = t.toFixed(2)+' s';
+    }
     B.lastNote = null;
     caption.textContent = '';
   };
   B.note = t => {
-    if (B.limited || !B.scene.beats) return;
+    if (B.limited) return;
+    if (!strip.hidden) {
+      for (const button of strip.children) {
+        const active = +button.dataset.time<=t && (!button.nextSibling || +button.nextSibling.dataset.time>t);
+        if (active!==button.hasAttribute('aria-current')) {
+          if (active) button.setAttribute('aria-current','step');
+          else button.removeAttribute('aria-current');
+        }
+      }
+    }
+    if (!B.scene.beats) return;
     const beat = B.scene.beats.findLast(b => b[0] <= t+.001);
     if (B.lastNote === beat) return;
     B.lastNote = beat;
@@ -79,6 +110,7 @@ function filmTools(B, host, board, svg, ctrl) {
     B.limited = time != null;
     B.stop = B.limited ? time : B.t1;
     deck.classList.toggle('blind',B.limited);
+    strip.inert = B.limited;
     deck.classList.toggle('conceal',concealBall);
     // Start near the line. Reveal the rest of the route after the prediction.
     B.tight = false;
@@ -112,6 +144,7 @@ function opening(host) {
   B.limit(mesh,'Jackson turns right as Henry closes on him. The line steps right.',true);
   prompt.innerHTML = '<h2>Who keeps the ball?</h2><p>Jackson is the QB. Henry is the RB. Watch their paths meet, then make your call.</p>';
   const start = action(prompt,'Watch the snap',()=>{ B.seek(B.t0); B.play(); });
+  start.setAttribute('aria-label','Watch the snap');
   const choices = hx('div',{class:'tools'},prompt);
   for (const [label,correct] of [['Jackson',true],['Henry',false]]) {
     action(choices,label,()=>{

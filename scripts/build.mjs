@@ -10,8 +10,12 @@ const read = (p) => readFileSync(new URL(p, root), 'utf8');
 // Script order matters: engine → scenes → plates → film → init (init calls boot() and uses everything above).
 const JS_ORDER = ['engine', 'scenes', 'plates', 'film', 'init'];
 
-const head = read('src/head.html');
-const body = charts(read('src/body.html'), JSON.parse(read('src/statistics.json')));
+const head = read('src/head.html') + '\n<style>\n' + read('src/editorial.css') + '</style>';
+const body = charts(read('src/body.html'), JSON.parse(read('src/statistics.json')))
+  .replace(/src="art:(\w+)"/g, (_, key) => {
+    const bytes = readFileSync(new URL('src/art/'+key+'.webp', root));
+    return 'src="data:image/webp;base64,' + bytes.toString('base64') + '"';
+  });
 const js = JS_ORDER.map((n) => read(`src/js/${n}.js`)).join('');
 
 const html =

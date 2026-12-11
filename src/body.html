@@ -1,7 +1,7 @@
 
 <div class="topbar" id="topbar">
   <div class="topbar-in">
-    <div class="brand">Reading the <span>Ravens</span></div>
+    <a class="brand" href="#cover" aria-label="Reading the Ravens, return to cover"><svg viewBox="0 0 46 36" aria-hidden="true"><path fill="currentColor" d="M1 4L24 8 32 7 44 14 33 14 26 19 13 34 16 24 6 26 15 18 2 13 17 14Z"/><path fill="#d5a540" d="M25 10l7 1-4 2z"/><path fill="var(--paper)" d="M8 7l14 7-5-1z"/></svg>Reading the <span>Ravens</span></a>
     <div class="now" id="now">A field guide to modern football</div>
     <label class="sr" for="jump" style="position:absolute;left:-9999px">Jump to chapter</label>
     <select id="jump" aria-label="Jump to chapter"><option value="">Chapters</option></select>
@@ -10,12 +10,17 @@
 </div>
 
 <main>
-<header class="hero">
-  <div class="col">
-    <div class="kicker">The Field Guide · 2026 Baltimore Ravens</div>
-    <h1>How to read an NFL snap</h1>
-    <p class="dek">Seven Colts bite on the same fake. Can you follow the ball?</p>
+<header class="hero" id="cover">
+  <div class="cover-spread">
+    <div class="cover-copy">
+      <div class="kicker">Baltimore Ravens &nbsp; / &nbsp; 2026</div>
+      <h1>The anatomy<br>of <em>a snap.</em></h1>
+      <p class="dek">Learn to read an NFL defense, follow the quarterback’s eyes and see how a play unfolds.</p>
+      <a class="begin" href="#f-boot"><span aria-hidden="true">↓</span> Start with the opening play</a>
+    </div>
+    <img class="portrait" src="art:cover" width="900" height="600" alt="Illustration of Baltimore’s No. 8, Lamar Jackson, scanning the field.">
   </div>
+  <div class="film-label"><span>Film study &nbsp; / &nbsp; 01</span><strong>Baltimore at Indianapolis</strong><span>Week 1</span></div>
   <div id="f-boot"></div>
   <nav class="paths" aria-label="Choose a reading path">
     <a href="#ch-field">Learn the basics</a><a href="#ch-doyle">Study the Ravens</a><a href="#q1">Test your reads</a><a id="resume" hidden>Resume</a>
@@ -33,6 +38,15 @@
 
 <!-- ===================== PART I ===================== -->
 <div class="col part-open" data-part="Part I · The Language">
+  <svg class="chapter-art" viewBox="0 0 360 200" aria-hidden="true">
+    <g stroke="currentColor" fill="none" stroke-width="2.5">
+      <path d="M10 150H350M10 105H350M10 60H350" opacity=".25"/>
+      <path d="M44 145V50l65 25m-13-15 13 15-19 4M102 145v-30h152m-15-10 15 10-15 10M300 145V23m-12 15 12-15 12 15" />
+      <path stroke="var(--gold)" d="M234 145V78l39-37m-20 1 20-1-2 20" stroke-width="4"/>
+      <g fill="var(--paper)"><circle cx="44" cy="150" r="8"/><circle cx="102" cy="150" r="8"/><circle cx="234" cy="150" r="8"/><circle cx="300" cy="150" r="8"/></g>
+      <path d="M42 93l15-15m-15 0 15 15m101 6 15-15m-15 0 15 15m32-50 15-15m-15 0 15 15" />
+    </g>
+  </svg>
   <span class="kicker">Part I</span>
   <h2>The Language of the Game</h2>
   <p class="dek">Start with the field. By the end of these ten chapters, you’ll be choosing a throw against a defense you haven’t seen.</p>
@@ -333,6 +347,7 @@
 
 <!-- ===================== PART II ===================== -->
 <div class="col part-open" data-part="Part II · Ravens Offense">
+  <img class="portrait" loading="lazy" src="art:run" alt="" width="600" height="400">
   <span class="kicker">Part II</span>
   <h2>The 2026 Ravens Offense</h2>
   <p class="dek">A first-time play-caller, a two-time MVP under center, and a 32-year-old running back who already knows this system's favorite run.</p>
@@ -423,6 +438,7 @@
 
 <!-- ===================== PART III ===================== -->
 <div class="col part-open" data-part="Part III · Ravens Defense">
+  <img class="portrait" loading="lazy" src="art:defense" alt="" width="600" height="400">
   <span class="kicker">Part III</span>
   <h2>The 2026 Ravens Defense</h2>
   <p class="dek">Minter's rule: make it simple for your own players and complicated for the quarterback.</p>
@@ -473,6 +489,13 @@
 
 <!-- ===================== PART IV ===================== -->
 <div class="col part-open" data-part="Part IV · Reading the Game">
+  <svg class="chapter-art" viewBox="0 0 360 200" aria-hidden="true">
+    <g fill="none" stroke="currentColor" stroke-width="2"><path d="M20 55V20h40m240 0h40v35m0 90v35h-40m-240 0H20v-35"/>
+    <ellipse cx="180" cy="100" rx="136" ry="57" stroke-dasharray="2 7"/>
+    <circle cx="180" cy="100" r="76" stroke-dasharray="1 9" stroke-width="7"/>
+    <path d="M80 100h200M180 12v176" opacity=".4"/>
+    <path fill="#e0b452" stroke="none" d="M161 66l56 34-56 34z"/></g>
+  </svg>
   <span class="kicker">Part IV</span>
   <h2>Reading the Game</h2>
   <p class="dek">The routine a coach runs on every snap, from the huddle breaking to the first second after the ball moves.</p>

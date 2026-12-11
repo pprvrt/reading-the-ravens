@@ -15,9 +15,12 @@ export function charts(body, data) {
       const section = group ? '<h6>'+group+'</h6>' : '';
       const avg = league == null ? '' : '<b class="lg" style="left:'+rate(league)+'"></b>';
       const text = league == null ? '' : ' · League '+rate(league);
+      const gap = league == null ? null : Math.round((value-league)*10)/10;
+      const comparison = gap == null ? '' : '<span class="bar-gap">'+
+        (gap === 0 ? 'Level with league' : Math.abs(gap)+' pts '+(gap>0?'above':'below')+' league')+'</span>';
       return section+'<div class="bar-row"><span class="bl">'+name+'<small>'+definition+text+
-        '</small></span><span class="bt"><i style="width:'+rate(value)+'"></i>'+avg+
-        '</span><span class="bv">'+(approximate?'~':'')+Math.round(value)+'%</span></div>';
+        '</small>'+comparison+'</span><span class="bt"><i style="width:'+rate(value)+'"></i>'+avg+
+        '</span><span class="bv">'+(approximate?'~':'')+rate(value)+'</span></div>';
     });
     return `<figure class="barfig"><figcaption>${title}, through Week ${data.throughWeek} of ${data.season}</figcaption>
       <div class="bars">${bars.join('')}</div>
