@@ -20,7 +20,7 @@ function filmTools(B, host, board, svg, ctrl) {
       button.setAttribute('aria-pressed',String(button.textContent===name));
   };
   for (const name of modes) action(palettes,name,()=>selectStyle(name));
-  selectStyle(ctrl ? 'Film' : 'Playbook');
+  selectStyle('Film');
   const layer = hx('select', {'aria-label':'Diagram layer'}, tools);
   for (const name of ['Coach','Clean','Routes','Coverage','Protection'])
     hx('option', {value:name}, layer, name);

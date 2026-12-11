@@ -51,6 +51,7 @@ def interact():
         def click(selector, label):
             pg.locator(selector).get_by_role('button', name=label, exact=True).click()
 
+        assert pg.locator('.deck:not([data-surface="Film"])').count() == 0
         portraits = pg.locator('img.portrait')
         assert portraits.count() == 3
         for portrait in portraits.all():
@@ -64,6 +65,7 @@ def interact():
         click('#f-boot .chapters-strip','Release')
         assert pg.locator('#f-boot .scrub').input_value() == '3.3'
         click('#f-boot','Expand')
+        assert pg.locator('#f-boot dialog').evaluate("el => getComputedStyle(el).colorScheme") == 'dark'
         click('#f-boot','Zoom in')
         pg.keyboard.press('Escape')
         pg.wait_for_selector('#f-boot dialog',state='hidden')

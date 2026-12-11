@@ -122,6 +122,15 @@ section.chapter h2{font-size:clamp(2rem,4.4vw,3rem);letter-spacing:-.04em;line-h
 .deck .tools{order:4}
 .deck .live-note{order:5}
 .deck .board{border-radius:0;isolation:isolate}
+/* Keep the film controls and expanded viewer on the field's dark surround. */
+.deck[data-surface=Film],.cinema:has(.deck[data-surface=Film]){
+  color-scheme:dark;--paper:#101c23;--ink:#fff;--muted:#c0cfd3;
+  --purple-ink:#e7dfff;--purple-wash:#30354a;--rule:#374951;--wash:#1b3039;
+  background:var(--paper);color:var(--ink)
+}
+[data-surface=Film] .palettes{margin-top:0;padding-inline:.65rem}
+[data-surface=Film]:not(.blind) .tools{padding-inline:.6rem}
+[data-surface=Film] .chapters-strip .action[aria-current]{background:#efc55b;color:#101c23}
 .deck[data-surface=Film] .board{
   --field:#15262c;--paper:#121d24;--ink:#fff;--ink-2:#fff;--muted:#c9d6d5;
   --field-line:#8cb0ae61;--field-num:#a3baba55;--purple:#b19afb;--purple-ink:#d7caff;
@@ -152,7 +161,7 @@ section.chapter h2{font-size:clamp(2rem,4.4vw,3rem);letter-spacing:-.04em;line-h
 .board .ballpath{stroke-width:2}
 .board .f-hash{stroke-width:1.6}
 .deck .ctrl{padding:0 .6rem;gap:.45rem;background:var(--wash);margin:0;min-height:3.3rem}
-[data-surface=Film] .ctrl{background:#101c23;color-scheme:dark;--muted:#c9d6dc;--ink:#fff;--purple:#efc55b}
+[data-surface=Film] .ctrl{background:var(--paper);--purple:#efc55b}
 .ctrl .clock{font:500 .69rem var(--mono)}
 .ctrl .btn{font:600 .74rem var(--sans);min-width:4.2rem;border:0;border-radius:2px;background:var(--purple);color:var(--paper)}
 [data-surface=Film] .btn{color:#121d24}
