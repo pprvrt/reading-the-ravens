@@ -17,9 +17,10 @@ function filmTools(B, host, board, svg, ctrl) {
   B.layer = name => { layer.value = board.dataset.layer = name; };
   layer.onchange = () => B.layer(layer.value);
   const crop = action(tools, 'TV crop', () => {
-    const tight = crop.textContent === 'TV crop';
+    const tight = B.tight = !B.tight;
     svg.setAttribute('viewBox', tight ? [MID*S-155, B.Y(9), 310, 180].join(' ') : B.fullView);
     crop.textContent = tight ? 'Full field' : 'TV crop';
+    if (tight && B.scene.followBall) B.seek(B.t);
   });
   const events = hx('select', {'aria-label':'Jump to play event'}, tools);
   events.onchange = () => {
@@ -43,6 +44,7 @@ function filmTools(B, host, board, svg, ctrl) {
     expand.focus();
   };
   B.resetTools = sc => {
+    B.tight = false;
     B.fullView = svg.getAttribute('viewBox');
     crop.textContent = 'TV crop';
     crop.hidden = layer.hidden = !!sc.static;
@@ -79,9 +81,12 @@ function filmTools(B, host, board, svg, ctrl) {
     deck.classList.toggle('blind',B.limited);
     deck.classList.toggle('conceal',concealBall);
     // Start near the line. Reveal the rest of the route after the prediction.
-    const [x,y,w,h] = B.fullView.split(' ').map(Number);
-    const top = B.Y(18);
-    svg.setAttribute('viewBox',concealBall ? [x,top,w,h-top].join(' ') : B.fullView);
+    B.tight = false;
+    crop.textContent = 'TV crop';
+    const v = B.scene.preview;
+    svg.setAttribute('viewBox',concealBall && v
+      ? [B.X(v.x0),B.Y(v.y1),B.X(v.x1-v.x0),B.Y(B.scene.view.y0)-B.Y(v.y1)].join(' ')
+      : B.fullView);
     svg.setAttribute('aria-label',alt || B.scene.alt || B.scene.title || 'Play diagram');
     if (ctrl) {
       ctrl.hidden = B.stop <= B.t0;
@@ -99,28 +104,29 @@ function opening(host) {
   const grid = hx('div',{class:'fig-grid'},host);
   const left = hx('div',null,grid);
   const right = hx('div',null,grid);
-  hx('div',{class:'kicker'},right,'Week 1 · Baltimore at Indianapolis');
+  hx('div',{class:'kicker'},right,'Week 1 · 1st &amp; 10 · BAL 49 · Q1 10:27');
   const prompt = hx('div',{class:'prompt'},right);
   const review = hx('div',{hidden:''},right);
   const B = Board(left,sc_boot,{noAuto:true,beatsHost:review});
-  B.limit(.85,'Jackson turns right as Henry closes on him. The line steps right.',true);
+  const mesh = sc_boot.moments[0][0];
+  B.limit(mesh,'Jackson turns right as Henry closes on him. The line steps right.',true);
   prompt.innerHTML = '<h2>Who keeps the ball?</h2><p>Jackson is the QB. Henry is the RB. Watch their paths meet, then make your call.</p>';
   const start = action(prompt,'Watch the snap',()=>{ B.seek(B.t0); B.play(); });
   const choices = hx('div',{class:'tools'},prompt);
   for (const [label,correct] of [['Jackson',true],['Henry',false]]) {
     action(choices,label,()=>{
       B.limit(null);
-      prompt.innerHTML = '<p role="status"><b>'+(correct?'You saw the fake.':'Henry sold the fake.')+'</b> Jackson keeps it. The line moves right, taking the linebackers away from Flowers.</p>';
+      prompt.innerHTML = '<p role="status"><b>'+(correct?'You saw the fake.':'Henry sold the fake.')+'</b> Jackson keeps it. Follow Flowers (4) and Walley (27) on the left as the safety steps toward Henry.</p>';
       review.hidden = false;
       const focus = hx('div',{class:'tools'},prompt);
-      for (const [label,ids] of [['Henry',['RB']],['Linebackers',['M','W','SL']],['Flowers',['X']],['Everyone',[]]]) {
+      for (const [label,ids] of [['Henry',['RB']],['Run reaction',['M','W','SL','FS']],['Flowers vs. Walley',['X','LC']],['Everyone',[]]]) {
         action(focus,label,()=>{
           for (const [id,p] of Object.entries(B.P)) p.g.style.opacity = !ids.length || ids.includes(id) ? 1 : .28;
           B.pause(); B.seek(B.t0); B.play();
         });
       }
       hx('p',{class:'recon'},prompt,'Choose a player group to replay the snap. Purple circles attack upfield. Gray squares defend.');
-      B.seek(.85);
+      B.seek(mesh);
       if (!RM) B.play();
     });
   }

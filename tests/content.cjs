@@ -11,6 +11,22 @@ for (const chart of Object.values(data.charts)) {
   assert(chart.rows.every(r=>r.definition && r.name));
 }
 eval(SOURCE + `
+// nflverse 2026_01_BAL_IND, play 325. Distances are relative to the snap.
+const boot = finalize(sc_boot);
+assert.equal(boot.los,49);
+assert.equal(boot.first,59);
+const at = (id,t) => posAt(boot.players.find(p=>p.id===id).kf,t);
+assert(Math.abs(at('C',0)[0]-HR)<.6);
+assert(at('Z',0)[0]<at('X',0)[0] && at('X',0)[0]>19);
+assert(at('Y',0)[0]>HR && at('U',0)[0]<HR);
+const pass = boot.ball[0];
+assert.equal(pass.pass,'X');
+const [catchX,catchY]=at('X',pass.at);
+const [endX,endY]=at('X',boot.end);
+assert(catchX<9 && endX>catchX+7);
+assert.equal(Math.round(catchY),21);
+assert.equal(Math.round(endY-catchY),28);
+assert.equal(Math.round(100-boot.los-endY),2);
 const kickoff = PLATES.st[0];
 assert.equal(kickoff.o.length,11);
 assert.equal(kickoff.d.length,11);

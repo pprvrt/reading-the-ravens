@@ -11,45 +11,55 @@ function OL5(team, moves, o) {
 const SET = (d) => OLX.map(x => [[x, d == null ? -2.6 : d]]);
 const T = (x) => MID + x;
 
-/* ---------- 1. Opening snap, Week 1: under-center boot left ---------- */
+/* Opening drive, game 2026_01_BAL_IND, play 325.
+   Coaches Film (sideline), snap ~04.4. See docs/film-notes.md for calibration.
+   The near sideline is the offense's left. The snap is on the right hash.
+   Timed points keep the late pursuit separate from the generic chase model. */
 const sc_boot = {
-  moments: [[.75,'Mesh'],[1.4,'Boot'],[4.6,'Run after catch']],
-  title: 'Week 1, first snap: the fake that moved seven defenders',
-  src: 'Ravens 41, Colts 23 · Sept. 13',
-  tag: 'Play-action boot',
-  los: 30, first: 40, view: { y0: -9, y1: 36 }, t: [-1.0, 5.9], rest: -1.0, end: 5.7, pursuit: 0.9, noTackle: true,
-  players: [
-    ...OL5('B', [[[T(-2.9), 0.2]], [[T(-0.6), 0.6]], [[T(1.6), 0.5]], [[T(3.8), 0.6]], [[T(6), 0.3]]], { v: 3.4 }).map((p, i) => Object.assign(p, { on: [null, 'T1', null, 'T2', 'E2'][i] || undefined })),
-    pB('QB', 'QB', MID, -2.9, [[T(1), -3.2], [T(1.6), -4.2, 0.75], { v: 8 }, [T(-1.6), -6.2], [20.5, -7], [17.6, -6.6], { v: 3 }, [17.2, -6.4]], { kind: 'drop', v: 5.5, name: 'Lamar Jackson' }),
-    pB('RB', 'RB', MID, -7, [[29, -4.6], [31.5, -2.2], [33.5, 0.5]], { kind: 'fake', v: 6, name: 'Derrick Henry' }),
-    pB('Y', 'Y', T(6.6), -1.1, [[31.5, 1.5], [22, 3.5], [13, 4.5], [9.5, 4.5]], { v: 6.5, d: 0.3 }),
-    pB('U', 'U', T(8.8), -2.2, [[37.2, 0.6]], { kind: 'block', v: 4, on: 'SL' }),
-    pB('X', 'X', 9, -0.9, [[9, 10.5], [11.5, 12], [21, 12.8, 2.85], { v: 8.8 }, [18.5, 21], [15.5, 30], [13.4, 37]], { v: 8, name: 'Zay Flowers' }),
-    pB('Z', 'Z', 45.5, -1.6, [[45.5, 9], [40, 15], [30, 19], [22, 21]], { v: 8 }),
-    pOD('E1', 'E', 20.5, 0.9, [[22.5, -1], [22, -3.5], [20, -5.6]], { kind: 'rush', v: 4.2, d: 0.1 }),
-    pOD('T1', 'T', 24.5, 0.9, [[26.2, 0.2]], { kind: 'rush', v: 3 }),
-    pOD('T2', 'T', 29.2, 0.9, [[31, -0.2]], { kind: 'rush', v: 3 }),
-    pOD('E2', 'E', 35.4, 0.9, [[36.6, -0.6]], { kind: 'rush', v: 3 }),
-    pOD('W', 'W', 22.5, 5, [[26.5, 3.2], [28, 2.6]], { v: 5, d: 0.15 }),
-    pOD('M', 'M', 27.5, 5.2, [[31, 3], [32, 2.5]], { v: 5, d: 0.15 }),
-    pOD('SL', 'S', 33.5, 4.6, [[35.5, 2.6]], { v: 4, d: 0.15 }),
-    pOD('LC', 'CB', 9.6, 7, [[9.6, 7.4], [9.4, 9.5], [11, 11.8], [19.4, 12.3, 2.95], [18.3, 15.5], [16, 21]], { v: 7.5, name: 'Justin Walley' }),
-    pOD('RC', 'CB', 45, 7, [[45, 10], [40.5, 16.2], [31, 19.8], [24, 21.5]], { v: 7.8 }),
-    pOD('SS', 'SS', 34, 10.5, [[34.5, 6.5], [33, 6]], { v: 5, d: 0.2 }),
-    pOD('FS', 'FS', 26, 14, [[28, 14.5], [26.5, 16.5], [21.5, 21], [17.5, 26]], { v: 6.4 }),
+  title: 'Week 1 · Jackson boots left',
+  src: '1st & 10 · BAL 49 · Q1 10:27',
+  tag: 'BAL 49 · Gain of 49',
+  alt: 'Jackson is under center on the right hash. Flowers and Bateman are close together on the left. Henry is eight yards deep. Jackson fakes right, rolls left and finds Flowers near the left sideline.',
+  los:49, first:59, view:{y0:-11,y1:54}, t:[-1.2,10.8], rest:-1.2, end:10.8,
+  preview:{x0:12,x1:43,y1:15}, spacing:1.75, pathUntil:3.3, trailSeconds:1.2, followBall:true,
+  moments:[[1.05,'Fake'],[1.9,'Boot left'],[5.1,'Catch · IND 30'],[6.1,'Cut inside'],[10.8,'Down · IND 2']],
+  players:[
+    pB('LT','LT',27,-1.2,[[29,.4,1.2],[32,0,2.4],[34,1,3.3],[32,3,5.1],[24,12,8],[21,20,10.8]],{kind:'block'}),
+    pB('LG','LG',28.5,-1,[[30,.7,1.2],[33,1.4,2.4],[34,2,3.3],[31,5,5.1],[26,14,8],[22,21,10.8]],{kind:'block'}),
+    pB('C','C',HR,-.7,[[32,-.4,1.2],[34,.4,2.4],[36,.5,3.3],[35,2,5.1],[28,10,8],[25,16,10.8]],{kind:'block'}),
+    pB('RG','RG',31.8,-1.1,[[34,-1.5,1.2],[38,-2,2.4],[39,-1.5,3.3],[35,-.3,5.1],[29,7,8],[26,12,10.8]],{kind:'block'}),
+    pB('RT','RT',33.5,-1.2,[[37,-2,1.2],[40,-4,2.4],[42,-2,3.3],[36,1,5.1],[25,12,8],[20,23,10.8]],{kind:'block'}),
+    pB('QB','QB',HR,-1.9,[[31.3,-3.6,.5],[33.4,-5.7,1.05],[32,-7.2,1.5],[28,-8.4,2.4],[23.3,-6.7,3.3],[17,-4,4.4],[14,-3,5.1],[12,3,7],[13,7,10.8]],{kind:'drop',name:'Lamar Jackson'}),
+    pB('RB','RB',HR,-8,[[31.5,-7,.6],[34.3,-5,1.05],[38,-5,1.8],[43,-4,2.6],[48,-4,3.3],[50,3,5.1],[47,10,8],[43,15,10.8]],{kind:'fake',name:'Derrick Henry'}),
+    pB('Y','89',35.3,-.9,[[34,1.9,1.2],[31,5,2],[27,6.1,2.8],[24.6,7,3.3],[14,13,5.1],[10,23,6.5],[11,35.8,8.1],[12,42,9.2],[15,49.5,10.8]],{name:'Mark Andrews'}),
+    pB('U','80',25.2,-1.9,[[29,0,1.2],[31,2,2],[26,4,3.3],[21,6,5.1],[16,18,7.3],[13,32,9.5],[16,39,10.8]],{name:'Durham Smythe'}),
+    pB('X','4',21.9,-.8,[[22.5,1.1,.65],[23.4,2.7,1.2],[24.9,6.5,1.9],[23.2,10.6,2.5],[19.1,15.2,3.3],[12,19,4.3],[6.4,21,5.1],[4.6,22.4,5.6],[5.3,24,6.1],[8.6,29,6.9],[11.3,35,7.8],[14.5,41,9],[16.4,46,10],[16.7,49,10.8]],{name:'Zay Flowers',pathUntil:5.1,keepTrail:true}),
+    pB('Z','7',20.2,-2.2,[[20.1,.8,1.2],[16.8,3,2],[9.4,4.6,3.3],[3,8.3,4.4],[1.3,11.8,5.1],[2,18.5,6.5],[5,26,7.8],[9,36,9.2],[13,44,10.8]],{name:'Rashod Bateman'}),
+    pOD('E1','98',23.3,1,[[26,-1.2,1.2],[29,-3,2],[25,-2.7,3.3],[17,1.7,5.1],[12,15,7.5],[15,30,10.8]],{kind:'rush'}),
+    pOD('T1','90',27.8,1,[[30,.4,1.2],[32,2,2.4],[33,2.7,3.3],[30,5.8,5.1],[23,14,8],[20,21,10.8]],{kind:'rush'}),
+    pOD('T2','99',31,1,[[33.6,.7,1.2],[35,1.5,2.4],[36,2,3.3],[33,5,5.1],[27,11,8],[24,18,10.8]],{kind:'rush'}),
+    pOD('E2','E',36.5,.9,[[38,-1.6,1.2],[40,-4.8,2.2],[40,-5,3.3],[37,-3,5.1],[31,6,8],[27,15,10.8]],{kind:'rush'}),
+    pOD('M','51',27.4,3.6,[[29.7,3,1.2],[29,5.3,2.4],[26,4,3.3],[22,6,5.1],[17,21,7.7],[15,39,10.8]],{pre:{t0:-1.2,pts:[[29.1,3.2,0]]}}),
+    pOD('W','W',32.4,2.4,[[34,3,1.2],[34,2,2.4],[31,3,3.3],[24,8.8,5.1],[19,25,8],[18,40,10.8]]),
+    pOD('SL','DB',31.5,3.6,[[34,3.4,1.2],[37,2,2.4],[41,2.4,3.3],[46,4,5.1],[39,13,8],[32,22,10.8]],{pre:{t0:-1.2,pts:[[33.6,3.3,0]]}}),
+    pOD('RC','S',35,6.2,[[34,7,1.2],[36,11,2.4],[36,15,3.3],[24.5,22.5,5.1],[15,31,6.9],[11.6,37,8.1],[12.5,43,9.4],[14,48,10.8]],{pre:{t0:-1.2,pts:[[36,5.8,0]]}}),
+    pOD('LC','27',22.2,2.6,[[24.6,3.3,1.2],[26,6.8,1.9],[24.8,10.3,2.5],[21.5,14.4,3.3],[14,18.8,4.3],[8,21.8,5.1],[6,24,5.6],[4.4,25.9,6.1],[6,29,6.9],[9.8,35,7.8],[14,40,9],[17.7,45.5,10],[18.2,49,10.8]],{name:'Justin Walley'}),
+    pOD('SS','DB',19.7,3.2,[[20,3.4,1.2],[16.7,5,2],[11.1,6,3.3],[4,9,4.4],[2.5,12.7,5.1],[3.3,18,6.5],[6,25,7.8],[8,33,9.2],[11,42,10.8]]),
+    pOD('FS','S',25,12.5,[[28,7,1.2],[31,6,2.1],[32,5,3.3],[25,9,5.1],[19,23,7.4],[17.5,37,9.4],[19,45,10.8]],{pre:{t0:-1.2,pts:[[25.6,11,0]]}}),
   ],
-  ball: [{ t: 2.35, pass: 'X', at: 2.85 }],
-  rings: [[0.6, 1.6, 'RB'], [1.4, 2.4, 'QB'], [2.3, 5.9, 'X']],
-  beats: [
-    [-1.0, 'Pre-snap. The Ravens hurry to the line and snap while several Colts are still talking and pointing. Formation: Lamar <span class="g" data-g="under-center">under center</span>, two tight ends to the right, Henry seven yards deep.'],
-    [0, 'Snap. All five linemen step right together, the signature of <span class="g" data-g="outside-zone">outside zone</span>, Derrick Henry\'s best run. A linebacker reading the line sees run.'],
-    [0.75, 'Mesh point. Lamar turns his back to the defense and extends the ball to Henry. The fake works because the real run looks exactly like this.'],
-    [1.4, 'Seven of eleven Colts have stepped toward the run. Lamar keeps the ball and <span class="g" data-g="boot">boots</span> to his left, his non-throwing side.'],
-    [2.35, 'Throw. Flowers has crossed behind the linebackers who chased the fake. Cornerback Justin Walley is alone with him, trailing.'],
-    [2.95, 'Catch at about 13 yards. Flowers makes Walley miss in the open field.'],
-    [4.6, 'The run continues past the top of this frame: a 49-yard gain on the first snap of Declan Doyle\'s play-calling career.']
+  ball:[{t:3.3,pass:'X',at:5.1}],
+  rings:[[0,1.25,'RB'],[1.25,3.3,'QB'],[3.3,10.8,'X'],[4.4,6.5,'LC']],
+  beats:[
+    [-1.2,'First-and-10 at the Baltimore 49. Jackson is under center on the right hash. Find No. 4, Zay Flowers, just inside No. 7 on the left.'],
+    [0,'Snap. The line steps right. Watch the deep safety come forward from the opposite hash.'],
+    [1.05,'Jackson shows the ball to Henry about five yards behind the line. Seven Colts react to the run fake, according to Baltimore’s film review.'],
+    [1.9,'Jackson <span class="g" data-g="boot">boots</span> left. Flowers works inside against Justin Walley (27) while Bateman (7) heads for the sideline.'],
+    [3.3,'Release. Jackson lets go near the left hash and throws toward the sideline. Flowers has bent his route back outside.'],
+    [5.1,'Catch at the Indianapolis 30. Flowers catches it 21 yards beyond the line. Walley is on Flowers’ inside shoulder.'],
+    [6.1,'Flowers plants near the sideline and cuts back inside. Watch Andrews (89) arrive ahead of him.'],
+    [10.8,'Walley recovers. Flowers is down at the 2 after 28 yards with the ball and 49 in all.']
   ],
-  recon: 'Schematic reconstruction. Established by the Ravens\' film review (Sept. 15) and The Banner: no-huddle tempo, under-center fake to Henry going right, boot left, seven of 11 defenders biting, Flowers isolated on Justin Walley, 49-yard catch-and-run. Field position, route stems and defender alignments are illustrative.'
+  recon:'Reconstructed from the sideline coaches film and the <a href="https://www.baltimoreravens.com/video/lamar-jackson-zay-flowers-huge-passing-play-ravens-colts-week-1-highlights">broadcast replay</a>. <a href="#opening-source">Play data</a> fixes the snap, catch and spot. Positions and timing are estimates from field markings. Obscured movement, blocking assignments and late pursuit are illustrative.'
 };
 
 /* ---------- 2. Unbalanced read keeper, Week 1 TD ---------- */

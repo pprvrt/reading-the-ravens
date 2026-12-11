@@ -142,7 +142,7 @@ function finalize(sc) {
 /* Keep markers legible: players closer than R are nudged apart (smoothed over time),
    so blocks, tackles and tight coverage read as contact instead of one marker hiding another. */
 function separate(sc) {
-  const pl = sc.players, dt = 0.05, t0 = sc.t[0], t1 = sc.t[1], R = 2.04;
+  const pl = sc.players, dt = 0.05, t0 = sc.t[0], t1 = sc.t[1], R = sc.spacing ?? 2.04;
   const n = Math.max(2, Math.round((t1 - t0) / dt) + 1);
   const P = pl.map(p => { const a = []; for (let i = 0; i < n; i++) a.push(posAt(p.kf, t0 + i * dt)); return a; });
   const Q = P.map(a => a.map(q => [q[0], q[1]]));
@@ -345,7 +345,7 @@ function Board(host, scene, o) {
       };
       if (kind !== 'none') {
         if (preStart != null) drawPath(gGhost, ptsBetween(kf, preStart, 0), 'motion');
-        const tEndP = p._endT != null ? p._endT : kf[kf.length - 2][0];
+        const tEndP = p.pathUntil ?? sc.pathUntil ?? p._endT ?? kf[kf.length - 2][0];
         if (tEndP > 0) drawPath(gGhost, ptsBetween(kf, Math.max(0, p.d || 0), Math.max(tEndP, 0.02)), kind);
       }
       P0.live = sv('polyline', { class: cls, points: '' }, gLive);
@@ -418,19 +418,25 @@ function Board(host, scene, o) {
     const X = self.X, Y = self.Y, P = self.P;
     for (const k in P) {
       const p = P[k], q = posAt(p.kf, t);
-      p.g.setAttribute('transform', `translate(${X(q[0])},${Y(q[1])})`);
+      p.g.setAttribute('transform', `translate(${X(q[0])},${Y(q[1])}) scale(${sc.spacing ? sc.spacing/2.04 : 1})`);
       p.pos = q;
       if (p.kind !== 'none') {
-        const d = Math.max(0, p.spec.d || 0);
+        const d = Math.max(0, p.spec.d || 0, sc.trailSeconds && !p.spec.keepTrail ? t-sc.trailSeconds : 0);
         if (t > d) { const pts = ptsBetween(p.kf, d, t); p.live.setAttribute('points', pts.map(r => X(r[0]) + ',' + Y(r[1])).join(' ')); }
         else p.live.setAttribute('points', '');
-        if (p.spec.pre) { const t0 = p.spec.pre.t0; if (t > t0) { const pts = ptsBetween(p.kf, t0, Math.min(t, 0)); p.liveM.setAttribute('points', pts.map(r => X(r[0]) + ',' + Y(r[1])).join(' ')); } else p.liveM.setAttribute('points', ''); }
+        if (p.spec.pre) { const t0 = p.spec.pre.t0; if (t > t0 && (!sc.trailSeconds || t<sc.trailSeconds)) { const pts = ptsBetween(p.kf, t0, Math.min(t, 0)); p.liveM.setAttribute('points', pts.map(r => X(r[0]) + ',' + Y(r[1])).join(' ')); } else p.liveM.setAttribute('points', ''); }
       }
     }
     // keep the ball carrier drawn on top of everyone else
     let hold = null; for (const e of sc._ev) { if (e.t > t) break; if (e.hold != null) hold = e.hold; if (e.pass && t >= e.at) hold = e.pass; }
     if (hold && P[hold] && hold !== self._top) { P[hold].g.parentNode.appendChild(P[hold].g); self._top = hold; }
     const b = ballAt(sc, P, t);
+    if (self.tight && sc.followBall && b) {
+      // Keep the entire pocket visible initially, then follow the throw and run.
+      const cx = Math.max(15.5, Math.min(FW-15.5, b.x));
+      const top = Math.min(sc.view.y1, Math.max(7, b.y+10));
+      svg.setAttribute('viewBox', [X(cx-15.5),Y(top),31*S,18*S].join(' '));
+    }
     if (b) { self.ballEl.style.display = ''; self.ballEl.setAttribute('cx', X(b.x)); self.ballEl.setAttribute('cy', Y(b.y)); const s = b.air ? 1 + Math.sin(Math.PI * b.u) * .45 : 1; self.ballEl.setAttribute('rx', 4.2 * s); self.ballEl.setAttribute('ry', 2.8 * s); }
     else self.ballEl.style.display = 'none';
     self.rings.forEach(([r, c]) => {
