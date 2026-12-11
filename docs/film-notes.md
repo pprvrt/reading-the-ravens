@@ -11,7 +11,9 @@ For the snap, resize the frame at 4.30 s to 1000 × 551. In pixels from the top 
 | Recording | Board | Evidence |
 | --- | --- | --- |
 | 4.3–4.4 s | Snap | Right hash. Henry roughly eight yards deep. Flowers just inside Bateman, both close to the left end of the line. Andrews to the right, Smythe to the left. |
-| 5.4 s | +1.05 s | Jackson shows the handoff to his right. |
+| 5.0 s | +0.6 s | Henry is moving off the right hash, still about seven yards deep. |
+| 5.4–5.6 s | +1.0–1.2 s | Jackson extends the ball. Henry passes just outside him, roughly six yards deep. The question freezes near their closest approach. |
+| 6.2–6.6 s | +1.8–2.2 s | Henry continues toward the far numbers behind the right tackle while Jackson rolls the other way. |
 | 7.7 s | +3.3 s | Jackson near the left hash about seven yards deep. Flowers bending outside roughly 15 yards upfield. |
 | 9.5 s | +5.1 s | Flowers near the left boundary at the Indianapolis 30. |
 | 10.5–12.3 s | +6.1–7.9 s | Flowers turns back inside. Andrews gets ahead of him. |

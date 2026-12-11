@@ -442,7 +442,9 @@ function Board(host, scene, o) {
       // approaches the left edge, then track the receiver upfield.
       const {x0,x1,y1} = sc.preview;
       const width = x1-x0, height = y1-sc.view.y0;
-      const left = Math.max(0,Math.min(x0,b.x-width/2));
+      // Wait until the ball reaches the left third. Panning during the
+      // bootleg makes Henry appear to accelerate in the opposite direction.
+      const left = Math.max(0,Math.min(x0,b.x-width/3));
       const top = Math.min(sc.view.y1,Math.max(y1,b.y+height/2));
       svg.setAttribute('viewBox',[X(left),Y(top),width*S,height*S].join(' '));
     }

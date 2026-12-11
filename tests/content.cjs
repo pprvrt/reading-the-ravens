@@ -19,6 +19,17 @@ const at = (id,t) => posAt(boot.players.find(p=>p.id===id).kf,t);
 assert(Math.abs(at('C',0)[0]-HR)<.6);
 assert(at('Z',0)[0]<at('X',0)[0] && at('X',0)[0]>19);
 assert(at('Y',0)[0]>HR && at('U',0)[0]<HR);
+// Check the displayed track after marker separation, not just the input path.
+for (const [t,x,y] of [[.6,31.3,-7.4],[1.2,34.2,-6],[2.2,40,-6.4]]) {
+  const [a,b] = at('RB',t);
+  assert(Math.hypot(a-x,b-y)<.65);
+}
+const step = t => {
+  const [x,y] = at('RB',t), [a,b] = at('RB',t+.1);
+  return Math.hypot(a-x,b-y);
+};
+for (let i=1;i<25;i++) assert(Math.abs(step(i/10)-step((i-1)/10))<.2,
+  'Abrupt change in Henry’s stride at '+i/10);
 const pass = boot.ball[0];
 assert.equal(pass.pass,'X');
 const [catchX,catchY]=at('X',pass.at);

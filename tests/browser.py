@@ -72,12 +72,12 @@ def interact():
             portrait.evaluate('img => img.decode()')
         assert not pg.is_visible('#f-boot .prompt .tools')
         click('#f-boot','Play')
-        pg.wait_for_function("document.querySelector('#f-boot .scrub').value === '1.05'")
+        pg.wait_for_function("document.querySelector('#f-boot .scrub').value === '1.2'")
         field = pg.locator('#f-boot .board svg')
         crop = field.get_attribute('viewBox')
         click('#f-boot','Jackson')
         assert field.get_attribute('viewBox') == crop
-        assert pg.locator('#f-boot .scrub').input_value() == '1.05'
+        assert pg.locator('#f-boot .scrub').input_value() == '1.2'
         assert pg.is_visible('#f-boot .keeper')
         assert not pg.is_visible('#f-boot .beats')
         click('#f-boot','Continue the play')
@@ -90,6 +90,7 @@ def interact():
         pg.keyboard.press('Escape')
         assert not pg.is_visible('#f-boot .view-options')
         assert pg.locator('#f-boot .scrub').input_value() == '3.3'
+        assert field.get_attribute('viewBox') == crop
         click('#f-boot','Expand')
         assert pg.locator('#f-boot dialog').evaluate("el => getComputedStyle(el).colorScheme") == 'dark'
         click('#f-boot','Zoom in')
@@ -174,12 +175,12 @@ def interact():
         b, pg, errs = open_page(p,390,844,dark=True,motion='no-preference')
         pg.set_default_timeout(10000)
         click('#f-boot','Play')
-        pg.wait_for_function("document.querySelector('#f-boot .scrub').value === '1.05'")
+        pg.wait_for_function("document.querySelector('#f-boot .scrub').value === '1.2'")
         click('#f-boot','Henry')
-        assert pg.locator('#f-boot .scrub').input_value() == '1.05'
+        assert pg.locator('#f-boot .scrub').input_value() == '1.2'
         assert 'Henry sold the fake' in pg.inner_text('#f-boot .prompt')
         click('#f-boot','Continue the play')
-        pg.wait_for_function("Number(document.querySelector('#f-boot .scrub').value) > 1.15")
+        pg.wait_for_function("Number(document.querySelector('#f-boot .scrub').value) > 1.3")
         click('#lab','Try a blind read')
         click('#lab .drill','Cover 3')
         click('#lab .drill','X')
