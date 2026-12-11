@@ -44,6 +44,19 @@ def scrub(pg, sel, t):
         if(r){r.value=t; r.dispatchEvent(new Event('input'));}}""", [sel, t])
 
 
+def check_widths(pg):
+    for width in [320,390,630,631,768,1280,1600]:
+        pg.set_viewport_size({'width':width,'height':844})
+        assert pg.evaluate('document.documentElement.scrollWidth <= innerWidth'), width
+        assert pg.evaluate("""() => {
+            const spreads = [...document.querySelectorAll('.cover-spread,.part-open')];
+            return spreads.length === 5 && spreads.every(el => {
+                const {left,right} = el.getBoundingClientRect();
+                return Math.abs(left)<1 && Math.abs(right-document.documentElement.clientWidth)<1;
+            });
+        }"""), width
+
+
 def interact():
     with sync_playwright() as p:
         b, pg, errs = open_page(p)
@@ -148,9 +161,7 @@ def interact():
         print('glossary entries', pg.evaluate("document.querySelectorAll('#glossary-list div').length"))
         print('undefined glossary terms', pg.evaluate("[...document.querySelectorAll('.g')].filter(e=>!GLOSS[e.dataset.g]).map(e=>e.dataset.g)"))
         print('horizontal overflow', pg.evaluate('document.documentElement.scrollWidth > innerWidth'))
-        for width in [320,390,768,1280]:
-            pg.set_viewport_size({'width':width,'height':844})
-            assert pg.evaluate('document.documentElement.scrollWidth <= innerWidth'), width
+        check_widths(pg)
         assert pg.evaluate("[...document.querySelectorAll('.g')].every(e=>GLOSS[e.dataset.g])")
         assert pg.locator('.plate').count()==38
         assert pg.locator('.matrix button').count()==30
@@ -197,9 +208,7 @@ def shots(width, theme, specs):
             out = SHOTS / f"{name}{'_' + t if t else ''}_{theme}_{width}.png"
             el.screenshot(path=str(out))
             print('saved', out.relative_to(ROOT))
-        for width in [320,390,768,1280]:
-            pg.set_viewport_size({'width':width,'height':844})
-            assert pg.evaluate('document.documentElement.scrollWidth <= innerWidth'), width
+        check_widths(pg)
         assert pg.evaluate("[...document.querySelectorAll('.g')].every(e=>GLOSS[e.dataset.g])")
         assert pg.locator('.plate').count()==38
         assert pg.locator('.matrix button').count()==30
