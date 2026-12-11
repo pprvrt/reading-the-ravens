@@ -9,10 +9,33 @@ function filmTools(B, host, board, svg, ctrl) {
   const deck = hx('div', { class:'deck' }, host);
   const viewport = hx('div', { class:'viewport' }, deck);
   viewport.append(board);
-  if (ctrl) deck.append(ctrl);
-  const tools = hx('div', { class:'tools' }, deck);
+  const transport = hx('div',{class:'transport'},deck);
+  if (ctrl) transport.append(ctrl);
+  const panel = hx('div',{class:'view-options',id:'options-'+(++UID)},deck);
+  const showOptions = open => {
+    panel.hidden = !open;
+    settings.setAttribute('aria-expanded',String(open));
+  };
+  const settings = action(transport,'Settings',()=>showOptions(panel.hidden));
+  settings.setAttribute('aria-controls',panel.id);
+  showOptions(false);
+  deck.addEventListener('keydown', e => {
+    if (e.key==='Escape' && !panel.hidden) {
+      e.preventDefault();
+      showOptions(false);
+      settings.focus();
+    }
+  });
+  const tools = hx('div', { class:'tools' }, panel);
+  if (ctrl) {
+    const speed = hx('select',{'aria-label':'Playback speed'},tools);
+    for (const [value,label] of [[.25,'¼× speed'],[.5,'½× speed'],[1,'Real time']])
+      hx('option',{value},speed,label);
+    speed.value = B.speed;
+    speed.onchange = () => { B.speed = +speed.value; };
+  }
   // The field palette is independent of the page's reading theme.
-  const palettes = hx('div',{class:'palettes',role:'group','aria-label':'Field style'},deck);
+  const palettes = hx('div',{class:'palettes',role:'group','aria-label':'Field style'},panel);
   const modes = ['Film','Playbook'];
   const selectStyle = name => {
     deck.dataset.surface = name;
@@ -36,17 +59,18 @@ function filmTools(B, host, board, svg, ctrl) {
   events.onchange = () => {
     if (events.value) { B.pause(); B.seek(+events.value); events.selectedIndex = 0; }
   };
-  const strip = hx('div',{class:'chapters-strip','aria-label':'Play events',role:'group'},deck);
   const caption = hx('div', {class:'live-note'}, deck);
   const modal = hx('dialog', {class:'cinema','aria-label':'Expanded play diagram'}, host);
   const bar = hx('div', {class:'tools'}, modal);
   action(bar, 'Close', () => modal.close());
   action(bar, 'Zoom in', () => board.style.width = Math.min(300,parseInt(board.style.width || '100')+50)+'%');
   action(bar, 'Zoom out', () => board.style.width = Math.max(100,parseInt(board.style.width || '100')-50)+'%');
-  const expand = action(tools, 'Expand', () => {
+  const expand = action(transport, 'Expand', () => {
+    showOptions(false);
     modal.append(deck);
     expand.hidden = true;
     modal.showModal();
+    bar.firstElementChild.focus();
   });
   modal.onclose = () => {
     board.style.width = '';
@@ -54,7 +78,14 @@ function filmTools(B, host, board, svg, ctrl) {
     expand.hidden = false;
     expand.focus();
   };
-  expand.insertAdjacentHTML('afterbegin','<svg aria-hidden="true" viewBox="0 0 16 16"><path d="M1 6V1h5m4 0h5v5m0 4v5h-5m-4 0H1v-5"/></svg>');
+  for (const [button,path] of [
+    [settings,'M2 5h4m3 0h9M2 15h9m3 0h4M6 2v6h3V2zM11 12v6h3v-6z'],
+    [expand,'M2 8V2h6m4 0h6v6m0 4v6h-6m-4 0H2v-6']
+  ]) {
+    button.title = button.textContent;
+    button.setAttribute('aria-label',button.title);
+    button.innerHTML = '<svg aria-hidden="true" viewBox="0 0 20 20"><path d="'+path+'"/></svg>';
+  }
   B.resetTools = sc => {
     B.tight = false;
     B.fullView = svg.getAttribute('viewBox');
@@ -74,29 +105,11 @@ function filmTools(B, host, board, svg, ctrl) {
     moments.set(B.t1,'Finish');
     for (const [time,name] of [...moments].sort(([a],[b])=>a-b)) hx('option',{value:time},events,name);
     events.hidden = !!sc.static;
-    strip.replaceChildren();
-    // Only named events are useful shortcuts. Numeric beats remain in the menu.
-    const cues = [...moments].filter(([t,label])=>t>=0 && !label.startsWith('+')).sort(([a],[b])=>a-b);
-    strip.hidden = sc.static || cues.length<3;
-    if (!strip.hidden) for (const [t,label] of cues) {
-      const jump = action(strip,label,()=>{B.pause(); B.seek(t);});
-      jump.dataset.time = t;
-      jump.title = t.toFixed(2)+' s';
-    }
     B.lastNote = null;
     caption.textContent = '';
   };
   B.note = t => {
     if (B.limited) return;
-    if (!strip.hidden) {
-      for (const button of strip.children) {
-        const active = +button.dataset.time<=t && (!button.nextSibling || +button.nextSibling.dataset.time>t);
-        if (active!==button.hasAttribute('aria-current')) {
-          if (active) button.setAttribute('aria-current','step');
-          else button.removeAttribute('aria-current');
-        }
-      }
-    }
     if (!B.scene.beats) return;
     const beat = B.scene.beats.findLast(b => b[0] <= t+.001);
     if (B.lastNote === beat) return;
@@ -110,7 +123,8 @@ function filmTools(B, host, board, svg, ctrl) {
     B.limited = time != null;
     B.stop = B.limited ? time : B.t1;
     deck.classList.toggle('blind',B.limited);
-    strip.inert = B.limited;
+    settings.hidden = B.limited;
+    if (B.limited) showOptions(false);
     deck.classList.toggle('conceal',concealBall);
     // Start near the line. Reveal the rest of the route after the prediction.
     B.tight = false;

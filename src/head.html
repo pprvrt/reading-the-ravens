@@ -180,9 +180,6 @@ figure{margin:2rem auto}
 .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--rule);min-width:0}
 .scrub{flex:1;min-width:8rem;accent-color:var(--purple);height:1.6rem}
 .clock{font-variant-numeric:tabular-nums;color:var(--muted);min-width:5.6rem;text-align:right;font-size:.72rem}
-.speed{color:var(--muted)}
-.speed button{background:none;border:0;color:var(--muted);padding:.2rem .25rem;font-size:.72rem}
-.speed button[aria-pressed="true"]{color:var(--ink);font-weight:700;text-decoration:underline;text-underline-offset:3px}
 .beats{list-style:none;padding:0;margin:0;font-family:var(--sans);font-size:.86rem;line-height:1.48;counter-reset:b}
 .beats li{border-top:1px solid var(--rule);padding:.55rem 0 .55rem 3.4rem;position:relative;cursor:pointer;color:var(--muted);transition:color .15s}
 .beats li:last-child{border-bottom:1px solid var(--rule)}
@@ -418,7 +415,7 @@ header.hero{padding-top:1.55rem}
   .cinema .board{min-width:0}
 }
 body:has(.cinema[open]){overflow:hidden}
-.blind :is(.tag,select,.action:first-of-type),.blind~:is(.cast,.recon),.conceal .ballc{display:none!important}
+.blind .tag,.blind~:is(.cast,.recon),.conceal .ballc{display:none!important}
 .board:not([data-layer=Coach]) :is(.rings,.callouts,.flight,.tag),
 .board:not([data-layer=Coach],[data-layer=Coverage]) .zones,
 .board[data-layer=Clean] :is(.ghost,.trails),
@@ -443,15 +440,13 @@ body:has(.cinema[open]){overflow:hidden}
   .topbar .now{display:none}
   .topbar-in{justify-content:space-between;gap:.4rem}
   .topbar select{width:44%;min-width:0}
-  .tools select,.action,.speed button,.ctrl .btn,.seg button{min-height:44px}
+  .tools select,.action,.ctrl .btn,.seg button{min-height:44px}
   .tools{gap:.3rem}
   .tools select,.action{padding:.32rem .4rem}
   .scrub{min-width:4rem}
-  .speed button{padding-inline:.55rem}
   .quiz{padding:.8rem}
   .prompt{margin:.4rem 0}
   .prompt p{margin-bottom:.55rem}
-  .opening .blind .speed{display:none}
   .fig .seg{flex-wrap:wrap}
   .seg button{flex:1 1 30%}
   .seg{width:100%}
@@ -465,17 +460,7 @@ body:has(.cinema[open]){overflow:hidden}
 .drill .recon{font:400 .78rem/1.5 var(--sans)}
 .drill .action{min-width:2.8rem}
 .drill>.tools>.action:first-child{background:var(--purple-ink);color:var(--paper)}
-.opening .blind .ctrl{margin-top:.45rem}
-.opening .blind .tools,.quiz .blind .tools{margin:.35rem 0 0}
-.blind:has(.ctrl:not([hidden])){display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.45rem;align-items:start}
-.blind .viewport{grid-column:1/-1}
-.blind .ctrl{margin-top:.35rem}
-.blind .ctrl .clock{min-width:0}
-.blind .ctrl .speed{display:none}
-.blind .tools{margin:.35rem 0 0}
 @media(max-width:480px){
-  .blind .ctrl .clock{flex-basis:100%;text-align:left}
-  .opening .blind .clock{display:none}
   .opening .prompt>.action{display:none}
 }
 .sketch{display:block;width:9rem;max-height:7rem;margin:.5rem auto;fill:none;stroke:var(--purple-ink);stroke-width:.48;stroke-linecap:round;stroke-linejoin:round}

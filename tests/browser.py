@@ -62,7 +62,11 @@ def interact():
         click('#f-boot','Jackson')
         assert pg.is_visible('#f-boot .beats')
         click('#f-boot','Run reaction')
-        click('#f-boot .chapters-strip','Release')
+        assert not pg.is_visible('#f-boot .view-options')
+        click('#f-boot','Settings')
+        pg.get_by_role('combobox',name='Jump to play event').first.select_option(label='Release')
+        pg.keyboard.press('Escape')
+        assert not pg.is_visible('#f-boot .view-options')
         assert pg.locator('#f-boot .scrub').input_value() == '3.3'
         click('#f-boot','Expand')
         assert pg.locator('#f-boot dialog').evaluate("el => getComputedStyle(el).colorScheme") == 'dark'
@@ -72,7 +76,7 @@ def interact():
         for i in range(1,8):
             q = pg.locator(f'#q{i}')
             assert q.locator('.blind').count()==1
-            assert not q.locator('.chapters-strip').is_visible()
+            assert not q.get_by_role('button',name='Settings').is_visible()
             assert not q.locator('.tag').is_visible()
             assert not q.locator('.ghost').is_visible()
             assert not q.locator('.zones').is_visible()
@@ -88,13 +92,15 @@ def interact():
         assert 'Your throw to Y' in pg.inner_text('#lab .drill')
         click('#lab .drill','New defense')
         click('#lab .drill','Return to lab')
+        click('#f-lines','Settings')
+        pg.locator('#f-lines [aria-label="Playback speed"]').select_option('1')
         for style in ('Playbook','Film'):
             click('#f-lines .palettes',style)
             assert pg.locator('#f-lines .deck').get_attribute('data-surface') == style
         scrub(pg,'#f-lines',.45)
         click('#f-lines','Pass')
         assert pg.locator('#f-lines .scrub').input_value()=='0.45'
-        pg.locator('#f-lines select').first.select_option('Clean')
+        pg.locator('#f-lines [aria-label="Diagram layer"]').select_option('Clean')
         assert not pg.is_visible('#f-lines .ghost')
         click('#f-lines','TV crop')
         click('#f-lines','Full field')

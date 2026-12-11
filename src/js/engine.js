@@ -241,11 +241,6 @@ function Board(host, scene, o) {
     play = hx('button', { class: 'btn', type: 'button', 'aria-label': 'Play' }, ctrl);
     scrub = hx('input', { class: 'scrub', type: 'range', step: '0.01', 'aria-label': 'Play timeline', id: id + '-scrub' }, ctrl);
     clock = hx('span', { class: 'clock' }, ctrl);
-    const sp = hx('span', { class: 'speed' }, ctrl, 'Speed ');
-    [['¼×', .25], ['½×', .5], ['1× real time', 1]].forEach(([l, v]) => {
-      const b = hx('button', { type: 'button', 'aria-pressed': v === .5 ? 'true' : 'false' }, sp, l);
-      b.onclick = () => { self.speed = v; sp.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false')); };
-    });
     play.onclick = () => self.playing ? self.pause() : self.play();
     scrub.oninput = () => { self.pause(); self.seek(+scrub.value); };
   }

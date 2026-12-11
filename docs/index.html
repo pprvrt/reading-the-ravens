@@ -185,9 +185,6 @@ figure{margin:2rem auto}
 .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--rule);min-width:0}
 .scrub{flex:1;min-width:8rem;accent-color:var(--purple);height:1.6rem}
 .clock{font-variant-numeric:tabular-nums;color:var(--muted);min-width:5.6rem;text-align:right;font-size:.72rem}
-.speed{color:var(--muted)}
-.speed button{background:none;border:0;color:var(--muted);padding:.2rem .25rem;font-size:.72rem}
-.speed button[aria-pressed="true"]{color:var(--ink);font-weight:700;text-decoration:underline;text-underline-offset:3px}
 .beats{list-style:none;padding:0;margin:0;font-family:var(--sans);font-size:.86rem;line-height:1.48;counter-reset:b}
 .beats li{border-top:1px solid var(--rule);padding:.55rem 0 .55rem 3.4rem;position:relative;cursor:pointer;color:var(--muted);transition:color .15s}
 .beats li:last-child{border-bottom:1px solid var(--rule)}
@@ -423,7 +420,7 @@ header.hero{padding-top:1.55rem}
   .cinema .board{min-width:0}
 }
 body:has(.cinema[open]){overflow:hidden}
-.blind :is(.tag,select,.action:first-of-type),.blind~:is(.cast,.recon),.conceal .ballc{display:none!important}
+.blind .tag,.blind~:is(.cast,.recon),.conceal .ballc{display:none!important}
 .board:not([data-layer=Coach]) :is(.rings,.callouts,.flight,.tag),
 .board:not([data-layer=Coach],[data-layer=Coverage]) .zones,
 .board[data-layer=Clean] :is(.ghost,.trails),
@@ -448,15 +445,13 @@ body:has(.cinema[open]){overflow:hidden}
   .topbar .now{display:none}
   .topbar-in{justify-content:space-between;gap:.4rem}
   .topbar select{width:44%;min-width:0}
-  .tools select,.action,.speed button,.ctrl .btn,.seg button{min-height:44px}
+  .tools select,.action,.ctrl .btn,.seg button{min-height:44px}
   .tools{gap:.3rem}
   .tools select,.action{padding:.32rem .4rem}
   .scrub{min-width:4rem}
-  .speed button{padding-inline:.55rem}
   .quiz{padding:.8rem}
   .prompt{margin:.4rem 0}
   .prompt p{margin-bottom:.55rem}
-  .opening .blind .speed{display:none}
   .fig .seg{flex-wrap:wrap}
   .seg button{flex:1 1 30%}
   .seg{width:100%}
@@ -470,17 +465,7 @@ body:has(.cinema[open]){overflow:hidden}
 .drill .recon{font:400 .78rem/1.5 var(--sans)}
 .drill .action{min-width:2.8rem}
 .drill>.tools>.action:first-child{background:var(--purple-ink);color:var(--paper)}
-.opening .blind .ctrl{margin-top:.45rem}
-.opening .blind .tools,.quiz .blind .tools{margin:.35rem 0 0}
-.blind:has(.ctrl:not([hidden])){display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.45rem;align-items:start}
-.blind .viewport{grid-column:1/-1}
-.blind .ctrl{margin-top:.35rem}
-.blind .ctrl .clock{min-width:0}
-.blind .ctrl .speed{display:none}
-.blind .tools{margin:.35rem 0 0}
 @media(max-width:480px){
-  .blind .ctrl .clock{flex-basis:100%;text-align:left}
-  .opening .blind .clock{display:none}
   .opening .prompt>.action{display:none}
 }
 .sketch{display:block;width:9rem;max-height:7rem;margin:.5rem auto;fill:none;stroke:var(--purple-ink);stroke-width:.48;stroke-linecap:round;stroke-linejoin:round}
@@ -610,11 +595,6 @@ section.chapter h2{font-size:clamp(2rem,4.4vw,3rem);letter-spacing:-.04em;line-h
 /* Film and ink use the same coordinates and marker shapes. */
 .deck{display:flex;flex-direction:column;min-width:0}
 .deck .viewport{order:0}
-.deck .ctrl{order:1}
-.deck .chapters-strip{order:2}
-.deck .palettes{order:3}
-.deck .tools{order:4}
-.deck .live-note{order:5}
 .deck .board{border-radius:0;isolation:isolate}
 /* Keep the film controls and expanded viewer on the field's dark surround. */
 .deck[data-surface=Film],.cinema:has(.deck[data-surface=Film]){
@@ -622,9 +602,6 @@ section.chapter h2{font-size:clamp(2rem,4.4vw,3rem);letter-spacing:-.04em;line-h
   --purple-ink:#e7dfff;--purple-wash:#30354a;--rule:#374951;--wash:#1b3039;
   background:var(--paper);color:var(--ink)
 }
-[data-surface=Film] .palettes{margin-top:0;padding-inline:.65rem}
-[data-surface=Film]:not(.blind) .tools{padding-inline:.6rem}
-[data-surface=Film] .chapters-strip .action[aria-current]{background:#efc55b;color:#101c23}
 .deck[data-surface=Film] .board{
   --field:#15262c;--paper:#121d24;--ink:#fff;--ink-2:#fff;--muted:#c9d6d5;
   --field-line:#8cb0ae61;--field-num:#a3baba55;--purple:#b19afb;--purple-ink:#d7caff;
@@ -654,32 +631,28 @@ section.chapter h2{font-size:clamp(2rem,4.4vw,3rem);letter-spacing:-.04em;line-h
 [data-surface=Film] .ghost{opacity:.52}
 .board .ballpath{stroke-width:2}
 .board .f-hash{stroke-width:1.6}
-.deck .ctrl{padding:0 .6rem;gap:.45rem;background:var(--wash);margin:0;min-height:3.3rem}
-[data-surface=Film] .ctrl{background:var(--paper);--purple:#efc55b}
+/* A single playback row. Extra controls open below it without covering the field. */
+.transport{display:flex;align-items:center;justify-content:flex-end;gap:.2rem;padding:.2rem .4rem;background:var(--wash);container-type:inline-size}
+[data-surface=Film] .transport{background:var(--paper);--purple:#efc55b}
+.transport .ctrl{flex:1;min-width:0;margin:0;flex-wrap:nowrap;gap:.55rem}
+.transport .scrub{min-width:0;height:2.75rem;cursor:pointer}
+.transport .action{display:grid;place-items:center;width:2.75rem;height:2.75rem;padding:0;background:transparent;border:0;color:var(--muted)}
+.transport .action:is(:hover,[aria-expanded=true]){background:var(--purple-wash);color:var(--ink)}
+.transport .action svg{width:1.13rem;stroke:currentColor;fill:none;stroke-width:1.6}
+@container(max-width:25rem){.transport .clock{display:none}}
+.view-options{padding:.55rem .65rem;border-top:1px solid var(--rule);background:var(--paper)}
+.view-options .tools{margin:0;gap:.4rem}
+.view-options .tools>*{flex:auto;font-size:.75rem}
+.view-options .palettes{display:flex;gap:1rem;margin-top:.4rem}
+.view-options .tools:not(:has(>:not([hidden]))){display:none}
+.view-options .tools:not(:has(>:not([hidden])))+.palettes{margin-top:0}
 .ctrl .clock{font:500 .69rem var(--mono)}
 .ctrl .btn{font:600 .74rem var(--sans);min-width:4.2rem;border:0;border-radius:2px;background:var(--purple);color:var(--paper)}
 [data-surface=Film] .btn{color:#121d24}
-.ctrl .speed button{font-size:.7rem;min-height:2.2rem}
-.scrub{height:2.4rem;cursor:pointer}
-.deck .palettes{display:flex;align-items:center;margin-top:.7rem;border-bottom:1px solid var(--rule);gap:1.3rem}
 .palettes .action{border:0;border-radius:0;background:transparent;color:var(--muted);padding:.35rem 0;border-bottom:2px solid transparent;min-height:2.1rem}
 .palettes .action[aria-pressed=true]{color:var(--purple-ink);border-color:currentColor}
 .palettes .action:before{content:"";display:inline-block;vertical-align:-1px;width:.65rem;height:.65rem;background:#1a3038;border:1px solid #718487;margin-right:.45rem}
 .palettes .action+button:before{background:#f4f0e5;border-color:#aaa49a}
-.deck .tools{gap:.35rem;margin:.5rem 0}
-.deck .tools>*{font-size:.73rem;border-radius:2px}
-.tools .action svg{width:.9rem;vertical-align:-.15rem;stroke:currentColor;fill:none;stroke-width:1.5;margin-right:.4rem}
-.deck .chapters-strip{display:flex;flex-wrap:wrap;border-bottom:1px solid var(--rule);gap:1px;background:var(--rule)}
-.chapters-strip .action{font:500 .65rem/1.3 var(--mono);flex:auto;border:none;border-radius:0;padding:.6rem .45rem}
-.chapters-strip .action[aria-current]{background:var(--purple-ink);color:var(--paper)}
-.blind .chapters-strip,.blind .palettes{display:none}
-.deck.blind .ctrl{margin:0;align-self:stretch}
-.deck.blind .tools{margin:0;padding-right:.4rem;height:100%}
-.deck.blind:not(:has(.ctrl:not([hidden]))) .tools{height:auto;justify-content:end;padding:.25rem 0}
-.deck.blind:has(.ctrl:not([hidden])){gap:0;background:var(--wash)}
-.deck.blind[data-surface=Film]:has(.ctrl:not([hidden])){background:#101c23}
-.deck.blind[data-surface=Film]:has(.ctrl:not([hidden])) .action{background:transparent;color:#fff;border:0}
-.blind .ctrl .clock{min-width:0}
 .beats li{padding:.75rem .45rem .75rem 3.9rem}
 .beats li.on:before{left:3.05rem;width:3px;background:var(--gold-bright)}
 .beats li .t{left:.25rem;top:.85rem}
@@ -691,16 +664,9 @@ section.chapter h2{font-size:clamp(2rem,4.4vw,3rem);letter-spacing:-.04em;line-h
 .seg{border-color:var(--rule);background:var(--rule);gap:1px}
 .seg button{border:0}
 @media(max-width:820px){
-  .deck .ctrl{padding:.3rem .4rem}
-  .ctrl .speed button,.ctrl .btn,.palettes .action,.chapters-strip .action{min-height:2.75rem}
-  .deck .tools>*{flex:auto}
-  .blind .ctrl .clock{display:none}
-  .deck .ctrl .speed{flex-basis:100%}
-  .deck .tools .action{padding-inline:.4rem}
+  .ctrl .btn,.palettes .action{min-height:2.75rem}
 }
 @media(orientation:landscape) and (max-height:550px){
-  .cinema .deck{display:grid}
-  .cinema .deck.blind{grid-template-columns:minmax(0,1.8fr) minmax(0,1fr)}
   .cinema .viewport{grid-row:1/7}
 }
 </style>
@@ -928,7 +894,7 @@ section.chapter h2{font-size:clamp(2rem,4.4vw,3rem);letter-spacing:-.04em;line-h
 <p>Now choose Cover 3. In the spot drop shown here, defenders work toward patches of grass. A match version can send an underneath defender up the seam with No. 2. A buzz rotation brings a safety down inside. Pause at 1.8 seconds and try Cover 3 match and Cover 3 buzz. Who takes the seam?</p>
 <h3>Read the near shoulder</h3>
 <p>Imagine you’re the receiver outside the numbers. A corner shading your inside shoulder has a shorter path to the slant. You have more room toward the sideline. If the corner lines up outside, check where his help is. A safety waiting in the middle can make that inviting inside release a trap. The cushion is how far off you he starts. Leverage is which path he can close first.</p>
-<h3>What the broadcast leaves out</h3><p>Choose TV crop on the board. Count the safeties you can see, then switch back to Full field. A tight camera can make two deep safeties disappear. Use the corners’ first steps as clues and leave the coverage open until you see the replay.</p></div>
+<h3>What the broadcast leaves out</h3><p>Open Settings below the field and choose TV crop. Count the safeties you can see, then switch back to Full field. A tight camera can make two deep safeties disappear. Use the corners’ first steps as clues and leave the coverage open until you see the replay.</p></div>
 <div class="col">
 <h3>Why defenses lie</h3>
 <p>Because the safeties give the coverage away, good defenses disguise them. They show two-high and rotate to one-high at the snap, or the reverse. The family tree Minter belongs to, built by Vic Fangio, made this its signature: start nearly every snap in a two-high shell, keep two defenders deep to prevent big plays, and use the snap itself to turn a predictable picture into something else. Part III shows how the 2026 Ravens do it.</p>
@@ -1641,11 +1607,6 @@ function Board(host, scene, o) {
     play = hx('button', { class: 'btn', type: 'button', 'aria-label': 'Play' }, ctrl);
     scrub = hx('input', { class: 'scrub', type: 'range', step: '0.01', 'aria-label': 'Play timeline', id: id + '-scrub' }, ctrl);
     clock = hx('span', { class: 'clock' }, ctrl);
-    const sp = hx('span', { class: 'speed' }, ctrl, 'Speed ');
-    [['¼×', .25], ['½×', .5], ['1× real time', 1]].forEach(([l, v]) => {
-      const b = hx('button', { type: 'button', 'aria-pressed': v === .5 ? 'true' : 'false' }, sp, l);
-      b.onclick = () => { self.speed = v; sp.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false')); };
-    });
     play.onclick = () => self.playing ? self.pause() : self.play();
     scrub.oninput = () => { self.pause(); self.seek(+scrub.value); };
   }
@@ -3435,10 +3396,33 @@ function filmTools(B, host, board, svg, ctrl) {
   const deck = hx('div', { class:'deck' }, host);
   const viewport = hx('div', { class:'viewport' }, deck);
   viewport.append(board);
-  if (ctrl) deck.append(ctrl);
-  const tools = hx('div', { class:'tools' }, deck);
+  const transport = hx('div',{class:'transport'},deck);
+  if (ctrl) transport.append(ctrl);
+  const panel = hx('div',{class:'view-options',id:'options-'+(++UID)},deck);
+  const showOptions = open => {
+    panel.hidden = !open;
+    settings.setAttribute('aria-expanded',String(open));
+  };
+  const settings = action(transport,'Settings',()=>showOptions(panel.hidden));
+  settings.setAttribute('aria-controls',panel.id);
+  showOptions(false);
+  deck.addEventListener('keydown', e => {
+    if (e.key==='Escape' && !panel.hidden) {
+      e.preventDefault();
+      showOptions(false);
+      settings.focus();
+    }
+  });
+  const tools = hx('div', { class:'tools' }, panel);
+  if (ctrl) {
+    const speed = hx('select',{'aria-label':'Playback speed'},tools);
+    for (const [value,label] of [[.25,'¼× speed'],[.5,'½× speed'],[1,'Real time']])
+      hx('option',{value},speed,label);
+    speed.value = B.speed;
+    speed.onchange = () => { B.speed = +speed.value; };
+  }
   // The field palette is independent of the page's reading theme.
-  const palettes = hx('div',{class:'palettes',role:'group','aria-label':'Field style'},deck);
+  const palettes = hx('div',{class:'palettes',role:'group','aria-label':'Field style'},panel);
   const modes = ['Film','Playbook'];
   const selectStyle = name => {
     deck.dataset.surface = name;
@@ -3462,17 +3446,18 @@ function filmTools(B, host, board, svg, ctrl) {
   events.onchange = () => {
     if (events.value) { B.pause(); B.seek(+events.value); events.selectedIndex = 0; }
   };
-  const strip = hx('div',{class:'chapters-strip','aria-label':'Play events',role:'group'},deck);
   const caption = hx('div', {class:'live-note'}, deck);
   const modal = hx('dialog', {class:'cinema','aria-label':'Expanded play diagram'}, host);
   const bar = hx('div', {class:'tools'}, modal);
   action(bar, 'Close', () => modal.close());
   action(bar, 'Zoom in', () => board.style.width = Math.min(300,parseInt(board.style.width || '100')+50)+'%');
   action(bar, 'Zoom out', () => board.style.width = Math.max(100,parseInt(board.style.width || '100')-50)+'%');
-  const expand = action(tools, 'Expand', () => {
+  const expand = action(transport, 'Expand', () => {
+    showOptions(false);
     modal.append(deck);
     expand.hidden = true;
     modal.showModal();
+    bar.firstElementChild.focus();
   });
   modal.onclose = () => {
     board.style.width = '';
@@ -3480,7 +3465,14 @@ function filmTools(B, host, board, svg, ctrl) {
     expand.hidden = false;
     expand.focus();
   };
-  expand.insertAdjacentHTML('afterbegin','<svg aria-hidden="true" viewBox="0 0 16 16"><path d="M1 6V1h5m4 0h5v5m0 4v5h-5m-4 0H1v-5"/></svg>');
+  for (const [button,path] of [
+    [settings,'M2 5h4m3 0h9M2 15h9m3 0h4M6 2v6h3V2zM11 12v6h3v-6z'],
+    [expand,'M2 8V2h6m4 0h6v6m0 4v6h-6m-4 0H2v-6']
+  ]) {
+    button.title = button.textContent;
+    button.setAttribute('aria-label',button.title);
+    button.innerHTML = '<svg aria-hidden="true" viewBox="0 0 20 20"><path d="'+path+'"/></svg>';
+  }
   B.resetTools = sc => {
     B.tight = false;
     B.fullView = svg.getAttribute('viewBox');
@@ -3500,29 +3492,11 @@ function filmTools(B, host, board, svg, ctrl) {
     moments.set(B.t1,'Finish');
     for (const [time,name] of [...moments].sort(([a],[b])=>a-b)) hx('option',{value:time},events,name);
     events.hidden = !!sc.static;
-    strip.replaceChildren();
-    // Only named events are useful shortcuts. Numeric beats remain in the menu.
-    const cues = [...moments].filter(([t,label])=>t>=0 && !label.startsWith('+')).sort(([a],[b])=>a-b);
-    strip.hidden = sc.static || cues.length<3;
-    if (!strip.hidden) for (const [t,label] of cues) {
-      const jump = action(strip,label,()=>{B.pause(); B.seek(t);});
-      jump.dataset.time = t;
-      jump.title = t.toFixed(2)+' s';
-    }
     B.lastNote = null;
     caption.textContent = '';
   };
   B.note = t => {
     if (B.limited) return;
-    if (!strip.hidden) {
-      for (const button of strip.children) {
-        const active = +button.dataset.time<=t && (!button.nextSibling || +button.nextSibling.dataset.time>t);
-        if (active!==button.hasAttribute('aria-current')) {
-          if (active) button.setAttribute('aria-current','step');
-          else button.removeAttribute('aria-current');
-        }
-      }
-    }
     if (!B.scene.beats) return;
     const beat = B.scene.beats.findLast(b => b[0] <= t+.001);
     if (B.lastNote === beat) return;
@@ -3536,7 +3510,8 @@ function filmTools(B, host, board, svg, ctrl) {
     B.limited = time != null;
     B.stop = B.limited ? time : B.t1;
     deck.classList.toggle('blind',B.limited);
-    strip.inert = B.limited;
+    settings.hidden = B.limited;
+    if (B.limited) showOptions(false);
     deck.classList.toggle('conceal',concealBall);
     // Start near the line. Reveal the rest of the route after the prediction.
     B.tight = false;
