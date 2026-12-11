@@ -10,7 +10,7 @@ header.hero{padding-top:0}
 .cover-spread{display:grid;grid-template-columns:52% 48%;align-items:center;isolation:isolate;background:#faf8f1;color:#191723;overflow:hidden;padding-top:1.8rem}
 .cover-copy{padding:1.5rem 1rem 2rem 0;z-index:1}
 .portrait{width:100%;height:auto;display:block;filter:brightness(1.08);mix-blend-mode:multiply;pointer-events:none}
-.cover-spread .portrait{grid-area:1/1;align-self:end;width:119%;margin-left:-11%}
+.cover-spread .portrait{grid-area:1/1;align-self:end;width:110%;margin-left:-5%}
 .cover-copy .kicker,.part-open .kicker,.chapnum,.film-label,.quiz .qn,.seg-label{font:600 .72rem/1.5 var(--mono);letter-spacing:.115em;text-transform:uppercase}
 .cover-copy .kicker{color:#4b2887;display:flex;gap:.7rem;align-items:center}
 .cover-copy .kicker:before{content:"";width:2.25rem;height:3px;background:#c78d21}
@@ -84,7 +84,7 @@ section.chapter h2{font-size:clamp(2rem,4.4vw,3rem);letter-spacing:-.04em;line-h
   .cover-spread{grid-template-columns:47% 53%}
   .cover-copy h1{font-size:7.3vw}
   .cover-copy .kicker{font-size:.64rem;letter-spacing:.04em}
-  .cover-spread .portrait{width:128%;margin-left:-18%;align-self:center}
+  .cover-spread .portrait{width:110%;margin-left:-5%;align-self:center}
   .topbar-in{gap:.65rem}
   .topbar .brand{font-size:1.13rem}
   .brand svg{height:1.45rem}
