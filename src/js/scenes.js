@@ -13,6 +13,7 @@ const T = (x) => MID + x;
 
 /* ---------- 1. Opening snap, Week 1: under-center boot left ---------- */
 const sc_boot = {
+  moments: [[.75,'Mesh'],[1.4,'Boot'],[4.6,'Run after catch']],
   title: 'Week 1, first snap: the fake that moved seven defenders',
   src: 'Ravens 41, Colts 23 · Sept. 13',
   tag: 'Play-action boot',
@@ -277,7 +278,7 @@ const sc_disguise = {
   los: 40, view: { y0: -9, y1: 24 }, t: [-1.5, 3.4], rest: -1.5, end: 3.1, passPlay: true,
   players: [
     ...offense2x2('O', {
-      X: [[7, 12], [6.2, 10.4]], H: [[16, 10], [23, 11.2]], Y: [[37.4, 9], [42, 10.6]], Z: [[46.3, 11], [47.6, 20]],
+      X: [[7, 12], [6.2, 10.4], {stay:1}], H: [[16, 10], [23, 11.2]], Y: [[37.4, 9], [42, 10.6]], Z: [[46.3, 11], [47.6, 20]],
       RB: [[T(3.5), -3]], QB: [[MID, -6.2, 0.6], { w: 2.3 }, [T(-0.8), -6.6]]
     }),
     pBD('TH', 'TH', T(8.6), 1, [[T(7.6), -1.6], [T(5.4), -3.6], [T(1.2), -6.2, 3.0]], { kind: 'rush', v: 4, name: 'Trey Hendrickson' }),
@@ -286,7 +287,7 @@ const sc_disguise = {
     pBD('TJ', 'TJ', T(-1.1), 0.9, [[T(-1.2), -2.1]], { kind: 'rush', v: 2.5, name: 'Travis Jones' }),
     pBD('RS', 'RS', T(-2.5), 5, [[T(-4.5), 8.5], [T(-5), 9.5]], { v: 5, name: 'Roquan Smith' }),
     pBD('TB', 'TB', T(3), 5, [[T(3), 8.8], [T(4.2), 9.6]], { v: 5, name: 'Teddye Buchanan' }),
-    pBD('JH', 'JH', 16.3, 5.5, [[13, 7], [10.5, 8.6]], { v: 5, name: 'Jaylinn Hawkins' }),
+    pBD('JH', 'JH', 16.3, 5.5, [[13, 7], [10.5, 8.6], [8.6, 9.4, 2.7]], { v: 5, name: 'Jaylinn Hawkins' }),
     pBD('NW', 'NW', 7.4, 7, [[7.2, 11], [8.2, 17], [9, 19]], { v: 6.5, name: 'Nate Wiggins', pre: { t0: -0.7, pts: [[6.6, 8]], v: 3 } }),
     pBD('MH', 'MH', 46, 7, [[46.5, 11], [45.8, 17], [45, 19.5]], { v: 6.5, name: 'Marlon Humphrey', pre: { t0: -0.7, pts: [[46.8, 8]], v: 3 } }),
     pBD('MS', 'MS', 19.5, 13, [[T(-2.5), 15.5], [MID, 18], [T(1), 19.5]], { v: 7, name: 'Malaki Starks' }),
@@ -341,7 +342,7 @@ const sc_pressure = {
   ],
   ball: [{ t: 1.4, pass: 'BW', at: 1.72 }, { t: 1.74, hold: '' }],
   rings: [[-1.4, 0.3, 'KH'], [0.3, 1.1, 'TR'], [0.7, 2.2, 'BW']],
-  labels: [{ t0: 1.72, t1: 2.2, x: T(0.4), y: 9.6, text: 'Pass broken up' }],
+  labels: [{ t0: 1.72, t1: 2.2, x: T(0), y: 16.8, text: 'Pass broken up' }],
   beats: [
     [-1.5, 'Pre-snap. Kyle Hamilton walks down from safety depth into the box, over the gap between the right guard and right tackle. The protection now has to account for a possible fifth rusher.'],
     [0, 'Snap. Hamilton blitzes the <span class="g" data-g="gaps">B-gap</span>. Right tackle Jalen Travis must take the most dangerous inside rusher, so he turns in on Hamilton.'],
@@ -361,7 +362,7 @@ const sc_fit = {
   tag: 'Run fits',
   los: 50, view: { y0: -9, y1: 14 }, t: [-0.8, 2.4], rest: -0.8, end: 2.05,
   players: [
-    ...OL5('O', [[[T(-2.4), 0.6]], [[T(0), 1.4]], [[T(2.1), 1.4]], [[T(4.3), 1.4]], [[T(6.4), 1.0]]], { v: 3.6 }),
+    ...OL5('O', [[[T(-2.4), 0.6]], [[T(0), 1.4]], [[T(2.1), 1.4]], [[T(4.3), 1.4]], [[T(6.9), 0.5], [T(7.7), 0.9, 2.0]]], { v: 3.6 }),
     pO('QB', 'QB', MID, -2.9, [[T(2.8), -3.4, 0.55], [T(2.4), -5]], { kind: 'none' }),
     pO('RB', 'RB', MID, -7, [[T(2.6), -4.6], [T(5.8), -2.3, 0.95], [T(7.4), -0.4, 1.3], [T(6.6), 1.2, 1.6], [T(5.4), 2.6, 1.95]], { kind: 'run', v: 8 }),
     pO('Y', 'Y', T(6.6), -1.1, [[T(8.6), 0.8]], { kind: 'block', v: 3.6 }),
@@ -462,7 +463,7 @@ function lineScene(kind) {
       pB('RB', 'RB', MID, -7, [[T(2.6), -4.6], [T(5.8), -2.3, 0.95], [T(7.8), 0.4], [T(8.6), 4.6], [T(9.4), 8.6]], { kind: 'run', v: 8, name: 'Derrick Henry' }),
       Y([[T(8.6), 1.0]]), U([[T(-4.6), 0.6]]),
       pB('X', 'X', 9, -0.9, [[9.4, 5], [9.6, 6]], { kind: 'block', v: 5 }), pB('Z', 'Z', 45, -1.6, [[44.8, 5]], { kind: 'block', v: 5 }),
-      ...D({ E1: [[T(-4.6), 0.2]], T1: [[T(0.6), 1.2]], T2: [[T(4.4), 1.8]], E2: [[T(10.4), 0.8]], W: [[T(1), 3.8], [T(3.6), 3.4]], M: [[T(4.6), 3.6], [T(6), 3.8]], SL: [[T(8.6), 3.2]], LC: [[9.2, 7.4]], RC: [[44.6, 6.6]], FS: [[T(0), 12]], SS: [[T(8.6), 8]] })
+      ...D({ E1: [[T(-4.6), 0.2]], T1: [[T(0.6), 1.2]], T2: [[T(4.4), 1.8]], E2: [[T(10.4), 0.8]], W: [[T(1), 3.8], [T(3.6), 3.4]], M: [[T(4.6), 3.6], [T(6), 3.8]], SL: [[T(8.6), 3.2]], LC: [[9.2, 7.4]], RC: [[44.6, 6.6]], FS: [[T(0), 12], [T(3), 9, 2.6]], SS: [[T(8.6), 8], [T(10), 5, 2.4]] })
     ],
     ball: [{ t: 0.6, pass: 'RB', at: 0.66 }], rings: [[0, 0.8, 'LG'], [0, 0.8, 'RG']], end: 2.4,
     beats: [
@@ -475,7 +476,7 @@ function lineScene(kind) {
   if (kind === 'pass') return Object.assign(base, {
     title: 'Dropback pass: high hats, moving backward', passPlay: true,
     players: [
-      ...OL5('B', [[[T(-5.2), -2.8]], [[T(-2.4), -2.4]], [[MID, -2.2]], [[T(2.4), -2.4]], [[T(5.2), -2.8]]], { v: 3.2 }),
+      ...OL5('B', [[[T(-5.2), -2.8]], [[T(-2.4), -2.4], [T(-2.9), -3.4, 2.4]], [[MID, -2.2]], [[T(2.4), -2.4]], [[T(5.2), -2.8]]], { v: 3.2 }),
       pB('QB', 'QB', MID, -2.9, [[MID, -7.6, 0.95], [MID, -7.2]], { kind: 'drop', v: 6, name: 'Lamar Jackson' }),
       pB('RB', 'RB', MID, -7, [[T(-2.4), -5]], { kind: 'block', v: 3.6, name: 'Derrick Henry' }),
       Y([[T(7.2), 6], [T(11.2), 7.4]], 'route'), U([[T(-6.2), 4], [T(-4.6), 9.5]], 'route'),
@@ -541,7 +542,7 @@ function lineScene(kind) {
       pB('RB', 'RB', MID, -7, [[T(-0.8), -6.4, 0.3], [T(2.4), -4], [T(5.2), -1.2], [T(6.4), 2.2], [T(7.6), 7]], { kind: 'run', v: 6.6, name: 'Derrick Henry' }),
       Y([[T(5.4), 0.8]]), U([[T(-7.6), 0.6]]),
       pB('X', 'X', 9, -0.9, [[9.4, 5]], { kind: 'block', v: 5 }), pB('Z', 'Z', 45, -1.6, [[44.8, 5]], { kind: 'block', v: 5 }),
-      ...D({ E1: [[T(-5), 0.2], [T(-3.4), -1.4]], T1: [[T(-0.2), 1.2]], T2: [[T(2.6), 1.6]], E2: [[T(9), 0.4]], W: [[T(1.6), 4], [T(4.6), 3.6]], M: [[T(4.4), 3.4], [T(6.8), 3]], SL: [[T(8.6), 2.6]], LC: [[9.2, 7.4]], RC: [[44.6, 6.6]], FS: [[T(0), 12]], SS: [[T(8.6), 8]] })
+      ...D({ E1: [[T(-5), 0.2], [T(-3.4), -1.4]], T1: [[T(-0.2), 1.2]], T2: [[T(2.6), 1.6]], E2: [[T(9), 0.4]], W: [[T(1.6), 4], [T(4.6), 3.6]], M: [[T(4.4), 3.4], [T(6.8), 3]], SL: [[T(8.6), 2.6]], LC: [[9.2, 7.4]], RC: [[44.6, 6.6]], FS: [[T(0), 12], [T(3), 9, 2.6]], SS: [[T(8.6), 8], [T(10), 5, 2.4]] })
     ],
     ball: [{ t: 0.55, pass: 'RB', at: 0.6 }], rings: [[0, 1.2, 'LG']], end: 2.9, t: [-0.4, 3.0],
     beats: [
@@ -558,13 +559,13 @@ const ROUTES = {
   smash: { name: 'Smash', idea: 'High-low on the corner: hitch underneath, corner route over the top.',
     r: { X: [[7, 5], [7.4, 4.6], { stay: 1 }], H: [[16, 10], [10.5, 15.5], [7, 17.5]], Y: [[37.4, 10], [43, 15.5], [46.5, 17.5]], Z: [[46.3, 5], [45.9, 4.6], { stay: 1 }], RB: [[T(3), 0.6], [T(3.4), 2.4], { stay: 1 }], RBk: 'route' } },
   flood: { name: 'Flood', idea: 'Three receivers at three depths on one side: go, sail at 12–14, flat.',
-    r: { X: [[7, 11.5], [20, 13], [24, 13.2]], H: [[16, 14], [17, 22]], Y: [[37.4, 8], [44, 12.4], [48.4, 13.6]], Z: [[46.3, 26]], RB: [[T(4), -4.2], [T(8), -1.8], [44, 1.2]], RBk: 'route' } },
+    r: { X: [[7, 11.5], [20, 13], [24, 13.2]], H: [[16, 14], [17, 22]], Y: [[37.4, 8], [44, 12.4], [48.4, 13.6], [51.5, 14.5], [51.8, 21]], Z: [[46.3, 26]], RB: [[T(4), -4.2], [T(8), -1.8], [44, 1.2]], RBk: 'route' } },
   mesh: { name: 'Mesh', idea: 'Two shallow crossers pass inches apart; a corner route and a swing complete it.',
-    r: { X: [[7, 26]], H: [[16, 3.4], [26, 5], [38, 5.6], [44, 5.2]], Y: [[37.4, 2.6], [27.4, 4.3], [16, 4.8], [10, 4.8]], Z: [[46.3, 10.5], [50, 17]], RB: [[T(-2.4), -4.8], [T(-7), -2.8], [12, -0.8]], RBk: 'route' } },
+    r: { X: [[7, 26]], H: [[16, 3.4], [26, 5], [38, 5.6], [44, 5.2]], Y: [[37.4, 2.6], [27.4, 4.3], [16, 4.8], [10, 4.8]], Z: [[46.3, 10.5], [50, 17], [51.6, 21], [51.6, 29]], RB: [[T(-2.4), -4.8], [T(-7), -2.8], [12, -0.8]], RBk: 'route' } },
   verts: { name: 'Four verticals', idea: 'Four receivers run straight downfield: two outside, two up the seams.',
     r: { X: [[7, 30]], H: [[16, 8], [19.6, 30]], Y: [[37.4, 8], [33.6, 30]], Z: [[46.3, 30]], RB: [[T(2.4), 0.4], [T(0.6), 4], { stay: 1 }], RBk: 'route' } },
   dagger: { name: 'Dagger', idea: 'The slot clears up the seam; the outside receiver runs a deep dig into the space he empties.',
-    r: { X: [[7, 28]], H: [[16, 5], [10.4, 5.4]], Y: [[37.4, 8], [34.4, 30]], Z: [[46.3, 15.5], [33, 17.2], [26, 17.4]], RB: [[T(3), 0.4], [T(3.4), 3], { stay: 1 }], RBk: 'route' } },
+    r: { X: [[7, 28]], H: [[16, 5], [10.4, 5.4], [2, 6], [1.5, 15]], Y: [[37.4, 8], [34.4, 30]], Z: [[46.3, 15.5], [33, 17.2], [26, 17.4]], RB: [[T(3), 0.4], [T(3.4), 3], { stay: 1 }], RBk: 'route' } },
 };
 const COVS = {
   C0: { name: 'Cover 0', short: '0', pre: 'Pre-snap: no safety deeper than six yards, corners pressed. Count the defenders near the line: more than the offense can block.',
@@ -633,24 +634,26 @@ const OFF_NAMES = { QB: 'Lamar Jackson', RB: 'Derrick Henry', X: 'Rashod Bateman
 
 function buildLab(cov, conc, o) {
   o = o || {};
-  const C = COVS[cov], R = ROUTES[conc], V = VERDICT[conc][cov];
+  const C = o.coverage || COVS[cov], R = ROUTES[conc], V = VERDICT[conc][cov];
   const off = offense2x2('B', R.r).map(p => Object.assign(p, { name: OFF_NAMES[p.id] }));
   if (R.r.RBk) off.find(p => p.id === 'RB').kind = R.r.RBk;
   const okf = {}; off.forEach(p => okf[p.id] = track(p));
   const rec = ['X', 'H', 'Y', 'Z', 'RB'];
   const tEnd = o.noThrow ? (o.tEnd || 2.4) : null;
   // throw timing
-  let tThrow = V[2], target = V[1], arrive = 0;
+  let tThrow = V[2], target = o.target || V[1], arrive = 0;
   if (!o.noThrow) {
     const qb = posAt(okf.QB, tThrow), est = posAt(okf[target], tThrow + 0.35);
     arrive = tThrow + 0.1 + Math.hypot(est[0] - qb[0], est[1] - qb[1]) / 21;
   }
-  const T1 = o.noThrow ? tEnd : arrive + 0.8;
+  // Practice evaluates the throwing window. Stop at arrival before any
+  // fictional yards after catch, including on deep sideline throws.
+  const T1 = o.noThrow ? tEnd : arrive + (o.target ? 0 : 0.8);
   // defense
   const defs = [['LE', 'E', T(-7.2), 0.9], ['DT', 'T', T(-1.1), 0.9], ['NT', 'T', T(3.3), 0.9], ['RE', 'E', T(7.6), 0.9]].map(([id, lab, x, y]) => ({ id, lab, x, y, asg: ['rush'] }));
   for (const k in C.a) { const a = C.a[k]; defs.push({ id: k, lab: k === 'LC' || k === 'RC' ? 'CB' : k, x: a[0], y: a[1], asg: a.slice(2) }); }
   const st = {}, out = {};
-  const OV = V[5] || {};
+  const OV = o.coverage ? {} : V[5] || {};
   defs.forEach(d => { st[d.id] = { x: d.x, y: d.y, rub: -1 }; out[d.id] = [[-60, d.x, d.y], [0, d.x, d.y]]; });
   const dt = 0.05, react = 0.18;
   const P = (id, t) => posAt(okf[id], t);
@@ -667,7 +670,7 @@ function buildLab(cov, conc, o) {
       else if (a[0] === 'rush') {
         const lim = t < 2.6 ? -2.0 : -3.3; tg = [d.x * 0.82 + MID * 0.18 + Math.sin(t * 4 + d.x) * 0.7, Math.max(lim, -6) + Math.cos(t * 3 + d.x) * 0.3]; vmax = 2.6;
       } else if (a[0] === 'blitz') {
-        const q = P('QB', t); tg = [q[0] + (d.x < MID ? -1.2 : 1.2), q[1] + 1.1]; vmax = 6.2;
+        const q = P('QB', t); tg = [q[0] + (d.x < MID ? -1.2 : 1.85), q[1] + 1.1]; vmax = 6.2;
       } else {
         let mode = a[0], man = null, L = null;
         if (mode === 'man') man = a[1];
@@ -710,7 +713,7 @@ function buildLab(cov, conc, o) {
   const defP = defs.map(d => {
     const kf = out[d.id]; kf.push([60, st[d.id].x, st[d.id].y]);
     const kind = d.asg[0] === 'rush' || d.asg[0] === 'blitz' ? 'rush' : (d.asg[0] === 'man' ? 'drop' : 'drop');
-    return { id: d.id, lab: d.lab, team: 'O', side: 'def', x: d.x, y: d.y, kf, kind, name: d.asg[0] === 'man' ? null : null };
+    return { id: d.id, lab: d.lab, team: 'O', side: 'def', x: d.x, y: d.y, kf, kind, assignment: d.asg };
   });
   const tag = C.name + ' vs ' + R.name;
   const sc = {
@@ -860,7 +863,7 @@ const sc_q_mug = {
   generic: true,
   title: 'Mugged A-gaps', gun: true, los: 40, view: { y0: -9, y1: 18 }, t: [-0.6, 2.4], rest: -0.6, passPlay: true,
   players: [
-    ...offense2x2('O', { X: [[7, 6], [6, 5.6]], H: [[16, 5], [21, 6.4]], Y: [[37.4, 5], [32.4, 6.2]], Z: [[46.3, 10], [44, 13]], RB: [[T(-1.6), -3.4]], QB: [[MID, -6.2, 0.6]] }),
+    ...offense2x2('O', { X: [[7, 6], [6, 5.6], {stay:1}], H: [[16, 5], [21, 6.4]], Y: [[37.4, 5], [32.4, 6.2]], Z: [[46.3, 10], [44, 13]], RB: [[T(-1.6), -3.4]], QB: [[MID, -6.2, 0.6]] }),
     pBD('RS', 'RS', T(-1.1), 1.4, [[T(-1.4), -2.2]], { kind: 'rush', v: 5, name: 'Roquan Smith (rushes)' }),
     pBD('TB', 'TB', T(1.1), 1.4, [[T(1.6), 4], [T(4.6), 6.4]], { v: 5, name: 'Teddye Buchanan (drops)' }),
     pBD('TH', 'TH', T(7.6), 1, [[T(6), -1.8], [T(4.6), -3]], { kind: 'rush', v: 3.6, name: 'Trey Hendrickson' }),
@@ -1001,3 +1004,29 @@ const sc_odd_iz = {
   ],
   recon: 'Concept illustration. Not a specific 2026 play.'
 };
+
+// Compare the same four vertical releases against alternate Cover 3 rules.
+function threeVariant(variant) {
+  const match = variant === 'match';
+  const base = COVS.C3;
+  const a = {...base.a};
+  if (match) {
+    a.S = [35.6,9,'match','Y',42.2,8];
+    a.N = [16.2,5.4,'match','H',11,8];
+  } else {
+    a.F = [19,13,'zone',MID,21];
+    a.S = [36,13,'zone',31.8,9.4];
+    a.W = [33,5,'zone',42.2,8];
+  }
+  const name = match ? 'Cover 3 match' : 'Cover 3 buzz';
+  const beats = [
+    [-.8, match ? base.pre : 'Two safeties start deep. Watch S on the right.'],
+    [0, match ? 'N and S read the inside receivers. Watch H and Y pass six yards.' :
+      'F rotates to the deep middle. S comes down into the right hook as W widens.'],
+    [1.4, match ? 'Both slots went vertical. N and S turn and carry them up the seams. Switch to Cover 3 to compare.' :
+      'Three defenders end up deep. The safety inside can now close on a dig.']
+  ];
+  const coverage = { ...base, name, a, zones:match ? base.zones.slice(0,3) : base.zones };
+  return {label:name,scene:buildLab('C3','verts',{coverage,noThrow:true,tEnd:2.2,beats,
+    recon:'One illustrated rule set against four verticals. Assignments vary by staff.'})};
+}

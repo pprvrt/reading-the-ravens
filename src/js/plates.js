@@ -294,14 +294,14 @@ const PLATES = {
   ],
   /* ---------- special teams ---------- */
   st: [
-    { t: 'Kickoff (current rules)', tall: true, s: 1.55, cmp: false, los: false, v: { x0: -27, x1: 27, y0: -6, y1: 68 }, ezb: 0,
+    { t: 'Kickoff (2026)', tall: true, s: 1.55, cmp: false, los: false, v: { x0: -27, x1: 27, y0: -6, y1: 68 }, ezb: 0,
       lines: [[20, 'R 20'], [30, 'R 30'], [35, 'R 35'], [40, 'R 40'], [65, 'K 35']],
       z: [[0, 10, 26, 10, 'landing zone']],
       o: [[0, 65, 'K', 'K'], ...[-20, -15.5, -11, -6.8, -2.4, 2.4, 6.8, 11, 15.5, 20].map(x => [x, 40.6])],
-      d: [...[-21.6, -16.2, -10.8, -5.4, 0, 5.4, 10.8, 16.2, 21.6].map(x => [x, 32.5, 'R']), [-4, 2, 'R', 1], [4, 2, 'R', 1]],
+      d: [...[-21.6, -10.8, 0, 10.8, 21.6].map(x => [x, 35, 'R']), ...[-16.2, -5.4, 5.4, 16.2].map(x => [x, 31.5, 'R']), [-4, 2, 'R', 1], [4, 2, 'R', 1]],
       r: [['d', [[0.6, 63.4], [2.4, 12]]]],
-      tx: [[0, 36.6, 'setup zone (R 30–35)', 'pacc'], [7.6, 48, 'kick', 'ptx', 'start']],
-      c: 'The kicker alone at his own 35; his ten teammates at the receiving 40; at least nine return players in the setup zone; apart from the kicker and returners, nobody moves until the ball hits the ground or a player in the landing zone or end zone. A kick that lands in the landing zone must be returned; one that lands in the end zone can be returned or downed for a touchback at the 35.' },
+      tx: [[0, 45, 'setup zone (R 30–35)', 'pacc'], [7.6, 48, 'kick', 'ptx', 'start']],
+      c: 'The kicker alone at his own 35; his ten teammates at the receiving 40; five return blockers on the 35 and four behind them in this alignment; apart from the kicker and returners, nobody moves until the ball hits the ground or a player in the landing zone or end zone. A kick that lands in the landing zone must be returned; one that lands in the end zone can be returned or downed for a touchback at the 35.' },
     { t: 'Punt (spread punt)', tall: true, s: 1.1, cmp: false, v: { x0: -27, x1: 27, y0: -18, y1: 44 }, los: true,
       o: [[-7.2, -0.8], [-4.8, -0.8], [-2.4, -0.8], [0, -0.8, 'C'], [2.4, -0.8], [4.8, -0.8], [7.2, -0.8], [-23, -0.8, 0, 'G'], [23, -0.8, 0, 'G'], [2.4, -5, 0, 'PP'], [0, -14, 'K', 'P']],
       d: [[-25, 2.4, 'J'], [-21, 2.4, 'J'], [21, 2.4, 'J'], [25, 2.4, 'J'], [-6, 2.6, 'R'], [-2, 2.6, 'R'], [2, 2.6, 'R'], [6, 2.6, 'R'], [-9, 7, 'R'], [9, 7, 'R'], [0, 40, 'PR', 1]],

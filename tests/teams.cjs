@@ -6,5 +6,6 @@ const list={sc_boot,sc_arc,sc_choice,sc_oz,sc_screen,sc_rpo,sc_disguise,sc_press
 ['run','pass','pa','screen','gap'].forEach(k=>list['line-'+k]=lineScene(k));
 for(const k in PERS) list['pers'+k]=persScene(k);
 for(const c in COVS) list['lab'+c]=buildLab(c,'smash');
+for(const k of ['match','buzz']) list['three-'+k]=threeVariant(k).scene;
 for(const n in list){const sc=list[n]; const o=new Set(sc.players.filter(p=>p.side!=='def').map(p=>p.team||'B')), d=new Set(sc.players.filter(p=>p.side==='def').map(p=>p.team||'B'));
- const bad=[...o].some(t=>d.has(t))||o.size>1||d.size>1; console.log((bad?'BAD ':'ok  ')+n.padEnd(14),'off',[...o].join(),'def',[...d].join());}`);
+ const bad=[...o].some(t=>d.has(t))||o.size>1||d.size>1; if(bad) process.exitCode=1; console.log((bad?'BAD ':'ok  ')+n.padEnd(14),'off',[...o].join(),'def',[...d].join());}`);

@@ -1,0 +1,332 @@
+/* Shared viewing controls. Practice scenes only expose evidence up to the freeze. */
+function action(parent, label, fn) {
+  const button = hx('button', { type:'button', class:'action' }, parent, label);
+  button.onclick = fn;
+  return button;
+}
+
+function filmTools(B, host, board, svg, ctrl) {
+  const deck = hx('div', { class:'deck' }, host);
+  const viewport = hx('div', { class:'viewport' }, deck);
+  viewport.append(board);
+  if (ctrl) deck.append(ctrl);
+  const tools = hx('div', { class:'tools' }, deck);
+  const layer = hx('select', {'aria-label':'Diagram layer'}, tools);
+  for (const name of ['Coach','Clean','Routes','Coverage','Protection'])
+    hx('option', {value:name}, layer, name);
+  B.layer = name => { layer.value = board.dataset.layer = name; };
+  layer.onchange = () => B.layer(layer.value);
+  const crop = action(tools, 'TV crop', () => {
+    const tight = crop.textContent === 'TV crop';
+    svg.setAttribute('viewBox', tight ? [MID*S-155, B.Y(9), 310, 180].join(' ') : B.fullView);
+    crop.textContent = tight ? 'Full field' : 'TV crop';
+  });
+  const events = hx('select', {'aria-label':'Jump to play event'}, tools);
+  events.onchange = () => {
+    if (events.value) { B.pause(); B.seek(+events.value); events.selectedIndex = 0; }
+  };
+  const caption = hx('div', {class:'live-note'}, deck);
+  const modal = hx('dialog', {class:'cinema','aria-label':'Expanded play diagram'}, host);
+  const bar = hx('div', {class:'tools'}, modal);
+  action(bar, 'Close', () => modal.close());
+  action(bar, 'Zoom in', () => board.style.width = Math.min(300,parseInt(board.style.width || '100')+50)+'%');
+  action(bar, 'Zoom out', () => board.style.width = Math.max(100,parseInt(board.style.width || '100')-50)+'%');
+  const expand = action(tools, 'Expand', () => {
+    modal.append(deck);
+    expand.hidden = true;
+    modal.showModal();
+  });
+  modal.onclose = () => {
+    board.style.width = '';
+    host.insertBefore(deck,modal);
+    expand.hidden = false;
+    expand.focus();
+  };
+  B.resetTools = sc => {
+    B.fullView = svg.getAttribute('viewBox');
+    crop.textContent = 'TV crop';
+    crop.hidden = layer.hidden = !!sc.static;
+    B.layer('Coach');
+    events.replaceChildren();
+    hx('option',{value:''},events,'Jump to…');
+    const moments = new Map([[B.t0,'Alignment'],[0,'Snap']]);
+    for (const [t,name] of sc.moments || []) moments.set(t,name);
+    for (const e of sc.ball || []) if (e.pass) {
+      const quick = e.at-e.t < .15;
+      moments.set(e.t,quick ? 'Exchange' : 'Release');
+      moments.set(e.at,quick ? 'Handoff' : 'Arrival');
+    }
+    for (const [t] of sc.beats || []) if (!moments.has(t)) moments.set(t,(t>0?'+':'')+t+'s');
+    moments.set(B.t1,'Finish');
+    for (const [time,name] of [...moments].sort(([a],[b])=>a-b)) hx('option',{value:time},events,name);
+    events.hidden = !!sc.static;
+    B.lastNote = null;
+    caption.textContent = '';
+  };
+  B.note = t => {
+    if (B.limited || !B.scene.beats) return;
+    const beat = B.scene.beats.findLast(b => b[0] <= t+.001);
+    if (B.lastNote === beat) return;
+    B.lastNote = beat;
+    const tmp = document.createElement('div');
+    tmp.innerHTML = beat?.[1] || '';
+    caption.textContent = tmp.textContent;
+  };
+  B.limit = (time, alt, concealBall=false) => {
+    B.pause();
+    B.limited = time != null;
+    B.stop = B.limited ? time : B.t1;
+    deck.classList.toggle('blind',B.limited);
+    deck.classList.toggle('conceal',concealBall);
+    // Start near the line. Reveal the rest of the route after the prediction.
+    const [x,y,w,h] = B.fullView.split(' ').map(Number);
+    const top = B.Y(18);
+    svg.setAttribute('viewBox',concealBall ? [x,top,w,h-top].join(' ') : B.fullView);
+    svg.setAttribute('aria-label',alt || B.scene.alt || B.scene.title || 'Play diagram');
+    if (ctrl) {
+      ctrl.hidden = B.stop <= B.t0;
+      ctrl.querySelector('input').max = B.stop;
+    }
+    if (B.limited) { caption.textContent = ''; B.layer('Clean'); }
+    else B.layer('Coach');
+    B.lastNote = null;
+    B.seek(Math.min(B.t,B.stop));
+  };
+}
+
+function opening(host) {
+  host.className = 'fig opening';
+  const grid = hx('div',{class:'fig-grid'},host);
+  const left = hx('div',null,grid);
+  const right = hx('div',null,grid);
+  hx('div',{class:'kicker'},right,'Week 1 · Baltimore at Indianapolis');
+  const prompt = hx('div',{class:'prompt'},right);
+  const review = hx('div',{hidden:''},right);
+  const B = Board(left,sc_boot,{noAuto:true,beatsHost:review});
+  B.limit(.85,'Jackson turns right as Henry closes on him. The line steps right.',true);
+  prompt.innerHTML = '<h2>Who keeps the ball?</h2><p>Jackson is the QB. Henry is the RB. Watch their paths meet, then make your call.</p>';
+  const start = action(prompt,'Watch the snap',()=>{ B.seek(B.t0); B.play(); });
+  const choices = hx('div',{class:'tools'},prompt);
+  for (const [label,correct] of [['Jackson',true],['Henry',false]]) {
+    action(choices,label,()=>{
+      B.limit(null);
+      prompt.innerHTML = '<p role="status"><b>'+(correct?'You saw the fake.':'Henry sold the fake.')+'</b> Jackson keeps it. The line moves right, taking the linebackers away from Flowers.</p>';
+      review.hidden = false;
+      const focus = hx('div',{class:'tools'},prompt);
+      for (const [label,ids] of [['Henry',['RB']],['Linebackers',['M','W','SL']],['Flowers',['X']],['Everyone',[]]]) {
+        action(focus,label,()=>{
+          for (const [id,p] of Object.entries(B.P)) p.g.style.opacity = !ids.length || ids.includes(id) ? 1 : .28;
+          B.pause(); B.seek(B.t0); B.play();
+        });
+      }
+      hx('p',{class:'recon'},prompt,'Choose a player group to replay the snap. Purple circles attack upfield. Gray squares defend.');
+      B.seek(.85);
+      if (!RM) B.play();
+    });
+  }
+  B.onSeek = t => { if (B.limited && t >= B.stop) start.textContent = 'Replay the fake'; };
+}
+
+const evidence = [
+  'One back behind the quarterback. Y and U are tight ends on the right. X and Z split wide.',
+  'A safety is 14 yards deep in the middle. The other defensive backs are within six yards of the line.',
+  'H crosses from left to right. The nickel moves from the left slot toward the right with him.',
+  'Eight defenders near the line, two corners close to the wideouts and one deep safety.',
+  'Four down linemen and two linebackers close to the center threaten the protection.',
+  'All five offensive linemen have retreated from the blue line.',
+  'Both corners retreat downfield. One safety stays deep in the middle. Four defenders spread underneath.'
+];
+// Repeat a skill with a different formation or response, outside the score.
+const variants = {
+  1: ()=>({scene:persScene('21'),ans:2,evidence:'A fullback and tailback are stacked behind the quarterback. Y is attached on the right.',
+    explain:'Two backs and one tight end make 21. Count the fullback even when he lines up directly behind the quarterback.'}),
+  2: ()=>({scene:buildLab('C2','mesh'),ans:0,evidence:'Two defenders align 13 yards deep, one on each side.',
+    explain:'Two safeties split the deep field. The corners stay short after the snap, confirming Cover 2 in this example.'}),
+  6: ()=>({scene:lineScene('run'),ans:0,opts:['Run: the guards step forward and right','Pass: both tackles retreat','Screen: the line releases after a pass set'],
+    evidence:'The guards cross the blue line and move right.',
+    explain:'Forward steps in the same direction suggest zone blocking. Play-action can copy these steps, so check the exchange next.'}),
+  7: ()=>({scene:buildLab('C2','verts',{noThrow:true,tEnd:2.2}),ans:1,
+    evidence:'Both safeties are deep. The corners stay close to the flats as the wideouts pass them.',
+    explain:'Both safeties gain depth while the corners stay short. In this spot-drop Cover 2, the corners are protecting the flats.'})
+};
+const firstAttempts = new Map();
+function shuffle(values) {
+  const arr = [...values];
+  for (let i=arr.length-1;i>0;i--) {
+    const j = Math.floor(Math.random()*(i+1));
+    [arr[i],arr[j]] = [arr[j],arr[i]];
+  }
+  return arr;
+}
+function mountQuiz(host,q,n,total) {
+  host.className = 'quiz';
+  hx('div',{class:'qn'},host,'Read '+n+' of '+total+' · '+q.kind);
+  hx('h5',null,host,q.q);
+  const grid = hx('div',{class:'fig-grid'},host);
+  const left = hx('div',null,grid), right = hx('div',null,grid);
+  const opts = hx('div',{class:'opts'},right);
+  const ans = hx('div',{class:'answer',role:'status'},right);
+  hx('div',{class:'score'},right);
+  const follow = hx('div',{class:'tools'},right);
+  const beats = hx('div',null,right);
+  const B = Board(left,q.scene,{noAuto:true,static:q.scene.static,beatsHost:beats});
+  const original = q;
+  function reset() {
+    if (B.scene !== q.scene) B.setScene(q.scene);
+    B.limit(q.freeze ?? 0,q.evidence || evidence[n-1]);
+    B.seek(B.stop);
+    beats.hidden = true;
+    opts.replaceChildren(); ans.replaceChildren(); follow.replaceChildren();
+    if (n===3) action(follow,'Replay motion',()=>{ B.pause(); B.seek(B.t0); B.play(); });
+    const buttons = shuffle(q.opts.keys()).map((idx,i)=>{
+      const b = hx('button',{type:'button',class:'opt'},opts,'<span class="k">'+'ABCD'[i]+'</span><span>'+q.opts[idx]+'</span>');
+      b.onclick = ()=>{
+        const ok = idx===q.ans;
+        if (!firstAttempts.has(n)) firstAttempts.set(n,ok);
+        for (const entry of buttons) {
+          entry.b.disabled = true;
+          if (entry.idx===q.ans) entry.b.classList.add('right');
+        }
+        if (!ok) b.classList.add('wrong');
+        ans.innerHTML = (ok?'<b class="r">Correct.</b> ':'<b class="x">Look again.</b> ')+q.explain;
+        initTerms(ans);
+        const summary = [...firstAttempts.values()].filter(Boolean).length+' correct · '+firstAttempts.size+' first attempts';
+        document.querySelectorAll('.score').forEach(el=>el.textContent=summary);
+        B.limit(null);
+        beats.hidden = false;
+        follow.replaceChildren();
+        action(follow,'Try again',()=>{ reset(); opts.firstChild.focus(); });
+        if (variants[n]) action(follow,'Different look',()=>{
+          q = q===original ? {...original,...variants[n]()} : original;
+          reset();
+          opts.firstChild.focus();
+        });
+        hx('a',{href:n<total?'#q'+(n+1):'#lab'},follow,n<total?'Next read →':'Try the lab →');
+        if (!q.scene.static) { B.seek(RM ? q.freeze : B.t0); if (!RM) B.play(); }
+      };
+      return {idx,b};
+    });
+  }
+  reset();
+}
+
+// Measure distances on the drawn field, including the small offsets for legibility.
+// They illustrate spacing, not tracking data or a predicted completion probability.
+function spacing(scene, id, t, rushOnly=false) {
+  const pos = p => posAt(p.kf,t);
+  const [x,y] = pos(scene.players.find(p=>p.id===id));
+  const candidates = scene.players.filter(p=>p.side==='def' && (!rushOnly || p.kind==='rush'));
+  return candidates.map(p=>{
+    const [dx,dy] = pos(p);
+    return {id:p.id, gap:Math.hypot(dx-x,dy-y)};
+  }).sort((a,b)=>a.gap-b.gap)[0];
+}
+
+function quarterback(host, current) {
+  const panel = hx('section',{class:'drill','aria-label':'Quarterback practice'});
+  host.querySelector('.fig-head').after(panel);
+  const toolbar = hx('div',{class:'tools'},panel);
+  const game = hx('div',{class:'fig-grid'},panel);
+  const left = hx('div',null,game), right = hx('div',null,game);
+  const status = hx('div',{role:'status'},right);
+  const choices = hx('div',{class:'tools'},right);
+  let B, coverage, concept, read, lastCoverage;
+  const targets = ['X','H','Y','Z','RB'];
+  function menu() {
+    B?.pause();
+    if (B) B.onSeek=null;
+    host.classList.remove('practicing');
+    game.hidden = true;
+    toolbar.replaceChildren();
+    action(toolbar,'Try a blind read',()=>start(current()));
+    hx('span',null,toolbar,'Choose an offensive call below, then face a hidden defense.');
+  }
+  function start(route) {
+    concept=route;
+    coverage=shuffle(Object.keys(COVS).filter(k=>k!==lastCoverage))[0];
+    lastCoverage=coverage;
+    const time=VERDICT[concept][coverage][2];
+    host.classList.add('practicing');
+    game.hidden=false;
+    toolbar.replaceChildren();
+    hx('b',null,toolbar,ROUTES[concept].name+' · Blind read');
+    action(toolbar,'Return to lab',menu);
+    // Keep every assignment live long enough to inspect the throwing window.
+    const film=buildLab(coverage,concept,{noThrow:true,tEnd:3.2});
+    if (B) B.setScene(film);
+    else B=Board(left,film,{noAuto:true});
+    const deep = film.players.filter(p=>p.side==='def' && p.y>10);
+    const corners=film.players.filter(p=>p.lab==='CB').map(p=>Math.round(p.y));
+    B.limit(B.t0,deep.length+' defenders more than ten yards deep. Corner depths in yards, left to right, '+corners.join(' and ')+'. '+ROUTES[concept].idea);
+    status.innerHTML='<h5>What do you expect?</h5><p>'+ROUTES[concept].idea+'</p><p>Read the safeties and corners. Pick a coverage to see the snap.</p>';
+    choices.replaceChildren();
+    for (const [k,c] of Object.entries(COVS)) action(choices,c.name,()=>{
+      read=k;
+      B.limit(time,'Watch the defenders through the release. '+COVS[coverage].tell);
+      status.innerHTML='<h5>Where would you throw?</h5><p>Watch to the pause or scrub to the release. Choose a target at '+time.toFixed(2)+' seconds.</p>';
+      choices.replaceChildren();
+      B.onSeek=t=>{
+        if (t<time) { if (choices.childElementCount) choices.replaceChildren(); return; }
+        if (choices.childElementCount) return;
+        for (const id of targets) action(choices,id,()=>review(film,id,time));
+      };
+      if (RM) B.seek(time); else B.play();
+    });
+  }
+  function review(film,id,time) {
+    B.onSeek=null;
+    const c=COVS[coverage], v=VERDICT[concept][coverage];
+    const nearest=spacing(film,id,time), pressure=spacing(film,'QB',time,true);
+    const other=targets.filter(k=>k!==id).map(k=>({k,...spacing(film,k,time)})).sort((a,b)=>b.gap-a.gap)[0];
+    const windows=[];
+    for (let i=5;i<=32;i++) {
+      if (spacing(film,id,i/10).gap<3) continue;
+      if (windows.at(-1)?.end===i-1) windows.at(-1).end=i;
+      else windows.push({start:i,end:i});
+    }
+    const intervals=windows.map(w=>(w.start/10).toFixed(1)+'–'+(w.end/10).toFixed(1)+'s').join(', ');
+    status.innerHTML='<h5>'+c.name+' · '+(read===coverage?'You read it':'You called '+COVS[read].name)+'</h5><p>'+c.tell+'</p>'+
+      '<p><b>Your throw to '+id+'</b> · '+nearest.id+' was '+nearest.gap.toFixed(1)+' yards away at release. The closest rusher was '+pressure.gap.toFixed(1)+' yards from the QB. Compare '+other.k+' at '+other.gap.toFixed(1)+' yards of space.</p>'+
+      '<p class="recon">At least 3 yards of space for '+id+' between 0.5 and 3.2 seconds in a no-throw replay: '+(intervals||'none')+'. Marker distances are illustrative. They ignore throwing lanes, leverage and ball travel.</p>'+
+      '<p><b>Coach’s read · '+v[1]+'</b> '+v[4]+'</p>';
+    choices.replaceChildren();
+    function show(k) {
+      const sc=buildLab(coverage,concept,{target:k});
+      sc.beats=[[0,c.tell],[time,'Release to '+k+'. Watch the nearest defender close.']];
+      sc.moments=[[time,'Decision']];
+      sc.recon='Illustrative throw to '+k+'. The ball follows the chosen receiver regardless of whether a catch is likely.';
+      B.setScene(sc,time);
+      if (!RM) B.play();
+    }
+    show(id);
+    action(choices,'My throw · '+id,()=>show(id));
+    if (v[1]!==id) action(choices,'Coach’s throw · '+v[1],()=>show(v[1]));
+    action(choices,'New defense',()=>start(concept));
+  }
+  menu();
+}
+
+// Reuse the lab route stems so glossary sketches match the interactive examples.
+function glossarySketches(root) {
+  const keys = {smash:['Y','Z'],flood:['RB','Y','Z'],mesh:['H','Y'],verts:['X','H','Y','Z'],dagger:['Y','Z']};
+  for (const [key,ids] of Object.entries(keys)) {
+    const route = ROUTES[key];
+    const term = [...root.querySelectorAll('dt')].find(el=>el.textContent===route.name);
+    if (!term) continue;
+    const lines = offense2x2('B',route.r).filter(p=>ids.includes(p.id)).map(p=>[
+      [p.x,p.y], ...p.m.filter(Array.isArray)
+    ]);
+    const pts = lines.flat();
+    const xs=pts.map(p=>p[0]), ys=pts.map(p=>p[1]);
+    const cx=(Math.min(...xs)+Math.max(...xs))/2;
+    const width=Math.max(26,Math.max(...xs)-Math.min(...xs)+6);
+    const top=Math.max(...ys)+3;
+    const svg=sv('svg',{class:'sketch','aria-hidden':'true',viewBox:[cx-width/2,-top,width,top-Math.min(...ys)+3].join(' ')},term.nextElementSibling);
+    for (const line of lines) {
+      const [x,y]=line[0], [u,v]=line.at(-1), [a,b]=line.at(-2);
+      sv('polyline',{points:line.map(([x,y])=>x+','+(-y)).join(' ')},svg);
+      sv('circle',{cx:x,cy:-y,r:.78},svg);
+      sv('path',{d:'M-1.6 -1 L0 0 L-1.6 1',transform:'translate('+u+' '+(-v)+') rotate('+Math.atan2(b-v,u-a)*180/Math.PI+')'},svg);
+    }
+  }
+}

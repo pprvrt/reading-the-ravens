@@ -14,22 +14,26 @@ The page is one self-contained HTML file. It has no framework and no runtime dep
 - **Part IV · Reading the game.** Chapters 14–17: before the snap, at the snap, situations (including the red zone and the two-minute drill) and special teams.
 - **Glossary and sources.** About 115 glossary terms, each also shown as a hover definition; full source list.
 
-Interactive elements: animated boards with play, pause, scrub and speed controls; a coverage-versus-concept lab (6 coverages × 5 concepts); seven pre-snap quizzes; 38 static playbook plates in ink-on-paper style.
+Interactive elements: animated boards with play, pause, scrub and speed controls; a coverage-versus-concept lab (6 coverages × 5 concepts); a blind quarterback drill, seven scored reads with four alternate looks; 38 static playbook plates in ink-on-paper style.
 
 ## Layout
 
 ```
 src/
   head.html        <title>, meta, fonts, all CSS (theme tokens on :root, dark mode)
+  statistics.json  historical chart values, comparison groups and sources
   body.html        the article: chapters, figure mount points, glossary/sources sections
   js/
     engine.js      field geometry, path timing, after-path simulation, spacing, Board and Figure UI
     scenes.js      animated plays (film reconstructions and generic illustrations), lab data, fronts, personnel
     plates.js      static playbook plates (PLATES), quarterback progression scene, glossary additions
+    film.js        viewing controls, opening, scored reads and quarterback practice
     init.js        glossary, quizzes, lab mounting, boot(): mounts every figure, numbers chapters, builds the TOC
 scripts/
+  charts.mjs       renders the three historical charts
   build.mjs        concatenates src/ into docs/index.html
 tests/
+  content.cjs      kickoff alignment, chart sources, links and lab targets
   validate.cjs     motion: speeds above human limits, players who stop before the end of a play
   occlusion.cjs    legibility: player counts, overlapping markers, out-of-view players, labels hiding players
   teams.cjs        colours: offense and defense never share a team colour within a scene
@@ -43,17 +47,25 @@ docs/
 ```sh
 npm run build          # writes docs/index.html
 npm run check          # Node validators (no install needed)
-npm run test:browser   # Playwright interaction run (needs: pip install playwright pillow && python -m playwright install chromium)
+npm run test:browser   # Playwright interaction run (needs: pip install playwright pillow && python3 -m playwright install chromium)
 ```
 
 Screenshots and frame sheets:
 
 ```sh
-python tests/browser.py shots 390 dark "#f-prog@3.6,[data-plates=quick]"
-python tests/browser.py frames "#f-prog" 0.5,1.4,2.7,3.6 prog.png "Scramble drill"
+python3 tests/browser.py shots 390 dark "#f-prog@3.6,[data-plates=quick]"
+python3 tests/browser.py frames "#f-prog" 0.5,1.4,2.7,3.6 prog.png "Scramble drill"
 ```
 
-Expected validator output at the time of writing, all accepted: `validate.cjs` reports 11 of 56 scenes, with 14 brief speed blips (linemen at 7.2–9 yd/s while engaging a block, two ball carriers at 10.6–10.7 yd/s) and "idle" lines for pass protectors and lab man defenders; `occlusion.cjs` reports four overlap pairs (contact during blocks and tight coverage) and two single frames under a tag; every line of `teams.cjs` prints `ok`. Anything beyond that baseline after an edit is worth a look.
+The validators exit with a failure if the publication is stale, a content check fails, a marker moves too fast, a player stops unexpectedly, labels obscure players, markers overlap for too long or team colors conflict. For a local Chromium installation, set `CHROMIUM_PATH` to the executable before running the browser tests.
+
+## Film room
+
+Use the layer menu to isolate routes, coverage or protection. The TV crop is an illustrative view centered on the line. Switching calls in the coverage and line galleries preserves the current time. Expand opens a zoomable dialog. Escape returns to the article.
+
+The opening and quizzes restrict the timeline and hide coaching overlays until the prediction. The quiz score records first attempts for this page visit. The browser stores only the most recent chapter ID for the resume link.
+
+The lab uses authored coaching verdicts and release times. In blind practice the defense is randomized. The spacing readout samples a no-throw replay every tenth of a second from 0.5 through 3.2 seconds. It measures centers of drawn markers, including spacing adjustments. Three yards is a teaching threshold. The selected pass animates to its target without predicting a completion.
 
 ## Publishing
 
@@ -74,7 +86,7 @@ Glossary terms: wrap a word in `<span class="g" data-g="key">word</span>` and de
 
 ### Statistics
 
-All figures are written into the text and dated (mostly "first seven games of 2026"). Sources are attributed in the text, under each chart and in the Sources section. Updating a figure means updating the sentence, the bar chart markup (`.barfig`, widths in %) and, where present, the source line.
+Edit chart rows and source URLs in `src/statistics.json`. The October edition preserved rates but lacked retrieval dates and most raw counts. Leave unavailable fields unknown. For a new snapshot record the retrieval date, sample, numerators and denominators where available, and update the surrounding prose and edition date. Run the build before checking the generated page.
 
 ### Animated scenes (`src/js/scenes.js`, `src/js/plates.js`)
 

@@ -387,6 +387,108 @@ footer{border-top:1px solid var(--rule);margin-top:3rem;padding-block:2rem 3rem;
 .qbclock .ql{font-size:.8rem;color:var(--ink-2);line-height:1.5;margin-top:.5rem}
 .qbclock .ql div{display:flex;gap:.6rem;padding:.35rem 0;border-top:1px solid var(--rule)}
 .qbclock .ql b{flex:0 0 5.6rem;font-variant-numeric:tabular-nums;color:var(--ink)}
+
+/* Film room */
+[hidden]{display:none!important}
+body{margin:0}
+[id]{scroll-margin-top:3.6rem}
+header.hero{padding-top:1.55rem}
+.hero > .col:first-child{max-width:var(--wide)}
+.hero h1{margin-top:.55rem;font-size:clamp(2.2rem,5.7vw,4.2rem);text-wrap:balance}
+.hero .dek{margin:.5rem 0 0}
+.opening{margin:1.1rem auto;border-top:2px solid var(--ink);padding-top:1rem}
+.opening .fig-grid{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+.fig-grid>*{min-width:0}
+.prompt{margin:1rem 0}
+.prompt h2{font-size:clamp(1.6rem,3vw,2.1rem);margin-bottom:.55rem}
+.prompt>.action{background:var(--purple-ink);color:var(--paper);border-color:transparent;padding-inline:1.1rem}
+.paths,.tools{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap;font:600 .8rem/1.35 var(--sans);margin:.65rem 0}
+.paths{border-block:1px solid var(--rule);padding:.8rem 0;gap:1rem 1.6rem}
+.paths a{text-decoration:none}
+.paths a:after{content:" ↗"}
+.tools select,.action{font:600 .78rem/1.35 var(--sans);color:var(--purple-ink);background:var(--paper);border:1px solid var(--rule);border-radius:4px;padding:.4rem .55rem;min-height:2.4rem;max-width:100%;cursor:pointer}
+.action:hover,.tools select:hover,.action[aria-pressed=true]{background:var(--purple-wash);border-color:var(--purple-ink);color:var(--purple-ink)}
+.live-note{display:none;font:500 .9rem/1.45 var(--sans);padding:.65rem;border-left:3px solid var(--purple-ink);background:var(--wash);margin:.6rem 0}
+.viewport{overflow:auto}
+.cinema{width:100%;height:100dvh;max-height:none;max-width:none;box-sizing:border-box;margin:0;padding:1rem;border:none;background:var(--paper);color:var(--ink)}
+.cinema .deck,.cinema>.tools{max-width:68rem;margin:auto}
+.cinema>.tools{margin-bottom:.5rem}
+.cinema .viewport{overscroll-behavior:contain}
+.cinema .board{margin:auto;min-width:min(100%,36rem)}
+.cinema .live-note:not(:empty){display:block}
+.cinema .viewport{max-height:calc(100dvh - 16rem)}
+@media(orientation:landscape) and (max-height:550px){
+  .cinema .deck{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);column-gap:.7rem}
+  .cinema .viewport{grid-row:1/5;max-height:calc(100dvh - 6rem)}
+  .cinema .board{min-width:0}
+}
+body:has(.cinema[open]){overflow:hidden}
+.blind :is(.tag,select,.action:first-of-type),.blind~:is(.cast,.recon),.conceal .ballc{display:none!important}
+.board:not([data-layer=Coach]) :is(.rings,.callouts,.flight,.tag),
+.board:not([data-layer=Coach],[data-layer=Coverage]) .zones,
+.board[data-layer=Clean] :is(.ghost,.trails),
+.board[data-layer=Routes] :is(.def,.block,.pp),
+.board[data-layer=Coverage] :is(.off,.rush),
+.board[data-layer=Protection] .pth:not(.block,.pp,.rush){display:none}
+.pth.pp{stroke-width:2;stroke-dasharray:2 2}
+.board[data-layer=Coach] .pp{display:none}
+.board:not([data-layer=Coach]) .ghost{opacity:.68}
+.board[data-layer=Protection] .pl:not(.in-pocket){opacity:.42}
+.beats li.on{background:var(--wash)}
+.answer:empty,.score:empty{display:none}
+.part-open{position:relative;border-top:3px solid var(--purple-ink)}
+.part-open .kicker{font-size:.87rem}
+.part-open[data-part^="Part II ·"]{border-color:var(--gold)}
+.part-open[data-part^="Part III"]{border-color:var(--opp)}
+.part-open[data-part^="Part IV"]{border-color:var(--good)}
+.chapnum b{font:600 1.65rem var(--serif-d);vertical-align:middle}
+@media(max-width:820px){
+  .opening .fig-grid{grid-template-columns:minmax(0,1fr);gap:.4rem}
+  .live-note:not(:empty){display:block}
+  .topbar .now{display:none}
+  .topbar-in{justify-content:space-between;gap:.4rem}
+  .topbar select{width:44%;min-width:0}
+  .tools select,.action,.speed button,.ctrl .btn,.seg button{min-height:44px}
+  .tools{gap:.3rem}
+  .tools select,.action{padding:.32rem .4rem}
+  .scrub{min-width:4rem}
+  .speed button{padding-inline:.55rem}
+  .quiz{padding:.8rem}
+  .prompt{margin:.4rem 0}
+  .prompt p{margin-bottom:.55rem}
+  .opening .blind .speed{display:none}
+  .fig .seg{flex-wrap:wrap}
+  .seg button{flex:1 1 30%}
+  .seg{width:100%}
+  .sources a{overflow-wrap:anywhere}
+  header.hero{padding-top:1rem}
+}
+#lab.practicing>:not(.drill,.fig-head){display:none}
+.drill{border-bottom:1px solid var(--rule);padding-bottom:.5rem;margin-bottom:.8rem}
+.drill h5{font:600 1.45rem/1.2 var(--serif-d);margin:.6rem 0}
+.drill p{font-size:1rem;margin-bottom:.7rem}
+.drill .recon{font:400 .78rem/1.5 var(--sans)}
+.drill .action{min-width:2.8rem}
+.drill>.tools>.action:first-child{background:var(--purple-ink);color:var(--paper)}
+.opening .blind .ctrl{margin-top:.45rem}
+.opening .blind .tools,.quiz .blind .tools{margin:.35rem 0 0}
+.blind:has(.ctrl:not([hidden])){display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.45rem;align-items:start}
+.blind .viewport{grid-column:1/-1}
+.blind .ctrl{margin-top:.35rem}
+.blind .ctrl .clock{min-width:0}
+.blind .ctrl .speed{display:none}
+.blind .tools{margin:.35rem 0 0}
+@media(max-width:480px){
+  .blind .ctrl .clock{flex-basis:100%;text-align:left}
+  .opening .blind .clock{display:none}
+  .opening .prompt>.action{display:none}
+}
+.sketch{display:block;width:9rem;max-height:7rem;margin:.5rem auto;fill:none;stroke:var(--purple-ink);stroke-width:.48;stroke-linecap:round;stroke-linejoin:round}
+.sketch circle{fill:var(--paper)}
+.gloss dd:has(.sketch){background:linear-gradient(to top,var(--wash) 0%,transparent 90%)}
+.barfig details summary{cursor:pointer;color:var(--purple-ink)}
+.barfig details[open]{background:var(--wash);padding:.75rem}
+@media(prefers-reduced-motion:reduce){.board *{transition:none!important}}
 </style>
 
 </head>
@@ -406,17 +508,20 @@ footer{border-top:1px solid var(--rule);margin-top:3rem;padding-block:2rem 3rem;
 <header class="hero">
   <div class="col">
     <div class="kicker">The Field Guide · 2026 Baltimore Ravens</div>
-    <h1>How to Watch Football Like a Coach</h1>
-    <p class="dek">Every snap is an argument between two plans, settled in about four seconds. This guide teaches the vocabulary, the geometry and the tells that let you see the argument, using the plays, players and problems of Jesse Minter's first Ravens team.</p>
-    <div class="byline"><span><b>An interactive guide</b></span><span>Examples from the 2026 Ravens</span><span>Statistics through Week 7 of 2026 · Updated Oct. 30, 2026</span></div>
+    <h1>How to read an NFL snap</h1>
+    <p class="dek">Seven Colts bite on the same fake. Can you follow the ball?</p>
   </div>
   <div id="f-boot"></div>
+  <nav class="paths" aria-label="Choose a reading path">
+    <a href="#ch-field">Learn the basics</a><a href="#ch-doyle">Study the Ravens</a><a href="#q1">Test your reads</a><a id="resume" hidden>Resume</a>
+  </nav>
+  <div class="col byline">2026 Baltimore Ravens · Statistics through Week 7 · October 30 edition</div>
 </header>
 
 <div class="col">
-<p class="lead">On the first snap of the Declan Doyle era, seven Indianapolis defenders stepped toward a running back who never had the ball. The play above is the whole of modern football in miniature: the offense showed the defense a picture it had to respect, the defense reacted correctly to that picture, and the reaction was the mistake. Zay Flowers caught the ball behind them and ran 49 yards.</p>
+<p class="lead">On the first snap of the Declan Doyle era, seven Indianapolis defenders stepped toward a running back who never had the ball. The play above is the whole of modern football in miniature: the offense showed the defense a picture it had to respect, the defense reacted correctly to that picture, and the reaction was the mistake. Zay Flowers caught the pass behind the linebackers, made Justin Walley miss and <a href="https://www.baltimoreravens.com/news/ravens-declan-doyle-new-offense-colts-film-breakdown-week-1-2026">turned it into a 49-yard gain</a>.</p>
 <p>To a casual viewer that play is a nice throw and a broken tackle. To a coach it is a sequence of decisions that started before anyone lined up: which eleven players to send onto the field, where to put them, how to make the first half-second look like something else. Learning to see those decisions changes the sport from a blur around the ball into a contest you can follow, and sometimes predict.</p>
-<p>This guide builds that vision step by step. Part I is the language: the field, personnel, formations, fronts, coverages and routes, each explained from zero. Part II and Part III apply it to the 2026 Ravens offense and defense, with plays reconstructed from this season. Part IV puts it together into a routine for reading a play before the snap and in the first second after it. Every <span class="g" data-g="glossary-term">underlined term</span> has a definition on hover or tap, and every diagram can be played, paused and scrubbed.</p>
+<p>This guide builds that vision step by step. Part I is the language: the field, personnel, formations, fronts, coverages and routes, each explained from zero. Part II and Part III apply it to the 2026 Ravens offense and defense, with plays reconstructed from this season. Part IV puts it together into a routine for reading a play before the snap and in the first second after it. Every <span class="g" data-g="glossary-term">underlined term</span> has a definition on hover or tap, and animated boards can be played, paused and scrubbed. The ink drawings are stills.</p>
 <div class="assume"><b>How the diagrams were made</b>Plays labeled with a game and quarter are schematic reconstructions from published film reviews and charting (sources listed at the end). The facts those sources establish are stated under each diagram; everything else, typically exact depths, defender alignments and the routes of uninvolved receivers, is illustrative. Plays labeled "illustration" or "concept" teach a principle and are not specific snaps. The matchup lab simulates defenders with simplified rules.</div>
 <nav class="toc" aria-label="Contents" id="toc"><ol></ol></nav>
 </div>
@@ -425,7 +530,7 @@ footer{border-top:1px solid var(--rule);margin-top:3rem;padding-block:2rem 3rem;
 <div class="col part-open" data-part="Part I · The Language">
   <span class="kicker">Part I</span>
   <h2>The Language of the Game</h2>
-  <p class="dek">Six building blocks. Each one is a question a coach asks in the seconds before every snap.</p>
+  <p class="dek">Start with the field. By the end of these ten chapters, you’ll be choosing a throw against a defense you haven’t seen.</p>
 </div>
 
 <section class="chapter" id="ch-field" data-title="The field and the eleven">
@@ -473,8 +578,13 @@ footer{border-top:1px solid var(--rule);margin-top:3rem;padding-block:2rem 3rem;
 </div>
 <div id="f-pers"></div>
 <div class="col">
-<p>The Ravens have long been the league's heaviest offense. Over the five seasons through 2025 they used 22 personnel (two backs, two tight ends) on 14.4% of snaps, almost twice as often as any other franchise. Doyle kept the weight but changed where it comes from. In the first seven games of 2026 the fullback all but disappeared (21 and 22 personnel together about 1% of plays) and the extra bodies became tight ends: two or more tight ends were on the field for 47% of plays, third-heaviest in the league, against a league average of about 35%.</p>
-<figure class="barfig"><figcaption>Ravens offensive personnel, first seven games of 2026</figcaption><div class="bars"><div class="bar-row"><span class="bl">11 personnel<small>1 RB · 1 TE · 3 WR</small></span><span class="bt"><i style="width:52%"></i></span><span class="bv">52%</span></div><div class="bar-row"><span class="bl">12 personnel<small>1 RB · 2 TE · 2 WR</small></span><span class="bt"><i style="width:32%"></i></span><span class="bv">32%</span></div><div class="bar-row"><span class="bl">13 personnel<small>1 RB · 3 TE · 1 WR</small></span><span class="bt"><i style="width:14%"></i></span><span class="bv">14%</span></div><div class="bar-row"><span class="bl">21 / 22 personnel<small>fullback groupings</small></span><span class="bt"><i style="width:1%"></i></span><span class="bv">~1%</span></div><div class="bar-row"><span class="bl">2+ tight ends<small>Ravens vs. league</small></span><span class="bt"><i style="width:47%"></i><b class="lg" style="left:35%" title="League average 35%"></b></span><span class="bv">47%</span></div></div><p class="bar-key"><span class="k1"></span>Ravens <span class="k2"></span>League average</p><p class="note">Share of offensive plays. Source: Sharp Football Analysis personnel tracker (424 plays); league 2+ TE average as published there. The league figure had risen every year from 26% in 2023 to 33% in 2025.</p></figure>
+<p>The Ravens have long been the league's heaviest offense. Over the five seasons through 2025 they used 22 personnel (two backs, two tight ends) on 14.4% of snaps, almost twice as often as any other franchise. Doyle kept the weight but changed where it comes from. In the first seven games of 2026 two-back groupings became rare (21 and 22 personnel together about 1% of plays) and the extra bodies became tight ends: two or more tight ends were on the field for 47% of plays, third-heaviest in the league, against a league average of about 35%.</p>
+<figure class="barfig"><figcaption>Ravens offensive personnel, through Week 7 of 2026</figcaption>
+      <div class="bars"><div class="bar-row"><span class="bl">11 personnel<small>1 RB · 1 TE · 3 WR</small></span><span class="bt"><i style="width:52%"></i></span><span class="bv">52%</span></div><div class="bar-row"><span class="bl">12 personnel<small>1 RB · 2 TE · 2 WR</small></span><span class="bt"><i style="width:32%"></i></span><span class="bv">32%</span></div><div class="bar-row"><span class="bl">13 personnel<small>1 RB · 3 TE · 1 WR</small></span><span class="bt"><i style="width:14%"></i></span><span class="bv">14%</span></div><div class="bar-row"><span class="bl">21 / 22 personnel<small>two-back groupings</small></span><span class="bt"><i style="width:1%"></i></span><span class="bv">~1%</span></div><div class="bar-row"><span class="bl">2+ tight ends<small>Ravens vs. league · League 35%</small></span><span class="bt"><i style="width:47%"></i><b class="lg" style="left:35%"></b></span><span class="bv">47%</span></div></div>
+      <p class="bar-key"><span class="k1"></span>Ravens <span class="k2"></span>League average</p>
+      <p class="note">Share of offensive plays. Source: Sharp Football Analysis personnel tracker (424 plays); league 2+ TE average as published there. The league figure had risen every year from 26% in 2023 to 33% in 2025.</p><details class="note"><summary>Data and sources · 2026-10-30</summary>
+      <p>Values preserved from the October edition. Retrieval dates and underlying counts were not archived unless noted. Live sources may show later weeks.</p><p>Live trackers · <a href="https://www.sharpfootballanalysis.com/stats-nfl/nfl-offensive-personnel/">personnel</a></p>
+      11 personnel · 52%<br>12 personnel · 32%<br>13 personnel · 14%<br>21 / 22 personnel · 1%<br>2+ tight ends · 47%</details></figure>
 <p>Minter's defense answers personnel with its own twist: a third safety where most teams use a third cornerback, and very little base defense at all. In the Week 1 win at Indianapolis the Ravens played their traditional base 3-4 on two snaps out of 53. Over the first seven games they had five or more defensive backs on the field for 81% of snaps, third-most in the league; the average defense is in a <span class="g" data-g="sub-package">sub package</span> about two-thirds of the time.</p>
 <div class="stats">
   <div class="stat"><div class="n">2</div><div class="l">Base-defense snaps in Week 1 (of 53)</div></div>
@@ -484,6 +594,7 @@ footer{border-top:1px solid var(--rule);margin-top:3rem;padding-block:2rem 3rem;
 </div>
 <p class="note"><b>Sources:</b> Week 1 package counts from Filmstudy Baltimore (penalty and kneel snaps excluded); sub-package rate from Sharp Football Analysis defensive tendencies; 22-personnel history from TSN.</p>
 </div>
+<p>Count backs by personnel, then look at their jobs. A second running back can split wide. A tight end can line up behind a guard and lead through a gap like a fullback. The personnel code stays the same when a player moves.</p>
 <div id="q1"></div>
 </section>
 
@@ -517,11 +628,16 @@ footer{border-top:1px solid var(--rule);margin-top:3rem;padding-block:2rem 3rem;
 <div id="f-gaps"></div>
 <div class="col">
 <h3>Count the box</h3>
-<p>The <span class="g" data-g="box">box</span> is the area roughly from tight end to tight end and about seven yards deep. Coaches count it on every snap. An offense with five linemen and one tight end has six blockers; if the defense puts seven men in the box, it has one more defender than the offense has blockers. That extra defender, the <span class="g" data-g="plus-one">plus-one</span>, is unblocked by design and will tackle the runner.</p>
-<p>The offense can fix the count two ways. It can throw, because a seventh or eighth man in the box was taken from the coverage. Or it can make the quarterback a runner, because a quarterback who might keep the ball forces the defense to account for an eleventh offensive player. That is the deepest reason Lamar Jackson is so hard to defend: with him, the run game is eleven against eleven, while most offenses play ten against eleven.</p>
-<div class="pull">Every eighth defender near the line is one fewer defender in coverage. Football is a blanket that is never big enough.</div>
-<p>The numbers show both sides of that trade around the Ravens. Opponents stack the box against Derrick Henry: 29% of his carries in the first seven games came against eight or more defenders, eighth-highest among 40 qualifying backs (the average was about 23%), and only a third came against a <span class="g" data-g="light-box">light box</span> of six or fewer, 27th of 29. The Ravens' own defense makes the opposite choice. It played a light box on 55% of snaps, second-most in the league against an average of 43%, and a heavy box of eight or more on only 16%, second-fewest. Minter accepts fewer run defenders in exchange for more players in coverage.</p>
-<figure class="barfig"><figcaption>Box counts, first seven games of 2026</figcaption><div class="bars"><div style="font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:.2rem 0 .35rem">Offense · share of Derrick Henry's carries</div><div class="bar-row"><span class="bl">Henry vs. 8+ in box<small>stacked box, share of carries</small></span><span class="bt"><i style="width:29.3%"></i><b class="lg" style="left:22.9%" title="League average 22.9%"></b></span><span class="bv">29%</span></div><div class="bar-row"><span class="bl">Henry vs. ≤6 in box<small>light box, share of carries</small></span><span class="bt"><i style="width:33.8%"></i><b class="lg" style="left:44.5%" title="League average 44.5%"></b></span><span class="bv">34%</span></div><div style="font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:.9rem 0 .35rem;padding-top:.6rem;border-top:1px solid var(--rule, rgba(127,127,127,.35))">Defense · share of Ravens defensive snaps</div><div class="bar-row"><span class="bl">Ravens D: light box<small>≤6 defenders, share of snaps</small></span><span class="bt"><i style="width:55.3%"></i><b class="lg" style="left:43.0%" title="League average 43.0%"></b></span><span class="bv">55%</span></div><div class="bar-row"><span class="bl">Ravens D: heavy box<small>8+ defenders, share of snaps</small></span><span class="bt"><i style="width:16.2%"></i><b class="lg" style="left:25.2%" title="League average 25.2%"></b></span><span class="bv">16%</span></div></div><p class="bar-key"><span class="k1"></span>Ravens <span class="k2"></span>League average</p><p class="note">Henry: FTN charting via nflverse (muffed.ai); league marks are the mean of qualifying backs. Ravens defense: Sharp Football Analysis; league marks are the 32-team mean.</p></figure>
+<p>The <span class="g" data-g="box">box</span> is the area roughly from tight end to tight end and about seven yards deep. Coaches count it on every snap. An offense with five linemen and one tight end has six blockers; if the defense puts seven men in the box, it has one more defender than the offense has blockers. That extra defender, the <span class="g" data-g="plus-one">plus-one</span>, can be free to tackle the runner if all seven fit the run. A quarterback read can hold that defender in place.</p>
+<p>The offense can fix the count two ways. It can throw, if the extra defender steps forward and leaves space behind him. Or it can make the quarterback a runner, because a quarterback who might keep the ball forces the defense to account for an eleventh offensive player. That is the deepest reason Lamar Jackson is so hard to defend: with him, the run game is eleven against eleven, while most offenses play ten against eleven.</p>
+<div class="pull">Count the box twice. Who could stop the run before the snap? Who actually stepped forward after it?</div>
+<p>The numbers show both sides of that trade around the Ravens. Opponents stack the box against Derrick Henry: 29% of his carries in the first seven games came against eight or more defenders, eighth-highest among 40 qualifying backs (the average was about 23%), and only a third came against a <span class="g" data-g="light-box">light box</span> of six or fewer, 27th of 29. The Ravens’ defense often starts with fewer players near the line. It played a light box on 55% of snaps, second-most in the league against an average of 43%, and a heavy box of eight or more on only 16%, second-fewest. A deep safety can still join the run fit once he reads the handoff.</p>
+<figure class="barfig"><figcaption>Box counts, through Week 7 of 2026</figcaption>
+      <div class="bars"><h6>Derrick Henry’s carries</h6><div class="bar-row"><span class="bl">Henry vs. 8+ in box<small>stacked box, share of carries · League 22.9%</small></span><span class="bt"><i style="width:29.3%"></i><b class="lg" style="left:22.9%"></b></span><span class="bv">29%</span></div><div class="bar-row"><span class="bl">Henry vs. ≤6 in box<small>light box, share of carries · League 44.5%</small></span><span class="bt"><i style="width:33.8%"></i><b class="lg" style="left:44.5%"></b></span><span class="bv">34%</span></div><h6>Baltimore defensive snaps</h6><div class="bar-row"><span class="bl">Ravens D: light box<small>≤6 defenders, share of snaps · League 43%</small></span><span class="bt"><i style="width:55.3%"></i><b class="lg" style="left:43%"></b></span><span class="bv">55%</span></div><div class="bar-row"><span class="bl">Ravens D: heavy box<small>8+ defenders, share of snaps · League 25.2%</small></span><span class="bt"><i style="width:16.2%"></i><b class="lg" style="left:25.2%"></b></span><span class="bv">16%</span></div></div>
+      <p class="bar-key"><span class="k1"></span>Ravens <span class="k2"></span>League average</p>
+      <p class="note">Henry: FTN charting via nflverse (muffed.ai); league marks are the mean of qualifying backs. Ravens defense: Sharp Football Analysis; league marks are the 32-team mean.</p><details class="note"><summary>Data and sources · 2026-10-30</summary>
+      <p>Values preserved from the October edition. Retrieval dates and underlying counts were not archived unless noted. Live sources may show later weeks.</p><p>Live trackers · <a href="https://muffed.ai/stats/stacked-box-rate">stacked</a> · <a href="https://muffed.ai/stats/light-box-rate">light</a> · <a href="https://www.sharpfootballanalysis.com/stats-nfl/nfl-defensive-tendencies/">defensive tendencies</a></p>
+      Henry vs. 8+ in box · 29.3%<br>Henry vs. ≤6 in box · 33.8%<br>Ravens D: light box · 55.3%<br>Ravens D: heavy box · 16.2%</details></figure>
 </div>
 </section>
 
@@ -548,7 +664,7 @@ footer{border-top:1px solid var(--rule);margin-top:3rem;padding-block:2rem 3rem;
   <li data-n="3"><b>Find the 3-technique.</b> On the tight end side it is an over front; away from it, an under front. He is usually the best interior pass rusher.</li>
   <li data-n="4"><b>Check the guards.</b> Both covered, along with the center, usually means a bear front, and an inside run is in trouble. Both uncovered points to a classic odd front such as a 3-4 or tite: watch whether the guards can reach the linebackers.</li>
   <li data-n="5"><b>Measure the width of the ends.</b> Wide-9 ends signal a pass-rush mindset and a soft spot inside them.</li>
-  <li data-n="6"><b>Watch for the late bump.</b> When the offense motions or shifts, the front must move with it. A front that does not adjust in time leaves a gap with no owner, the opening the Ravens' unbalanced-line touchdown in Week 1 was built to exploit.</li>
+  <li data-n="6"><b>Watch for the late bump.</b> When the offense motions or shifts, look for a change in gap responsibility. The line can shift, a linebacker can slide or a safety can rotate down. A missed exchange can leave a gap uncovered, the opening the Ravens' unbalanced-line touchdown in Week 1 was built to exploit.</li>
 </ol>
 <h3>How offenses attack a front</h3>
 <p>Every front leaves something open, and run schemes are chosen to match. Against odd fronts, offenses double-team the nose and ends and send the uncovered guards to the linebackers. Against tite fronts, which clog the inside, they run outside zone and perimeter plays. Against wide-9 ends, they trap and pull through the wide C gap. Against bear fronts, they throw. The example below shows the first case.</p>
@@ -580,11 +696,22 @@ footer{border-top:1px solid var(--rule);margin-top:3rem;padding-block:2rem 3rem;
   </tbody>
 </table></div>
 <div id="f-covs"></div>
+<div class="col"><h3>When zone looks like man</h3>
+<p>Choose Cover 4 above and watch the safety over Y. Pause the film and switch coverages to compare the same instant. Count from the sideline inward. Z is No. 1 and Y is No. 2. In this version of quarters, a vertical release by No. 2 tells the safety to carry him downfield. If Y breaks underneath early, the safety can turn toward No. 1. This is pattern matching. A defender who ends up running with one receiver may have started with a zone rule.</p>
+<p>Now choose Cover 3. In the spot drop shown here, defenders work toward patches of grass. A match version can send an underneath defender up the seam with No. 2. A buzz rotation brings a safety down inside. Pause at 1.8 seconds and try Cover 3 match and Cover 3 buzz. Who takes the seam?</p>
+<h3>Read the near shoulder</h3>
+<p>Imagine you’re the receiver outside the numbers. A corner shading your inside shoulder has a shorter path to the slant. You have more room toward the sideline. If the corner lines up outside, check where his help is. A safety waiting in the middle can make that inviting inside release a trap. The cushion is how far off you he starts. Leverage is which path he can close first.</p>
+<h3>What the broadcast leaves out</h3><p>Choose TV crop on the board. Count the safeties you can see, then switch back to Full field. A tight camera can make two deep safeties disappear. Use the corners’ first steps as clues and leave the coverage open until you see the replay.</p></div>
 <div class="col">
 <h3>Why defenses lie</h3>
 <p>Because the safeties give the coverage away, good defenses disguise them. They show two-high and rotate to one-high at the snap, or the reverse. The family tree Minter belongs to, built by Vic Fangio, made this its signature: start nearly every snap in a two-high shell, keep two defenders deep to prevent big plays, and use the snap itself to turn a predictable picture into something else. Part III shows how the 2026 Ravens do it.</p>
 <p>The Ravens' charting fits that lineage. After the snap the middle of the field was open (two deep safeties) on 61% of their defensive snaps in the first seven games, third-highest in the league; the average defense splits almost exactly evenly between open and closed. They played zone on about 79% of snaps and man on 16%, against league averages near 73% and 19%. A quarterback facing Baltimore should expect two-high zone first, and most of the guessing is about which two-high zone.</p>
-<figure class="barfig"><figcaption>Ravens coverage tendencies, first seven games of 2026</figcaption><div class="bars"><div class="bar-row"><span class="bl">Middle of field open<small>two deep safeties after the snap</small></span><span class="bt"><i style="width:61.4%"></i><b class="lg" style="left:47.3%" title="League average 47.3%"></b></span><span class="bv">61%</span></div><div class="bar-row"><span class="bl">Zone coverage<small>share of dropbacks</small></span><span class="bt"><i style="width:78.6%"></i><b class="lg" style="left:73.3%" title="League average 73.3%"></b></span><span class="bv">79%</span></div><div class="bar-row"><span class="bl">Man coverage<small>share of dropbacks</small></span><span class="bt"><i style="width:15.9%"></i><b class="lg" style="left:18.7%" title="League average 18.7%"></b></span><span class="bv">16%</span></div></div><p class="bar-key"><span class="k1"></span>Ravens <span class="k2"></span>League average</p><p class="note">Source: Sharp Football Analysis coverage-scheme tracker. League marks are 32-team means; rates do not sum to 100% because some snaps are not charted as either.</p></figure>
+<figure class="barfig"><figcaption>Ravens coverage tendencies, through Week 7 of 2026</figcaption>
+      <div class="bars"><div class="bar-row"><span class="bl">Middle of field open<small>two deep safeties after the snap · League 47.3%</small></span><span class="bt"><i style="width:61.4%"></i><b class="lg" style="left:47.3%"></b></span><span class="bv">61%</span></div><div class="bar-row"><span class="bl">Zone coverage<small>share of dropbacks · League 73.3%</small></span><span class="bt"><i style="width:78.6%"></i><b class="lg" style="left:73.3%"></b></span><span class="bv">79%</span></div><div class="bar-row"><span class="bl">Man coverage<small>share of dropbacks · League 18.7%</small></span><span class="bt"><i style="width:15.9%"></i><b class="lg" style="left:18.7%"></b></span><span class="bv">16%</span></div></div>
+      <p class="bar-key"><span class="k1"></span>Ravens <span class="k2"></span>League average</p>
+      <p class="note">Source: Sharp Football Analysis coverage-scheme tracker. League marks are 32-team means; rates do not sum to 100% because some snaps are not charted as either.</p><details class="note"><summary>Data and sources · 2026-10-30</summary>
+      <p>Values preserved from the October edition. Retrieval dates and underlying counts were not archived unless noted. Live sources may show later weeks.</p><p>Live trackers · <a href="https://www.sharpfootballanalysis.com/stats-nfl/nfl-coverage-schemes/">coverage schemes</a></p>
+      Middle of field open · 61.4%<br>Zone coverage · 78.6%<br>Man coverage · 15.9%</details></figure>
 <h3>Variations every defense carries</h3>
 <p>The six coverages in the gallery are families, and each has variants. Two matter most on Sundays. <span class="g" data-g="tampa2">Tampa 2</span> fixes the hole in Cover 2's deep middle by sending the middle linebacker into it. <span class="g" data-g="cover2-man">Cover 2 man</span> keeps two deep safeties but plays man underneath, so every short route has a defender sitting on it and help behind him. Cover 3 comes in three flavors, named for who rotates down to the flat: <span class="g" data-g="sky">sky</span> (a safety), buzz (a safety to the hook, a linebacker to the flat) and cloud (the corner). Each moves the soft spot. The rotation is what the Ravens' disguise hides: the same two-high picture before the snap can become any of the three.</p>
 </div>
@@ -706,7 +833,7 @@ footer{border-top:1px solid var(--rule);margin-top:3rem;padding-block:2rem 3rem;
 <div class="col">
 <span class="chapnum"><b>10</b> · The matchup lab</span>
 <h2>Pick a coverage, pick a concept, run the play</h2>
-<p>Below, the Ravens offense runs the five concepts defined in <a href="#ch-routes">“Routes and concepts”</a> from the same two-by-two formation against six coverages. The defenders follow simplified versions of real coverage rules: zone defenders drop to landmarks and squeeze the nearest threat, man defenders trail their receivers, quarters safeties read the slot. Choose a combination; the verdict explains who the conflict defender is and where the ball should go. The grid underneath summarizes all thirty.</p>
+<p>Below, the Ravens offense runs the five concepts defined in <a href="#ch-routes">“Routes and concepts”</a> from the same two-by-two formation against six coverages. The defenders follow simplified versions of real coverage rules: zone defenders drop to landmarks and squeeze the nearest threat, man defenders trail their receivers, quarters safeties read the slot. Choose a combination; the verdict explains who the conflict defender is and where the ball should go. The grid summarizes all thirty. A coach’s note sets the target and verdict in advance. The model animates the assignments. Try a blind read to measure the space around your own target.</p>
 </div>
 <div id="lab"></div>
 <div class="col">
@@ -758,6 +885,8 @@ footer{border-top:1px solid var(--rule);margin-top:3rem;padding-block:2rem 3rem;
 <p>The run is the identity, not just a tool. Through seven games the Ravens threw 3.1 percentage points less often than down, distance and score predicted, a <span class="g" data-g="proe">pass rate over expected</span> that ranked 24th. Leaning on the run usually costs efficiency, yet the offense's <span class="g" data-g="success-rate">success rate</span> was 46.9%, ninth in the league (average about 43.5%), and 6.1% of its plays gained 20 yards or more, 11th.</p>
 </div>
 <div id="f-oz"></div>
+<div class="col"><h3>What happens when the edge stays home?</h3>
+<p>Replay the opening boot and watch the end on Jackson’s left. If he chases Henry, Jackson has room to turn the corner. If he waits for Jackson, Henry has one fewer pursuer when he plants and cuts back. Watch the same defender on the next handoff. His first step tells you how the last play changed this one.</p></div>
 <div class="col">
 <h3>Beyond zone and power</h3>
 <p>Three more runs appear in nearly every playbook, and each punishes a different defensive habit. <span class="g" data-g="duo">Duo</span> is power without a puller: two double-teams and a back running straight downhill at defenders who want to play fast. <span class="g" data-g="trap">Trap</span> leaves an aggressive defensive tackle unblocked at the snap, lets him charge upfield, then blocks him from the side with a pulling lineman, opening the hole he just left. <span class="g" data-g="toss">Toss</span> and sweep race the ball to the edge before a pinching defense can get there, and pair naturally with the boot: same start, opposite finish.</p>
@@ -824,7 +953,7 @@ footer{border-top:1px solid var(--rule);margin-top:3rem;padding-block:2rem 3rem;
 <div id="f-disguise"></div>
 <div class="col">
 <h3>Simulated pressure</h3>
-<p>A <span class="g" data-g="sim">simulated pressure</span> sends four rushers, the normal number, but not the expected four: a linebacker or safety rushes while a lineman drops into coverage. Protection schemes assign blockers by position, so a rusher who appears from an unexpected spot can come free without the defense taking any extra risk in coverage. Minter's 2025 Chargers ran simulated pressures on 9.5% of dropbacks (10th in the league) and line stunts on 19.8% (9th). The play below, from the first quarter of the opener, shows the idea with a single dropping lineman.</p>
+<p>A <span class="g" data-g="sim">simulated pressure</span> sends four rushers, the normal number, but not the expected four: a linebacker or safety rushes while a lineman drops into coverage. In man protection a blocker tracks an assigned threat. On a slide he protects a gap. A line can combine both rules, so a rusher who appears from an unexpected spot can come free without the defense taking any extra risk in coverage. Minter's 2025 Chargers ran simulated pressures on 9.5% of dropbacks (10th in the league) and line stunts on 19.8% (9th). The play below, from the first quarter of the opener, shows the idea with a single dropping lineman.</p>
 </div>
 <div id="f-pressure"></div>
 <div class="col">
@@ -927,6 +1056,7 @@ footer{border-top:1px solid var(--rule);margin-top:3rem;padding-block:2rem 3rem;
 </ul>
 <p>Five versions of the same pre-snap picture show the difference.</p>
 </div>
+<div class="col"><p>Pause at half a second and switch plays. The clock stays fixed so you can compare the first steps of the same five linemen.</p></div>
 <div id="f-lines"></div>
 <div class="col">
 <h3>Reading the secondary</h3>
@@ -958,7 +1088,7 @@ footer{border-top:1px solid var(--rule);margin-top:3rem;padding-block:2rem 3rem;
 <div class="col">
 <h3>Red zone and two-minute</h3>
 <p>Inside the 20 the field starts to run out of depth: at the 20 there are 30 yards to the end line, at the 10 only 20. The back line of the end zone acts as an extra defender, deep zones shrink as the offense gets closer, and defenses tend to play more man coverage because every receiver is close. Offenses answer with throws that beat man coverage in a small space: the <span class="g" data-g="fade">fade and back-shoulder</span> throw to a big receiver one-on-one, rubs from <span class="g" data-g="stack">stacked</span> or bunched receivers, and quarterback runs that add a blocker. At the other end of the field, the two-minute drill is a race against the clock. The defense plays soft, often in a <span class="g" data-g="prevent">prevent</span> shell, conceding short completions in the middle of the field, where the clock keeps running, and protecting the sideline and the deep middle.</p>
-<p>The Ravens' Week 3 win over Dallas, played at the Maracanã in Rio de Janeiro, shows how little time a drive needs. After the Cowboys tied the game at 31 with seven seconds left, Jackson completed a 27-yard pass to Zay Flowers, then called timeout himself with one second on the clock. Tyler Loop kicked a 56-yard field goal on the final play. "Everyone was on the same timing," Jackson said afterward.</p>
+<p>The <a href="https://www.baltimoreravens.com/news/lamar-jackson-zay-flowers-last-second-play-ravens-cowboys-week-3">Ravens’ Week 3 win over Dallas</a>, played at the Maracanã in Rio de Janeiro, shows how little time a drive needs. After the Cowboys tied the game at 31 with seven seconds left, Jackson completed a 27-yard pass to Zay Flowers, then called timeout himself with one second on the clock. Tyler Loop kicked a 56-yard field goal on the final play. "Everyone was on the same timing," Jackson said afterward.</p>
 </div>
 <div data-plates="redzone" data-title="Playbook · Red zone and two-minute" data-sub="Shaded: the end zone"></div>
 <div class="col">
@@ -974,7 +1104,7 @@ footer{border-top:1px solid var(--rule);margin-top:3rem;padding-block:2rem 3rem;
 <h2>The third phase, and the yards nobody counts</h2>
 <p>Kickoffs, punts, field goals and extra points add up to roughly two dozen plays a game. They rarely make highlights, but they set the starting point of every drive, and starting point is most of what decides whether a drive scores. Coaches call special teams the third phase of the game, after offense and defense.</p>
 <h3>The kickoff</h3>
-<p>The kickoff was redesigned in 2024 to cut down high-speed collisions while bringing back returns. The kicker lines up alone at his own 35. His ten teammates line up at the receiving team's 40, facing at least nine opponents in a setup zone between the receiving 30 and 35, with up to two returners deeper. Apart from the kicker and the returners, nobody may move until the ball hits the ground or a player in the landing zone or end zone. A kick is aimed at the <span class="g" data-g="landing-zone">landing zone</span>, between the goal line and the 20. One that lands there must be returned; if it lands there and rolls into the end zone, it can be returned or downed for a <span class="g" data-g="touchback">touchback</span> at the 20. A kick that lands in the end zone can be returned or downed for a touchback at the 35, and one that goes out the back of the end zone is also a touchback at the 35. A kick that falls short of the landing zone gives the receiving team the ball at its 40. The result is a return that looks more like a run play than a collision: blockers engaged almost at once and a returner picking a crease.</p>
+<p>The kickoff was redesigned in 2024 to cut down high-speed collisions while bringing back returns. The kicker lines up alone at his own 35. His ten teammates line up at the receiving team's 40, facing at least nine opponents in a setup zone between the receiving 30 and 35, with up to two returners deeper. Apart from the kicker and the returners, nobody may move until the ball hits the ground or a player in the landing zone or end zone. With nine in the setup zone, at least five must have a front foot on the 35. With ten or eleven, at least six must. The kicking team can declare an onside kick at any point in the game. A kick is aimed at the <span class="g" data-g="landing-zone">landing zone</span>, between the goal line and the 20. One that lands there must be returned; if it lands there and rolls into the end zone, it can be returned or downed for a <span class="g" data-g="touchback">touchback</span> at the 20. On a standard kick from the 35, a kick that lands in the end zone can be returned or downed for a touchback at the 35, and one that goes out the back of the end zone is also a touchback at the 35. A kick that falls short of the landing zone gives the receiving team the ball at its 40. The result is a return that looks more like a run play than a collision: blockers engaged almost at once and a returner picking a crease.</p>
 <h3>Punts and field goals</h3>
 <p>The punt is the hardest play in football to protect. The snapper throws the ball 14 to 15 yards back to the punter; a <span class="g" data-g="personal-protector">personal protector</span> sets the protection; the <span class="g" data-g="gunner">gunners</span> split wide and race for the returner while one or two "jammers" fight to slow each of them. Distance is only part of a good punt. <span class="g" data-g="hang-time">Hang time</span> gives the coverage time to arrive, and directional punts pin a returner against the sideline. Baltimore's punter in 2026 is a rookie, Ryan Eckley, who won the job in the preseason. The special teams coordinator, in his first year in the role, is Anthony Levine Sr., for years one of the Ravens' own core special-teams players.</p>
 <p>A field goal takes about 1.3 seconds from snap to kick, which is the window a block must fit into. Range shapes strategy: a kicker who makes 55-yard kicks turns the opponent's 37 into scoring territory. Tyler Loop's 56-yarder to beat Dallas came from just outside that line.</p>
@@ -1013,7 +1143,7 @@ footer{border-top:1px solid var(--rule);margin-top:3rem;padding-block:2rem 3rem;
   <li>"Late for Work: Ian Rapoport Believes Lamar Jackson Will Play vs. Bills," <a href="https://www.baltimoreravens.com/news/late-for-work-ian-rapoport-lamar-jackson-rashod-bateman-scott-turner-zay-flowers">BaltimoreRavens.com</a>, Oct. 28, 2026 (Flowers screen touchdown).</li>
   <li>Team tendencies, first seven games of 2026: <a href="https://www.sharpfootballanalysis.com/stats-nfl/nfl-offensive-personnel/">Sharp Football Analysis personnel</a>, <a href="https://www.sharpfootballanalysis.com/stats-nfl/nfl-coverage-schemes/">coverage schemes</a>, <a href="https://www.sharpfootballanalysis.com/stats-nfl/nfl-defensive-tendencies/">defensive tendencies</a>, <a href="https://www.sharpfootballanalysis.com/stats-nfl/nfl-offensive-tendencies-stats/">offensive tendencies</a>; FTN Data via nflverse as published by muffed.ai: <a href="https://muffed.ai/stats/motion-rate">motion</a>, <a href="https://muffed.ai/stats/play-action-rate">play-action</a>, <a href="https://muffed.ai/stats/defense-blitz-rate">blitz</a>, <a href="https://muffed.ai/stats/pass-rate-over-expected">pass rate over expected</a>, <a href="https://muffed.ai/stats/team-success-explosive">success and explosive rates</a>, <a href="https://muffed.ai/stats/stacked-box-rate">stacked</a> and <a href="https://muffed.ai/stats/light-box-rate">light</a> box rates, <a href="https://muffed.ai/stats/rpo-rate">RPO</a> and <a href="https://muffed.ai/stats/screen-pass-rate">screen</a> rates.</li>
   <li>Week 3 finish: "Jackson's pass, alert timeout call lead to Loop's 56-yard field goal as Ravens beat Cowboys 34-31," <a href="https://www.clickorlando.com/sports/2026/09/28/jacksons-pass-alert-timeout-call-lead-to-loops-56-yard-field-goal-as-ravens-beat-cowboys-34-31/">Associated Press via ClickOrlando</a>, Sept. 28, 2026.</li>
-  <li>Special teams: "Ravens Special Teams Coordinator Praises Confidence of Young Specialists," <a href="https://www.si.com/nfl/ravens/onsi/ravens-special-teams-coordinator-praises-confidence-of-young-specialists-01kt4sv4pthd">Ravens On SI</a>, June 3, 2026; "Ryan Eckley officially named Ravens starting punter," <a href="https://spartanavenue.com/ryan-eckley-officially-named-ravens-starting-punter-after-huge-preseason-01m1ba632taw">Spartan Avenue</a>. Kickoff rules: NFL rulebook as summarized for the 2025 season; no 2026 changes were found.</li>
+  <li>Special teams: "Ravens Special Teams Coordinator Praises Confidence of Young Specialists," <a href="https://www.si.com/nfl/ravens/onsi/ravens-special-teams-coordinator-praises-confidence-of-young-specialists-01kt4sv4pthd">Ravens On SI</a>, June 3, 2026; "Ryan Eckley officially named Ravens starting punter," <a href="https://spartanavenue.com/ryan-eckley-officially-named-ravens-starting-punter-after-huge-preseason-01m1ba632taw">Spartan Avenue</a>. See <a href="https://media.nfl.com/content/dam/communications/Official%20Playing%20Rules/2026%20Official%20Playing%20Rules.pdf#page=29">2026 NFL Rule 6</a> for alignment, onside kicks and the special touchback spot on kicks from midfield.</li>
   <li>Time to throw: NFL Next Gen Stats passing data through Week 7 of 2026, as republished by muffed.ai. No-huddle rate: Sharp Football Analysis offensive tendencies.</li>
   <li>Coaching staff: <a href="https://www.baltimoreravens.com/news/ravens-announce-2026-coaching-staff">BaltimoreRavens.com</a>; injuries and starts: <a href="https://www.nbcsportsboston.com/nfl/lamar-jackson-ankle-injury-out-ravens-falcons-week-5/806474/">NBC Sports</a>, <a href="https://kfgo.com/2026/10/16/ravens-rule-out-qb-lamar-jackson-ankle-vs-browns/">Field Level Media</a>; results: <a href="https://www.baltimoreravens.com/schedule/2026/">BaltimoreRavens.com schedule</a>.</li>
 </ol>
@@ -1175,7 +1305,7 @@ function finalize(sc) {
 /* Keep markers legible: players closer than R are nudged apart (smoothed over time),
    so blocks, tackles and tight coverage read as contact instead of one marker hiding another. */
 function separate(sc) {
-  const pl = sc.players, dt = 0.05, t0 = sc.t[0], t1 = sc.t[1], R = 1.8;
+  const pl = sc.players, dt = 0.05, t0 = sc.t[0], t1 = sc.t[1], R = 2.04;
   const n = Math.max(2, Math.round((t1 - t0) / dt) + 1);
   const P = pl.map(p => { const a = []; for (let i = 0; i < n; i++) a.push(posAt(p.kf, t0 + i * dt)); return a; });
   const Q = P.map(a => a.map(q => [q[0], q[1]]));
@@ -1188,7 +1318,7 @@ function separate(sc) {
   }
   pl.forEach((p, k) => {
     const D = Q[k].map((q, i) => [q[0] - P[k][i][0], q[1] - P[k][i][1]]);
-    if (!D.some(d => Math.abs(d[0]) + Math.abs(d[1]) > 0.02)) return;
+
     // smooth the nudges over time, then cap how fast a nudge may change (keeps speeds human)
     const W = 4, M = [];
     for (let i = 0; i < n; i++) { let sx = 0, sy = 0, c = 0, mx = 0, my = 0;
@@ -1199,9 +1329,22 @@ function separate(sc) {
       for (let i = 1; i < n; i++) for (let a = 0; a < 2; a++) { const d = M[i][a] - M[i - 1][a]; if (Math.abs(d) > cap) M[i][a] = M[i - 1][a] + Math.sign(d) * cap; }
       for (let i = n - 2; i >= 0; i--) for (let a = 0; a < 2; a++) { const d = M[i][a] - M[i + 1][a]; if (Math.abs(d) > cap) M[i][a] = M[i + 1][a] + Math.sign(d) * cap; }
     }
-    const kf = [[-60, P[k][0][0] + M[0][0], P[k][0][1] + M[0][1]]];
-    for (let i = 0; i < n; i++) kf.push([t0 + i * dt, P[k][i][0] + M[i][0], P[k][i][1] + M[i][1]]);
-    const l = kf[kf.length - 1]; kf.push([60, l[1], l[2]]);
+    // Ease cuts over a short centered window. Apply the speed limit after
+    // contact adjustments so a nudge cannot launch a player through a block.
+    const path = P[k].map(([x,y], i) => [x + M[i][0], y + M[i][1]]);
+    const stride = (['LT','LG','C','RG','RT'].includes(p.id) ? 7 : VMAX) * dt;
+    const kf = [[-60, ...path[0]]];
+    for (let i = 0; i < n; i++) {
+      const prev = kf[i];
+      const delta = path[i].map((v, axis) => {
+        if (i && i < n-1 && t0 + i*dt > 0)
+          v = (path[i-1][axis] + 2*v + path[i+1][axis]) / 4;
+        return v - prev[axis+1];
+      });
+      const f = Math.min(1, stride / (Math.hypot(...delta) || stride));
+      kf.push([t0 + i*dt, prev[1]+delta[0]*f, prev[2]+delta[1]*f]);
+    }
+    const l = kf[n]; kf.push([60, l[1], l[2]]);
     p.kf = kf;
   });
 }
@@ -1269,6 +1412,7 @@ function Board(host, scene, o) {
     play.onclick = () => self.playing ? self.pause() : self.play();
     scrub.oninput = () => { self.pause(); self.seek(+scrub.value); };
   }
+  filmTools(self, host, board, svg, ctrl);
   castEl = hx('div', { class: 'cast' }, host);
   reconEl = hx('div', { class: 'recon' }, host);
   if (o.beatsHost) beatsEl = hx('ol', { class: 'beats' }, o.beatsHost);
@@ -1293,7 +1437,7 @@ function Board(host, scene, o) {
     self.X = X; self.Y = Y;
     while (svg.firstChild) svg.removeChild(svg.firstChild);
     svg.setAttribute('viewBox', `${v.x0 * S} 0 ${(v.x1 - v.x0) * S} ${(v.y1 - v.y0) * S}`);
-    svg.setAttribute('aria-label', sc.alt || sc.title || 'Play diagram');
+
     tag.textContent = sc.tag || '';
     tag.hidden = !sc.tag;
     // defs
@@ -1328,7 +1472,7 @@ function Board(host, scene, o) {
     if (!sc.noLos) sv('line', { x1: 0, x2: FW * S, y1: Y(0), y2: Y(0), class: 'los' }, fg);
     if (sc.first != null && sc.first < 100) sv('line', { x1: 0, x2: FW * S, y1: Y(sc.first - los), y2: Y(sc.first - los), class: 'fdl' }, fg);
     // zones
-    const zg = sv('g', null, svg); self.zones = [];
+    const zg = sv('g', {class:'zones'}, svg); self.zones = [];
     (sc.zones || []).forEach(z => {
       const g = sv('g', { style: 'transition:opacity .25s' }, zg);
       if (z.poly) sv('polygon', { points: z.poly.map(p => X(p[0]) + ',' + Y(p[1])).join(' '), class: 'zone' + (z.team === 'O' ? ' o' : '') }, g);
@@ -1339,16 +1483,16 @@ function Board(host, scene, o) {
     if (sc.extra) sc.extra(sv('g', null, svg), X, Y);
     // players
     const P = {}; self.P = P;
-    const gGhost = sv('g', { class: 'ghost' }, svg), gLive = sv('g', null, svg), gBallP = sv('g', null, svg), gPl = sv('g', null, svg), gRing = sv('g', null, svg), gLab = sv('g', null, svg);
+    const gGhost = sv('g', { class: 'ghost' }, svg), gLive = sv('g', {class:'trails'}, svg), gBallP = sv('g', {class:'flight'}, svg), gPl = sv('g', null, svg), gRing = sv('g', {class:'rings'}, svg), gLab = sv('g', {class:'callouts'}, svg);
     sc.players.forEach(p => {
       const kf = track(p); const team = p.team || 'B'; const side = p.side || 'off';
       const kind = p.kind || (side === 'def' ? 'none' : 'route');
       const P0 = { spec: p, kf, team, side, kind };
       const preStart = p.pre ? p.pre.t0 : null;
-      const cls = 'pth ' + team + ' ' + kind;
+      const cls = 'pth ' + side + ' ' + team + ' ' + kind;
       const drawPath = (g, pts, k, live) => {
         if (pts.length < 2 || plen(pts) < (k === 'block' ? 0.6 : 1.2)) return null;
-        const pl = sv('polyline', { points: pts.map(q => X(q[0]) + ',' + Y(q[1])).join(' '), class: k === 'motion' ? 'pth ' + team + ' motion' : cls }, g);
+        const pl = sv('polyline', { points: pts.map(q => X(q[0]) + ',' + Y(q[1])).join(' '), class: k === 'motion' ? 'pth ' + side + ' ' + team + ' motion' : cls }, g);
         if (!live) {
           if (['route', 'run', 'drop', 'rush'].includes(k)) {
             const m = k === 'run' ? 'aG' : k === 'rush' ? 'aR' : (team === 'B' ? 'aB' : 'aO');
@@ -1362,16 +1506,17 @@ function Board(host, scene, o) {
         }
         return pl;
       };
-      if (kind !== 'none' && kind !== 'pp') {
+      if (kind !== 'none') {
         if (preStart != null) drawPath(gGhost, ptsBetween(kf, preStart, 0), 'motion');
         const tEndP = p._endT != null ? p._endT : kf[kf.length - 2][0];
         if (tEndP > 0) drawPath(gGhost, ptsBetween(kf, Math.max(0, p.d || 0), Math.max(tEndP, 0.02)), kind);
       }
       P0.live = sv('polyline', { class: cls, points: '' }, gLive);
-      P0.liveM = sv('polyline', { class: 'pth ' + team + ' motion', points: '' }, gLive);
+      P0.liveM = sv('polyline', { class: 'pth ' + side + ' ' + team + ' motion', points: '' }, gLive);
       const g = sv('g', { class: 'pl ' + team + (side === 'def' ? ' d' : ' o') }, gPl);
       if (side === 'def') sv('rect', { x: -10, y: -10, width: 20, height: 20, rx: 4, class: 'body' }, g);
       else sv('circle', { r: 10.5, class: 'body' }, g);
+      if (['pp','block','rush'].includes(kind) || p.id==='QB') g.classList.add('in-pocket');
       const lab = sc.generic && ROLE_LAB[p.lab] ? ROLE_LAB[p.lab] : (p.lab || p.id);
       const tx = sv('text', { y: .5 }, g); tx.textContent = lab;
       if (lab.length > 2) tx.style.fontSize = '7.2px';
@@ -1421,21 +1566,24 @@ function Board(host, scene, o) {
     castEl.innerHTML = cast.length ? cast.map(p => `<span><span class="sw" style="background:var(${p.team === 'O' ? '--opp' : '--purple'})"></span><b>${p.lab || p.id}</b> ${p.name}</span>`).join('') : '';
     castEl.hidden = !cast.length;
     reconEl.innerHTML = sc.recon || ''; reconEl.hidden = !sc.recon;
+    self.resetTools(sc);
+    self.limit(null);
+    if (beatsEl) initTerms(beatsEl);
     self.seek(keepT != null ? keepT : (sc.rest != null ? sc.rest : self.t0));
   };
 
   function fmtT(t, short) {
     if (Math.abs(t) < 0.005) return 'SNAP';
-    return (t < 0 ? '−' : '+') + Math.abs(t).toFixed(1) + 's';
+    return (t < 0 ? '−' : '+') + Math.abs(t).toFixed(short ? 1 : 2) + 's';
   }
   self.seek = function (t) {
-    const sc = self.scene; t = Math.max(self.t0, Math.min(self.t1, t)); self.t = t;
+    const sc = self.scene; t = Math.max(self.t0, Math.min(self.stop, t)); self.t = t;
     const X = self.X, Y = self.Y, P = self.P;
     for (const k in P) {
       const p = P[k], q = posAt(p.kf, t);
       p.g.setAttribute('transform', `translate(${X(q[0])},${Y(q[1])})`);
       p.pos = q;
-      if (p.kind !== 'none' && p.kind !== 'pp') {
+      if (p.kind !== 'none') {
         const d = Math.max(0, p.spec.d || 0);
         if (t > d) { const pts = ptsBetween(p.kf, d, t); p.live.setAttribute('points', pts.map(r => X(r[0]) + ',' + Y(r[1])).join(' ')); }
         else p.live.setAttribute('points', '');
@@ -1461,6 +1609,7 @@ function Board(host, scene, o) {
       bs.forEach((b, i) => { if (t >= b[0] - 0.001) cur = i; });
       self.beatLis.forEach((li, i) => li.classList.toggle('on', i === cur));
     }
+    self.note(t);
     if (self.onSeek) self.onSeek(t);
   };
   let last = 0, raf = 0;
@@ -1468,23 +1617,22 @@ function Board(host, scene, o) {
     if (!self.playing) return;
     const dt = Math.min(0.05, (ts - last) / 1000); last = ts;
     let t = self.t + dt * self.speed;
-    if (t >= self.t1) { self.seek(self.t1); self.pause(); return; }
+    if (t >= self.stop) { self.pause(); self.seek(self.stop); return; }
     self.seek(t); raf = requestAnimationFrame(frame);
   }
   self.play = function () {
-    if (self.locked) return;
-    if (self.t >= self.t1 - 0.01) self.seek(self.t0);
+    if (self.playing) return;
+    if (self.t >= self.stop - 0.01) self.seek(self.t0);
     self.playing = true; if (play) { play.innerHTML = icon(true); play.setAttribute('aria-label', 'Pause'); }
     last = performance.now(); raf = requestAnimationFrame(frame);
   };
   self.pause = function () { self.playing = false; cancelAnimationFrame(raf); if (play) { play.innerHTML = icon(false); play.setAttribute('aria-label', 'Play'); } };
-  self.lock = function (on) { self.locked = on; if (ctrl) ctrl.style.display = on ? 'none' : ''; };
   if (play) play.innerHTML = icon(false);
   self.setScene(scene);
   // autoplay once in view
   if (!o.static && !RM && 'IntersectionObserver' in window && !o.noAuto) {
     const io = new IntersectionObserver(es => es.forEach(e => {
-      if (e.isIntersecting && e.intersectionRatio > .55 && !self.autod && !self.locked) { self.autod = true; self.play(); io.disconnect(); }
+      if (e.isIntersecting && e.intersectionRatio > .55 && !self.autod) { self.autod = true; self.play(); io.disconnect(); }
     }), { threshold: [0, .55, .8] });
     io.observe(board);
   }
@@ -1514,9 +1662,13 @@ function Figure(host, scenes, o) {
     const b = hx('button', { type: 'button', 'aria-pressed': i === 0 ? 'true' : 'false' }, seg, s.label);
     b.onclick = () => {
       seg.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
-      B.setScene(s.scene); if (s.scene.title && !o.title) h5.innerHTML = s.scene.title; if (s.scene.src && !o.src) src.innerHTML = s.scene.src;
+      const sync = host.id === 'f-lines' || host.id === 'f-covs';
+      const layer = host.querySelector('.board').dataset.layer;
+      B.setScene(s.scene, sync ? B.t : undefined);
+      if (sync) B.layer(layer);
+      if (s.scene.title && !o.title) h5.innerHTML = s.scene.title; if (s.scene.src && !o.src) src.innerHTML = s.scene.src;
       if (s.scene.static) { right.innerHTML = '<div class="verdict">' + (s.scene.side || '') + '</div>'; if (window.initTerms) initTerms(right); }
-      if (!RM) B.play();
+      if (!sync && !RM) B.play();
     };
   });
   return B;
@@ -1549,6 +1701,7 @@ const T = (x) => MID + x;
 
 /* ---------- 1. Opening snap, Week 1: under-center boot left ---------- */
 const sc_boot = {
+  moments: [[.75,'Mesh'],[1.4,'Boot'],[4.6,'Run after catch']],
   title: 'Week 1, first snap: the fake that moved seven defenders',
   src: 'Ravens 41, Colts 23 · Sept. 13',
   tag: 'Play-action boot',
@@ -1813,7 +1966,7 @@ const sc_disguise = {
   los: 40, view: { y0: -9, y1: 24 }, t: [-1.5, 3.4], rest: -1.5, end: 3.1, passPlay: true,
   players: [
     ...offense2x2('O', {
-      X: [[7, 12], [6.2, 10.4]], H: [[16, 10], [23, 11.2]], Y: [[37.4, 9], [42, 10.6]], Z: [[46.3, 11], [47.6, 20]],
+      X: [[7, 12], [6.2, 10.4], {stay:1}], H: [[16, 10], [23, 11.2]], Y: [[37.4, 9], [42, 10.6]], Z: [[46.3, 11], [47.6, 20]],
       RB: [[T(3.5), -3]], QB: [[MID, -6.2, 0.6], { w: 2.3 }, [T(-0.8), -6.6]]
     }),
     pBD('TH', 'TH', T(8.6), 1, [[T(7.6), -1.6], [T(5.4), -3.6], [T(1.2), -6.2, 3.0]], { kind: 'rush', v: 4, name: 'Trey Hendrickson' }),
@@ -1822,7 +1975,7 @@ const sc_disguise = {
     pBD('TJ', 'TJ', T(-1.1), 0.9, [[T(-1.2), -2.1]], { kind: 'rush', v: 2.5, name: 'Travis Jones' }),
     pBD('RS', 'RS', T(-2.5), 5, [[T(-4.5), 8.5], [T(-5), 9.5]], { v: 5, name: 'Roquan Smith' }),
     pBD('TB', 'TB', T(3), 5, [[T(3), 8.8], [T(4.2), 9.6]], { v: 5, name: 'Teddye Buchanan' }),
-    pBD('JH', 'JH', 16.3, 5.5, [[13, 7], [10.5, 8.6]], { v: 5, name: 'Jaylinn Hawkins' }),
+    pBD('JH', 'JH', 16.3, 5.5, [[13, 7], [10.5, 8.6], [8.6, 9.4, 2.7]], { v: 5, name: 'Jaylinn Hawkins' }),
     pBD('NW', 'NW', 7.4, 7, [[7.2, 11], [8.2, 17], [9, 19]], { v: 6.5, name: 'Nate Wiggins', pre: { t0: -0.7, pts: [[6.6, 8]], v: 3 } }),
     pBD('MH', 'MH', 46, 7, [[46.5, 11], [45.8, 17], [45, 19.5]], { v: 6.5, name: 'Marlon Humphrey', pre: { t0: -0.7, pts: [[46.8, 8]], v: 3 } }),
     pBD('MS', 'MS', 19.5, 13, [[T(-2.5), 15.5], [MID, 18], [T(1), 19.5]], { v: 7, name: 'Malaki Starks' }),
@@ -1877,7 +2030,7 @@ const sc_pressure = {
   ],
   ball: [{ t: 1.4, pass: 'BW', at: 1.72 }, { t: 1.74, hold: '' }],
   rings: [[-1.4, 0.3, 'KH'], [0.3, 1.1, 'TR'], [0.7, 2.2, 'BW']],
-  labels: [{ t0: 1.72, t1: 2.2, x: T(0.4), y: 9.6, text: 'Pass broken up' }],
+  labels: [{ t0: 1.72, t1: 2.2, x: T(0), y: 16.8, text: 'Pass broken up' }],
   beats: [
     [-1.5, 'Pre-snap. Kyle Hamilton walks down from safety depth into the box, over the gap between the right guard and right tackle. The protection now has to account for a possible fifth rusher.'],
     [0, 'Snap. Hamilton blitzes the <span class="g" data-g="gaps">B-gap</span>. Right tackle Jalen Travis must take the most dangerous inside rusher, so he turns in on Hamilton.'],
@@ -1897,7 +2050,7 @@ const sc_fit = {
   tag: 'Run fits',
   los: 50, view: { y0: -9, y1: 14 }, t: [-0.8, 2.4], rest: -0.8, end: 2.05,
   players: [
-    ...OL5('O', [[[T(-2.4), 0.6]], [[T(0), 1.4]], [[T(2.1), 1.4]], [[T(4.3), 1.4]], [[T(6.4), 1.0]]], { v: 3.6 }),
+    ...OL5('O', [[[T(-2.4), 0.6]], [[T(0), 1.4]], [[T(2.1), 1.4]], [[T(4.3), 1.4]], [[T(6.9), 0.5], [T(7.7), 0.9, 2.0]]], { v: 3.6 }),
     pO('QB', 'QB', MID, -2.9, [[T(2.8), -3.4, 0.55], [T(2.4), -5]], { kind: 'none' }),
     pO('RB', 'RB', MID, -7, [[T(2.6), -4.6], [T(5.8), -2.3, 0.95], [T(7.4), -0.4, 1.3], [T(6.6), 1.2, 1.6], [T(5.4), 2.6, 1.95]], { kind: 'run', v: 8 }),
     pO('Y', 'Y', T(6.6), -1.1, [[T(8.6), 0.8]], { kind: 'block', v: 3.6 }),
@@ -1998,7 +2151,7 @@ function lineScene(kind) {
       pB('RB', 'RB', MID, -7, [[T(2.6), -4.6], [T(5.8), -2.3, 0.95], [T(7.8), 0.4], [T(8.6), 4.6], [T(9.4), 8.6]], { kind: 'run', v: 8, name: 'Derrick Henry' }),
       Y([[T(8.6), 1.0]]), U([[T(-4.6), 0.6]]),
       pB('X', 'X', 9, -0.9, [[9.4, 5], [9.6, 6]], { kind: 'block', v: 5 }), pB('Z', 'Z', 45, -1.6, [[44.8, 5]], { kind: 'block', v: 5 }),
-      ...D({ E1: [[T(-4.6), 0.2]], T1: [[T(0.6), 1.2]], T2: [[T(4.4), 1.8]], E2: [[T(10.4), 0.8]], W: [[T(1), 3.8], [T(3.6), 3.4]], M: [[T(4.6), 3.6], [T(6), 3.8]], SL: [[T(8.6), 3.2]], LC: [[9.2, 7.4]], RC: [[44.6, 6.6]], FS: [[T(0), 12]], SS: [[T(8.6), 8]] })
+      ...D({ E1: [[T(-4.6), 0.2]], T1: [[T(0.6), 1.2]], T2: [[T(4.4), 1.8]], E2: [[T(10.4), 0.8]], W: [[T(1), 3.8], [T(3.6), 3.4]], M: [[T(4.6), 3.6], [T(6), 3.8]], SL: [[T(8.6), 3.2]], LC: [[9.2, 7.4]], RC: [[44.6, 6.6]], FS: [[T(0), 12], [T(3), 9, 2.6]], SS: [[T(8.6), 8], [T(10), 5, 2.4]] })
     ],
     ball: [{ t: 0.6, pass: 'RB', at: 0.66 }], rings: [[0, 0.8, 'LG'], [0, 0.8, 'RG']], end: 2.4,
     beats: [
@@ -2011,7 +2164,7 @@ function lineScene(kind) {
   if (kind === 'pass') return Object.assign(base, {
     title: 'Dropback pass: high hats, moving backward', passPlay: true,
     players: [
-      ...OL5('B', [[[T(-5.2), -2.8]], [[T(-2.4), -2.4]], [[MID, -2.2]], [[T(2.4), -2.4]], [[T(5.2), -2.8]]], { v: 3.2 }),
+      ...OL5('B', [[[T(-5.2), -2.8]], [[T(-2.4), -2.4], [T(-2.9), -3.4, 2.4]], [[MID, -2.2]], [[T(2.4), -2.4]], [[T(5.2), -2.8]]], { v: 3.2 }),
       pB('QB', 'QB', MID, -2.9, [[MID, -7.6, 0.95], [MID, -7.2]], { kind: 'drop', v: 6, name: 'Lamar Jackson' }),
       pB('RB', 'RB', MID, -7, [[T(-2.4), -5]], { kind: 'block', v: 3.6, name: 'Derrick Henry' }),
       Y([[T(7.2), 6], [T(11.2), 7.4]], 'route'), U([[T(-6.2), 4], [T(-4.6), 9.5]], 'route'),
@@ -2077,7 +2230,7 @@ function lineScene(kind) {
       pB('RB', 'RB', MID, -7, [[T(-0.8), -6.4, 0.3], [T(2.4), -4], [T(5.2), -1.2], [T(6.4), 2.2], [T(7.6), 7]], { kind: 'run', v: 6.6, name: 'Derrick Henry' }),
       Y([[T(5.4), 0.8]]), U([[T(-7.6), 0.6]]),
       pB('X', 'X', 9, -0.9, [[9.4, 5]], { kind: 'block', v: 5 }), pB('Z', 'Z', 45, -1.6, [[44.8, 5]], { kind: 'block', v: 5 }),
-      ...D({ E1: [[T(-5), 0.2], [T(-3.4), -1.4]], T1: [[T(-0.2), 1.2]], T2: [[T(2.6), 1.6]], E2: [[T(9), 0.4]], W: [[T(1.6), 4], [T(4.6), 3.6]], M: [[T(4.4), 3.4], [T(6.8), 3]], SL: [[T(8.6), 2.6]], LC: [[9.2, 7.4]], RC: [[44.6, 6.6]], FS: [[T(0), 12]], SS: [[T(8.6), 8]] })
+      ...D({ E1: [[T(-5), 0.2], [T(-3.4), -1.4]], T1: [[T(-0.2), 1.2]], T2: [[T(2.6), 1.6]], E2: [[T(9), 0.4]], W: [[T(1.6), 4], [T(4.6), 3.6]], M: [[T(4.4), 3.4], [T(6.8), 3]], SL: [[T(8.6), 2.6]], LC: [[9.2, 7.4]], RC: [[44.6, 6.6]], FS: [[T(0), 12], [T(3), 9, 2.6]], SS: [[T(8.6), 8], [T(10), 5, 2.4]] })
     ],
     ball: [{ t: 0.55, pass: 'RB', at: 0.6 }], rings: [[0, 1.2, 'LG']], end: 2.9, t: [-0.4, 3.0],
     beats: [
@@ -2094,13 +2247,13 @@ const ROUTES = {
   smash: { name: 'Smash', idea: 'High-low on the corner: hitch underneath, corner route over the top.',
     r: { X: [[7, 5], [7.4, 4.6], { stay: 1 }], H: [[16, 10], [10.5, 15.5], [7, 17.5]], Y: [[37.4, 10], [43, 15.5], [46.5, 17.5]], Z: [[46.3, 5], [45.9, 4.6], { stay: 1 }], RB: [[T(3), 0.6], [T(3.4), 2.4], { stay: 1 }], RBk: 'route' } },
   flood: { name: 'Flood', idea: 'Three receivers at three depths on one side: go, sail at 12–14, flat.',
-    r: { X: [[7, 11.5], [20, 13], [24, 13.2]], H: [[16, 14], [17, 22]], Y: [[37.4, 8], [44, 12.4], [48.4, 13.6]], Z: [[46.3, 26]], RB: [[T(4), -4.2], [T(8), -1.8], [44, 1.2]], RBk: 'route' } },
+    r: { X: [[7, 11.5], [20, 13], [24, 13.2]], H: [[16, 14], [17, 22]], Y: [[37.4, 8], [44, 12.4], [48.4, 13.6], [51.5, 14.5], [51.8, 21]], Z: [[46.3, 26]], RB: [[T(4), -4.2], [T(8), -1.8], [44, 1.2]], RBk: 'route' } },
   mesh: { name: 'Mesh', idea: 'Two shallow crossers pass inches apart; a corner route and a swing complete it.',
-    r: { X: [[7, 26]], H: [[16, 3.4], [26, 5], [38, 5.6], [44, 5.2]], Y: [[37.4, 2.6], [27.4, 4.3], [16, 4.8], [10, 4.8]], Z: [[46.3, 10.5], [50, 17]], RB: [[T(-2.4), -4.8], [T(-7), -2.8], [12, -0.8]], RBk: 'route' } },
+    r: { X: [[7, 26]], H: [[16, 3.4], [26, 5], [38, 5.6], [44, 5.2]], Y: [[37.4, 2.6], [27.4, 4.3], [16, 4.8], [10, 4.8]], Z: [[46.3, 10.5], [50, 17], [51.6, 21], [51.6, 29]], RB: [[T(-2.4), -4.8], [T(-7), -2.8], [12, -0.8]], RBk: 'route' } },
   verts: { name: 'Four verticals', idea: 'Four receivers run straight downfield: two outside, two up the seams.',
     r: { X: [[7, 30]], H: [[16, 8], [19.6, 30]], Y: [[37.4, 8], [33.6, 30]], Z: [[46.3, 30]], RB: [[T(2.4), 0.4], [T(0.6), 4], { stay: 1 }], RBk: 'route' } },
   dagger: { name: 'Dagger', idea: 'The slot clears up the seam; the outside receiver runs a deep dig into the space he empties.',
-    r: { X: [[7, 28]], H: [[16, 5], [10.4, 5.4]], Y: [[37.4, 8], [34.4, 30]], Z: [[46.3, 15.5], [33, 17.2], [26, 17.4]], RB: [[T(3), 0.4], [T(3.4), 3], { stay: 1 }], RBk: 'route' } },
+    r: { X: [[7, 28]], H: [[16, 5], [10.4, 5.4], [2, 6], [1.5, 15]], Y: [[37.4, 8], [34.4, 30]], Z: [[46.3, 15.5], [33, 17.2], [26, 17.4]], RB: [[T(3), 0.4], [T(3.4), 3], { stay: 1 }], RBk: 'route' } },
 };
 const COVS = {
   C0: { name: 'Cover 0', short: '0', pre: 'Pre-snap: no safety deeper than six yards, corners pressed. Count the defenders near the line: more than the offense can block.',
@@ -2169,24 +2322,26 @@ const OFF_NAMES = { QB: 'Lamar Jackson', RB: 'Derrick Henry', X: 'Rashod Bateman
 
 function buildLab(cov, conc, o) {
   o = o || {};
-  const C = COVS[cov], R = ROUTES[conc], V = VERDICT[conc][cov];
+  const C = o.coverage || COVS[cov], R = ROUTES[conc], V = VERDICT[conc][cov];
   const off = offense2x2('B', R.r).map(p => Object.assign(p, { name: OFF_NAMES[p.id] }));
   if (R.r.RBk) off.find(p => p.id === 'RB').kind = R.r.RBk;
   const okf = {}; off.forEach(p => okf[p.id] = track(p));
   const rec = ['X', 'H', 'Y', 'Z', 'RB'];
   const tEnd = o.noThrow ? (o.tEnd || 2.4) : null;
   // throw timing
-  let tThrow = V[2], target = V[1], arrive = 0;
+  let tThrow = V[2], target = o.target || V[1], arrive = 0;
   if (!o.noThrow) {
     const qb = posAt(okf.QB, tThrow), est = posAt(okf[target], tThrow + 0.35);
     arrive = tThrow + 0.1 + Math.hypot(est[0] - qb[0], est[1] - qb[1]) / 21;
   }
-  const T1 = o.noThrow ? tEnd : arrive + 0.8;
+  // Practice evaluates the throwing window. Stop at arrival before any
+  // fictional yards after catch, including on deep sideline throws.
+  const T1 = o.noThrow ? tEnd : arrive + (o.target ? 0 : 0.8);
   // defense
   const defs = [['LE', 'E', T(-7.2), 0.9], ['DT', 'T', T(-1.1), 0.9], ['NT', 'T', T(3.3), 0.9], ['RE', 'E', T(7.6), 0.9]].map(([id, lab, x, y]) => ({ id, lab, x, y, asg: ['rush'] }));
   for (const k in C.a) { const a = C.a[k]; defs.push({ id: k, lab: k === 'LC' || k === 'RC' ? 'CB' : k, x: a[0], y: a[1], asg: a.slice(2) }); }
   const st = {}, out = {};
-  const OV = V[5] || {};
+  const OV = o.coverage ? {} : V[5] || {};
   defs.forEach(d => { st[d.id] = { x: d.x, y: d.y, rub: -1 }; out[d.id] = [[-60, d.x, d.y], [0, d.x, d.y]]; });
   const dt = 0.05, react = 0.18;
   const P = (id, t) => posAt(okf[id], t);
@@ -2203,7 +2358,7 @@ function buildLab(cov, conc, o) {
       else if (a[0] === 'rush') {
         const lim = t < 2.6 ? -2.0 : -3.3; tg = [d.x * 0.82 + MID * 0.18 + Math.sin(t * 4 + d.x) * 0.7, Math.max(lim, -6) + Math.cos(t * 3 + d.x) * 0.3]; vmax = 2.6;
       } else if (a[0] === 'blitz') {
-        const q = P('QB', t); tg = [q[0] + (d.x < MID ? -1.2 : 1.2), q[1] + 1.1]; vmax = 6.2;
+        const q = P('QB', t); tg = [q[0] + (d.x < MID ? -1.2 : 1.85), q[1] + 1.1]; vmax = 6.2;
       } else {
         let mode = a[0], man = null, L = null;
         if (mode === 'man') man = a[1];
@@ -2246,7 +2401,7 @@ function buildLab(cov, conc, o) {
   const defP = defs.map(d => {
     const kf = out[d.id]; kf.push([60, st[d.id].x, st[d.id].y]);
     const kind = d.asg[0] === 'rush' || d.asg[0] === 'blitz' ? 'rush' : (d.asg[0] === 'man' ? 'drop' : 'drop');
-    return { id: d.id, lab: d.lab, team: 'O', side: 'def', x: d.x, y: d.y, kf, kind, name: d.asg[0] === 'man' ? null : null };
+    return { id: d.id, lab: d.lab, team: 'O', side: 'def', x: d.x, y: d.y, kf, kind, assignment: d.asg };
   });
   const tag = C.name + ' vs ' + R.name;
   const sc = {
@@ -2396,7 +2551,7 @@ const sc_q_mug = {
   generic: true,
   title: 'Mugged A-gaps', gun: true, los: 40, view: { y0: -9, y1: 18 }, t: [-0.6, 2.4], rest: -0.6, passPlay: true,
   players: [
-    ...offense2x2('O', { X: [[7, 6], [6, 5.6]], H: [[16, 5], [21, 6.4]], Y: [[37.4, 5], [32.4, 6.2]], Z: [[46.3, 10], [44, 13]], RB: [[T(-1.6), -3.4]], QB: [[MID, -6.2, 0.6]] }),
+    ...offense2x2('O', { X: [[7, 6], [6, 5.6], {stay:1}], H: [[16, 5], [21, 6.4]], Y: [[37.4, 5], [32.4, 6.2]], Z: [[46.3, 10], [44, 13]], RB: [[T(-1.6), -3.4]], QB: [[MID, -6.2, 0.6]] }),
     pBD('RS', 'RS', T(-1.1), 1.4, [[T(-1.4), -2.2]], { kind: 'rush', v: 5, name: 'Roquan Smith (rushes)' }),
     pBD('TB', 'TB', T(1.1), 1.4, [[T(1.6), 4], [T(4.6), 6.4]], { v: 5, name: 'Teddye Buchanan (drops)' }),
     pBD('TH', 'TH', T(7.6), 1, [[T(6), -1.8], [T(4.6), -3]], { kind: 'rush', v: 3.6, name: 'Trey Hendrickson' }),
@@ -2537,6 +2692,32 @@ const sc_odd_iz = {
   ],
   recon: 'Concept illustration. Not a specific 2026 play.'
 };
+
+// Compare the same four vertical releases against alternate Cover 3 rules.
+function threeVariant(variant) {
+  const match = variant === 'match';
+  const base = COVS.C3;
+  const a = {...base.a};
+  if (match) {
+    a.S = [35.6,9,'match','Y',42.2,8];
+    a.N = [16.2,5.4,'match','H',11,8];
+  } else {
+    a.F = [19,13,'zone',MID,21];
+    a.S = [36,13,'zone',31.8,9.4];
+    a.W = [33,5,'zone',42.2,8];
+  }
+  const name = match ? 'Cover 3 match' : 'Cover 3 buzz';
+  const beats = [
+    [-.8, match ? base.pre : 'Two safeties start deep. Watch S on the right.'],
+    [0, match ? 'N and S read the inside receivers. Watch H and Y pass six yards.' :
+      'F rotates to the deep middle. S comes down into the right hook as W widens.'],
+    [1.4, match ? 'Both slots went vertical. N and S turn and carry them up the seams. Switch to Cover 3 to compare.' :
+      'Three defenders end up deep. The safety inside can now close on a dig.']
+  ];
+  const coverage = { ...base, name, a, zones:match ? base.zones.slice(0,3) : base.zones };
+  return {label:name,scene:buildLab('C3','verts',{coverage,noThrow:true,tEnd:2.2,beats,
+    recon:'One illustrated rule set against four verticals. Assignments vary by staff.'})};
+}
 /* ===================== PLAYBOOK PLATES =====================
    Small static diagrams in the style of a coach's whiteboard: ink on paper, O's for the offense,
    letters for the defense, one accent colour reserved for the read or the key action.
@@ -2833,14 +3014,14 @@ const PLATES = {
   ],
   /* ---------- special teams ---------- */
   st: [
-    { t: 'Kickoff (current rules)', tall: true, s: 1.55, cmp: false, los: false, v: { x0: -27, x1: 27, y0: -6, y1: 68 }, ezb: 0,
+    { t: 'Kickoff (2026)', tall: true, s: 1.55, cmp: false, los: false, v: { x0: -27, x1: 27, y0: -6, y1: 68 }, ezb: 0,
       lines: [[20, 'R 20'], [30, 'R 30'], [35, 'R 35'], [40, 'R 40'], [65, 'K 35']],
       z: [[0, 10, 26, 10, 'landing zone']],
       o: [[0, 65, 'K', 'K'], ...[-20, -15.5, -11, -6.8, -2.4, 2.4, 6.8, 11, 15.5, 20].map(x => [x, 40.6])],
-      d: [...[-21.6, -16.2, -10.8, -5.4, 0, 5.4, 10.8, 16.2, 21.6].map(x => [x, 32.5, 'R']), [-4, 2, 'R', 1], [4, 2, 'R', 1]],
+      d: [...[-21.6, -10.8, 0, 10.8, 21.6].map(x => [x, 35, 'R']), ...[-16.2, -5.4, 5.4, 16.2].map(x => [x, 31.5, 'R']), [-4, 2, 'R', 1], [4, 2, 'R', 1]],
       r: [['d', [[0.6, 63.4], [2.4, 12]]]],
-      tx: [[0, 36.6, 'setup zone (R 30–35)', 'pacc'], [7.6, 48, 'kick', 'ptx', 'start']],
-      c: 'The kicker alone at his own 35; his ten teammates at the receiving 40; at least nine return players in the setup zone; apart from the kicker and returners, nobody moves until the ball hits the ground or a player in the landing zone or end zone. A kick that lands in the landing zone must be returned; one that lands in the end zone can be returned or downed for a touchback at the 35.' },
+      tx: [[0, 45, 'setup zone (R 30–35)', 'pacc'], [7.6, 48, 'kick', 'ptx', 'start']],
+      c: 'The kicker alone at his own 35; his ten teammates at the receiving 40; five return blockers on the 35 and four behind them in this alignment; apart from the kicker and returners, nobody moves until the ball hits the ground or a player in the landing zone or end zone. A kick that lands in the landing zone must be returned; one that lands in the end zone can be returned or downed for a touchback at the 35.' },
     { t: 'Punt (spread punt)', tall: true, s: 1.1, cmp: false, v: { x0: -27, x1: 27, y0: -18, y1: 44 }, los: true,
       o: [[-7.2, -0.8], [-4.8, -0.8], [-2.4, -0.8], [0, -0.8, 'C'], [2.4, -0.8], [4.8, -0.8], [7.2, -0.8], [-23, -0.8, 0, 'G'], [23, -0.8, 0, 'G'], [2.4, -5, 0, 'PP'], [0, -14, 'K', 'P']],
       d: [[-25, 2.4, 'J'], [-21, 2.4, 'J'], [21, 2.4, 'J'], [25, 2.4, 'J'], [-6, 2.6, 'R'], [-2, 2.6, 'R'], [2, 2.6, 'R'], [6, 2.6, 'R'], [-9, 7, 'R'], [9, 7, 'R'], [0, 40, 'PR', 1]],
@@ -2979,6 +3160,338 @@ const GLOSS_ADD = {
   'personal-protector': ['Personal protector', 'The upback who calls the punt protection and blocks in front of the punter.'],
   'hang-time': ['Hang time', 'The time a punt or kick spends in the air. It gives the coverage time to reach the returner.'],
 };
+/* Shared viewing controls. Practice scenes only expose evidence up to the freeze. */
+function action(parent, label, fn) {
+  const button = hx('button', { type:'button', class:'action' }, parent, label);
+  button.onclick = fn;
+  return button;
+}
+
+function filmTools(B, host, board, svg, ctrl) {
+  const deck = hx('div', { class:'deck' }, host);
+  const viewport = hx('div', { class:'viewport' }, deck);
+  viewport.append(board);
+  if (ctrl) deck.append(ctrl);
+  const tools = hx('div', { class:'tools' }, deck);
+  const layer = hx('select', {'aria-label':'Diagram layer'}, tools);
+  for (const name of ['Coach','Clean','Routes','Coverage','Protection'])
+    hx('option', {value:name}, layer, name);
+  B.layer = name => { layer.value = board.dataset.layer = name; };
+  layer.onchange = () => B.layer(layer.value);
+  const crop = action(tools, 'TV crop', () => {
+    const tight = crop.textContent === 'TV crop';
+    svg.setAttribute('viewBox', tight ? [MID*S-155, B.Y(9), 310, 180].join(' ') : B.fullView);
+    crop.textContent = tight ? 'Full field' : 'TV crop';
+  });
+  const events = hx('select', {'aria-label':'Jump to play event'}, tools);
+  events.onchange = () => {
+    if (events.value) { B.pause(); B.seek(+events.value); events.selectedIndex = 0; }
+  };
+  const caption = hx('div', {class:'live-note'}, deck);
+  const modal = hx('dialog', {class:'cinema','aria-label':'Expanded play diagram'}, host);
+  const bar = hx('div', {class:'tools'}, modal);
+  action(bar, 'Close', () => modal.close());
+  action(bar, 'Zoom in', () => board.style.width = Math.min(300,parseInt(board.style.width || '100')+50)+'%');
+  action(bar, 'Zoom out', () => board.style.width = Math.max(100,parseInt(board.style.width || '100')-50)+'%');
+  const expand = action(tools, 'Expand', () => {
+    modal.append(deck);
+    expand.hidden = true;
+    modal.showModal();
+  });
+  modal.onclose = () => {
+    board.style.width = '';
+    host.insertBefore(deck,modal);
+    expand.hidden = false;
+    expand.focus();
+  };
+  B.resetTools = sc => {
+    B.fullView = svg.getAttribute('viewBox');
+    crop.textContent = 'TV crop';
+    crop.hidden = layer.hidden = !!sc.static;
+    B.layer('Coach');
+    events.replaceChildren();
+    hx('option',{value:''},events,'Jump to…');
+    const moments = new Map([[B.t0,'Alignment'],[0,'Snap']]);
+    for (const [t,name] of sc.moments || []) moments.set(t,name);
+    for (const e of sc.ball || []) if (e.pass) {
+      const quick = e.at-e.t < .15;
+      moments.set(e.t,quick ? 'Exchange' : 'Release');
+      moments.set(e.at,quick ? 'Handoff' : 'Arrival');
+    }
+    for (const [t] of sc.beats || []) if (!moments.has(t)) moments.set(t,(t>0?'+':'')+t+'s');
+    moments.set(B.t1,'Finish');
+    for (const [time,name] of [...moments].sort(([a],[b])=>a-b)) hx('option',{value:time},events,name);
+    events.hidden = !!sc.static;
+    B.lastNote = null;
+    caption.textContent = '';
+  };
+  B.note = t => {
+    if (B.limited || !B.scene.beats) return;
+    const beat = B.scene.beats.findLast(b => b[0] <= t+.001);
+    if (B.lastNote === beat) return;
+    B.lastNote = beat;
+    const tmp = document.createElement('div');
+    tmp.innerHTML = beat?.[1] || '';
+    caption.textContent = tmp.textContent;
+  };
+  B.limit = (time, alt, concealBall=false) => {
+    B.pause();
+    B.limited = time != null;
+    B.stop = B.limited ? time : B.t1;
+    deck.classList.toggle('blind',B.limited);
+    deck.classList.toggle('conceal',concealBall);
+    // Start near the line. Reveal the rest of the route after the prediction.
+    const [x,y,w,h] = B.fullView.split(' ').map(Number);
+    const top = B.Y(18);
+    svg.setAttribute('viewBox',concealBall ? [x,top,w,h-top].join(' ') : B.fullView);
+    svg.setAttribute('aria-label',alt || B.scene.alt || B.scene.title || 'Play diagram');
+    if (ctrl) {
+      ctrl.hidden = B.stop <= B.t0;
+      ctrl.querySelector('input').max = B.stop;
+    }
+    if (B.limited) { caption.textContent = ''; B.layer('Clean'); }
+    else B.layer('Coach');
+    B.lastNote = null;
+    B.seek(Math.min(B.t,B.stop));
+  };
+}
+
+function opening(host) {
+  host.className = 'fig opening';
+  const grid = hx('div',{class:'fig-grid'},host);
+  const left = hx('div',null,grid);
+  const right = hx('div',null,grid);
+  hx('div',{class:'kicker'},right,'Week 1 · Baltimore at Indianapolis');
+  const prompt = hx('div',{class:'prompt'},right);
+  const review = hx('div',{hidden:''},right);
+  const B = Board(left,sc_boot,{noAuto:true,beatsHost:review});
+  B.limit(.85,'Jackson turns right as Henry closes on him. The line steps right.',true);
+  prompt.innerHTML = '<h2>Who keeps the ball?</h2><p>Jackson is the QB. Henry is the RB. Watch their paths meet, then make your call.</p>';
+  const start = action(prompt,'Watch the snap',()=>{ B.seek(B.t0); B.play(); });
+  const choices = hx('div',{class:'tools'},prompt);
+  for (const [label,correct] of [['Jackson',true],['Henry',false]]) {
+    action(choices,label,()=>{
+      B.limit(null);
+      prompt.innerHTML = '<p role="status"><b>'+(correct?'You saw the fake.':'Henry sold the fake.')+'</b> Jackson keeps it. The line moves right, taking the linebackers away from Flowers.</p>';
+      review.hidden = false;
+      const focus = hx('div',{class:'tools'},prompt);
+      for (const [label,ids] of [['Henry',['RB']],['Linebackers',['M','W','SL']],['Flowers',['X']],['Everyone',[]]]) {
+        action(focus,label,()=>{
+          for (const [id,p] of Object.entries(B.P)) p.g.style.opacity = !ids.length || ids.includes(id) ? 1 : .28;
+          B.pause(); B.seek(B.t0); B.play();
+        });
+      }
+      hx('p',{class:'recon'},prompt,'Choose a player group to replay the snap. Purple circles attack upfield. Gray squares defend.');
+      B.seek(.85);
+      if (!RM) B.play();
+    });
+  }
+  B.onSeek = t => { if (B.limited && t >= B.stop) start.textContent = 'Replay the fake'; };
+}
+
+const evidence = [
+  'One back behind the quarterback. Y and U are tight ends on the right. X and Z split wide.',
+  'A safety is 14 yards deep in the middle. The other defensive backs are within six yards of the line.',
+  'H crosses from left to right. The nickel moves from the left slot toward the right with him.',
+  'Eight defenders near the line, two corners close to the wideouts and one deep safety.',
+  'Four down linemen and two linebackers close to the center threaten the protection.',
+  'All five offensive linemen have retreated from the blue line.',
+  'Both corners retreat downfield. One safety stays deep in the middle. Four defenders spread underneath.'
+];
+// Repeat a skill with a different formation or response, outside the score.
+const variants = {
+  1: ()=>({scene:persScene('21'),ans:2,evidence:'A fullback and tailback are stacked behind the quarterback. Y is attached on the right.',
+    explain:'Two backs and one tight end make 21. Count the fullback even when he lines up directly behind the quarterback.'}),
+  2: ()=>({scene:buildLab('C2','mesh'),ans:0,evidence:'Two defenders align 13 yards deep, one on each side.',
+    explain:'Two safeties split the deep field. The corners stay short after the snap, confirming Cover 2 in this example.'}),
+  6: ()=>({scene:lineScene('run'),ans:0,opts:['Run: the guards step forward and right','Pass: both tackles retreat','Screen: the line releases after a pass set'],
+    evidence:'The guards cross the blue line and move right.',
+    explain:'Forward steps in the same direction suggest zone blocking. Play-action can copy these steps, so check the exchange next.'}),
+  7: ()=>({scene:buildLab('C2','verts',{noThrow:true,tEnd:2.2}),ans:1,
+    evidence:'Both safeties are deep. The corners stay close to the flats as the wideouts pass them.',
+    explain:'Both safeties gain depth while the corners stay short. In this spot-drop Cover 2, the corners are protecting the flats.'})
+};
+const firstAttempts = new Map();
+function shuffle(values) {
+  const arr = [...values];
+  for (let i=arr.length-1;i>0;i--) {
+    const j = Math.floor(Math.random()*(i+1));
+    [arr[i],arr[j]] = [arr[j],arr[i]];
+  }
+  return arr;
+}
+function mountQuiz(host,q,n,total) {
+  host.className = 'quiz';
+  hx('div',{class:'qn'},host,'Read '+n+' of '+total+' · '+q.kind);
+  hx('h5',null,host,q.q);
+  const grid = hx('div',{class:'fig-grid'},host);
+  const left = hx('div',null,grid), right = hx('div',null,grid);
+  const opts = hx('div',{class:'opts'},right);
+  const ans = hx('div',{class:'answer',role:'status'},right);
+  hx('div',{class:'score'},right);
+  const follow = hx('div',{class:'tools'},right);
+  const beats = hx('div',null,right);
+  const B = Board(left,q.scene,{noAuto:true,static:q.scene.static,beatsHost:beats});
+  const original = q;
+  function reset() {
+    if (B.scene !== q.scene) B.setScene(q.scene);
+    B.limit(q.freeze ?? 0,q.evidence || evidence[n-1]);
+    B.seek(B.stop);
+    beats.hidden = true;
+    opts.replaceChildren(); ans.replaceChildren(); follow.replaceChildren();
+    if (n===3) action(follow,'Replay motion',()=>{ B.pause(); B.seek(B.t0); B.play(); });
+    const buttons = shuffle(q.opts.keys()).map((idx,i)=>{
+      const b = hx('button',{type:'button',class:'opt'},opts,'<span class="k">'+'ABCD'[i]+'</span><span>'+q.opts[idx]+'</span>');
+      b.onclick = ()=>{
+        const ok = idx===q.ans;
+        if (!firstAttempts.has(n)) firstAttempts.set(n,ok);
+        for (const entry of buttons) {
+          entry.b.disabled = true;
+          if (entry.idx===q.ans) entry.b.classList.add('right');
+        }
+        if (!ok) b.classList.add('wrong');
+        ans.innerHTML = (ok?'<b class="r">Correct.</b> ':'<b class="x">Look again.</b> ')+q.explain;
+        initTerms(ans);
+        const summary = [...firstAttempts.values()].filter(Boolean).length+' correct · '+firstAttempts.size+' first attempts';
+        document.querySelectorAll('.score').forEach(el=>el.textContent=summary);
+        B.limit(null);
+        beats.hidden = false;
+        follow.replaceChildren();
+        action(follow,'Try again',()=>{ reset(); opts.firstChild.focus(); });
+        if (variants[n]) action(follow,'Different look',()=>{
+          q = q===original ? {...original,...variants[n]()} : original;
+          reset();
+          opts.firstChild.focus();
+        });
+        hx('a',{href:n<total?'#q'+(n+1):'#lab'},follow,n<total?'Next read →':'Try the lab →');
+        if (!q.scene.static) { B.seek(RM ? q.freeze : B.t0); if (!RM) B.play(); }
+      };
+      return {idx,b};
+    });
+  }
+  reset();
+}
+
+// Measure distances on the drawn field, including the small offsets for legibility.
+// They illustrate spacing, not tracking data or a predicted completion probability.
+function spacing(scene, id, t, rushOnly=false) {
+  const pos = p => posAt(p.kf,t);
+  const [x,y] = pos(scene.players.find(p=>p.id===id));
+  const candidates = scene.players.filter(p=>p.side==='def' && (!rushOnly || p.kind==='rush'));
+  return candidates.map(p=>{
+    const [dx,dy] = pos(p);
+    return {id:p.id, gap:Math.hypot(dx-x,dy-y)};
+  }).sort((a,b)=>a.gap-b.gap)[0];
+}
+
+function quarterback(host, current) {
+  const panel = hx('section',{class:'drill','aria-label':'Quarterback practice'});
+  host.querySelector('.fig-head').after(panel);
+  const toolbar = hx('div',{class:'tools'},panel);
+  const game = hx('div',{class:'fig-grid'},panel);
+  const left = hx('div',null,game), right = hx('div',null,game);
+  const status = hx('div',{role:'status'},right);
+  const choices = hx('div',{class:'tools'},right);
+  let B, coverage, concept, read, lastCoverage;
+  const targets = ['X','H','Y','Z','RB'];
+  function menu() {
+    B?.pause();
+    if (B) B.onSeek=null;
+    host.classList.remove('practicing');
+    game.hidden = true;
+    toolbar.replaceChildren();
+    action(toolbar,'Try a blind read',()=>start(current()));
+    hx('span',null,toolbar,'Choose an offensive call below, then face a hidden defense.');
+  }
+  function start(route) {
+    concept=route;
+    coverage=shuffle(Object.keys(COVS).filter(k=>k!==lastCoverage))[0];
+    lastCoverage=coverage;
+    const time=VERDICT[concept][coverage][2];
+    host.classList.add('practicing');
+    game.hidden=false;
+    toolbar.replaceChildren();
+    hx('b',null,toolbar,ROUTES[concept].name+' · Blind read');
+    action(toolbar,'Return to lab',menu);
+    // Keep every assignment live long enough to inspect the throwing window.
+    const film=buildLab(coverage,concept,{noThrow:true,tEnd:3.2});
+    if (B) B.setScene(film);
+    else B=Board(left,film,{noAuto:true});
+    const deep = film.players.filter(p=>p.side==='def' && p.y>10);
+    const corners=film.players.filter(p=>p.lab==='CB').map(p=>Math.round(p.y));
+    B.limit(B.t0,deep.length+' defenders more than ten yards deep. Corner depths in yards, left to right, '+corners.join(' and ')+'. '+ROUTES[concept].idea);
+    status.innerHTML='<h5>What do you expect?</h5><p>'+ROUTES[concept].idea+'</p><p>Read the safeties and corners. Pick a coverage to see the snap.</p>';
+    choices.replaceChildren();
+    for (const [k,c] of Object.entries(COVS)) action(choices,c.name,()=>{
+      read=k;
+      B.limit(time,'Watch the defenders through the release. '+COVS[coverage].tell);
+      status.innerHTML='<h5>Where would you throw?</h5><p>Watch to the pause or scrub to the release. Choose a target at '+time.toFixed(2)+' seconds.</p>';
+      choices.replaceChildren();
+      B.onSeek=t=>{
+        if (t<time) { if (choices.childElementCount) choices.replaceChildren(); return; }
+        if (choices.childElementCount) return;
+        for (const id of targets) action(choices,id,()=>review(film,id,time));
+      };
+      if (RM) B.seek(time); else B.play();
+    });
+  }
+  function review(film,id,time) {
+    B.onSeek=null;
+    const c=COVS[coverage], v=VERDICT[concept][coverage];
+    const nearest=spacing(film,id,time), pressure=spacing(film,'QB',time,true);
+    const other=targets.filter(k=>k!==id).map(k=>({k,...spacing(film,k,time)})).sort((a,b)=>b.gap-a.gap)[0];
+    const windows=[];
+    for (let i=5;i<=32;i++) {
+      if (spacing(film,id,i/10).gap<3) continue;
+      if (windows.at(-1)?.end===i-1) windows.at(-1).end=i;
+      else windows.push({start:i,end:i});
+    }
+    const intervals=windows.map(w=>(w.start/10).toFixed(1)+'–'+(w.end/10).toFixed(1)+'s').join(', ');
+    status.innerHTML='<h5>'+c.name+' · '+(read===coverage?'You read it':'You called '+COVS[read].name)+'</h5><p>'+c.tell+'</p>'+
+      '<p><b>Your throw to '+id+'</b> · '+nearest.id+' was '+nearest.gap.toFixed(1)+' yards away at release. The closest rusher was '+pressure.gap.toFixed(1)+' yards from the QB. Compare '+other.k+' at '+other.gap.toFixed(1)+' yards of space.</p>'+
+      '<p class="recon">At least 3 yards of space for '+id+' between 0.5 and 3.2 seconds in a no-throw replay: '+(intervals||'none')+'. Marker distances are illustrative. They ignore throwing lanes, leverage and ball travel.</p>'+
+      '<p><b>Coach’s read · '+v[1]+'</b> '+v[4]+'</p>';
+    choices.replaceChildren();
+    function show(k) {
+      const sc=buildLab(coverage,concept,{target:k});
+      sc.beats=[[0,c.tell],[time,'Release to '+k+'. Watch the nearest defender close.']];
+      sc.moments=[[time,'Decision']];
+      sc.recon='Illustrative throw to '+k+'. The ball follows the chosen receiver regardless of whether a catch is likely.';
+      B.setScene(sc,time);
+      if (!RM) B.play();
+    }
+    show(id);
+    action(choices,'My throw · '+id,()=>show(id));
+    if (v[1]!==id) action(choices,'Coach’s throw · '+v[1],()=>show(v[1]));
+    action(choices,'New defense',()=>start(concept));
+  }
+  menu();
+}
+
+// Reuse the lab route stems so glossary sketches match the interactive examples.
+function glossarySketches(root) {
+  const keys = {smash:['Y','Z'],flood:['RB','Y','Z'],mesh:['H','Y'],verts:['X','H','Y','Z'],dagger:['Y','Z']};
+  for (const [key,ids] of Object.entries(keys)) {
+    const route = ROUTES[key];
+    const term = [...root.querySelectorAll('dt')].find(el=>el.textContent===route.name);
+    if (!term) continue;
+    const lines = offense2x2('B',route.r).filter(p=>ids.includes(p.id)).map(p=>[
+      [p.x,p.y], ...p.m.filter(Array.isArray)
+    ]);
+    const pts = lines.flat();
+    const xs=pts.map(p=>p[0]), ys=pts.map(p=>p[1]);
+    const cx=(Math.min(...xs)+Math.max(...xs))/2;
+    const width=Math.max(26,Math.max(...xs)-Math.min(...xs)+6);
+    const top=Math.max(...ys)+3;
+    const svg=sv('svg',{class:'sketch','aria-hidden':'true',viewBox:[cx-width/2,-top,width,top-Math.min(...ys)+3].join(' ')},term.nextElementSibling);
+    for (const line of lines) {
+      const [x,y]=line[0], [u,v]=line.at(-1), [a,b]=line.at(-2);
+      sv('polyline',{points:line.map(([x,y])=>x+','+(-y)).join(' ')},svg);
+      sv('circle',{cx:x,cy:-y,r:.78},svg);
+      sv('path',{d:'M-1.6 -1 L0 0 L-1.6 1',transform:'translate('+u+' '+(-v)+') rotate('+Math.atan2(b-v,u-a)*180/Math.PI+')'},svg);
+    }
+  }
+}
 /* ===================== GLOSSARY ===================== */
 const GLOSS = {
   'glossary-term': ['Glossary term', 'Underlined terms like this one show a definition on hover, focus or tap. All of them are collected in the glossary at the end.'],
@@ -3061,7 +3574,7 @@ const GLOSS = {
 /* ===================== LAB UI ===================== */
 function mountLab(host) {
   host.classList.add('fig');
-  const head = hx('div', { class: 'fig-head' }, host, '<h5>Coverage vs. concept</h5><span class="src">Simulation · Ravens offense, 2x2 shotgun</span>');
+  const head = hx('div', { class: 'fig-head' }, host, '<h5>Coverage vs. concept</h5><span class="src">Ravens offense · 2×2 shotgun</span>');
   const ctrls = hx('div', { style: 'display:flex;flex-wrap:wrap;gap:.2rem 1.6rem' }, host);
   const c1 = hx('div', null, ctrls), c2 = hx('div', null, ctrls);
   hx('p', { class: 'seg-label' }, c1, 'Defense calls');
@@ -3098,11 +3611,12 @@ function mountLab(host) {
     btnsR.forEach(([r, b]) => b.setAttribute('aria-pressed', r === conc ? 'true' : 'false'));
     Object.keys(cells).forEach(k => cells[k].classList.toggle('cur', k === conc + cov));
     const V = VERDICT[conc][cov];
-    ver.innerHTML = `<span class="pill ${V[0]}">${({ win: 'Offense wins', ok: 'Playable', loss: 'Defense wins' })[V[0]]}</span><h6>${ROUTES[conc].name} vs ${COVS[cov].name}: ${V[3]}</h6><p class="why">${V[4]}</p><p class="recon">Simulated matchup: the verdict holds for this textbook version, not for every snap.</p>`;
+    ver.innerHTML = `<span class="pill ${V[0]}">${({ win: 'Offense wins', ok: 'Playable', loss: 'Defense wins' })[V[0]]}</span><h6>${V[3]}</h6><p class="why">${V[4]}</p><p class="recon">This is a coaching judgment for the illustrated assignments. The animation does not calculate the verdict.</p>`;
     B.setScene(buildLab(cov, conc));
     if (play && !RM) B.play();
   }
   update(false);
+  quarterback(host,()=>conc);
 }
 
 /* ===================== PERSONNEL UI ===================== */
@@ -3125,40 +3639,6 @@ function mountPersonnel(host) {
     initTerms(txt);
   }
   set('11');
-}
-
-/* ===================== QUIZ ===================== */
-let QUIZ_N = 0, QUIZ_OK = 0, QUIZ_DONE = 0;
-const QUIZ_TOTAL = 7;
-function mountQuiz(host, q) {
-  const n = ++QUIZ_N;
-  host.className = 'quiz';
-  hx('div', { class: 'qn' }, host, 'Read ' + n + ' of ' + QUIZ_TOTAL + ' · ' + q.kind);
-  hx('h5', null, host, q.q);
-  const grid = hx('div', { class: 'fig-grid' }, host);
-  const left = hx('div', { style: 'min-width:0' }, grid), right = hx('div', { style: 'min-width:0' }, grid);
-  const st = !!q.scene.static;
-  const opts0 = hx('div', null, right);
-  const bh = hx('div', { hidden: '', style: 'margin-top:1rem' }, right);
-  const B = Board(left, q.scene, { static: st, noAuto: true, beatsHost: st ? null : bh });
-  if (!st) { B.lock(true); B.seek(q.freeze); }
-  const opts = hx('div', { class: 'opts' }, opts0);
-  const ans = hx('div', { class: 'answer', hidden: '' }, opts0);
-  const score = hx('div', { class: 'score' }, opts0);
-  const bs = q.opts.map((o, i) => {
-    const b = hx('button', { type: 'button', class: 'opt' }, opts, '<span class="k">' + 'ABCD'[i] + '</span><span>' + o + '</span>');
-    b.onclick = () => {
-      bs.forEach((x, j) => { x.disabled = true; if (j === q.ans) x.classList.add('right'); });
-      const ok = i === q.ans; if (!ok) b.classList.add('wrong');
-      QUIZ_DONE++; if (ok) QUIZ_OK++;
-      ans.hidden = false;
-      ans.innerHTML = (ok ? '<b class="r">Correct.</b> ' : '<b class="x">Not quite.</b> ') + q.explain + (st ? '' : ' <em>Press play to see the snap.</em>');
-      initTerms(ans);
-      document.querySelectorAll('.score').forEach(s => s.textContent = 'Score: ' + QUIZ_OK + ' of ' + QUIZ_DONE + ' answered');
-      if (!st) { bh.hidden = false; B.lock(false); B.seek(q.scene.t[0]); if (!RM) B.play(); }
-    };
-    return b;
-  });
 }
 
 /* ===================== INIT ===================== */
@@ -3199,7 +3679,7 @@ function boot() {
 
   const safe = (fn, id) => { try { fn(); } catch (e) { console.error('mount failed: ' + id, e); } };
   const $ = id => document.getElementById(id);
-  safe(() => Figure($('f-boot'), [{ scene: sc_boot }], { noAuto: true }), 'boot');
+  safe(() => opening($('f-boot')), 'boot');
   safe(() => { const f = $('f-field'); const B = Figure(f, [{ scene: sc_field }]); f.querySelector('.fig-grid > div:last-child').innerHTML = '<div class="verdict"><h6>Read it like a coach</h6><p class="why">The blue <b>line of scrimmage</b> and the yellow <b>line to gain</b> frame every down. The two rows of <b>hash marks</b> decide where the ball is spotted. The dashed rectangle is <b>the box</b>, where run defense is decided. This is the Ravens\' 11 personnel in the shotgun: five linemen (LT to RT), a quarterback, a running back, a tight end (Y) and three receivers (X, H, Z).</p></div>'; }, 'field');
   safe(() => mountPersonnel($('f-pers')), 'pers');
   safe(() => { const f = $('f-gaps'); Figure(f, [{ scene: sc_gaps }], { narrow: true }); f.querySelector('.fig-grid > div:last-child').innerHTML = '<div class="verdict"><h6>Two vocabularies</h6><p class="why"><b>Gaps</b> (letters) are spaces; defenders are assigned to them. <b>Techniques</b> (numbers) are alignments; defensive linemen are named by them. Even numbers are head-up on a blocker, odd numbers are on a shoulder, and an "i" marks an inside shoulder. A "3-technique" lines up on the outside shoulder of a guard and attacks the B-gap. Numbering systems differ between staffs; this is a common one.</p></div>'; }, 'gaps');
@@ -3217,7 +3697,7 @@ function boot() {
     { title: 'Same picture, five plays: what the linemen reveal in the first second', src: 'Ravens 12 personnel, under center', segLabel: 'Choose the play' }), 'lines');
   safe(() => Figure($('f-covs'), ['C0', 'C1', 'C2', 'C3', 'C4', 'C6'].map(c => ({
     label: COVS[c].name, scene: Object.assign(buildLab(c, 'verts', { noThrow: true, tEnd: 2.2, beats: [[-0.8, COVS[c].pre], [0, COVS[c].tell], [1.0, 'Against four vertical routes, watch who carries each receiver deep and who stays underneath.']], recon: 'Simulated against four verticals so every defender must show his deep responsibility. Opponent defense, Ravens offense.' }), { title: COVS[c].name + ': what it looks like before and at the snap', tag: COVS[c].name })
-  })), { title: 'The coverage gallery', src: 'Simulated · scrub to 0.5 s to compare the tells', segLabel: 'Choose a coverage' }), 'covs');
+  })).concat(threeVariant('match'), threeVariant('buzz')), { title: 'The coverage gallery', src: 'Simulated · scrub to 0.5 s to compare the tells', segLabel: 'Choose a coverage' }), 'covs');
   const CB = {
     smash: ['C2', [[-0.8, 'Smash to both sides. On each side #1 (here: X on the left, Z on the right) runs a hitch and #2 (here: H on the left, Y on the right) a corner route. The defense is in Cover 2: two deep safeties, corners at about five yards.'], [0, 'Snap. #1 (X, Z) sprints five yards; #2 (H, Y) pushes straight upfield, aiming at the deep safety to hold him inside.'], [0.7, 'The hitch stops and turns. The Cover 2 corner, responsible for the flat, must choose: come up on the hitch or sink under the corner route.'], [1.25, '#2 (H, Y) breaks toward the sideline at 45 degrees: the corner route. Two receivers at two depths, one cornerback between them.'], [2.0, 'The corner stayed on the hitch, so the ball goes over his head to the corner route before the deep-half safety can cover the 15 yards to the sideline.']]],
     flood: ['C3', [[-0.8, 'Flood to the right: #1 (here: Z) runs a go, #2 (here: Y) a sail route, the back (here: RB) a flat route. The defense is in Cover 3.'], [0, 'Snap. The go route runs straight at the deep-third corner and drives him toward the sideline and deep.'], [0.9, 'The back releases into the flat, the lowest level. Y stems vertically to eight yards.'], [1.5, 'Y breaks for the sideline at 12 to 14 yards, the middle level, into the space the corner vacated. The curl-flat defender is now between two receivers.'], [2.3, 'He widened to the flat route, so the quarterback throws the sail behind him. Had he sunk under the sail, the flat would have been the throw.']]],
@@ -3239,22 +3719,23 @@ function boot() {
       explain: 'One running back and two tight ends (one attached to the right tackle, one on the wing) makes 12. The first digit counts backs, the second tight ends; the receivers are whatever is left of five. The defense here stayed in base, with four defensive backs.' }],
     ['q2', { kind: 'The safeties', scene: buildLab('C1', 'smash'), freeze: -0.8, q: 'Look only at the deepest defenders. Which coverage family should the quarterback expect?', opts: ['Two-high: Cover 2, 4 or 6', 'Single-high: Cover 1 or Cover 3', 'Cover 0: no deep safety', 'Impossible to tell before the snap'], ans: 1,
       explain: 'One safety sits alone in the deep middle at about 14 yards; the other is down near the slot. The middle of the field is closed, which points to Cover 1 or Cover 3 unless the defense rotates at the snap. Both corners are pressed tight on their receivers, which leans toward Cover 1, man coverage, and the snap confirms it.' }],
-    ['q3', { kind: 'Motion', scene: sc_q_motion, freeze: -0.15, q: 'The slot receiver has just motioned across the formation. What did the defense tell you?', opts: ['Zone: the defenders passed him along', 'Man: one defender traveled all the way with him', 'A blitz is guaranteed', 'Nothing: motion is decoration'], ans: 1,
+    ['q3', { kind: 'Motion', scene: sc_q_motion, freeze: -0.15, q: 'Replay the motion and follow the nickel (N). What did the defense tell you?', opts: ['Zone: the defenders passed him along', 'Man: one defender traveled all the way with him', 'A blitz is guaranteed', 'Nothing: motion is decoration'], ans: 1,
       explain: 'When a defender runs across the formation with the motion man, it usually points to man coverage, though only the snap confirms it. Against zone, defenders slide a step or two and hand the receiver to a teammate. That is a major reason modern offenses, Doyle\'s included, use so much motion: it forces the defense to declare before the snap.' }],
-    ['q4', { kind: 'The box', scene: sc_q_box, freeze: -0.5, q: 'Ravens in 12 personnel, first-and-10. Count the box. What is the best call?', opts: ['Hand off to Henry inside', 'Play-action shot to the outside receiver', 'A screen to the tight end'], ans: 1,
-      explain: 'Eight defenders in the box against seven blockers means the defense has a free tackler on any handoff. That eighth defender came out of the secondary: one deep safety, two pressed corners. Play-action uses the run look to pull the second level forward, then throws behind it. With Lamar Jackson there is a second fix: a designed quarterback run makes it eight against eight.' }],
-    ['q5', { kind: 'Pressure', scene: sc_q_mug, freeze: -0.6, q: 'Two Ravens linebackers are standing in the A-gaps, right over the center. As the offense, what should you assume?', opts: ['Both are blitzing: keep everyone in to block', 'Pressure is coming from somewhere, but some of the six threats will drop', 'They are aligned to stop an inside run', 'It is a sign of a busted call'], ans: 1,
+    ['q4', { kind: 'The box', scene: sc_q_box, freeze: -0.5, q: 'Ravens in 12 personnel, first-and-10. Which call could pull the extra run defender forward and attack behind him?', opts: ['Hand off to Henry inside', 'Play-action shot to the outside receiver', 'A screen to the tight end'], ans: 1,
+      explain: 'Against seven blockers, eight potential run defenders give the defense a spare man if all eight fit the run. A read option can occupy one without a block. That eighth defender came out of the secondary: one deep safety, two pressed corners. Play-action uses the run look to pull the second level forward, then throws behind it. With Lamar Jackson there is a second fix: a designed quarterback run makes it eight against eight.' }],
+    ['q5', { kind: 'Pressure', scene: sc_q_mug, freeze: -0.6, q: 'Two Ravens linebackers are standing in the A-gaps, right over the center. As the offense, what should you assume?', opts: ['Both are blitzing: keep everyone in to block', 'Account for all six threats and watch for defenders dropping out', 'They are aligned to stop an inside run', 'It is a sign of a busted call'], ans: 1,
       explain: 'Mugged A-gaps threaten more rushers than the protection can handle, so the protection must commit before the snap. The defense rarely sends everyone: it rushes four or five from the places the protection left uncovered and drops the rest. Watch who actually crosses the line in the first half-second.' }],
     ['q6', { kind: 'The line', scene: lineScene('pass'), freeze: 0.45, q: 'Freeze-frame, 0.45 seconds after the snap. Run or pass?', opts: ['Run: the line is moving', 'Pass: the linemen stood up and stepped backward', 'Impossible to tell until the ball is handed off'], ans: 1,
       explain: 'Every lineman popped up and stepped back: high hats. Run blockers step forward with their pads low. A screen begins the same way, so the next tell matters: do the linemen keep blocking (dropback) or let the rushers go and release (screen)?' }],
     ['q7', { kind: 'The secondary', scene: buildLab('C3', 'verts', { noThrow: true, tEnd: 2.2, beats: [[-0.8, COVS.C3.pre], [0, COVS.C3.tell]] }), freeze: 0.75, q: '0.75 seconds after the snap. Which coverage is the defense playing?', opts: ['Cover 1', 'Cover 2', 'Cover 3', 'Cover 4'], ans: 2,
       explain: 'The corners turned their hips and ran to deep thirds (they bailed), one safety stayed deep in the middle, and four defenders sank underneath: three deep, four under. Cover 2 corners would squat near the flats; Cover 4 would show two deep safeties reading the slots; Cover 1 corners would be running stride for stride with their receivers.' }],
   ];
-  Q.forEach(([id, q]) => safe(() => mountQuiz($(id), q), id));
+  Q.forEach(([id, q], i) => safe(() => mountQuiz($(id), q, i+1, Q.length), id));
 
   // glossary list, terms, nav
   const gl = $('glossary-list');
   Object.keys(GLOSS).filter(k => k !== 'glossary-term').map(k => GLOSS[k]).sort((a, b) => a[0].localeCompare(b[0])).forEach(d => hx('div', null, gl, '<dt>' + d[0] + '</dt><dd>' + d[1] + '</dd>'));
+  glossarySketches(gl);
   initTerms(document);
 
   const chapters = [...document.querySelectorAll('section.chapter, .part-open')];
@@ -3269,10 +3750,24 @@ function boot() {
   });
   sel.onchange = () => { if (sel.value) { const t = $(sel.value); t.scrollIntoView({ behavior: RM ? 'auto' : 'smooth' }); sel.value = ''; } };
   const now = $('now'), prog = $('progress');
+  const resume = $('resume');
+  let saved;
+  try { saved = localStorage.getItem('ravens-chapter'); } catch {}
+  if (chapters.some(c=>c.id && c.id===saved)) {
+    resume.href='#'+saved;
+    resume.textContent='Resume · '+$(saved).dataset.title;
+    resume.hidden=false;
+  }
+  let previous;
   const onScroll = () => {
     const h = document.documentElement, max = h.scrollHeight - h.clientHeight;
     prog.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
     let cur = null; for (const c of chapters) { if (c.getBoundingClientRect().top < 120) cur = c; }
+    if (cur===previous) return;
+    previous=cur;
+    if (cur?.id) {
+      try { localStorage.setItem('ravens-chapter',cur.id); } catch {}
+    }
     now.textContent = cur ? (cur.dataset.title || cur.dataset.part) : 'A field guide to modern football';
   };
   window.addEventListener('scroll', onScroll, { passive: true }); onScroll();

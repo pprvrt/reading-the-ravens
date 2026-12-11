@@ -9,6 +9,7 @@
 Setup once:  pip install playwright pillow  &&  python -m playwright install chromium
 Outputs go to tests/shots/ (git-ignored). Run `npm run build` first.
 """
+import os
 import sys
 from pathlib import Path
 from playwright.sync_api import sync_playwright
@@ -24,16 +25,17 @@ def is_noise(text):
     return 'Failed to load resource' in text
 
 
-def open_page(p, width=1280, height=900, dark=False):
-    b = p.chromium.launch()
+def open_page(p, width=1280, height=900, dark=False, motion='reduce'):
+    b = p.chromium.launch(executable_path=os.getenv('CHROMIUM_PATH'))
     pg = b.new_page(viewport={'width': width, 'height': height},
-                    color_scheme='dark' if dark else 'light', reduced_motion='reduce')
+                    color_scheme='dark' if dark else 'light', reduced_motion=motion)
     errs = []
     pg.on('pageerror', lambda e: errs.append('PAGEERROR ' + str(e)))
     pg.on('console', lambda m: errs.append(m.text) if m.type == 'error' and not is_noise(m.text) else None)
     pg.goto(PAGE)
     pg.wait_for_timeout(600)
-    pg.add_style_tag(content='.topbar{position:static!important}')
+    if motion=='reduce':
+        pg.add_style_tag(content='.topbar{position:static!important}')
     return b, pg, errs
 
 
@@ -45,10 +47,60 @@ def scrub(pg, sel, t):
 def interact():
     with sync_playwright() as p:
         b, pg, errs = open_page(p)
+        pg.set_default_timeout(5000)
+        def click(selector, label):
+            pg.locator(selector).get_by_role('button', name=label, exact=True).click()
+
+        click('#f-boot','Watch the snap')
+        pg.wait_for_function("document.querySelector('#f-boot .scrub').value === '0.85'")
+        click('#f-boot','Jackson')
+        assert pg.is_visible('#f-boot .beats')
+        click('#f-boot','Linebackers')
+        click('#f-boot','Expand')
+        click('#f-boot','Zoom in')
+        pg.keyboard.press('Escape')
+        pg.wait_for_selector('#f-boot dialog',state='hidden')
+        for i in range(1,8):
+            q = pg.locator(f'#q{i}')
+            assert q.locator('.blind').count()==1
+            assert not q.locator('.tag').is_visible()
+            assert not q.locator('.ghost').is_visible()
+            assert not q.locator('.zones').is_visible()
+            assert not q.locator('.flight').is_visible()
+            label=q.locator('.board svg').get_attribute('aria-label')
+            assert label and not any(x in label for x in ['12 personnel','Cover 1','Cover 3','Dropback pass'])
+        click('#q3','Replay motion')
+        assert pg.locator('#q3 .scrub').get_attribute('max')=='-0.15'
+        click('#lab','Try a blind read')
+        assert not pg.is_visible('#lab .matrix')
+        click('#lab .drill','Cover 2')
+        click('#lab .drill','Y')
+        assert 'Your throw to Y' in pg.inner_text('#lab .drill')
+        click('#lab .drill','New defense')
+        click('#lab .drill','Return to lab')
+        scrub(pg,'#f-lines',.45)
+        click('#f-lines','Pass')
+        assert pg.locator('#f-lines .scrub').input_value()=='0.45'
+        pg.locator('#f-lines select').first.select_option('Clean')
+        assert not pg.is_visible('#f-lines .ghost')
+        click('#f-lines','TV crop')
+        click('#f-lines','Full field')
         for i in range(1, 8):
             pg.click(f'#q{i} .opt >> nth=1')
         print('quiz', pg.inner_text('#q7 .score'))
-        for c in ['Cover 0', 'Cover 1', 'Cover 3', 'Cover 4', 'Cover 6']:
+        click('#q1','Try again')
+        assert pg.is_visible('#q1 .blind')
+        pg.locator('#q1 .opt').first.click()
+        assert '7 first attempts' in pg.inner_text('#q1 .score')
+        click('#q1','Different look')
+        pg.locator('#q1 .opt').filter(has_text='21 personnel').click()
+        assert 'Correct.' in pg.inner_text('#q1 .answer')
+        assert pg.locator('.sketch').count()==5
+        scrub(pg,'#f-covs',1.8)
+        for label in ('Cover 3 match','Cover 3 buzz'):
+            click('#f-covs',label)
+            assert pg.locator('#f-covs .scrub').input_value()=='1.8'
+        for c in ['Cover 0', 'Cover 1', 'Cover 2', 'Cover 3', 'Cover 4', 'Cover 6']:
             for r in ['Smash', 'Flood', 'Mesh', 'Four verticals', 'Dagger']:
                 pg.click(f'#lab .seg button:text-is("{c}")')
                 pg.click(f'#lab .seg button:text-is("{r}")')
@@ -68,10 +120,32 @@ def interact():
         print('glossary entries', pg.evaluate("document.querySelectorAll('#glossary-list div').length"))
         print('undefined glossary terms', pg.evaluate("[...document.querySelectorAll('.g')].filter(e=>!GLOSS[e.dataset.g]).map(e=>e.dataset.g)"))
         print('horizontal overflow', pg.evaluate('document.documentElement.scrollWidth > innerWidth'))
+        for width in [320,390,768,1280]:
+            pg.set_viewport_size({'width':width,'height':844})
+            assert pg.evaluate('document.documentElement.scrollWidth <= innerWidth'), width
+        assert pg.evaluate("[...document.querySelectorAll('.g')].every(e=>GLOSS[e.dataset.g])")
+        assert pg.locator('.plate').count()==38
+        assert pg.locator('.matrix button').count()==30
         print('errors', errs[:10] or 'none')
         b.close()
         if errs:
             sys.exit(1)
+
+
+        b, pg, errs = open_page(p,390,844,dark=True,motion='no-preference')
+        pg.set_default_timeout(10000)
+        click('#f-boot','Play')
+        pg.wait_for_function("document.querySelector('#f-boot .scrub').value === '0.85'")
+        click('#f-boot','Henry')
+        pg.wait_for_function("Number(document.querySelector('#f-boot .scrub').value) > 1")
+        click('#lab','Try a blind read')
+        click('#lab .drill','Cover 3')
+        click('#lab .drill','X')
+        assert 'Your throw to X' in pg.inner_text('#lab .drill')
+        assert pg.evaluate('document.documentElement.scrollWidth <= innerWidth')
+        assert not errs, errs
+        b.close()
+        print('mobile playback and dark mode passed')
 
 
 def shots(width, theme, specs):
@@ -92,6 +166,12 @@ def shots(width, theme, specs):
             out = SHOTS / f"{name}{'_' + t if t else ''}_{theme}_{width}.png"
             el.screenshot(path=str(out))
             print('saved', out.relative_to(ROOT))
+        for width in [320,390,768,1280]:
+            pg.set_viewport_size({'width':width,'height':844})
+            assert pg.evaluate('document.documentElement.scrollWidth <= innerWidth'), width
+        assert pg.evaluate("[...document.querySelectorAll('.g')].every(e=>GLOSS[e.dataset.g])")
+        assert pg.locator('.plate').count()==38
+        assert pg.locator('.matrix button').count()==30
         print('errors', errs[:10] or 'none')
         b.close()
 

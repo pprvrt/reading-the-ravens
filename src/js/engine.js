@@ -142,7 +142,7 @@ function finalize(sc) {
 /* Keep markers legible: players closer than R are nudged apart (smoothed over time),
    so blocks, tackles and tight coverage read as contact instead of one marker hiding another. */
 function separate(sc) {
-  const pl = sc.players, dt = 0.05, t0 = sc.t[0], t1 = sc.t[1], R = 1.8;
+  const pl = sc.players, dt = 0.05, t0 = sc.t[0], t1 = sc.t[1], R = 2.04;
   const n = Math.max(2, Math.round((t1 - t0) / dt) + 1);
   const P = pl.map(p => { const a = []; for (let i = 0; i < n; i++) a.push(posAt(p.kf, t0 + i * dt)); return a; });
   const Q = P.map(a => a.map(q => [q[0], q[1]]));
@@ -155,7 +155,7 @@ function separate(sc) {
   }
   pl.forEach((p, k) => {
     const D = Q[k].map((q, i) => [q[0] - P[k][i][0], q[1] - P[k][i][1]]);
-    if (!D.some(d => Math.abs(d[0]) + Math.abs(d[1]) > 0.02)) return;
+
     // smooth the nudges over time, then cap how fast a nudge may change (keeps speeds human)
     const W = 4, M = [];
     for (let i = 0; i < n; i++) { let sx = 0, sy = 0, c = 0, mx = 0, my = 0;
@@ -166,9 +166,22 @@ function separate(sc) {
       for (let i = 1; i < n; i++) for (let a = 0; a < 2; a++) { const d = M[i][a] - M[i - 1][a]; if (Math.abs(d) > cap) M[i][a] = M[i - 1][a] + Math.sign(d) * cap; }
       for (let i = n - 2; i >= 0; i--) for (let a = 0; a < 2; a++) { const d = M[i][a] - M[i + 1][a]; if (Math.abs(d) > cap) M[i][a] = M[i + 1][a] + Math.sign(d) * cap; }
     }
-    const kf = [[-60, P[k][0][0] + M[0][0], P[k][0][1] + M[0][1]]];
-    for (let i = 0; i < n; i++) kf.push([t0 + i * dt, P[k][i][0] + M[i][0], P[k][i][1] + M[i][1]]);
-    const l = kf[kf.length - 1]; kf.push([60, l[1], l[2]]);
+    // Ease cuts over a short centered window. Apply the speed limit after
+    // contact adjustments so a nudge cannot launch a player through a block.
+    const path = P[k].map(([x,y], i) => [x + M[i][0], y + M[i][1]]);
+    const stride = (['LT','LG','C','RG','RT'].includes(p.id) ? 7 : VMAX) * dt;
+    const kf = [[-60, ...path[0]]];
+    for (let i = 0; i < n; i++) {
+      const prev = kf[i];
+      const delta = path[i].map((v, axis) => {
+        if (i && i < n-1 && t0 + i*dt > 0)
+          v = (path[i-1][axis] + 2*v + path[i+1][axis]) / 4;
+        return v - prev[axis+1];
+      });
+      const f = Math.min(1, stride / (Math.hypot(...delta) || stride));
+      kf.push([t0 + i*dt, prev[1]+delta[0]*f, prev[2]+delta[1]*f]);
+    }
+    const l = kf[n]; kf.push([60, l[1], l[2]]);
     p.kf = kf;
   });
 }
@@ -236,6 +249,7 @@ function Board(host, scene, o) {
     play.onclick = () => self.playing ? self.pause() : self.play();
     scrub.oninput = () => { self.pause(); self.seek(+scrub.value); };
   }
+  filmTools(self, host, board, svg, ctrl);
   castEl = hx('div', { class: 'cast' }, host);
   reconEl = hx('div', { class: 'recon' }, host);
   if (o.beatsHost) beatsEl = hx('ol', { class: 'beats' }, o.beatsHost);
@@ -260,7 +274,7 @@ function Board(host, scene, o) {
     self.X = X; self.Y = Y;
     while (svg.firstChild) svg.removeChild(svg.firstChild);
     svg.setAttribute('viewBox', `${v.x0 * S} 0 ${(v.x1 - v.x0) * S} ${(v.y1 - v.y0) * S}`);
-    svg.setAttribute('aria-label', sc.alt || sc.title || 'Play diagram');
+
     tag.textContent = sc.tag || '';
     tag.hidden = !sc.tag;
     // defs
@@ -295,7 +309,7 @@ function Board(host, scene, o) {
     if (!sc.noLos) sv('line', { x1: 0, x2: FW * S, y1: Y(0), y2: Y(0), class: 'los' }, fg);
     if (sc.first != null && sc.first < 100) sv('line', { x1: 0, x2: FW * S, y1: Y(sc.first - los), y2: Y(sc.first - los), class: 'fdl' }, fg);
     // zones
-    const zg = sv('g', null, svg); self.zones = [];
+    const zg = sv('g', {class:'zones'}, svg); self.zones = [];
     (sc.zones || []).forEach(z => {
       const g = sv('g', { style: 'transition:opacity .25s' }, zg);
       if (z.poly) sv('polygon', { points: z.poly.map(p => X(p[0]) + ',' + Y(p[1])).join(' '), class: 'zone' + (z.team === 'O' ? ' o' : '') }, g);
@@ -306,16 +320,16 @@ function Board(host, scene, o) {
     if (sc.extra) sc.extra(sv('g', null, svg), X, Y);
     // players
     const P = {}; self.P = P;
-    const gGhost = sv('g', { class: 'ghost' }, svg), gLive = sv('g', null, svg), gBallP = sv('g', null, svg), gPl = sv('g', null, svg), gRing = sv('g', null, svg), gLab = sv('g', null, svg);
+    const gGhost = sv('g', { class: 'ghost' }, svg), gLive = sv('g', {class:'trails'}, svg), gBallP = sv('g', {class:'flight'}, svg), gPl = sv('g', null, svg), gRing = sv('g', {class:'rings'}, svg), gLab = sv('g', {class:'callouts'}, svg);
     sc.players.forEach(p => {
       const kf = track(p); const team = p.team || 'B'; const side = p.side || 'off';
       const kind = p.kind || (side === 'def' ? 'none' : 'route');
       const P0 = { spec: p, kf, team, side, kind };
       const preStart = p.pre ? p.pre.t0 : null;
-      const cls = 'pth ' + team + ' ' + kind;
+      const cls = 'pth ' + side + ' ' + team + ' ' + kind;
       const drawPath = (g, pts, k, live) => {
         if (pts.length < 2 || plen(pts) < (k === 'block' ? 0.6 : 1.2)) return null;
-        const pl = sv('polyline', { points: pts.map(q => X(q[0]) + ',' + Y(q[1])).join(' '), class: k === 'motion' ? 'pth ' + team + ' motion' : cls }, g);
+        const pl = sv('polyline', { points: pts.map(q => X(q[0]) + ',' + Y(q[1])).join(' '), class: k === 'motion' ? 'pth ' + side + ' ' + team + ' motion' : cls }, g);
         if (!live) {
           if (['route', 'run', 'drop', 'rush'].includes(k)) {
             const m = k === 'run' ? 'aG' : k === 'rush' ? 'aR' : (team === 'B' ? 'aB' : 'aO');
@@ -329,16 +343,17 @@ function Board(host, scene, o) {
         }
         return pl;
       };
-      if (kind !== 'none' && kind !== 'pp') {
+      if (kind !== 'none') {
         if (preStart != null) drawPath(gGhost, ptsBetween(kf, preStart, 0), 'motion');
         const tEndP = p._endT != null ? p._endT : kf[kf.length - 2][0];
         if (tEndP > 0) drawPath(gGhost, ptsBetween(kf, Math.max(0, p.d || 0), Math.max(tEndP, 0.02)), kind);
       }
       P0.live = sv('polyline', { class: cls, points: '' }, gLive);
-      P0.liveM = sv('polyline', { class: 'pth ' + team + ' motion', points: '' }, gLive);
+      P0.liveM = sv('polyline', { class: 'pth ' + side + ' ' + team + ' motion', points: '' }, gLive);
       const g = sv('g', { class: 'pl ' + team + (side === 'def' ? ' d' : ' o') }, gPl);
       if (side === 'def') sv('rect', { x: -10, y: -10, width: 20, height: 20, rx: 4, class: 'body' }, g);
       else sv('circle', { r: 10.5, class: 'body' }, g);
+      if (['pp','block','rush'].includes(kind) || p.id==='QB') g.classList.add('in-pocket');
       const lab = sc.generic && ROLE_LAB[p.lab] ? ROLE_LAB[p.lab] : (p.lab || p.id);
       const tx = sv('text', { y: .5 }, g); tx.textContent = lab;
       if (lab.length > 2) tx.style.fontSize = '7.2px';
@@ -388,21 +403,24 @@ function Board(host, scene, o) {
     castEl.innerHTML = cast.length ? cast.map(p => `<span><span class="sw" style="background:var(${p.team === 'O' ? '--opp' : '--purple'})"></span><b>${p.lab || p.id}</b> ${p.name}</span>`).join('') : '';
     castEl.hidden = !cast.length;
     reconEl.innerHTML = sc.recon || ''; reconEl.hidden = !sc.recon;
+    self.resetTools(sc);
+    self.limit(null);
+    if (beatsEl) initTerms(beatsEl);
     self.seek(keepT != null ? keepT : (sc.rest != null ? sc.rest : self.t0));
   };
 
   function fmtT(t, short) {
     if (Math.abs(t) < 0.005) return 'SNAP';
-    return (t < 0 ? '−' : '+') + Math.abs(t).toFixed(1) + 's';
+    return (t < 0 ? '−' : '+') + Math.abs(t).toFixed(short ? 1 : 2) + 's';
   }
   self.seek = function (t) {
-    const sc = self.scene; t = Math.max(self.t0, Math.min(self.t1, t)); self.t = t;
+    const sc = self.scene; t = Math.max(self.t0, Math.min(self.stop, t)); self.t = t;
     const X = self.X, Y = self.Y, P = self.P;
     for (const k in P) {
       const p = P[k], q = posAt(p.kf, t);
       p.g.setAttribute('transform', `translate(${X(q[0])},${Y(q[1])})`);
       p.pos = q;
-      if (p.kind !== 'none' && p.kind !== 'pp') {
+      if (p.kind !== 'none') {
         const d = Math.max(0, p.spec.d || 0);
         if (t > d) { const pts = ptsBetween(p.kf, d, t); p.live.setAttribute('points', pts.map(r => X(r[0]) + ',' + Y(r[1])).join(' ')); }
         else p.live.setAttribute('points', '');
@@ -428,6 +446,7 @@ function Board(host, scene, o) {
       bs.forEach((b, i) => { if (t >= b[0] - 0.001) cur = i; });
       self.beatLis.forEach((li, i) => li.classList.toggle('on', i === cur));
     }
+    self.note(t);
     if (self.onSeek) self.onSeek(t);
   };
   let last = 0, raf = 0;
@@ -435,23 +454,22 @@ function Board(host, scene, o) {
     if (!self.playing) return;
     const dt = Math.min(0.05, (ts - last) / 1000); last = ts;
     let t = self.t + dt * self.speed;
-    if (t >= self.t1) { self.seek(self.t1); self.pause(); return; }
+    if (t >= self.stop) { self.pause(); self.seek(self.stop); return; }
     self.seek(t); raf = requestAnimationFrame(frame);
   }
   self.play = function () {
-    if (self.locked) return;
-    if (self.t >= self.t1 - 0.01) self.seek(self.t0);
+    if (self.playing) return;
+    if (self.t >= self.stop - 0.01) self.seek(self.t0);
     self.playing = true; if (play) { play.innerHTML = icon(true); play.setAttribute('aria-label', 'Pause'); }
     last = performance.now(); raf = requestAnimationFrame(frame);
   };
   self.pause = function () { self.playing = false; cancelAnimationFrame(raf); if (play) { play.innerHTML = icon(false); play.setAttribute('aria-label', 'Play'); } };
-  self.lock = function (on) { self.locked = on; if (ctrl) ctrl.style.display = on ? 'none' : ''; };
   if (play) play.innerHTML = icon(false);
   self.setScene(scene);
   // autoplay once in view
   if (!o.static && !RM && 'IntersectionObserver' in window && !o.noAuto) {
     const io = new IntersectionObserver(es => es.forEach(e => {
-      if (e.isIntersecting && e.intersectionRatio > .55 && !self.autod && !self.locked) { self.autod = true; self.play(); io.disconnect(); }
+      if (e.isIntersecting && e.intersectionRatio > .55 && !self.autod) { self.autod = true; self.play(); io.disconnect(); }
     }), { threshold: [0, .55, .8] });
     io.observe(board);
   }
@@ -481,9 +499,13 @@ function Figure(host, scenes, o) {
     const b = hx('button', { type: 'button', 'aria-pressed': i === 0 ? 'true' : 'false' }, seg, s.label);
     b.onclick = () => {
       seg.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
-      B.setScene(s.scene); if (s.scene.title && !o.title) h5.innerHTML = s.scene.title; if (s.scene.src && !o.src) src.innerHTML = s.scene.src;
+      const sync = host.id === 'f-lines' || host.id === 'f-covs';
+      const layer = host.querySelector('.board').dataset.layer;
+      B.setScene(s.scene, sync ? B.t : undefined);
+      if (sync) B.layer(layer);
+      if (s.scene.title && !o.title) h5.innerHTML = s.scene.title; if (s.scene.src && !o.src) src.innerHTML = s.scene.src;
       if (s.scene.static) { right.innerHTML = '<div class="verdict">' + (s.scene.side || '') + '</div>'; if (window.initTerms) initTerms(right); }
-      if (!RM) B.play();
+      if (!sync && !RM) B.play();
     };
   });
   return B;

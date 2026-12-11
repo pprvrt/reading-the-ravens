@@ -80,7 +80,7 @@ const GLOSS = {
 /* ===================== LAB UI ===================== */
 function mountLab(host) {
   host.classList.add('fig');
-  const head = hx('div', { class: 'fig-head' }, host, '<h5>Coverage vs. concept</h5><span class="src">Simulation · Ravens offense, 2x2 shotgun</span>');
+  const head = hx('div', { class: 'fig-head' }, host, '<h5>Coverage vs. concept</h5><span class="src">Ravens offense · 2×2 shotgun</span>');
   const ctrls = hx('div', { style: 'display:flex;flex-wrap:wrap;gap:.2rem 1.6rem' }, host);
   const c1 = hx('div', null, ctrls), c2 = hx('div', null, ctrls);
   hx('p', { class: 'seg-label' }, c1, 'Defense calls');
@@ -117,11 +117,12 @@ function mountLab(host) {
     btnsR.forEach(([r, b]) => b.setAttribute('aria-pressed', r === conc ? 'true' : 'false'));
     Object.keys(cells).forEach(k => cells[k].classList.toggle('cur', k === conc + cov));
     const V = VERDICT[conc][cov];
-    ver.innerHTML = `<span class="pill ${V[0]}">${({ win: 'Offense wins', ok: 'Playable', loss: 'Defense wins' })[V[0]]}</span><h6>${ROUTES[conc].name} vs ${COVS[cov].name}: ${V[3]}</h6><p class="why">${V[4]}</p><p class="recon">Simulated matchup: the verdict holds for this textbook version, not for every snap.</p>`;
+    ver.innerHTML = `<span class="pill ${V[0]}">${({ win: 'Offense wins', ok: 'Playable', loss: 'Defense wins' })[V[0]]}</span><h6>${V[3]}</h6><p class="why">${V[4]}</p><p class="recon">This is a coaching judgment for the illustrated assignments. The animation does not calculate the verdict.</p>`;
     B.setScene(buildLab(cov, conc));
     if (play && !RM) B.play();
   }
   update(false);
+  quarterback(host,()=>conc);
 }
 
 /* ===================== PERSONNEL UI ===================== */
@@ -144,40 +145,6 @@ function mountPersonnel(host) {
     initTerms(txt);
   }
   set('11');
-}
-
-/* ===================== QUIZ ===================== */
-let QUIZ_N = 0, QUIZ_OK = 0, QUIZ_DONE = 0;
-const QUIZ_TOTAL = 7;
-function mountQuiz(host, q) {
-  const n = ++QUIZ_N;
-  host.className = 'quiz';
-  hx('div', { class: 'qn' }, host, 'Read ' + n + ' of ' + QUIZ_TOTAL + ' · ' + q.kind);
-  hx('h5', null, host, q.q);
-  const grid = hx('div', { class: 'fig-grid' }, host);
-  const left = hx('div', { style: 'min-width:0' }, grid), right = hx('div', { style: 'min-width:0' }, grid);
-  const st = !!q.scene.static;
-  const opts0 = hx('div', null, right);
-  const bh = hx('div', { hidden: '', style: 'margin-top:1rem' }, right);
-  const B = Board(left, q.scene, { static: st, noAuto: true, beatsHost: st ? null : bh });
-  if (!st) { B.lock(true); B.seek(q.freeze); }
-  const opts = hx('div', { class: 'opts' }, opts0);
-  const ans = hx('div', { class: 'answer', hidden: '' }, opts0);
-  const score = hx('div', { class: 'score' }, opts0);
-  const bs = q.opts.map((o, i) => {
-    const b = hx('button', { type: 'button', class: 'opt' }, opts, '<span class="k">' + 'ABCD'[i] + '</span><span>' + o + '</span>');
-    b.onclick = () => {
-      bs.forEach((x, j) => { x.disabled = true; if (j === q.ans) x.classList.add('right'); });
-      const ok = i === q.ans; if (!ok) b.classList.add('wrong');
-      QUIZ_DONE++; if (ok) QUIZ_OK++;
-      ans.hidden = false;
-      ans.innerHTML = (ok ? '<b class="r">Correct.</b> ' : '<b class="x">Not quite.</b> ') + q.explain + (st ? '' : ' <em>Press play to see the snap.</em>');
-      initTerms(ans);
-      document.querySelectorAll('.score').forEach(s => s.textContent = 'Score: ' + QUIZ_OK + ' of ' + QUIZ_DONE + ' answered');
-      if (!st) { bh.hidden = false; B.lock(false); B.seek(q.scene.t[0]); if (!RM) B.play(); }
-    };
-    return b;
-  });
 }
 
 /* ===================== INIT ===================== */
@@ -218,7 +185,7 @@ function boot() {
 
   const safe = (fn, id) => { try { fn(); } catch (e) { console.error('mount failed: ' + id, e); } };
   const $ = id => document.getElementById(id);
-  safe(() => Figure($('f-boot'), [{ scene: sc_boot }], { noAuto: true }), 'boot');
+  safe(() => opening($('f-boot')), 'boot');
   safe(() => { const f = $('f-field'); const B = Figure(f, [{ scene: sc_field }]); f.querySelector('.fig-grid > div:last-child').innerHTML = '<div class="verdict"><h6>Read it like a coach</h6><p class="why">The blue <b>line of scrimmage</b> and the yellow <b>line to gain</b> frame every down. The two rows of <b>hash marks</b> decide where the ball is spotted. The dashed rectangle is <b>the box</b>, where run defense is decided. This is the Ravens\' 11 personnel in the shotgun: five linemen (LT to RT), a quarterback, a running back, a tight end (Y) and three receivers (X, H, Z).</p></div>'; }, 'field');
   safe(() => mountPersonnel($('f-pers')), 'pers');
   safe(() => { const f = $('f-gaps'); Figure(f, [{ scene: sc_gaps }], { narrow: true }); f.querySelector('.fig-grid > div:last-child').innerHTML = '<div class="verdict"><h6>Two vocabularies</h6><p class="why"><b>Gaps</b> (letters) are spaces; defenders are assigned to them. <b>Techniques</b> (numbers) are alignments; defensive linemen are named by them. Even numbers are head-up on a blocker, odd numbers are on a shoulder, and an "i" marks an inside shoulder. A "3-technique" lines up on the outside shoulder of a guard and attacks the B-gap. Numbering systems differ between staffs; this is a common one.</p></div>'; }, 'gaps');
@@ -236,7 +203,7 @@ function boot() {
     { title: 'Same picture, five plays: what the linemen reveal in the first second', src: 'Ravens 12 personnel, under center', segLabel: 'Choose the play' }), 'lines');
   safe(() => Figure($('f-covs'), ['C0', 'C1', 'C2', 'C3', 'C4', 'C6'].map(c => ({
     label: COVS[c].name, scene: Object.assign(buildLab(c, 'verts', { noThrow: true, tEnd: 2.2, beats: [[-0.8, COVS[c].pre], [0, COVS[c].tell], [1.0, 'Against four vertical routes, watch who carries each receiver deep and who stays underneath.']], recon: 'Simulated against four verticals so every defender must show his deep responsibility. Opponent defense, Ravens offense.' }), { title: COVS[c].name + ': what it looks like before and at the snap', tag: COVS[c].name })
-  })), { title: 'The coverage gallery', src: 'Simulated · scrub to 0.5 s to compare the tells', segLabel: 'Choose a coverage' }), 'covs');
+  })).concat(threeVariant('match'), threeVariant('buzz')), { title: 'The coverage gallery', src: 'Simulated · scrub to 0.5 s to compare the tells', segLabel: 'Choose a coverage' }), 'covs');
   const CB = {
     smash: ['C2', [[-0.8, 'Smash to both sides. On each side #1 (here: X on the left, Z on the right) runs a hitch and #2 (here: H on the left, Y on the right) a corner route. The defense is in Cover 2: two deep safeties, corners at about five yards.'], [0, 'Snap. #1 (X, Z) sprints five yards; #2 (H, Y) pushes straight upfield, aiming at the deep safety to hold him inside.'], [0.7, 'The hitch stops and turns. The Cover 2 corner, responsible for the flat, must choose: come up on the hitch or sink under the corner route.'], [1.25, '#2 (H, Y) breaks toward the sideline at 45 degrees: the corner route. Two receivers at two depths, one cornerback between them.'], [2.0, 'The corner stayed on the hitch, so the ball goes over his head to the corner route before the deep-half safety can cover the 15 yards to the sideline.']]],
     flood: ['C3', [[-0.8, 'Flood to the right: #1 (here: Z) runs a go, #2 (here: Y) a sail route, the back (here: RB) a flat route. The defense is in Cover 3.'], [0, 'Snap. The go route runs straight at the deep-third corner and drives him toward the sideline and deep.'], [0.9, 'The back releases into the flat, the lowest level. Y stems vertically to eight yards.'], [1.5, 'Y breaks for the sideline at 12 to 14 yards, the middle level, into the space the corner vacated. The curl-flat defender is now between two receivers.'], [2.3, 'He widened to the flat route, so the quarterback throws the sail behind him. Had he sunk under the sail, the flat would have been the throw.']]],
@@ -258,22 +225,23 @@ function boot() {
       explain: 'One running back and two tight ends (one attached to the right tackle, one on the wing) makes 12. The first digit counts backs, the second tight ends; the receivers are whatever is left of five. The defense here stayed in base, with four defensive backs.' }],
     ['q2', { kind: 'The safeties', scene: buildLab('C1', 'smash'), freeze: -0.8, q: 'Look only at the deepest defenders. Which coverage family should the quarterback expect?', opts: ['Two-high: Cover 2, 4 or 6', 'Single-high: Cover 1 or Cover 3', 'Cover 0: no deep safety', 'Impossible to tell before the snap'], ans: 1,
       explain: 'One safety sits alone in the deep middle at about 14 yards; the other is down near the slot. The middle of the field is closed, which points to Cover 1 or Cover 3 unless the defense rotates at the snap. Both corners are pressed tight on their receivers, which leans toward Cover 1, man coverage, and the snap confirms it.' }],
-    ['q3', { kind: 'Motion', scene: sc_q_motion, freeze: -0.15, q: 'The slot receiver has just motioned across the formation. What did the defense tell you?', opts: ['Zone: the defenders passed him along', 'Man: one defender traveled all the way with him', 'A blitz is guaranteed', 'Nothing: motion is decoration'], ans: 1,
+    ['q3', { kind: 'Motion', scene: sc_q_motion, freeze: -0.15, q: 'Replay the motion and follow the nickel (N). What did the defense tell you?', opts: ['Zone: the defenders passed him along', 'Man: one defender traveled all the way with him', 'A blitz is guaranteed', 'Nothing: motion is decoration'], ans: 1,
       explain: 'When a defender runs across the formation with the motion man, it usually points to man coverage, though only the snap confirms it. Against zone, defenders slide a step or two and hand the receiver to a teammate. That is a major reason modern offenses, Doyle\'s included, use so much motion: it forces the defense to declare before the snap.' }],
-    ['q4', { kind: 'The box', scene: sc_q_box, freeze: -0.5, q: 'Ravens in 12 personnel, first-and-10. Count the box. What is the best call?', opts: ['Hand off to Henry inside', 'Play-action shot to the outside receiver', 'A screen to the tight end'], ans: 1,
-      explain: 'Eight defenders in the box against seven blockers means the defense has a free tackler on any handoff. That eighth defender came out of the secondary: one deep safety, two pressed corners. Play-action uses the run look to pull the second level forward, then throws behind it. With Lamar Jackson there is a second fix: a designed quarterback run makes it eight against eight.' }],
-    ['q5', { kind: 'Pressure', scene: sc_q_mug, freeze: -0.6, q: 'Two Ravens linebackers are standing in the A-gaps, right over the center. As the offense, what should you assume?', opts: ['Both are blitzing: keep everyone in to block', 'Pressure is coming from somewhere, but some of the six threats will drop', 'They are aligned to stop an inside run', 'It is a sign of a busted call'], ans: 1,
+    ['q4', { kind: 'The box', scene: sc_q_box, freeze: -0.5, q: 'Ravens in 12 personnel, first-and-10. Which call could pull the extra run defender forward and attack behind him?', opts: ['Hand off to Henry inside', 'Play-action shot to the outside receiver', 'A screen to the tight end'], ans: 1,
+      explain: 'Against seven blockers, eight potential run defenders give the defense a spare man if all eight fit the run. A read option can occupy one without a block. That eighth defender came out of the secondary: one deep safety, two pressed corners. Play-action uses the run look to pull the second level forward, then throws behind it. With Lamar Jackson there is a second fix: a designed quarterback run makes it eight against eight.' }],
+    ['q5', { kind: 'Pressure', scene: sc_q_mug, freeze: -0.6, q: 'Two Ravens linebackers are standing in the A-gaps, right over the center. As the offense, what should you assume?', opts: ['Both are blitzing: keep everyone in to block', 'Account for all six threats and watch for defenders dropping out', 'They are aligned to stop an inside run', 'It is a sign of a busted call'], ans: 1,
       explain: 'Mugged A-gaps threaten more rushers than the protection can handle, so the protection must commit before the snap. The defense rarely sends everyone: it rushes four or five from the places the protection left uncovered and drops the rest. Watch who actually crosses the line in the first half-second.' }],
     ['q6', { kind: 'The line', scene: lineScene('pass'), freeze: 0.45, q: 'Freeze-frame, 0.45 seconds after the snap. Run or pass?', opts: ['Run: the line is moving', 'Pass: the linemen stood up and stepped backward', 'Impossible to tell until the ball is handed off'], ans: 1,
       explain: 'Every lineman popped up and stepped back: high hats. Run blockers step forward with their pads low. A screen begins the same way, so the next tell matters: do the linemen keep blocking (dropback) or let the rushers go and release (screen)?' }],
     ['q7', { kind: 'The secondary', scene: buildLab('C3', 'verts', { noThrow: true, tEnd: 2.2, beats: [[-0.8, COVS.C3.pre], [0, COVS.C3.tell]] }), freeze: 0.75, q: '0.75 seconds after the snap. Which coverage is the defense playing?', opts: ['Cover 1', 'Cover 2', 'Cover 3', 'Cover 4'], ans: 2,
       explain: 'The corners turned their hips and ran to deep thirds (they bailed), one safety stayed deep in the middle, and four defenders sank underneath: three deep, four under. Cover 2 corners would squat near the flats; Cover 4 would show two deep safeties reading the slots; Cover 1 corners would be running stride for stride with their receivers.' }],
   ];
-  Q.forEach(([id, q]) => safe(() => mountQuiz($(id), q), id));
+  Q.forEach(([id, q], i) => safe(() => mountQuiz($(id), q, i+1, Q.length), id));
 
   // glossary list, terms, nav
   const gl = $('glossary-list');
   Object.keys(GLOSS).filter(k => k !== 'glossary-term').map(k => GLOSS[k]).sort((a, b) => a[0].localeCompare(b[0])).forEach(d => hx('div', null, gl, '<dt>' + d[0] + '</dt><dd>' + d[1] + '</dd>'));
+  glossarySketches(gl);
   initTerms(document);
 
   const chapters = [...document.querySelectorAll('section.chapter, .part-open')];
@@ -288,10 +256,24 @@ function boot() {
   });
   sel.onchange = () => { if (sel.value) { const t = $(sel.value); t.scrollIntoView({ behavior: RM ? 'auto' : 'smooth' }); sel.value = ''; } };
   const now = $('now'), prog = $('progress');
+  const resume = $('resume');
+  let saved;
+  try { saved = localStorage.getItem('ravens-chapter'); } catch {}
+  if (chapters.some(c=>c.id && c.id===saved)) {
+    resume.href='#'+saved;
+    resume.textContent='Resume · '+$(saved).dataset.title;
+    resume.hidden=false;
+  }
+  let previous;
   const onScroll = () => {
     const h = document.documentElement, max = h.scrollHeight - h.clientHeight;
     prog.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
     let cur = null; for (const c of chapters) { if (c.getBoundingClientRect().top < 120) cur = c; }
+    if (cur===previous) return;
+    previous=cur;
+    if (cur?.id) {
+      try { localStorage.setItem('ravens-chapter',cur.id); } catch {}
+    }
     now.textContent = cur ? (cur.dataset.title || cur.dataset.part) : 'A field guide to modern football';
   };
   window.addEventListener('scroll', onScroll, { passive: true }); onScroll();

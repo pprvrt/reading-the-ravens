@@ -1,0 +1,114 @@
+{
+  "season": 2026,
+  "throughWeek": 7,
+  "edition": "2026-10-30",
+  "retrieved": null,
+  "provenance": "Values preserved from the October edition. Retrieval dates and underlying counts were not archived unless noted. Live sources may show later weeks.",
+  "charts": {
+    "personnel": {
+      "title": "Ravens offensive personnel",
+      "note": "Share of offensive plays. Source: Sharp Football Analysis personnel tracker (424 plays); league 2+ TE average as published there. The league figure had risen every year from 26% in 2023 to 33% in 2025.",
+      "sources": {
+        "personnel": "https://www.sharpfootballanalysis.com/stats-nfl/nfl-offensive-personnel/"
+      },
+      "rows": [
+        {
+          "name": "11 personnel",
+          "definition": "1 RB · 1 TE · 3 WR",
+          "rate": 52.0,
+          "league": null
+        },
+        {
+          "name": "12 personnel",
+          "definition": "1 RB · 2 TE · 2 WR",
+          "rate": 32.0,
+          "league": null
+        },
+        {
+          "name": "13 personnel",
+          "definition": "1 RB · 3 TE · 1 WR",
+          "rate": 14.0,
+          "league": null
+        },
+        {
+          "name": "21 / 22 personnel",
+          "definition": "two-back groupings",
+          "rate": 1.0,
+          "league": null,
+          "approximate": true
+        },
+        {
+          "name": "2+ tight ends",
+          "definition": "Ravens vs. league",
+          "rate": 47.0,
+          "league": 35.0
+        }
+      ],
+      "offensivePlays": 424
+    },
+    "box": {
+      "title": "Box counts",
+      "note": "Henry: FTN charting via nflverse (muffed.ai); league marks are the mean of qualifying backs. Ravens defense: Sharp Football Analysis; league marks are the 32-team mean.",
+      "sources": {
+        "stacked": "https://muffed.ai/stats/stacked-box-rate",
+        "light": "https://muffed.ai/stats/light-box-rate",
+        "defensive tendencies": "https://www.sharpfootballanalysis.com/stats-nfl/nfl-defensive-tendencies/"
+      },
+      "rows": [
+        {
+          "name": "Henry vs. 8+ in box",
+          "definition": "stacked box, share of carries",
+          "rate": 29.3,
+          "league": 22.9,
+          "group": "Derrick Henry’s carries"
+        },
+        {
+          "name": "Henry vs. ≤6 in box",
+          "definition": "light box, share of carries",
+          "rate": 33.8,
+          "league": 44.5
+        },
+        {
+          "name": "Ravens D: light box",
+          "definition": "≤6 defenders, share of snaps",
+          "rate": 55.3,
+          "league": 43.0,
+          "group": "Baltimore defensive snaps"
+        },
+        {
+          "name": "Ravens D: heavy box",
+          "definition": "8+ defenders, share of snaps",
+          "rate": 16.2,
+          "league": 25.2
+        }
+      ]
+    },
+    "coverage": {
+      "title": "Ravens coverage tendencies",
+      "note": "Source: Sharp Football Analysis coverage-scheme tracker. League marks are 32-team means; rates do not sum to 100% because some snaps are not charted as either.",
+      "sources": {
+        "coverage schemes": "https://www.sharpfootballanalysis.com/stats-nfl/nfl-coverage-schemes/"
+      },
+      "rows": [
+        {
+          "name": "Middle of field open",
+          "definition": "two deep safeties after the snap",
+          "rate": 61.4,
+          "league": 47.3
+        },
+        {
+          "name": "Zone coverage",
+          "definition": "share of dropbacks",
+          "rate": 78.6,
+          "league": 73.3
+        },
+        {
+          "name": "Man coverage",
+          "definition": "share of dropbacks",
+          "rate": 15.9,
+          "league": 18.7
+        }
+      ]
+    }
+  }
+}
