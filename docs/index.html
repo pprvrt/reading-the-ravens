@@ -465,9 +465,6 @@ body:has(.cinema[open]){overflow:hidden}
 .drill .recon{font:400 .78rem/1.5 var(--sans)}
 .drill .action{min-width:2.8rem}
 .drill>.tools>.action:first-child{background:var(--purple-ink);color:var(--paper)}
-@media(max-width:480px){
-  .opening .prompt>.action{display:none}
-}
 .sketch{display:block;width:9rem;max-height:7rem;margin:.5rem auto;fill:none;stroke:var(--purple-ink);stroke-width:.48;stroke-linecap:round;stroke-linejoin:round}
 .sketch circle{fill:var(--paper)}
 .gloss dd:has(.sketch){background:linear-gradient(to top,var(--wash) 0%,transparent 90%)}
@@ -505,12 +502,22 @@ header.hero{padding-top:0}
 .film-label span:first-child:before{content:"";display:inline-block;width:.58rem;height:.58rem;border-radius:50%;background:#c78d21;margin-right:.6rem}
 .opening{border:0;padding:0;margin-top:1.45rem}
 .opening .fig-grid{gap:clamp(1rem,4vw,3.8rem);grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
-.opening .fig-grid>div+div{padding-top:.75rem}
+.opening .setup{max-width:62ch;margin:0 auto 1.6rem;font:400 clamp(1.1rem,2vw,1.35rem)/1.45 var(--serif)}
+.opening .prompt{min-height:17rem;margin:.5rem 0 0}
+.opening .prompt h2{line-height:1.04;margin:.8rem 0}
+.opening .prompt p{line-height:1.45}
+.opening .pl.B.keeper .body{stroke:var(--gold-bright);stroke-width:3}
+.opening .fig-grid>div>.deck .live-note{display:none}
+.opening .prompt>.action{min-height:2.75rem}
+.opening .cinema .prompt{max-width:45rem;margin:1rem auto}
+.opening .cinema .kicker{color:inherit}
+.opening .tag{display:none}
+.snap-review{margin:1rem auto 0;max-width:45rem}
+.snap-review summary{font:600 .85rem var(--sans);color:var(--purple-ink);cursor:pointer;padding:.7rem 0}
+@media(max-width:820px){.opening .setup{margin-bottom:1rem}.opening .prompt{min-height:15rem}}
 .opening .kicker{font:500 .76rem var(--mono);letter-spacing:.05em}
 .prompt h2{font-size:clamp(2rem,3.6vw,2.85rem);letter-spacing:-.04em}
 .prompt .tools .action{min-width:6.25rem}
-.prompt>.action{min-height:2.8rem}
-.prompt>.action:before{content:"▶";margin-right:.6rem;font-size:.72rem}
 .paths{justify-content:center;gap:.5rem 2rem;margin-top:1.8rem}
 .byline{justify-content:center;text-align:center;font:400 .72rem var(--mono)}
 .lead{font-size:1.26rem;margin-top:1.2rem}
@@ -1804,10 +1811,13 @@ function Board(host, scene, o) {
     if (hold && P[hold] && hold !== self._top) { P[hold].g.parentNode.appendChild(P[hold].g); self._top = hold; }
     const b = ballAt(sc, P, t);
     if (self.tight && sc.followBall && b) {
-      // Keep the entire pocket visible initially, then follow the throw and run.
-      const cx = Math.max(15.5, Math.min(FW-15.5, b.x));
-      const top = Math.min(sc.view.y1, Math.max(7, b.y+10));
-      svg.setAttribute('viewBox', [X(cx-15.5),Y(top),31*S,18*S].join(' '));
+      // Maintain the opening crop through the exchange. Pan as the pass
+      // approaches the left edge, then track the receiver upfield.
+      const {x0,x1,y1} = sc.preview;
+      const width = x1-x0, height = y1-sc.view.y0;
+      const left = Math.max(0,Math.min(x0,b.x-width/2));
+      const top = Math.min(sc.view.y1,Math.max(y1,b.y+height/2));
+      svg.setAttribute('viewBox',[X(left),Y(top),width*S,height*S].join(' '));
     }
     if (b) { self.ballEl.style.display = ''; self.ballEl.setAttribute('cx', X(b.x)); self.ballEl.setAttribute('cy', Y(b.y)); const s = b.air ? 1 + Math.sin(Math.PI * b.u) * .45 : 1; self.ballEl.setAttribute('rx', 4.2 * s); self.ballEl.setAttribute('ry', 2.8 * s); }
     else self.ballEl.style.display = 'none';
@@ -1837,6 +1847,7 @@ function Board(host, scene, o) {
   }
   self.play = function () {
     if (self.playing) return;
+    self.beforePlay?.();
     if (self.t >= self.stop - 0.01) self.seek(self.t0);
     self.playing = true; if (play) { play.innerHTML = icon(true); play.setAttribute('aria-label', 'Pause'); }
     last = performance.now(); raf = requestAnimationFrame(frame);
@@ -3442,6 +3453,11 @@ function filmTools(B, host, board, svg, ctrl) {
     crop.textContent = tight ? 'Full field' : 'TV crop';
     if (tight && B.scene.followBall) B.seek(B.t);
   });
+  B.follow = () => {
+    B.tight = true;
+    crop.textContent = 'Full field';
+    B.seek(B.t);
+  };
   const events = hx('select', {'aria-label':'Jump to play event'}, tools);
   events.onchange = () => {
     if (events.value) { B.pause(); B.seek(+events.value); events.selectedIndex = 0; }
@@ -3534,37 +3550,80 @@ function filmTools(B, host, board, svg, ctrl) {
 
 function opening(host) {
   host.className = 'fig opening';
+  hx('p',{class:'setup'},host,'Baltimore’s first snap of the season. You’re a Colts linebacker, and Derrick Henry is eight yards deep. Wait for him to get up to speed and you’ll have to tackle him in open space. Step forward too soon and you leave a hole behind you.');
   const grid = hx('div',{class:'fig-grid'},host);
   const left = hx('div',null,grid);
-  const right = hx('div',null,grid);
-  hx('div',{class:'kicker'},right,'Week 1 · 1st &amp; 10 · BAL 49 · Q1 10:27');
-  const prompt = hx('div',{class:'prompt'},right);
-  const review = hx('div',{hidden:''},right);
+  const prompt = hx('div',{class:'prompt'},grid);
+  hx('div',{class:'kicker'},prompt,'1st &amp; 10 · BAL 49 · Q1 10:27');
+  const story = hx('div',{'aria-live':'polite','aria-atomic':'true'},prompt);
+  const heading = hx('h2',null,story);
+  const copy = hx('p',null,story);
+  const choices = hx('div',{class:'tools',hidden:''},prompt);
+  const review = hx('details',{class:'snap-review',hidden:''},host);
+  hx('summary',null,review,'Play-by-play, players and sources');
   const B = Board(left,sc_boot,{noAuto:true,beatsHost:review});
+  review.append(left.querySelector('.cast'),left.querySelector('.recon'));
   const mesh = sc_boot.moments[0][0];
+  const deck = left.querySelector('.deck');
+  const resume = action(prompt,'Continue the play',()=>{
+    play.focus({preventScroll:true});
+    B.play();
+  });
+  const play = deck.querySelector('.btn');
+  const focus = hx('select',{'aria-label':'Highlight players'},deck.querySelector('.view-options .tools'));
+  for (const [label,ids] of [['All players',''],['Henry','RB'],['Run reaction','M W SL FS'],['Flowers vs. Walley','X LC']])
+    hx('option',{value:ids},focus,label);
+  focus.onchange = () => {
+    const ids = focus.value.split(' ');
+    for (const [id,p] of Object.entries(B.P)) p.g.style.opacity = !focus.value || ids.includes(id) ? 1 : .28;
+  };
+  const dialog = left.querySelector('dialog');
+  // Keep the question accessible when the diagram is expanded.
+  dialog.addEventListener('toggle',()=>{
+    if (dialog.open) dialog.append(prompt);
+    else grid.append(prompt);
+  });
+  let answered = false, result;
+  function tell(title,text) {
+    if (heading.textContent === title) return;
+    heading.textContent = title;
+    copy.textContent = text;
+  }
+  B.onSeek = t => {
+    const frozen = t >= mesh && B.limited;
+    choices.hidden = !frozen || answered;
+    resume.hidden = !frozen || !answered;
+    B.P.QB.g.classList.toggle('keeper',frozen && answered);
+    if (B.limited) {
+      if (!frozen) tell('Watch the backfield.', 'Find Lamar Jackson (QB) and Henry (RB) in purple. Press Play and watch Henry close in on Jackson. The play will pause as they meet.');
+      else if (answered) tell(result, 'Jackson keeps it. Find the QB in gold. Watch him peel left as Henry draws the Colts right.');
+      else tell('Who keeps the ball?', 'The line steps right. Henry follows. Jackson reaches out with the ball. You have one step to decide.');
+      return;
+    }
+    if (t < mesh) tell('Watch their first step.', 'The blockers move right together. Henry comes up behind them.');
+    else if (t < 3.3) tell('Watch Jackson go left.', 'Henry keeps running right. As the Colts close in on him, look for Zay Flowers (4) slipping behind them.');
+    else if (t < 5.1) tell('Now follow the throw.', 'Jackson lets go. Flowers breaks back toward the left sideline with Justin Walley (27) on his inside shoulder.');
+    else if (t < 10.8) tell('One man to beat.', 'Flowers catches it at the 30. Watch him plant his foot near the sideline and cut back inside Walley.');
+    else tell('Forty-nine yards.', 'Walley finally catches Flowers at the 2. On the replay, watch how far the deep safety comes forward for a handoff that never happens.');
+  };
   B.limit(mesh,'Jackson turns right as Henry closes on him. The line steps right.',true);
-  prompt.innerHTML = '<h2>Who keeps the ball?</h2><p>Jackson is the QB. Henry is the RB. Watch their paths meet, then make your call.</p>';
-  const start = action(prompt,'Watch the snap',()=>{ B.seek(B.t0); B.play(); });
-  start.setAttribute('aria-label','Watch the snap');
-  const choices = hx('div',{class:'tools'},prompt);
-  for (const [label,correct] of [['Jackson',true],['Henry',false]]) {
+  for (const label of ['Jackson','Henry']) {
     action(choices,label,()=>{
-      B.limit(null);
-      prompt.innerHTML = '<p role="status"><b>'+(correct?'You saw the fake.':'Henry sold the fake.')+'</b> Jackson keeps it. Follow Flowers (4) and Walley (27) on the left as the safety steps toward Henry.</p>';
-      review.hidden = false;
-      const focus = hx('div',{class:'tools'},prompt);
-      for (const [label,ids] of [['Henry',['RB']],['Run reaction',['M','W','SL','FS']],['Flowers vs. Walley',['X','LC']],['Everyone',[]]]) {
-        action(focus,label,()=>{
-          for (const [id,p] of Object.entries(B.P)) p.g.style.opacity = !ids.length || ids.includes(id) ? 1 : .28;
-          B.pause(); B.seek(B.t0); B.play();
-        });
-      }
-      hx('p',{class:'recon'},prompt,'Choose a player group to replay the snap. Purple circles attack upfield. Gray squares defend.');
-      B.seek(mesh);
-      if (!RM) B.play();
+      answered = true;
+      result = label==='Jackson'?'You spotted the fake.':'Henry sold the fake.';
+      deck.classList.remove('conceal');
+      B.onSeek(B.t);
+      resume.focus({preventScroll:true});
     });
   }
-  B.onSeek = t => { if (B.limited && t >= B.stop) start.textContent = 'Replay the fake'; };
+  // Leave the freeze, camera and timeline intact until the reader resumes.
+  B.beforePlay = () => {
+    if (!answered || !B.limited) return;
+    B.limit(null);
+    B.layer('Clean');
+    B.follow();
+    review.hidden = false;
+  };
 }
 
 const evidence = [

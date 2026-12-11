@@ -438,10 +438,13 @@ function Board(host, scene, o) {
     if (hold && P[hold] && hold !== self._top) { P[hold].g.parentNode.appendChild(P[hold].g); self._top = hold; }
     const b = ballAt(sc, P, t);
     if (self.tight && sc.followBall && b) {
-      // Keep the entire pocket visible initially, then follow the throw and run.
-      const cx = Math.max(15.5, Math.min(FW-15.5, b.x));
-      const top = Math.min(sc.view.y1, Math.max(7, b.y+10));
-      svg.setAttribute('viewBox', [X(cx-15.5),Y(top),31*S,18*S].join(' '));
+      // Maintain the opening crop through the exchange. Pan as the pass
+      // approaches the left edge, then track the receiver upfield.
+      const {x0,x1,y1} = sc.preview;
+      const width = x1-x0, height = y1-sc.view.y0;
+      const left = Math.max(0,Math.min(x0,b.x-width/2));
+      const top = Math.min(sc.view.y1,Math.max(y1,b.y+height/2));
+      svg.setAttribute('viewBox',[X(left),Y(top),width*S,height*S].join(' '));
     }
     if (b) { self.ballEl.style.display = ''; self.ballEl.setAttribute('cx', X(b.x)); self.ballEl.setAttribute('cy', Y(b.y)); const s = b.air ? 1 + Math.sin(Math.PI * b.u) * .45 : 1; self.ballEl.setAttribute('rx', 4.2 * s); self.ballEl.setAttribute('ry', 2.8 * s); }
     else self.ballEl.style.display = 'none';
@@ -471,6 +474,7 @@ function Board(host, scene, o) {
   }
   self.play = function () {
     if (self.playing) return;
+    self.beforePlay?.();
     if (self.t >= self.stop - 0.01) self.seek(self.t0);
     self.playing = true; if (play) { play.innerHTML = icon(true); play.setAttribute('aria-label', 'Pause'); }
     last = performance.now(); raf = requestAnimationFrame(frame);

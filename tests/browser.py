@@ -57,11 +57,20 @@ def interact():
         for portrait in portraits.all():
             portrait.scroll_into_view_if_needed()
             portrait.evaluate('img => img.decode()')
-        click('#f-boot','Watch the snap')
+        assert not pg.is_visible('#f-boot .prompt .tools')
+        click('#f-boot','Play')
         pg.wait_for_function("document.querySelector('#f-boot .scrub').value === '1.05'")
+        field = pg.locator('#f-boot .board svg')
+        crop = field.get_attribute('viewBox')
         click('#f-boot','Jackson')
+        assert field.get_attribute('viewBox') == crop
+        assert pg.locator('#f-boot .scrub').input_value() == '1.05'
+        assert pg.is_visible('#f-boot .keeper')
+        assert not pg.is_visible('#f-boot .beats')
+        click('#f-boot','Continue the play')
+        assert field.get_attribute('viewBox') == crop
+        pg.locator('#f-boot .snap-review summary').click()
         assert pg.is_visible('#f-boot .beats')
-        click('#f-boot','Run reaction')
         assert not pg.is_visible('#f-boot .view-options')
         click('#f-boot','Settings')
         pg.get_by_role('combobox',name='Jump to play event').first.select_option(label='Release')
@@ -156,6 +165,9 @@ def interact():
         click('#f-boot','Play')
         pg.wait_for_function("document.querySelector('#f-boot .scrub').value === '1.05'")
         click('#f-boot','Henry')
+        assert pg.locator('#f-boot .scrub').input_value() == '1.05'
+        assert 'Henry sold the fake' in pg.inner_text('#f-boot .prompt')
+        click('#f-boot','Continue the play')
         pg.wait_for_function("Number(document.querySelector('#f-boot .scrub').value) > 1.15")
         click('#lab','Try a blind read')
         click('#lab .drill','Cover 3')
