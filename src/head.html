@@ -461,7 +461,9 @@ body:has(.cinema[open]){overflow:hidden}
 .drill .recon{font:400 .78rem/1.5 var(--sans)}
 .drill .action{min-width:2.8rem}
 .drill>.tools>.action:first-child{background:var(--purple-ink);color:var(--paper)}
-.sketch{display:block;width:9rem;max-height:7rem;margin:.5rem auto;fill:none;stroke:var(--purple-ink);stroke-width:.48;stroke-linecap:round;stroke-linejoin:round}
+.sketch{display:block;width:min(100%,9rem);margin:.5rem auto;fill:none;stroke:var(--purple-ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.concepts .sketch{width:min(100%,11rem);margin:.85rem auto}
+.sketch text{stroke:none;fill:var(--muted);font:600 12px var(--mono)}
 .sketch circle{fill:var(--paper)}
 .gloss dd:has(.sketch){background:linear-gradient(to top,var(--wash) 0%,transparent 90%)}
 .barfig details summary{cursor:pointer;color:var(--purple-ink)}

@@ -466,7 +466,9 @@ body:has(.cinema[open]){overflow:hidden}
 .drill .recon{font:400 .78rem/1.5 var(--sans)}
 .drill .action{min-width:2.8rem}
 .drill>.tools>.action:first-child{background:var(--purple-ink);color:var(--paper)}
-.sketch{display:block;width:9rem;max-height:7rem;margin:.5rem auto;fill:none;stroke:var(--purple-ink);stroke-width:.48;stroke-linecap:round;stroke-linejoin:round}
+.sketch{display:block;width:min(100%,9rem);margin:.5rem auto;fill:none;stroke:var(--purple-ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.concepts .sketch{width:min(100%,11rem);margin:.85rem auto}
+.sketch text{stroke:none;fill:var(--muted);font:600 12px var(--mono)}
 .sketch circle{fill:var(--paper)}
 .gloss dd:has(.sketch){background:linear-gradient(to top,var(--wash) 0%,transparent 90%)}
 .barfig details summary{cursor:pointer;color:var(--purple-ink)}
@@ -1176,29 +1178,29 @@ main{container-type:inline-size}
 </ol>
 <p>Try the same concept against different coverages below. When a safety closes the deep window, where can the quarterback go next?</p>
 <h3>Five concepts every viewer should know</h3>
-<p>Receivers are counted from the sideline inward on each side: the outside receiver is <b>#1</b>, the next one inside is <b>#2</b>, the next <b>#3</b>. Concepts are described with those numbers so they work from any formation.</p>
+<p>Start at the circles and follow the arrows. On each side, count receivers from the sideline in, starting with <b>#1</b>. That’s why Mesh has two <b>#2</b>s. <b>RB</b> marks the running back. Each sketch shows the main routes.</p>
 </div>
 <div class="wide"><div class="concepts">
-  <div><h6>Smash</h6><p class="sub">A two-level stretch on the cornerback</p>
+  <div data-concept="smash"><h6>Smash</h6><p class="sub">A two-level stretch on the cornerback</p>
     <dl><dt>Routes</dt><dd>#1 runs a <b>hitch</b>: five or six yards upfield, then stops and turns back to the quarterback. #2 runs a <b>corner</b>: 10 to 12 yards upfield, then a 45-degree break toward the sideline and the back of the end zone. Often run to both sides ("double smash").</dd>
     <dt>The read</dt><dd>Read the cornerback. If he drives on the hitch, check whether the safety can reach the deeper ball. If the corner sinks, come back to the hitch.</dd>
     <dt>Look for</dt><dd>A Cover 2 corner staying short and a deep safety late to the sideline.</dd>
     <dt>Watch out for</dt><dd>A quarters safety carrying #2 up the field.</dd></dl></div>
-  <div><h6>Flood</h6><p class="sub">Three receivers, three depths, one side</p>
+  <div data-concept="flood"><h6>Flood</h6><p class="sub">Three receivers, three depths, one side</p>
     <dl><dt>Routes</dt><dd>#1 runs a <b>go</b> route to clear the deep defender. #2 runs a <b>sail</b> (a deep out) breaking to the sideline at 12 to 14 yards. The back or #3 runs to the <b>flat</b> at one to three yards.</dd>
     <dt>The read</dt><dd>Follow the flat defender. If he drives downhill, look behind him for the sail. If he sinks with it, check the flat.</dd>
     <dt>Look for</dt><dd>A Cover 3 corner occupied by the go route, leaving one underneath defender for two routes.</dd>
     <dt>Ravens note</dt><dd>On the Week 1 opening bootleg, watch how the receivers give Jackson options at different depths as he rolls left.</dd></dl></div>
-  <div><h6>Mesh</h6><p class="sub">Two crossers, one traffic jam</p>
+  <div data-concept="mesh"><h6>Mesh</h6><p class="sub">Two crossers, one traffic jam</p>
     <dl><dt>Routes</dt><dd>The two inside receivers run <b>shallow crossers</b> in opposite directions at five or six yards, passing within an arm's length of each other. An outside receiver runs a corner; the back swings to the flat.</dd>
     <dt>The read</dt><dd>Which crosser emerges from the traffic with room to run? Against man, the traffic can slow a defender (a <span class="g" data-g="rub">rub</span>). Against zone, crossers can settle between linebackers.</dd>
     <dt>Look for</dt><dd>Man defenders trailing across the formation. A defense that switches assignments can avoid the traffic.</dd></dl></div>
-  <div><h6>Four verticals</h6><p class="sub">Four routes downfield</p>
+  <div data-concept="four-verts"><h6>Four verticals</h6><p class="sub">Four routes downfield</p>
     <dl><dt>Routes</dt><dd>Both outside receivers run <b>go</b> routes, staying outside the numbers to pull the corners wide. Both slot receivers run <b>seams</b>, straight up the hash marks. The back is the checkdown.</dd>
     <dt>The read</dt><dd>Find the middle safety. If he turns toward one seam, check the other for a defender running underneath it. Against two high, watch how far the safeties widen.</dd>
     <dt>Look for</dt><dd>Space between deep zones when the underneath defenders let the seams go.</dd>
     <dt>Watch out for</dt><dd>A defender carrying the slot up the seam, as in the match example in Chapter 6.</dd></dl></div>
-  <div><h6>Dagger</h6><p class="sub">Clear the middle, then fill it</p>
+  <div data-concept="dagger"><h6>Dagger</h6><p class="sub">Clear the middle, then fill it</p>
     <dl><dt>Routes</dt><dd>#2 (a slot or tight end) runs a <b>seam</b> to clear the middle of the field. #1 runs a deep <b>dig</b>, an in-breaking route at 15 to 18 yards, into the space the seam empties.</dd>
     <dt>The read</dt><dd>Who takes #2 up the seam? If the safety goes with him, look for the dig below him. Check for a linebacker sinking into the throwing lane.</dd>
     <dt>Look for</dt><dd>A quarters safety carrying #2 deep while play-action draws the linebackers forward.</dd></dl></div>
@@ -4570,29 +4572,45 @@ function quarterback(host, current) {
   menu();
 }
 
-// Reuse the lab route stems so glossary sketches match the interactive examples.
-function glossarySketches(root) {
-  const keys = {smash:['Y','Z'],flood:['RB','Y','Z'],mesh:['H','Y'],verts:['X','H','Y','Z'],dagger:['Y','Z']};
-  for (const [key,ids] of Object.entries(keys)) {
-    const route = ROUTES[key];
-    const term = [...root.querySelectorAll('dt')].find(el=>el.textContent===route.name);
-    if (!term) continue;
-    const lines = offense2x2('B',route.r).filter(p=>ids.includes(p.id)).map(p=>[
-      [p.x,p.y], ...p.m.filter(Array.isArray)
-    ]);
-    const pts = lines.flat();
-    const xs=pts.map(p=>p[0]), ys=pts.map(p=>p[1]);
-    const cx=(Math.min(...xs)+Math.max(...xs))/2;
-    const width=Math.max(26,Math.max(...xs)-Math.min(...xs)+6);
-    const top=Math.max(...ys)+3;
-    const svg=sv('svg',{class:'sketch','aria-hidden':'true',viewBox:[cx-width/2,-top,width,top-Math.min(...ys)+3].join(' ')},term.nextElementSibling);
-    for (const line of lines) {
-      const [x,y]=line[0], [u,v]=line.at(-1), [a,b]=line.at(-2);
-      sv('polyline',{points:line.map(([x,y])=>x+','+(-y)).join(' ')},svg);
-      sv('circle',{cx:x,cy:-y,r:.78},svg);
-      sv('path',{d:'M-1.6 -1 L0 0 L-1.6 1',transform:'translate('+u+' '+(-v)+') rotate('+Math.atan2(b-v,u-a)*180/Math.PI+')'},svg);
-    }
+// Pocket-sized diagrams show the defining breaks. Space the paths for print
+// legibility, especially the two crossers in Mesh and the short turn in Smash.
+const conceptSketches = {
+  smash: [
+    ['2', [[49,84],[49,50],[100,19],[131,9]]],
+    ['1', [[131,84],[131,55],[117,65]]]
+  ],
+  flood: [
+    ['1', [[140,79],[140,9]]],
+    ['2', [[75,79],[75,55],[109,39],[163,34]]],
+    ['RB',[[17,88],[40,76],[67,66],[124,66]]]
+  ],
+  mesh: [
+    ['2', [[43,84],[43,54],[90,44],[162,37]]],
+    ['2', [[137,84],[137,57],[90,44],[18,37]]]
+  ],
+  'four-verts': [
+    ['1', [[18,84],[18,9]]],
+    ['2', [[57,84],[57,63],[69,9]]],
+    ['2', [[123,84],[123,63],[111,9]]],
+    ['1', [[162,84],[162,9]]]
+  ],
+  dagger: [
+    ['2', [[80,84],[80,63],[67,9]]],
+    ['1', [[145,84],[145,43],[35,39]]]
+  ]
+};
+
+function conceptSketch(key, numbered = false) {
+  // The adjacent route description is the text equivalent in both places.
+  const svg=sv('svg',{class:'sketch','aria-hidden':'true',viewBox:numbered?'0 0 180 114':'0 0 180 98'});
+  for (const [label,points] of conceptSketches[key]) {
+    const [x,y]=points[0], [u,v]=points.at(-1), [a,b]=points.at(-2);
+    sv('polyline',{points:points.join(' ')},svg);
+    sv('circle',{cx:x,cy:y,r:3.6},svg);
+    sv('path',{d:'M-7 -4.5 L0 0 L-7 4.5',transform:'translate('+u+' '+v+') rotate('+Math.atan2(v-b,u-a)*180/Math.PI+')'},svg);
+    if (numbered) sv('text',{x,y:y+19,'text-anchor':'middle'},svg).textContent=label;
   }
+  return svg;
 }
 // The small studies isolate an assignment or a movement. Only the sideline
 // replay uses film coordinates. All the other drawings are teaching examples.
@@ -5196,8 +5214,15 @@ function boot() {
 
   // glossary list, terms, nav
   const gl = $('glossary-list');
-  Object.keys(GLOSS).filter(k => k !== 'glossary-term').map(k => GLOSS[k]).sort((a, b) => a[0].localeCompare(b[0])).forEach(d => hx('div', null, gl, '<dt>' + d[0] + '</dt><dd>' + d[1] + '</dd>'));
-  glossarySketches(gl);
+  const terms = Object.keys(GLOSS).filter(k => k !== 'glossary-term');
+  for (const key of terms.sort((a,b) => GLOSS[a][0].localeCompare(GLOSS[b][0]))) {
+    const [name, definition] = GLOSS[key];
+    const entry = hx('div', null, gl, '<dt>' + name + '</dt><dd>' + definition + '</dd>');
+    if (conceptSketches[key]) entry.querySelector('dd').append(conceptSketch(key));
+  }
+  for (const card of document.querySelectorAll('.concepts [data-concept]')) {
+    card.querySelector('dl').before(conceptSketch(card.dataset.concept, true));
+  }
   initTerms(document);
 
   const chapters = [...document.querySelectorAll('section.chapter, .part-open')];

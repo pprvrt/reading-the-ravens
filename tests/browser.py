@@ -233,7 +233,17 @@ def interact():
         assert 'Correct.' in pg.inner_text('#q3 .answer')
         click('#q3','Different look')
         assert 'nickel' in pg.inner_text('#q3 h5')
-        assert pg.locator('.sketch').count()==5
+        # Both sets use the same paths. Only the chapter adds receiver numbers.
+        assert pg.locator('#glossary-list .sketch').count()==5
+        assert pg.locator('.concepts .sketch').count()==5
+        for key,labels in [('smash','2 1'),('flood','1 2 RB'),('mesh','2 2'),
+                           ('four-verts','1 2 2 1'),('dagger','2 1')]:
+            card=pg.locator(f'.concepts [data-concept="{key}"]')
+            sketch=card.locator('.sketch')
+            assert sketch.is_visible() and sketch.locator('text').all_text_contents()==labels.split()
+            term=pg.locator('#glossary-list').get_by_text(card.locator('h6').inner_text(),exact=True)
+            paths="els => els.map(el=>el.getAttribute('points'))"
+            assert sketch.locator('polyline').evaluate_all(paths)==term.locator('..').locator('polyline').evaluate_all(paths)
         scrub(pg,'#f-covs',1.8)
         for label in ('Cover 3 match','Cover 3 buzz'):
             click('#f-covs',label)

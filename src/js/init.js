@@ -247,8 +247,15 @@ function boot() {
 
   // glossary list, terms, nav
   const gl = $('glossary-list');
-  Object.keys(GLOSS).filter(k => k !== 'glossary-term').map(k => GLOSS[k]).sort((a, b) => a[0].localeCompare(b[0])).forEach(d => hx('div', null, gl, '<dt>' + d[0] + '</dt><dd>' + d[1] + '</dd>'));
-  glossarySketches(gl);
+  const terms = Object.keys(GLOSS).filter(k => k !== 'glossary-term');
+  for (const key of terms.sort((a,b) => GLOSS[a][0].localeCompare(GLOSS[b][0]))) {
+    const [name, definition] = GLOSS[key];
+    const entry = hx('div', null, gl, '<dt>' + name + '</dt><dd>' + definition + '</dd>');
+    if (conceptSketches[key]) entry.querySelector('dd').append(conceptSketch(key));
+  }
+  for (const card of document.querySelectorAll('.concepts [data-concept]')) {
+    card.querySelector('dl').before(conceptSketch(card.dataset.concept, true));
+  }
   initTerms(document);
 
   const chapters = [...document.querySelectorAll('section.chapter, .part-open')];

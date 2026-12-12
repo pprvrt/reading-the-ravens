@@ -558,27 +558,43 @@ function quarterback(host, current) {
   menu();
 }
 
-// Reuse the lab route stems so glossary sketches match the interactive examples.
-function glossarySketches(root) {
-  const keys = {smash:['Y','Z'],flood:['RB','Y','Z'],mesh:['H','Y'],verts:['X','H','Y','Z'],dagger:['Y','Z']};
-  for (const [key,ids] of Object.entries(keys)) {
-    const route = ROUTES[key];
-    const term = [...root.querySelectorAll('dt')].find(el=>el.textContent===route.name);
-    if (!term) continue;
-    const lines = offense2x2('B',route.r).filter(p=>ids.includes(p.id)).map(p=>[
-      [p.x,p.y], ...p.m.filter(Array.isArray)
-    ]);
-    const pts = lines.flat();
-    const xs=pts.map(p=>p[0]), ys=pts.map(p=>p[1]);
-    const cx=(Math.min(...xs)+Math.max(...xs))/2;
-    const width=Math.max(26,Math.max(...xs)-Math.min(...xs)+6);
-    const top=Math.max(...ys)+3;
-    const svg=sv('svg',{class:'sketch','aria-hidden':'true',viewBox:[cx-width/2,-top,width,top-Math.min(...ys)+3].join(' ')},term.nextElementSibling);
-    for (const line of lines) {
-      const [x,y]=line[0], [u,v]=line.at(-1), [a,b]=line.at(-2);
-      sv('polyline',{points:line.map(([x,y])=>x+','+(-y)).join(' ')},svg);
-      sv('circle',{cx:x,cy:-y,r:.78},svg);
-      sv('path',{d:'M-1.6 -1 L0 0 L-1.6 1',transform:'translate('+u+' '+(-v)+') rotate('+Math.atan2(b-v,u-a)*180/Math.PI+')'},svg);
-    }
+// Pocket-sized diagrams show the defining breaks. Space the paths for print
+// legibility, especially the two crossers in Mesh and the short turn in Smash.
+const conceptSketches = {
+  smash: [
+    ['2', [[49,84],[49,50],[100,19],[131,9]]],
+    ['1', [[131,84],[131,55],[117,65]]]
+  ],
+  flood: [
+    ['1', [[140,79],[140,9]]],
+    ['2', [[75,79],[75,55],[109,39],[163,34]]],
+    ['RB',[[17,88],[40,76],[67,66],[124,66]]]
+  ],
+  mesh: [
+    ['2', [[43,84],[43,54],[90,44],[162,37]]],
+    ['2', [[137,84],[137,57],[90,44],[18,37]]]
+  ],
+  'four-verts': [
+    ['1', [[18,84],[18,9]]],
+    ['2', [[57,84],[57,63],[69,9]]],
+    ['2', [[123,84],[123,63],[111,9]]],
+    ['1', [[162,84],[162,9]]]
+  ],
+  dagger: [
+    ['2', [[80,84],[80,63],[67,9]]],
+    ['1', [[145,84],[145,43],[35,39]]]
+  ]
+};
+
+function conceptSketch(key, numbered = false) {
+  // The adjacent route description is the text equivalent in both places.
+  const svg=sv('svg',{class:'sketch','aria-hidden':'true',viewBox:numbered?'0 0 180 114':'0 0 180 98'});
+  for (const [label,points] of conceptSketches[key]) {
+    const [x,y]=points[0], [u,v]=points.at(-1), [a,b]=points.at(-2);
+    sv('polyline',{points:points.join(' ')},svg);
+    sv('circle',{cx:x,cy:y,r:3.6},svg);
+    sv('path',{d:'M-7 -4.5 L0 0 L-7 4.5',transform:'translate('+u+' '+v+') rotate('+Math.atan2(v-b,u-a)*180/Math.PI+')'},svg);
+    if (numbered) sv('text',{x,y:y+19,'text-anchor':'middle'},svg).textContent=label;
   }
+  return svg;
 }
