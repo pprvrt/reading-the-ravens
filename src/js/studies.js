@@ -118,6 +118,7 @@ const studies = (() => {
       frame=requestAnimationFrame(tick);
     };
     const choices=root.querySelectorAll('[data-guess]');
+    choiceCue?.observe(choices[0].parentElement);
     for(const choice of choices) choice.onclick=()=>{
       cancelAnimationFrame(frame);
       pre(1);
@@ -229,6 +230,7 @@ const studies = (() => {
 
   function smash(root) {
     const svg=root.querySelector('svg'),choices=root.querySelectorAll('button');
+    choiceCue?.observe(root.querySelector('.actions'));
     function show(i) {
       choices.forEach((b,k)=>b.setAttribute('aria-pressed',String(i===k)));
       const cb=[[516,167],[515,83],[516,130]][i];

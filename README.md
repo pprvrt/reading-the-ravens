@@ -77,7 +77,9 @@ See the [design notes](design/field-study/notes.md) and [coverage and blocking r
 
 Use the layer menu to isolate routes, coverage or protection. The TV crop is an illustrative view centered on the line. Switching calls in the coverage and line galleries preserves the current time. Expand opens a zoomable dialog. Escape returns to the article.
 
-The opening and quizzes restrict the timeline and hide coaching overlays until the prediction. The quiz score records first attempts for this page visit. The browser stores only the most recent chapter ID for the resume link.
+The seven film studies share one timeline between “Play the snap” in the prompt and the controls below the field. At the pause, the choices take the button’s place. Answering holds the frame until the reader continues. Each set of choices glows briefly when it comes into view, unless the reader prefers reduced motion.
+
+The film studies and quizzes restrict the timeline and hide coaching overlays until the prediction. The quiz score records first attempts for this page visit. The browser stores only the most recent chapter ID for the resume link.
 
 The lab uses authored coaching verdicts and release times. In blind practice the defense is randomized. The spacing readout samples a no-throw replay every tenth of a second from 0.5 through 3.2 seconds. It measures centers of drawn markers, including spacing adjustments. Three yards is a teaching threshold. The selected pass animates to its target without predicting a completion.
 

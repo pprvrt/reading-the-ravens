@@ -507,14 +507,23 @@ function Board(host, scene, o) {
     if (t >= self.stop) { self.pause(); self.seek(self.stop); return; }
     self.seek(t); raf = requestAnimationFrame(frame);
   }
+  function setPlaying(playing) {
+    if (self.playing === playing) return;
+    self.playing = playing;
+    if (play) {
+      play.innerHTML = icon(playing);
+      play.setAttribute('aria-label', playing ? 'Pause' : 'Play');
+    }
+    self.onPlaybackChange?.();
+  }
   self.play = function () {
     if (self.playing) return;
     self.beforePlay?.();
     if (self.t >= self.stop - 0.01) self.seek(self.t0);
-    self.playing = true; if (play) { play.innerHTML = icon(true); play.setAttribute('aria-label', 'Pause'); }
+    setPlaying(true);
     last = performance.now(); raf = requestAnimationFrame(frame);
   };
-  self.pause = function () { self.playing = false; cancelAnimationFrame(raf); if (play) { play.innerHTML = icon(false); play.setAttribute('aria-label', 'Play'); } };
+  self.pause = function () { cancelAnimationFrame(raf); setPlaying(false); };
   if (play) play.innerHTML = icon(false);
   self.setScene(scene);
   // autoplay once in view

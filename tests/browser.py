@@ -94,8 +94,25 @@ def interact():
         assert ball.is_visible() and float(ball.get_attribute('cy')) > snap_y
         scrub(pg,'#f-boot',-1.2)
         assert not pg.is_visible('#f-boot .prompt .tools')
-        click('#f-boot','Play')
-        pg.wait_for_function("document.querySelector('#f-boot .scrub').value === '1.2'")
+        # The prompt and field share one timeline and playback state.
+        click('#f-boot .transport','Play')
+        pg.wait_for_function("Number(document.querySelector('#f-boot .scrub').value) > -1.1")
+        click('#f-boot .prompt','Pause')
+        assert pg.locator('#f-boot .transport .btn').get_attribute('aria-label') == 'Play'
+        click('#f-boot .prompt','Resume')
+        assert pg.locator('#f-boot .transport .btn').get_attribute('aria-label') == 'Pause'
+        # The range rounds to 1.20 a frame before the actual freeze on some runs.
+        pg.wait_for_selector('#f-boot .prompt .tools')
+        assert not pg.is_visible('#f-boot .prompt > .action')
+        # This page was opened with reduced motion.
+        assert pg.locator('#f-boot .prompt .tools button').evaluate_all(
+            "buttons => buttons.every(b=>getComputedStyle(b).animationName==='none')")
+        # A pointer left on Resume mustn't give one answer a head start.
+        options = pg.locator('#f-boot .prompt .tools button')
+        fills = "buttons => new Set(buttons.map(b=>getComputedStyle(b).backgroundColor)).size"
+        assert options.evaluate_all(fills) == 1
+        options.last.hover()
+        assert options.evaluate_all(fills) == 2
         field = pg.locator('#f-boot .board svg')
         crop = field.get_attribute('viewBox')
         assert ball.is_visible()
@@ -160,7 +177,10 @@ def interact():
             ('#f-pressure', .8, 'Robinson (95)', 2.85, 'Incomplete.')
         ]:
             assert not pg.is_visible(sel+' .prompt .tools')
+            assert pg.locator(sel+' .prompt > .action').inner_text() == 'Play the snap'
+            assert pg.is_visible(sel+' .transport .btn')
             scrub(pg,sel,stop)
+            assert not pg.is_visible(sel+' .prompt > .action')
             board = pg.locator(sel+' .board svg')
             view = board.get_attribute('viewBox')
             click(sel,answer)
@@ -172,6 +192,7 @@ def interact():
             assert board.get_attribute('viewBox') == view
             assert not pg.is_visible(sel+' .snap-review')
             click(sel,'Continue the play')
+            assert not pg.is_visible(sel+' .prompt > .action')
             assert board.get_attribute('viewBox') == view
             assert pg.is_visible(sel+' .snap-review')
             scrub(pg,sel,finish)
@@ -290,6 +311,19 @@ def interact():
 
         b, pg, errs = open_page(p,390,844,dark=True,motion='no-preference')
         pg.set_default_timeout(10000)
+        # Record starts so the test doesn't depend on catching a short animation.
+        pg.evaluate("""() => {
+            window.cues = [];
+            document.addEventListener('animationstart', e => {
+                if (e.animationName==='choice-glow') cues.push(e.target);
+            });
+        }""")
+        def check_cue(group, count):
+            el=pg.locator(group)
+            el.evaluate("g => g.scrollIntoView({block:'center',behavior:'instant'})")
+            pg.wait_for_function("g => cues.filter(b=>g.contains(b)).length > 0",arg=el.element_handle())
+            assert el.evaluate("g => cues.filter(b=>g.contains(b)).length")==count
+
         henry = pg.locator('#f-boot .setup .player').first
         henry.click()
         card = pg.locator('#player-card')
@@ -298,8 +332,11 @@ def interact():
         assert box['x']>=0 and box['x']+box['width']<=390
         henry.click()
         assert not card.is_visible()
-        click('#f-boot','Play')
-        pg.wait_for_function("document.querySelector('#f-boot .scrub').value === '1.2'")
+        click('#f-boot .prompt','Play the snap')
+        pg.wait_for_selector('#f-boot .prompt .tools')
+        check_cue('#f-boot .prompt .tools',2)
+        pg.wait_for_function("!document.querySelector('#f-boot .choice-glow')")
+        assert pg.evaluate("cues.every(b=>b.matches('#f-boot .prompt .tools button'))")
         click('#f-boot','Henry')
         assert pg.locator('#f-boot .scrub').input_value() == '1.2'
         assert 'Henry sold the fake' in pg.inner_text('#f-boot .prompt')
@@ -314,8 +351,22 @@ def interact():
         click('#sideline','Pause')
         assert '17' in pg.locator('#sideline svg text').all_text_contents()
         assert full.input_value()==before and full.get_attribute('max')=='3.7'
+        check_cue('#motion-read .motion-before .actions',2)
+        assert pg.evaluate("!cues.some(b=>b.matches('[data-replay]'))")
+        check_cue('#smash-study .actions',2)
+        check_cue('#q1 .opts',4)
         click('#lab','Try a blind read')
+        lab_choices='#lab .drill [role=status] + .tools'
+        check_cue(lab_choices,6)
         click('#lab .drill','Cover 3')
+        pg.locator('#lab .drill').get_by_role('button',name='X',exact=True).wait_for()
+        check_cue(lab_choices,5)
+        release=float(pg.locator('#lab .drill .scrub').get_attribute('max'))
+        scrub(pg,'#lab .drill',release-.3)
+        assert not pg.is_visible(lab_choices)
+        scrub(pg,'#lab .drill',release)
+        assert pg.is_visible(lab_choices)
+        assert pg.evaluate("cues.filter(b=>b.matches('#lab .drill [role=status] + .tools button')).length")==5
         click('#lab .drill','X')
         assert 'Your throw to X' in pg.inner_text('#lab .drill')
         assert pg.evaluate('document.documentElement.scrollWidth <= innerWidth')

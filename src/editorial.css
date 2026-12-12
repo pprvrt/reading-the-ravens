@@ -66,8 +66,11 @@ body{--page-stock:var(--paper);--brush-top:brush(top);--brush-bottom:brush(botto
 .opening .prompt p{line-height:1.45}
 .opening .blind .pl.read-key .body,.opening .pl.B.keeper .body{stroke:var(--gold-bright);stroke-width:3}
 .opening .fig-grid>div>.deck .live-note{display:none}
-.opening .prompt>.action{min-height:2.75rem}
+.opening .prompt>.action{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;min-height:2.75rem;min-width:9rem}
+.opening .prompt>.action::before{content:"";width:.65rem;height:.75rem;background:currentColor;clip-path:polygon(5% 0,100% 50%,5% 100%)}
+.opening .prompt>.action.playing::before{clip-path:none;background:linear-gradient(to right,currentColor 35%,transparent 35% 65%,currentColor 65%)}
 .opening .cinema .prompt{max-width:45rem;margin:1rem auto}
+.cinema:has(.deck[data-surface=Film]) .prompt{--purple:#a99bff}
 .opening .tag{display:none}
 .snap-review{margin:1rem auto 0;max-width:45rem}
 .snap-review summary{font:600 .85rem var(--sans);color:var(--purple-ink);cursor:pointer;padding:.7rem 0}
@@ -78,6 +81,7 @@ body{--page-stock:var(--paper);--brush-top:brush(top);--brush-bottom:brush(botto
 .opening .kicker .matchup{display:block;font-size:.9em;letter-spacing:.09em}
 .prompt h2{font-size:clamp(2rem,3.6vw,2.85rem);letter-spacing:-.04em}
 .prompt .tools .action{min-width:6.25rem}
+.prompt .tools:not(.pointing) .action:hover{background:var(--paper);border-color:var(--rule)}
 .paths{justify-content:center;gap:.5rem 2rem;margin-top:1.8rem}
 .byline{justify-content:center;text-align:center;font:400 .72rem var(--mono)}
 .lead{font-size:1.26rem;margin-top:1.2rem}
@@ -241,6 +245,21 @@ section.chapter h2{font-size:clamp(2rem,4.4vw,3rem);letter-spacing:-.04em;line-h
 .quiz{border-radius:0;border-width:2px 0 1px;border-top-color:var(--purple);padding:1.4rem 0}
 .quiz h5{font-size:clamp(1.45rem,3vw,2rem);max-width:34em;letter-spacing:-.02em}
 .quiz .opt,.action,.seg{border-radius:2px}
+/* A single lilac halo, with no change to the hit area or focus outline. */
+@media (prefers-reduced-motion:no-preference) {
+  .choice-glow:enabled{
+    animation:choice-glow 1.15s ease-in-out
+  }
+  .actions:has(> [aria-pressed=true]) > .choice-glow{animation:none}
+  @keyframes choice-glow{
+    0%,100%{box-shadow:none}
+    34%{
+      box-shadow:0 0 0 1px color-mix(in srgb,var(--purple) 46%,transparent),
+                 0 0 15px 2px color-mix(in srgb,var(--purple) 21%,transparent),
+                 inset 0 0 14px color-mix(in srgb,var(--purple) 9%,transparent)
+    }
+  }
+}
 .seg button[aria-pressed=true]{background:var(--purple-ink);color:var(--paper)}
 .seg{border-color:var(--rule);background:var(--rule);gap:1px}
 .seg button{border:0}
