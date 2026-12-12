@@ -69,7 +69,7 @@ The validators exit with a failure if the publication is stale, a content check 
 
 The comparison in Chapter 3 pairs two illustrated endings on one clock. Read 3’s alternate look changes the receiver to a back splitting out. In Chapter 15, compare Gap (pull) and Fake pull at 0.5 seconds, then advance past the exchange.
 
-The raised sideline view appears after the Chapter 11 touchdown replay finishes. It projects three tracks from the same reconstruction and opens at 5.1 seconds. Play runs the whole excerpt at half speed. The alignment, coverage, pressure, route and broadcast drawings are teaching examples.
+The raised [sideline view](docs/index.html#sideline) sits directly below the Chapter 11 touchdown replay. It identifies the blocker once the reader answers the question above or plays or scrubs the close-up. It projects three tracks from the same reconstruction and opens at 5.1 seconds. Play runs the whole excerpt at half speed. The alignment, coverage, pressure, route and broadcast drawings are teaching examples.
 
 See the [design notes](design/field-study/notes.md) and [coverage and blocking review](design/field-study/coverage-and-blocking.md) for background.
 

@@ -6,7 +6,7 @@ Keep all 17 chapters, the opening play and every existing film study where they 
 
 The implementation keeps the chapter order and the seven film reconstructions. The motion comparison in Chapter 3 pairs two outcomes on a shared clock. A new “Different look” on Read 3 tests the same idea with a back splitting wide. The Chapter 15 comparison shares a pull path until the exchange. Its two outcomes are authored teaching examples.
 
-The alignment and coverage spreads use diagrams so a reader can move the tackle and follow the safeties. Chapter 14 shows the missing safety from the sideline, where the edge of a broadcast frame can be drawn precisely. The illustration uses the same alignment as Cover 2 in the gallery. The Chapter 11 raised field reuses the rendered positions for Henry, Moore and the safety. It appears at the end of the run and opens at 5.1 seconds. Only the standalone prototype carries treatment switches.
+The alignment and coverage spreads use diagrams so a reader can move the tackle and follow the safeties. Chapter 14 shows the missing safety from the sideline, where the edge of a broadcast frame can be drawn precisely. The illustration uses the same alignment as Cover 2 in the gallery. The Chapter 11 raised field reuses the rendered positions for Henry, Moore and the safety. It opens at 5.1 seconds and is visible on first load. The blocker’s name and number appear when the reader answers the full-field question or uses the sideline replay. Only the standalone prototype carries treatment switches.
 
 ## 1 · Ask the reader to revise a prediction
 

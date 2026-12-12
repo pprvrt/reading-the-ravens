@@ -54,7 +54,7 @@ const studies = (() => {
     function render() {
       const t=+seek.value;
       seek.setAttribute('aria-valuetext',start ? t.toFixed(2)+' seconds after the snap' : Math.round(t*100)+'% of comparison');
-      draw(t);
+      draw(t,!untouched);
     }
     function pause() {
       cancelAnimationFrame(raf);
@@ -65,7 +65,7 @@ const studies = (() => {
     seek.value=poster;
     pause();
     render();
-    return {play:()=>{pause();seek.value=start;play.click();},pause};
+    return {play:()=>{pause();seek.value=start;play.click();},pause,render};
   }
 
   function motion(root) {
@@ -319,7 +319,19 @@ const studies = (() => {
       +label([gx,gy],'IND',paper,22,`letter-spacing="4" transform="rotate(-110 ${gx} ${gy})"`)
       +`<rect x="${px-5}" y="${py-12}" width="10" height="16" fill="#ec6e32" stroke="#ffe2aa" stroke-width="1.5"/><g class="pursuit"></g>`;
     const moving=svg.querySelector('.pursuit');
-    clock(root,t=>{
+    // Keep the close-up available even when a reader skips the full play.
+    // Conceal only the answer until they choose a player or use this replay.
+    let identified=false;
+    function identify() {
+      if(identified) return;
+      identified=true;
+      const name=root.querySelector('[data-blocker]');
+      name.textContent=trio[1].name;
+      markPlayers(name);
+      svg.setAttribute('aria-label','A raised view of the left sideline. Henry, 22, runs right toward the pylon. Moore, 17, gets between Henry and the safety, 0.');
+    }
+    const replay=clock(root,(t,interacted)=>{
+      if(interacted) identify();
       const points=tracks.map(kf=>project(posAt(kf,t)));
       const [henry,moore]=points;
       let marks='';
@@ -336,16 +348,21 @@ const studies = (() => {
         const [x,y]=points[k];
         marks+=disc([x,y+4],'',k===2,r,'#292135',k===2?'#808e89':'#321a56');
         if(!k) marks+=ring([x,y],r+3.4,'none',`stroke="${gold}" stroke-width="2.6"`);
-        marks+=disc([x,y],trio[k].lab,k===2,r,[gold,paper,ink][k]);
+        const number=k===1 && !identified ? '?' : trio[k].lab;
+        marks+=disc([x,y],number,k===2,r,[gold,paper,ink][k]);
       }
       marks+=ball([henry[0]+r-1,henry[1]-.65*r]);
       if(t>=4.5 && t<5.87) {
         const [x,y]=moore,tx=x+90,ty=y-77;
         marks+=`<path d="M${tx-23} ${ty+13} Q${x+24} ${ty+10} ${x+13} ${y-22} l-3 -13 m3 13 l10 -7" fill="none" stroke="${paper}" stroke-width="2.3" stroke-linecap="round"/>`;
-        marks+=label([tx,ty],'Moore',paper,25,'style="font-family:var(--serif-d);font-style:italic"');
+        marks+=label([tx,ty],identified?'Moore':'Blocker',paper,25,'style="font-family:var(--serif-d);font-style:italic"');
       }
       moving.innerHTML=marks;
     },(scene.end-start)*2,'Second look at the sideline',start,scene.end,5.1);
+    document.getElementById('f-oz').addEventListener('film-answer',()=>{
+      identify();
+      replay.render();
+    },{once:true});
   }
 
   return {'motion-read':motion,'shade-study':shade,'shell-study':shells,

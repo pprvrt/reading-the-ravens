@@ -170,7 +170,7 @@ const openingRead = {
 };
 
 const stretchRead = {
-  scene:sc_oz, secondLook:'sideline', situation:{down:'1st & 10', spot:'IND 32', clock:'Q2 5:12'}, showBall:true,
+  scene:sc_oz, situation:{down:'1st & 10', spot:'IND 32', clock:'Q2 5:12'}, showBall:true,
   setup:'Henry is seven yards deep. The Colts have crowded the line, but two safeties are waiting behind it. Even if Henry breaks through, someone has to get in front of those two.',
   key:'FS', alt:'Henry runs left. Bateman meets the first safety. The other safety, No. 0, is angling across from the right.',
   intro:['Find the last safety.', 'Look for the white square marked 0. Press Play and follow his path toward Henry (22). Watch the purple jerseys between them.'],
@@ -321,7 +321,6 @@ function filmRead(host,read) {
     if (dialog.open) dialog.append(prompt);
     else grid.append(prompt);
   });
-  const secondLook = read.secondLook && document.getElementById(read.secondLook);
   let answered = false, result, lastCopy;
   function tell(title,text) {
     if (heading.textContent === title && lastCopy === text) return;
@@ -350,7 +349,6 @@ function filmRead(host,read) {
       else tell(...read.question);
       return;
     }
-    if (secondLook && secondLook.hidden && t>=scene.end) secondLook.hidden=false;
     read.story(t,stop,tell);
   };
   B.limit(stop,read.alt,!read.showBall);
@@ -358,6 +356,7 @@ function filmRead(host,read) {
     action(choices,label,()=>{
       answered = true;
       result = read.results[Number(index===read.correct)];
+      host.dispatchEvent(new Event('film-answer'));
       deck.classList.remove('conceal');
       B.seek(B.t);
       resume.focus({preventScroll:true});

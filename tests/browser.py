@@ -144,7 +144,13 @@ def interact():
         for img in pg.locator('.detail img').all():
             img.scroll_into_view_if_needed()
             img.evaluate('img=>img.decode()')
-        assert not pg.is_visible('#sideline')
+        # The sideline study is part of the article before the quiz is touched.
+        sideline=pg.locator('#sideline')
+        assert sideline.is_visible() and sideline.locator('svg .pursuit').is_visible()
+        assert 'Moore' not in sideline.text_content()
+        assert 'Moore' not in sideline.locator('svg').get_attribute('aria-label')
+        assert '?' in sideline.locator('svg text').all_text_contents()
+        assert '17' not in sideline.locator('svg text').all_text_contents()
         for sel, stop, answer, finish, outcome in [
             ('#f-oz', 3.7, 'Moore (17)', 7.4, 'Touchdown.'),
             ('#f-choice', 1.65, 'Cross behind the safety', 10.75, 'Touchdown.'),
@@ -158,14 +164,16 @@ def interact():
             board = pg.locator(sel+' .board svg')
             view = board.get_attribute('viewBox')
             click(sel,answer)
+            if sel == '#f-oz':
+                assert sideline.locator('[data-player="Chris Moore"]').is_visible()
+                assert 'Moore' in sideline.locator('svg').get_attribute('aria-label')
+                assert '17' in sideline.locator('svg text').all_text_contents()
             assert float(pg.locator(sel+' .scrub').input_value()) == stop
             assert board.get_attribute('viewBox') == view
             assert not pg.is_visible(sel+' .snap-review')
             click(sel,'Continue the play')
             assert board.get_attribute('viewBox') == view
             assert pg.is_visible(sel+' .snap-review')
-            if sel == '#f-oz':
-                assert not pg.is_visible('#sideline')
             scrub(pg,sel,finish)
             if sel == '#f-oz':
                 assert pg.is_visible('#sideline')
@@ -297,6 +305,15 @@ def interact():
         assert 'Henry sold the fake' in pg.inner_text('#f-boot .prompt')
         click('#f-boot','Continue the play')
         pg.wait_for_function("Number(document.querySelector('#f-boot .scrub').value) > 1.3")
+        # Skip the full-field read and play the close-up directly on mobile.
+        full=pg.locator('#f-oz .scrub')
+        before=full.input_value()
+        assert pg.is_visible('#sideline') and 'Moore' not in pg.inner_text('#sideline')
+        click('#sideline','Play')
+        pg.wait_for_selector('#sideline [data-player="Chris Moore"]')
+        click('#sideline','Pause')
+        assert '17' in pg.locator('#sideline svg text').all_text_contents()
+        assert full.input_value()==before and full.get_attribute('max')=='3.7'
         click('#lab','Try a blind read')
         click('#lab .drill','Cover 3')
         click('#lab .drill','X')
