@@ -45,7 +45,7 @@ def scrub(pg, sel, t):
 
 
 def check_widths(pg):
-    for width in [320,390,630,631,768,1280,1600]:
+    for width in [320,390,630,631,720,721,768,1280,1600]:
         pg.set_viewport_size({'width':width,'height':844})
         assert pg.evaluate('document.documentElement.scrollWidth <= innerWidth'), width
         assert pg.locator('#lab .matrix').evaluate("""grid=>{
@@ -57,8 +57,8 @@ def check_widths(pg):
                 rect(grid.nextElementSibling).top-cells.at(-1).bottom>=15;
         }"""), width
         assert pg.evaluate("""() => {
-            const spreads = [...document.querySelectorAll('.cover-spread,.part-open,.study.broad')];
-            return spreads.length === 9 && spreads.every(el => {
+            const spreads = [...document.querySelectorAll('.cover-spread,.part-open,.study.broad,.route-open')];
+            return spreads.length === 10 && spreads.every(el => {
                 const {left,right} = el.getBoundingClientRect();
                 return Math.abs(left)<1 && Math.abs(right-document.documentElement.clientWidth)<1;
             });
@@ -228,7 +228,7 @@ def interact():
         assert 'safety arrives late' in pg.inner_text('#smash-study figcaption')
         click('#smash-study','Sink deeper')
         assert 'high-low' in pg.inner_text('#smash-study figcaption')
-        for img in pg.locator('.detail img').all():
+        for img in pg.locator('.detail img,.route-open img').all():
             img.scroll_into_view_if_needed()
             img.evaluate('img=>img.decode()')
         # The sideline study is part of the article before the quiz is touched.

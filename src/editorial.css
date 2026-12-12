@@ -9,7 +9,7 @@
 header.hero{padding-top:0}
 body{--page-stock:var(--paper);--brush-top:brush(top);--brush-bottom:brush(bottom)}
 /* Paint the diagonal edges behind the artwork so the players can break the silhouette. */
-.cover-spread,.part-open{
+.cover-spread,.part-open,.route-open{
   --cut:clamp(2rem,5vw,6rem);
   --inset:max(4vw,(100% - var(--wide))/2);
   margin-inline:calc(-1 * var(--left)) calc(-1 * var(--right));
@@ -22,13 +22,14 @@ body{--page-stock:var(--paper);--brush-top:brush(top);--brush-bottom:brush(botto
   padding-block:var(--cut);
   --flip:1
 }
-.cover-spread::before,.cover-spread::after,.part-open::before,.part-open::after{
+:is(.cover-spread,.part-open,.route-open)::before,
+:is(.cover-spread,.part-open,.route-open)::after{
   content:"";position:absolute;inset:auto 0 0;height:calc(2.12 * var(--cut));
   pointer-events:none;background:linear-gradient(var(--page-stock),color-mix(in srgb,var(--page-stock),#17132a 8%));z-index:2;
   mask:var(--brush-bottom) center/100% 100% no-repeat;
   transform:scale(var(--flip),-1)
 }
-.cover-spread::before,.part-open::before{
+:is(.cover-spread,.part-open,.route-open)::before{
   inset:0 0 auto;z-index:-1;transform:scaleX(calc(-1 * var(--flip)));mask-image:var(--brush-top)
 }
 .cover-copy{padding:1.5rem 1rem 2rem 0;z-index:1}
@@ -127,6 +128,24 @@ body{--page-stock:var(--paper);--brush-top:brush(top);--brush-bottom:brush(botto
 .chapnum{display:flex;align-items:center;gap:.6rem;margin-bottom:1.3rem}
 .chapnum b{font:500 2rem/1 var(--mono);letter-spacing:-.07em}
 section.chapter h2{font-size:clamp(2rem,4.4vw,3rem);letter-spacing:-.04em;line-height:1.06}
+/* The close-up starts at the top of the stroke, with both edges painted over the crop. */
+section#ch-routes{padding-top:0;border-top:0}
+.route-open{
+  --flip:1;--cut:clamp(1.65rem,3.6vw,3.25rem);--inset:max(5vw,(100cqi - var(--wide))/2);
+  --purple-ink:#482384;--ink:#191723;
+  grid-template-columns:37% 63%;padding-bottom:calc(1.7 * var(--cut));
+  margin-bottom:clamp(1.5rem,3vw,3rem)
+}
+.route-open::before{top:-1px;z-index:2}
+.route-open::after{bottom:-1px}
+.route-open>div{padding:calc(2.12 * var(--cut) + .5rem) 0 0 5%;z-index:1}
+.route-open img{align-self:start;display:block;width:107%;margin:.65rem 0 0 -7%;height:auto}
+.route-open .chapnum{color:var(--purple-ink);gap:.5rem;margin:0;font-size:clamp(.65rem,1.1vw,.86rem);letter-spacing:.075em}
+.route-open .chapnum b{font:inherit}
+.route-open .chapnum::before{content:"";width:2.25rem;height:3px;background:#c78d21}
+.chapter .route-open h2{font-size:clamp(3rem,6.6vw,5rem);line-height:.96;margin:1.25rem 0 .8rem}
+.route-open h2 em{color:var(--purple-ink);display:block;font-weight:500}
+.route-open p{max-width:14em;font-size:clamp(1.1rem,2.1vw,1.55rem);line-height:1.32;text-wrap:balance;margin:0}
 .fig-head h5{font:600 1.48rem/1.12 var(--serif-d);letter-spacing:-.018em}
 .fig-head{padding-top:.95rem;margin-bottom:1rem}
 .plates-head b,.fig-head .src{font-family:var(--mono)}
@@ -164,6 +183,16 @@ section.chapter h2{font-size:clamp(2rem,4.4vw,3rem);letter-spacing:-.04em;line-h
   .brand img{width:2.45rem}
   .topbar select{width:31%;font-size:.75rem}
   .part-open .portrait{align-self:center}
+}
+@media(max-width:720px){
+  .route-open{display:flex;flex-direction:column-reverse;gap:1rem;text-align:center;padding-bottom:calc(2 * var(--cut))}
+  .route-open>div{padding:0}
+  .route-open img{width:min(100%,26rem);margin-inline:auto}
+  .route-open .chapnum{justify-content:center}
+  .route-open .chapnum::before{display:none}
+  .chapter .route-open h2{font-size:clamp(2rem,9.5vw,3.35rem);margin:.85rem 0 .65rem}
+  .route-open h2 em{display:inline}
+  .route-open p{max-width:17em;margin-inline:auto}
 }
 @media(max-width:630px){
   .cover-spread,.part-open:has(.portrait){padding-bottom:calc(var(--cut) * 1.4)}
@@ -388,10 +417,12 @@ section.chapter h2{font-size:clamp(2rem,4.4vw,3rem);letter-spacing:-.04em;line-h
 #smash-study svg{margin:1.2rem auto;max-width:var(--col)}
 #smash-study figcaption{min-height:3.2em}
 main{container-type:inline-size}
+.study.broad,.route-open{
+  margin-inline:calc((100% - 100cqi)/2 - var(--left)) calc((100% - 100cqi)/2 - var(--right))
+}
 .study.broad{
   --paper:#f8f3e7;--ink:#1d1926;--ink-2:#383146;--purple-ink:#482384;--rule:#d7cdbb;--purple-wash:#e9e2f5;
   color:var(--ink);background:var(--paper);border:none;position:relative;
-  margin-inline:calc((100% - 100cqi)/2 - var(--left)) calc((100% - 100cqi)/2 - var(--right));
   padding:clamp(1.8rem,4vw,4rem) max(var(--left),4vw);color-scheme:light
 }
 .study.broad>svg{max-width:60rem;margin:.75rem auto}
