@@ -135,7 +135,7 @@ function filmTools(B, host, board, svg, ctrl) {
     B.tight = false;
     crop.textContent = 'TV crop';
     const v = B.scene.preview;
-    svg.setAttribute('viewBox',concealBall && v
+    svg.setAttribute('viewBox',B.limited && v
       ? [B.X(v.x0),B.Y(v.y1),B.X(v.x1-v.x0),B.Y(B.scene.view.y0)-B.Y(v.y1)].join(' ')
       : B.fullView);
     svg.setAttribute('aria-label',alt || B.scene.alt || B.scene.title || 'Play diagram');
@@ -165,6 +165,43 @@ const openingRead = {
     else if (t < 5.1) tell('Now follow the throw.', 'Jackson lets go. Flowers breaks back toward the left sideline with Justin Walley (27) on his inside shoulder.');
     else if (t < 10.8) tell('One man to beat.', 'Flowers catches it at the 30. Watch him plant his foot near the sideline and cut back inside Walley.');
     else tell('Forty-nine yards.', 'Walley finally catches Flowers at the 2. On the replay, watch how far the deep safety comes forward for a handoff that never happens.');
+  }
+};
+
+const stretchRead = {
+  scene:sc_oz, kicker:'1st &amp; 10 · IND 32 · Q2 5:12', showBall:true,
+  setup:'Henry is seven yards deep. The Colts have crowded the line, but two safeties are waiting behind it. Even if Henry breaks through, someone has to get in front of those two.',
+  key:'FS', alt:'Henry runs left. Bateman meets the first safety. The other safety, No. 0, is angling across from the right.',
+  intro:['Find the last safety.', 'Look for the white square marked 0. Press Play and follow his path toward Henry (22). Watch the purple jerseys between them.'],
+  question:['Who can get to No. 0?', 'Bateman (7) has taken care of the first safety. Henry is turning outside. Which Raven still has an angle to cut off the second safety?'],
+  options:['Moore (17)','Smythe (80)'], correct:0,
+  results:['Smythe is behind the play.','You found Moore.'],
+  reveal:'Chris Moore (17) started wide right. He’s already ahead of Henry. Watch him run across the safety’s path and leave Henry the sideline.',
+  story(t,stop,tell) {
+    if (t < 1.1) tell('Look wide right.', 'Find Moore (17) before the handoff. His first steps take him toward the middle.');
+    else if (t < stop) tell('Two blocks on the left.', 'Henry turns upfield inside Stanley (79). Bateman (7) meets the first safety.');
+    else if (t < 5.4) tell('Here comes Moore.', 'Follow 17 across the field. He gets to the safety just ahead of Henry.');
+    else if (t < 7.2) tell('Just enough room.', 'Henry stays outside Moore’s shoulder. The sideline is only a couple of steps away.');
+    else tell('Touchdown.', 'Thirty-two yards. On the replay, follow Moore from the right side of the formation to the left pylon.');
+  }
+};
+
+const choiceRead = {
+  scene:sc_choice, kicker:'2nd &amp; 9 · BAL 46 · Q2 7:04',
+  setup:'Zay Flowers usually has a cornerback in front of him. This time he’s standing beside Lamar Jackson. He has a free release, but a safety upfield is watching for the quick throw.',
+  key:'HAU', alt:'Flowers releases left from the backfield. Carlies rushes Jackson and the safety drives toward Flowers.',
+  intro:['Watch the safety.', 'Find Flowers (4) beside Jackson (8) and the safety marked S in gold. Press Play. Watch how much ground the safety covers as Jackson sets to throw.'],
+  question:['Where’s the opening?', 'Jackson has shown the ball. A linebacker is closing fast, but the safety has already committed. Where can Flowers find space?'],
+  options:['Stop short','Cross behind the safety'], correct:1,
+  results:['The safety is closing there.','You saw him commit.'],
+  reveal:'Haulcy is racing toward the short throw. Flowers slips behind him as Jackson throws around the linebacker. Follow 4 across midfield.',
+  story(t,stop,tell) {
+    if (t < stop) tell('Watch the rush.', 'Carlies (LB) has a free run at Jackson. Haulcy (S) is coming down toward Flowers.');
+    else if (t < 3.25) tell('A little hesitation.', 'Jackson pumps. Carlies slows for a step. Haulcy runs past the space where Flowers is about to catch the ball.');
+    else if (t < 5) tell('Across the horseshoe.', 'Flowers catches it near the Indianapolis 47. Look at the defenders turning to chase him to the right.');
+    else if (t < 7.6) tell('Back to the left.', 'Flowers turns upfield and cuts back across the pursuit. Look ahead for Ja’Kobi Lane (6).');
+    else if (t < 10.5) tell('One last block.', 'Lane stays with the corner near the left numbers. Watch Flowers slip past the pair and reach for the goal line.');
+    else tell('Touchdown.', 'A 54-yard gain on a throw that traveled about seven yards downfield.');
   }
 };
 
@@ -217,7 +254,7 @@ function filmRead(host,read) {
   hx('summary',null,review,'Play-by-play, players and sources');
   const B = Board(left,scene,{noAuto:true,beatsHost:review});
   review.append(left.querySelector('.cast'),left.querySelector('.recon'));
-  const mesh = scene.moments[0][0];
+  const stop = scene.moments[0][0];
   const deck = left.querySelector('.deck');
   const resume = action(prompt,'Continue the play',()=>{
     play.focus({preventScroll:true});
@@ -247,7 +284,7 @@ function filmRead(host,read) {
     copy.textContent = text;
   }
   B.onSeek = t => {
-    const frozen = t >= mesh && B.limited;
+    const frozen = t >= stop && B.limited;
     choices.hidden = !frozen || answered;
     resume.hidden = !frozen || !answered;
     B.P.QB.g.classList.toggle('keeper',frozen && answered && read.keeper);
@@ -257,9 +294,9 @@ function filmRead(host,read) {
       else tell(...read.question);
       return;
     }
-    read.story(t,mesh,tell);
+    read.story(t,stop,tell);
   };
-  B.limit(mesh,read.alt,true);
+  B.limit(stop,read.alt,!read.showBall);
   for (const [index,label] of read.options.entries()) {
     action(choices,label,()=>{
       answered = true;

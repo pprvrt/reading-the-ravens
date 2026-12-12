@@ -12,12 +12,29 @@ for (const chart of Object.values(data.charts)) {
 }
 eval(SOURCE + `
 // Week 1 film reads. Check the rendered tracks after marker separation.
-for (const scene of [sc_arc,sc_pressure]) {
+for (const scene of [sc_arc,sc_pressure,sc_oz,sc_choice]) {
   finalize(scene);
   for (const side of ['off','def']) assert.equal(scene.players.filter(p=>p.side===side).length,11);
   const roster = Object.fromEntries(scene.players.map(p=>[p.id,p]));
   const xy = (id,t) => posAt(roster[id].kf,t);
-  if (scene === sc_arc) {
+  if (scene === sc_oz) {
+    assert.deepEqual([scene.los,scene.first],[68,78]);
+    assert(xy('U',-1.3)[0] > xy('U',0)[0]+4);
+    assert(xy('RB',2.15)[0] < xy('C',0)[0]-6);
+    assert(xy('Z',0)[0] > 35 && xy('Z',5)[0] < xy('FS',5)[0]);
+    assert(ballAt(scene,roster,7.1).y < 32 && ballAt(scene,roster,7.2).y >= 32);
+  } else if (scene === sc_choice) {
+    assert.deepEqual([scene.los,scene.first],[46,55]);
+    assert(xy('ZF',0)[0] < xy('QB',0)[0] && xy('ZF',0)[1] < -4);
+    assert(xy('HAU',1.65)[1] > xy('ZF',1.65)[1]);
+    assert(xy('HAU',2.25)[1] < xy('ZF',2.25)[1]);
+    const caught = ballAt(scene,roster,3.25);
+    assert(!caught.air && Math.abs(caught.y-7)<.2);
+    const before = ballAt(scene,roster,3.249);
+    assert(Math.hypot(before.x-caught.x,before.y-caught.y)<.03);
+    assert(xy('ZF',5)[0] > 29 && xy('ZF',9)[0] < 14);
+    assert(ballAt(scene,roster,10.4).y < 54 && ballAt(scene,roster,10.5).y >= 54);
+  } else if (scene === sc_arc) {
     assert.deepEqual([scene.los,scene.first],[95,100]);
     assert(xy('LT',0)[0] > xy('RT',0)[0]);
     assert(xy('W',0)[0] > xy('C',0)[0] && xy('W',1.6)[0] < xy('KEY',1.6)[0]);

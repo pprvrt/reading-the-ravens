@@ -117,84 +117,97 @@ const sc_arc = {
   recon:'Film reconstruction · Colts, Week 1, Q1 8:25. The sideline view supplies the movement and the end-zone replay confirms the formation. Positions and timing are estimates, especially inside the pile. <a href="https://www.baltimoreravens.com/news/ravens-declan-doyle-new-offense-colts-film-breakdown-week-1-2026">Baltimore’s film review</a>.'
 };
 
-/* ---------- 3. Flowers from the backfield, choice route vs blitz ---------- */
+/* Week 1, play 1460. Recording 5.55 s = snap. Keep tracking through the dive. */
 const sc_choice = {
-  title: 'Week 1: Flowers from the backfield beats the blitz',
-  src: '54-yard touchdown · 48 yards after the catch (Next Gen Stats)',
-  tag: 'Choice route vs blitz', gun: true,
-  los: 54, first: 64, view: { y0: -9, y1: 28 }, t: [-1.0, 4.3], rest: -1.0, end: 4.1, pursuit: 0.9, noTackle: true,
-  players: [
-    ...OL5('B', SET(-2.4), { kind: 'pp', v: 3 }),
-    pB('QB', 'QB', MID, -5, [[MID, -6.2, 0.6], { w: 0.75 }, [T(0.4), -6.2, 1.45], [T(1.2), -6.5, 1.7]], { kind: 'none', name: 'Lamar Jackson' }),
-    pB('ZF', 'F', T(-1.9), -5, [[T(-3.2), -2.4], [T(-3.9), 2.5], [T(-3.9), 5.6, 1.35], [T(-4.4), 6.4, 1.5], [T(-3.1), 9.6, 2.0], { v: 9.5 }, [T(-1.2), 18], [T(0.8), 27.5], [T(1.4), 33]], { v: 8, name: 'Zay Flowers, aligned in the backfield' }),
-    pB('RB', 'RB', T(1.9), -5, [[T(3.8), -3.2]], { kind: 'block', v: 5, on: 'E2' }),
-    pB('X', 'X', 8, -0.9, [[8, 8], [9, 26]], { v: 8 }),
-    pB('Z', 'Z', 46, -1.6, [[46, 26]], { v: 8.4 }),
-    pB('Y', 'Y', T(6.6), -1.1, [[T(7.2), 8], [T(6.6), 24]], { v: 7 }),
-    pOD('CAR', 'LB', T(-1), 4.5, [[T(-0.8), 1.2], [T(-0.5), -2.8], [T(-0.1), -4.7, 1.62]], { kind: 'rush', v: 6.5, name: 'Jaylon Carlies (free blitzer)' }),
-    pOD('HAU', 'S', T(-6), 10, [[T(-5), 7.4, 1.45], [T(-4.6), 6.2, 1.7], [T(-3.6), 6.6, 1.95], [T(-2.8), 9.2, 2.35]], { name: 'A.J. Haulcy' }),
-    pOD('E1', 'E', T(-6.2), 0.9, [[T(-5.6), -1.8]], { kind: 'rush', v: 2.4 }),
-    pOD('T1', 'T', T(-3.3), 0.9, [[T(-3), -1.9]], { kind: 'rush', v: 2.4 }),
-    pOD('T2', 'T', T(3.3), 0.9, [[T(3.2), -2]], { kind: 'rush', v: 2.4 }),
-    pOD('E2', 'E', T(8.3), 0.9, [[T(6.6), -2.6]], { kind: 'rush', v: 3 }),
-    pOD('M', 'M', T(3), 4.6, [[T(3.6), 4]], { v: 3 }),
-    pOD('NB', 'N', T(8.5), 5, [[T(7.8), 9], [T(7), 20]], { v: 7 }),
-    pOD('LC', 'CB', 8.5, 6, [[8.6, 9], [9.4, 24]], { v: 7.6 }),
-    pOD('RC', 'CB', 45.5, 6, [[46, 24]], { v: 7.8 }),
-    pOD('FS', 'FS', T(3.5), 14, [[T(5), 17], [T(3), 22.5]], { v: 6 }),
+  title:'Flowers out of the backfield', tag:'Choice route', gun:true, los:46, first:55,
+  alt:'Flowers releases to Jackson’s left. Jackson pumps, then throws past Carlies. Flowers cuts across the Colts logo and back left behind Lane for a touchdown.',
+  view:{y0:-11,y1:58}, preview:{x0:4,x1:41,y1:18}, followBall:true,
+  t:[-1,10.75], rest:-1, end:10.75, spacing:1.75, trailSeconds:1.25, pathUntil:3.25,
+  moments:[[1.65,'Read the safety'],[3.25,'Catch · IND 47'],[5,'Across the logo'],[7,'Cut left'],[9,'Lane’s block'],[10.5,'Goal line']],
+  players:[
+    pB('LT','79',19.9,-1,[[18.8,-2.5,.7],[18.6,-4.6,1.4],[19.4,-6.5,2.4],[20,-6,3.2],[19,-2,4.5],[18,3,6],[17,9,8],[17,15,10.75]],{kind:'pp'}),
+    pB('LG','LG',21.7,-.9,[[22,-2,.7],[22.7,-3.3,1.4],[23,-4,2.4],[23,-3,3.2],[23.5,1.3,4.5],[24,7,6],[24,14,8],[24,21,10.75]],{kind:'pp'}),
+    pB('C','54',23.5,-.6,[[24,-1.7,.7],[24.5,-3,1.4],[24.6,-4.2,2.4],[25,-2,3.2],[26,3,4.5],[27,11,6],[25,20,8],[22,31,10.75]],{kind:'pp'}),
+    pB('RG','RG',25.3,-.9,[[26.4,-2.5,.7],[27,-3.7,1.4],[27.2,-5.6,2.4],[28,-4.3,3.2],[28,.2,4.5],[29,7,6],[29,14,8],[28,22,10.75]],{kind:'pp'}),
+    pB('RT','RT',27,-1,[[28.7,-2.5,.7],[29.5,-4,1.4],[29.6,-6.1,2.4],[30,-5.7,3.2],[30,-1,4.5],[31,6,6],[31,12,8],[31,17,10.75]],{kind:'pp'}),
+    pB('QB','8',23.5,-4.8,[[23.3,-5,.4],[23,-6.2,1.1],[23,-6.9,1.65],[23.6,-7.2,2.25],[24,-6,3],[25,-3,4.5],[25,1,6],[25,6,8],[25,11,10.75]],{kind:'none',name:'Lamar Jackson'}),
+    pB('ZF','4',20.5,-4.6,[[20,-4.4,.4],[18.2,-3,.85],[16,-1,1.35],[15,1,1.85],[15.4,3.7,2.4],[17.4,5.5,2.9],[19.4,6.45,3.25],[22.5,6.8,3.75],[26.5,8,4.3],[29.5,11.4,4.95],[29,14.7,5.4],[27.2,18.3,5.95],[24.8,21.8,6.5],[22.8,24.7,7],[20.6,27.9,7.45],[17.6,31.7,7.95],[14.5,36.4,8.55],[13.2,40.5,9],[13,44.5,9.45],[13.7,48.5,9.9],[14.6,51.4,10.25],[15.4,53.6,10.5],[16,55,10.75]],{kind:'route',name:'Zay Flowers'}),
+    pB('Y','88',28.8,-.9,[[28,1,.6],[28,4.8,1.4],[29,8.5,2],[28,13,2.8],[24,16,3.5],[18,18,4.4],[15,20,5],[16,23,5.8],[21,26,6.7],[22,30,7.6],[21,35,8.5],[19,41,9.5],[18,48,10.75]],{kind:'route',name:'Matthew Hibner'}),
+    pB('X','6',16.5,-.5,[[15,1,.6],[13,3.3,1.4],[10,7,2.2],[7,11,3],[5,17,4],[4,23,5],[4.4,28,6],[7,32,7],[10,36,8],[12,39,8.7],[12,42,9.4],[12,45,10],[13,47,10.75]],{kind:'route',name:'Ja’Kobi Lane'}),
+    pB('H','7',35,-1.5,[[35,1,1],[37,3,1.8],[38,3.3,2.5],[37,3,3.3],[35,4,4],[33,9,5],[32,15,6],[30,22,7],[27,29,8],[24,36,9],[21,42,10],[20,47,10.75]],{kind:'route',name:'Rashod Bateman'}),
+    pB('Z','13',46,-1.5,[[46,1,1],[46,5.5,1.8],[47,11,2.6],[48,17,3.6],[48,23,4.5],[45,29,5.6],[39,34,6.8],[33,38,7.8],[29,42,8.8],[26,48,9.8],[25,53,10.75]],{kind:'route'}),
+    pOD('E1','E',18,.9,[[18,-1,.6],[17,-4,1.4],[17.8,-6.5,2.4],[18,-5,3.2],[17,0,4.5],[17,6,6],[18,13,8],[18,20,10.75]],{kind:'rush'}),
+    pOD('T1','T',22,.8,[[23,-1,.6],[23.7,-2,1.4],[23.6,-2.7,2.4],[24,-1.2,3.2],[22,3,4.5],[21,9,6],[21,15,8],[20,21,10.75]],{kind:'rush'}),
+    pOD('T2','95',25.5,.8,[[26,-1,.6],[26,-2.5,1.4],[26.6,-4,2.4],[27.2,-2.5,3.2],[29,3.5,4.5],[31,11,6],[30,19,8],[29,28,10.75]],{kind:'rush'}),
+    pOD('E2','97',29.5,1,[[30,-1,.6],[31,-3.4,1.4],[31,-5,2.4],[31,-3.7,3.2],[32,1,4.5],[33,7,6],[33,17,8],[32,28,10.75]],{kind:'rush'}),
+    pOD('CAR','LB',21,3.8,[[21,2,.6],[21,-.5,1.1],[21.4,-3.2,1.65],[21.5,-4,1.95],[22,-5.4,2.3],[21.8,-3.4,3],[22,1.8,4],[23,7,5],[25,13,6],[26,20,7],[25,26,8],[23,33,9],[21,44,10.75]],{kind:'rush',name:'Jaylon Carlies'}),
+    pOD('HAU','S',20,11.5,[[19.3,10,.6],[18,7.5,1.1],[16.4,4.1,1.65],[15.7,1.4,2.15],[16,1.1,2.65],[18,2,3.25],[21,4,4],[26,9,5],[27,16,6],[24,23,7],[21,29,8],[19,36,9],[18,45,10.75]],{name:'A.J. Haulcy'}),
+    pOD('M','M',25.3,4.4,[[26,5,.7],[27,6.3,1.4],[27,8.8,2.2],[24,10.4,3],[22,9.5,3.8],[24,9.5,4.4],[27,12,5],[25.5,17,6],[22,22,7],[19.5,29,8],[18,36,9],[17,46,10.75]]),
+    pOD('LC','1',16.4,2.5,[[14,3,.6],[13.5,5,1.4],[11.3,8.5,2.2],[8.6,12,3],[6.5,18,4],[5.7,23,5],[6,28,6],[8.5,32.5,7],[11.5,36.5,8],[13.5,40,8.7],[14.3,43,9.4],[15,47,10],[15,51.8,10.75]]),
+    pOD('NB','N',35,2.3,[[36,3,1],[37,4.9,1.8],[38,5.1,2.5],[37,4.8,3.3],[35,6,4],[32,11,5],[30,16,6],[27,23,7],[24,31,8],[21,38,9],[19,46,10.75]]),
+    pOD('RC','7',46,2,[[46,3,1],[46,8,1.8],[46,13,2.6],[44,17,3.6],[40,19,4.5],[34,21,5.6],[29,26,6.8],[24,32,7.8],[19,38,8.8],[16,44,9.8],[16.8,52.7,10.75]]),
+    pOD('FS','0',30,13,[[30,14,1],[30,16,2],[28,16,3],[22,17.5,4],[17,18,4.8],[17,21,5.6],[20,24,6.4],[22,27,7],[21,28.5,7.7],[21,32,8.5],[20,38,9.5],[19,43,10.75]])
   ],
-  ball: [{ t: 1.7, pass: 'ZF', at: 2.05 }],
-  rings: [[0.1, 1.6, 'CAR'], [1.3, 1.9, 'HAU'], [1.95, 4.3, 'ZF']],
-  labels: [{ t0: 1.25, t1: 1.6, x: T(3.2), y: -7.4, text: 'Pump fake', anchor: 'start' }],
-  beats: [
-    [-1.0, 'Pre-snap. Flowers lines up in the backfield beside Lamar. From there nobody can jam him at the line, and the defense must decide who covers a receiver dressed as a running back.'],
-    [0, 'Snap. Linebacker Jaylon Carlies blitzes up the middle. The protection has slid right; nobody is assigned to him.'],
-    [0.9, 'Flowers runs a <span class="g" data-g="choice">choice route</span>: he can break in, break out or keep going, depending on how the defender in front of him plays.'],
-    [1.35, 'Pump fake. Lamar shows the ball; Carlies flinches for a beat and rookie safety A.J. Haulcy jumps the short break he expects.'],
-    [1.7, 'Lamar throws sidearm around the blitzer. Flowers has already accelerated past Haulcy.'],
-    [2.4, 'Nobody left in front of him. 48 of the 54 yards came after the catch, 33 more than expected according to Next Gen Stats.']
+  ball:[{t:2.25,pass:'ZF',at:3.25}],
+  rings:[[0,1.65,'CAR'],[1.65,3.25,'HAU'],[3.25,7,'ZF'],[8,9.65,'X']],
+  beats:[
+    [-1,'Flowers (4) starts to Jackson’s left. He has room to release without a cornerback jamming him.'],
+    [0,'Jaylon Carlies (LB) comes through untouched as Flowers releases to the left.'],
+    [1.65,'Jackson shows the ball. Carlies checks his rush and safety A.J. Haulcy drives downhill.'],
+    [2.25,'Jackson throws around Carlies. Flowers cuts inside behind Haulcy.'],
+    [3.25,'Flowers takes the pass near the Indianapolis 47 and runs across the horseshoe.'],
+    [5,'As the pursuit flows to the right, Flowers bends back to his left.'],
+    [7,'Look ahead to Lane (6). He started on the left and has stayed with his defender downfield.'],
+    [9,'Lane engages the corner near the numbers. Flowers slips through and stretches for the line.'],
+    [10.5,'Touchdown. A short throw turns into a 54-yard gain.']
   ],
-  recon: 'Reconstruction from the Ravens\' Week 1 film review: Flowers aligned in the backfield, a choice route, an unblocked Carlies, Lamar\'s pump fake, Haulcy crashing on the route, a sidearm throw. Other routes and alignments are illustrative.'
+  recon:'Film reconstruction · Indianapolis, Q2 7:04. The <a href="https://www.baltimoreravens.com/news/ravens-declan-doyle-new-offense-colts-film-breakdown-week-1-2026">Ravens’ breakdown</a> suggests a choice route and credits Lane’s block. Next Gen Stats gives Flowers 48 yards after the catch. The play record gives him 47. Positions outside the camera view are estimates.'
 };
 
-/* ---------- 4. Henry outside zone, 32-yard TD ---------- */
+/* Week 1, play 1648. Left hash, sideline view. Recording 7.30 s = snap. */
 const sc_oz = {
-  title: 'Week 1: Henry\'s 32-yard outside-zone touchdown',
-  src: '13 outside-zone/stretch carries, 89 yards, 3 TD vs. Indianapolis (The Banner)',
-  tag: 'Outside zone',
-  los: 68, first: 78, view: { y0: -9, y1: 36 }, t: [-0.8, 5.8], rest: -0.8, end: 5.5, pursuit: 0.85, noTackle: true,
-  players: [
-    ...OL5('B', [[[T(-2.6), 0.6]], [[T(-0.2), 1.4]], [[T(1.9), 1.5], [T(3), 3.6]], [[T(4.2), 1.6]], [[T(6.4), 1.2], [T(6.8), 3.6]]], { v: 3.6 }).map((p, i) => Object.assign(p, { on: ['E1', 'T1', 'W', 'T2', 'M'][i] })),
-    pB('QB', 'QB', MID, -2.9, [[T(3), -3.5, 0.55], [T(2.6), -5]], { kind: 'none', name: 'Lamar Jackson' }),
-    pB('RB', 'RB', MID, -7, [[T(2.6), -4.6], [T(5.8), -2.3, 0.95], [T(7.6), -0.2], [T(8.4), 1.8], [T(9.4), 6.5], [T(11), 14], [T(12.6), 22], [T(13.6), 32.5]], { kind: 'run', v: 8, name: 'Derrick Henry' }),
-    pB('Y', 'Y', T(6.6), -1.1, [[T(8.4), 1.0]], { kind: 'block', v: 3.6, on: 'E2' }),
-    pB('U', 'U', T(8.8), -2.2, [[T(10.6), 0.5], [T(11.6), 3.8]], { kind: 'block', v: 5, on: 'SL' }),
-    pB('X', 'X', 16, -0.9, [[17.6, 7], [T(-2), 14.6], [T(5), 19.4], [T(6.6), 21.8]], { kind: 'block', v: 8.6, name: 'Chris Moore', on: 'FS' }),
-    pB('Z', 'Z', 45, -1.6, [[45, 5], [43.6, 8.4]], { kind: 'block', v: 6, name: 'Rashod Bateman', on: 'RC' }),
-    pOD('E1', 'E', T(-5.3), 0.9, [[T(-3.2), -0.6]], { kind: 'rush', v: 3 }),
-    pOD('T1', 'T', T(-1.1), 0.9, [[T(0.6), 0.8]], { kind: 'rush', v: 3 }),
-    pOD('T2', 'T', T(3.3), 0.9, [[T(4.4), 1.2]], { kind: 'rush', v: 3 }),
-    pOD('E2', 'E', T(7.7), 0.9, [[T(8.9), 0.9]], { kind: 'rush', v: 3 }),
-    pOD('W', 'W', T(-2.5), 4.6, [[T(1.6), 3.9], [T(3.4), 3.8]], { v: 5, d: 0.2 }),
-    pOD('M', 'M', T(1.8), 4.8, [[T(5.2), 4.2], [T(6.6), 4.2]], { v: 5, d: 0.2 }),
-    pOD('SL', 'S', T(9.6), 4.2, [[T(11.2), 3.6]], { v: 4, d: 0.2 }),
-    pOD('LC', 'CB', 16.4, 6.4, [[16.8, 8.4], [20, 14]], { v: 6, d: 0.5 }),
-    pOD('RC', 'CB', 44.6, 7, [[44, 8.3]], { v: 4 }),
-    pOD('SS', 'SS', T(8), 10.5, [[T(7.6), 9.8], [T(8.2), 9.8, 2.5]], { v: 5 }),
-    pOD('FS', 'FS', T(-2), 14, [[T(1), 15.6, 1.8], [T(5.6), 19.6, 3.4], [T(7.4), 21.6, 3.9]], { v: 5 }),
+  title:'Henry’s run to the left pylon', tag:'Outside zone', los:68, first:78,
+  alt:'Smythe moves left before the snap. Henry follows Stanley, runs inside his block and then turns outside behind blocks by Bateman and Moore.',
+  view:{y0:-11,y1:36}, preview:{x0:0,x1:43,y1:31}, followBall:true,
+  t:[-1.3,7.4], rest:-1.3, end:7.4,
+  spacing:1.75, trailSeconds:1.1, pathUntil:3.7,
+  moments:[[3.7,'Read the pursuit'],[2.15,'Turn upfield'],[5,'Downfield block'],[7.2,'Goal line']],
+  players:[
+    pB('LT','79',20,-1,[[18,-1,.45],[15,-.8,1],[12.5,-1,1.6],[11.3,-1.7,2.4],[10,-1,3.3],[9,2,4.7],[9,7,7.4]],{kind:'block',name:'Ronnie Stanley'}),
+    pB('LG','LG',21.8,-.9,[[20.5,0,.8],[18.2,.7,1.6],[16.4,1.2,2.3],[14.5,2,3],[12,4,4],[12,8,5],[11,15,7.4]],{kind:'block'}),
+    pB('C','54',23.6,-.6,[[22,.1,.8],[19,1,1.6],[16.5,2.8,2.3],[13.2,3,3],[11.5,4.6,4],[9,9,5],[7,19,7.4]],{kind:'block'}),
+    pB('RG','RG',25.4,-.9,[[23.5,.1,.8],[20.7,1.1,1.6],[18.8,2,2.3],[16.8,4,3],[15,6.7,4],[15.3,7,5],[14,9,7.4]],{kind:'block'}),
+    pB('RT','RT',27.2,-1,[[25,.1,.8],[23,1.3,1.6],[21,2.5,2.3],[19,4,3],[17.4,5.6,4],[15,8.5,5],[13,13,7.4]],{kind:'block'}),
+    pB('Y','89',29,-1,[[28,-.6,.8],[27,-.8,1.6],[26,-.1,2.3],[24,1,3],[22,3,4],[21,5,5],[20,10,7.4]],{kind:'block',name:'Mark Andrews'}),
+    pB('U','80',31,-2.5,[[23,-1.8,.55],[20,-1,1.1],[18.6,-.7,1.7],[17.5,0,2.3],[15.7,1.8,3],[13,5,4],[11,9,5],[11,16,7.4]],{kind:'block',name:'Durham Smythe',pre:{t0:-1.3,pts:[[30,-2.5,-.7],[26.5,-2.4,0]]}}),
+    pB('QB','8',23.6,-2,[[22.4,-2.2,.35],[20.3,-3.6,.8],[19.9,-4.7,1.1],[20.6,-6.5,1.5],[23,-8.4,2.2],[27,-9,3.3],[30,-8,4.8],[29,-5.5,7.4]],{kind:'none',name:'Lamar Jackson'}),
+    pB('RB','22',23.6,-7.3,[[23.5,-7.2,.3],[22,-6.5,.75],[20.3,-5.6,1.1],[18.7,-4.1,1.45],[17.2,-2.2,1.8],[16.3,-.1,2.15],[16,2.2,2.5],[15.9,4.4,2.9],[14.4,6.4,3.3],[12,7.6,3.7],[9.4,9,4.1],[7,11.3,4.5],[5.3,14.2,4.9],[4,17.4,5.3],[3,20.7,5.7],[2.5,24,6.1],[2,26.8,6.5],[1.6,29.4,6.9],[1.25,31.6,7.2],[1.2,32.8,7.4]],{kind:'run',name:'Derrick Henry',pathUntil:7.2}),
+    pB('X','7',8.4,-.7,[[9.1,0,.7],[8.8,.5,1.1],[8,2.3,1.65],[8.4,4.5,2.1],[10,6.2,2.55],[12.3,7.4,3],[14.3,9.3,3.6],[14.5,9.4,4.4],[14,9,5.3],[13,12,7.4]],{kind:'block',name:'Rashod Bateman'}),
+    pB('Z','17',36,-2,[[34.5,-.5,.65],[31.3,1.8,1.3],[27,4.2,2],[22,6.8,2.7],[17,9.4,3.4],[13,12.4,4],[9.2,16.3,4.7],[6.8,19.5,5.25],[5.2,22.9,5.85],[3.6,26.8,6.5],[2.8,30.3,7.1],[2.6,32,7.4]],{kind:'block',name:'Chris Moore',pathUntil:5.25}),
+    pOD('E1','E',17.6,1.2,[[15.3,.7,.7],[12.2,.2,1.3],[10.5,-.6,2],[10.4,-.1,3],[9,3.8,4],[8,9,5],[8,18,7.4]]),
+    pOD('T1','96',20.5,.7,[[20.4,1,.6],[19.7,.1,1.3],[20,-1.7,1.9],[20.5,-2,3.2],[20,-1.5,5],[20,.5,7.4]]),
+    pOD('T2','T',23.3,.9,[[22,1.6,.8],[20,2.3,1.6],[17.7,3.3,2.3],[16,4.9,3],[15,8.4,4],[15.5,9.6,5],[15,11,7.4]]),
+    pOD('T3','99',26.6,.8,[[24.8,1.7,.8],[22,2.8,1.6],[20,3.9,2.3],[18,5,3],[16,8,4],[13,12,5],[10,21,7.4]]),
+    pOD('E2','97',29.5,1,[[28.7,.9,.8],[26,.5,1.6],[24.6,1.8,2.3],[22,3.7,3],[18,7,4],[15,11,5],[11,20,7.4]]),
+    pOD('W','W',21,4.5,[[18.8,3.8,.8],[15,3.1,1.6],[13,2.5,2.3],[12,3,3],[11,5,4],[10,10,5],[8,20,7.4]]),
+    pOD('M','M',24.7,4.4,[[23,4,.8],[19,3.6,1.6],[16.7,3.5,2.3],[15.7,5.7,3],[13.4,7,4],[12.5,9,5],[12,14,7.4]]),
+    pOD('LC','CB',8.3,1.5,[[9,1.6,.7],[10.7,.6,1.4],[12,-.1,2.1],[11.5,2,2.9],[8,6.7,3.8],[6,11.1,4.6],[4.4,17.6,5.5],[3,24.7,6.4],[2.4,30.6,7.4]]),
+    pOD('RC','7',36,5.2,[[35,5,.9],[32,5.6,1.8],[26,7.8,2.8],[20,10,3.7],[13.5,14.2,4.7],[9,20.1,5.7],[5.4,26,6.6],[4.4,30.6,7.4]]),
+    pOD('SS','S',16,10,[[14,10.3,1],[11,10.2,2],[11.8,9,2.7],[13.7,8.4,3.2],[16,9.7,3.8],[16.4,10,4.8],[15.4,11,7.4]]),
+    pOD('FS','0',28,11.6,[[26.5,12,1],[23,12,2],[18,12.6,3],[14.4,13.4,3.7],[11,15.7,4.4],[8.4,19.4,5.1],[6.7,23.2,5.8],[5.2,27.2,6.5],[4.3,32,7.4]])
   ],
-  ball: [{ t: 0.6, pass: 'RB', at: 0.66 }],
-  rings: [[0, 0.9, 'C'], [0.9, 1.7, 'RB'], [2.4, 2.9, 'SS'], [3.0, 4.2, 'X']],
-  beats: [
-    [-0.8, 'Pre-snap. <span class="g" data-g="personnel">12 personnel</span>, Lamar under center, Henry seven yards deep. One tight end is attached to the right tackle; the other is a <span class="g" data-g="wing">wing</span> just outside him.'],
-    [0, 'Snap. Every lineman takes a lateral "bucket" step right and tries to <span class="g" data-g="reach">reach</span> the defender to his right. This is <span class="g" data-g="outside-zone">outside zone</span>: no one pulls, the whole line moves as one.'],
-    [0.95, 'Henry presses the edge, aiming outside the tight end, eyes on the first defender outside the box.'],
-    [1.55, 'The edge is sealed, so he plants and goes vertical. Coaches call the three options "bend, bang or bounce"; this is bang.'],
-    [2.45, 'The strong safety comes down to fill the alley and takes a poor angle. Henry is past him.'],
-    [3.1, 'This is <span class="g" data-g="perimeter">perimeter blocking</span>. Bateman has <span class="g" data-g="stalk">stalked</span> his cornerback since the snap; Chris Moore has run 25 yards across the field to wall off the free safety, the last defender with an angle.'],
-    [5.45, 'Touchdown, 32 yards, about five and a half seconds after the snap.']
+  ball:[{t:1,pass:'RB',at:1.1}],
+  rings:[[0,1.1,'U'],[2.2,3.7,'X'],[3.7,6.4,'Z']],
+  beats:[
+    [-1.3,'Jackson is under center. Watch Smythe (80) move in from the right wing.'],
+    [0,'Stanley (79) steps wide to the left. Henry starts from seven yards deep.'],
+    [1.1,'Jackson hands off and carries the fake away from the run.'],
+    [2.15,'Henry turns upfield inside Stanley’s block. Bateman (7) is already closing on the safety.'],
+    [3.7,'Bateman takes the first safety out of the play. Moore (17) has crossed from the other side.'],
+    [5,'Moore gets between Henry and No. 0. Henry stays on the sideline side of the block.'],
+    [7.2,'Henry reaches the left pylon with defenders closing from behind. Touchdown.']
   ],
-  recon: 'Reconstruction. Established: 32-yard Henry touchdown on an outside-zone/stretch run, with downfield blocks credited to Rashod Bateman and Chris Moore (Ravens film review). Personnel, formation and defender alignments are illustrative.'
+  recon:'Film reconstruction · Indianapolis, Q2 5:12. Sideline view, with estimated positions in the interior and away from the ball. <a href="https://www.baltimoreravens.com/news/ravens-declan-doyle-new-offense-colts-film-breakdown-week-1-2026">Baltimore’s film review</a> credits both receivers.'
 };
 
 /* ---------- 5. Tunnel screen, Week 7 ---------- */

@@ -190,10 +190,10 @@ function boot() {
   safe(() => mountPersonnel($('f-pers')), 'pers');
   safe(() => { const f = $('f-gaps'); Figure(f, [{ scene: sc_gaps }], { narrow: true }); f.querySelector('.fig-grid > div:last-child').innerHTML = '<div class="verdict"><h6>Two vocabularies</h6><p class="why"><b>Gaps</b> (letters) are spaces; defenders are assigned to them. <b>Techniques</b> (numbers) are alignments; defensive linemen are named by them. Even numbers are head-up on a blocker, odd numbers are on a shoulder, and an "i" marks an inside shoulder. A "3-technique" lines up on the outside shoulder of a guard and attacks the B-gap. Numbering systems differ between staffs; this is a common one.</p></div>'; }, 'gaps');
   safe(() => { const f = $('f-tree'); Figure(f, [{ scene: sc_tree }], { narrow: true }); f.querySelector('.fig-grid > div:last-child').innerHTML = '<div class="verdict"><h6>Odd numbers break out, even numbers break in</h6><p class="why">In this common system, routes that break toward the sideline carry odd numbers and routes that break toward the middle carry even numbers, with the 9 (go) straight ahead. Depth matters as much as direction: a 5-yard out and a 15-yard out attack different defenders. A play call can combine numbers, so "896" tells three receivers to run a post, a go and a dig.</p></div>'; }, 'tree');
-  safe(() => Figure($('f-oz'), [{ scene: sc_oz }]), 'oz');
+  safe(() => filmRead($('f-oz'),stretchRead), 'oz');
   safe(() => filmRead($('f-arc'),goalRead), 'arc');
   safe(() => Figure($('f-rpo'), [{ scene: sc_rpo }]), 'rpo');
-  safe(() => Figure($('f-choice'), [{ scene: sc_choice }]), 'choice');
+  safe(() => filmRead($('f-choice'),choiceRead), 'choice');
   safe(() => Figure($('f-screen'), [{ scene: sc_screen }]), 'screen');
   safe(() => Figure($('f-disguise'), [{ scene: sc_disguise }]), 'disguise');
   safe(() => filmRead($('f-pressure'),pressureRead), 'pressure');

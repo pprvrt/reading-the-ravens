@@ -48,3 +48,38 @@ Play 162, second and eight. The supplied 01.00.39 recording shows Indianapolis m
 | ~7.05 s | +2.25 s | Washington gets a hand on the throw near the Baltimore 30. The ball trace ends here. |
 
 Both boards interpolate manually estimated positions between frames. The board separates overlapping markers for readability. Interior contact, distant receivers and players leaving the camera frame have the greatest uncertainty. The positions describe visible movement. They cannot establish the exact coverage call or what a player was looking at.
+
+## Flowers from the backfield · Q2 7:04
+
+Play 1460, second and nine from the Baltimore 46. The 01.22.05 recording shows the sideline angle. As in the Henry clip below, the offense moves right on screen. The far sideline is board x = 0. Time is elapsed recording time from the snap. The playback speed of the source footage is unverified.
+
+At 5.67 s in an 820 × 440 frame, the midfield stripe crosses the hash rows near (450, 133) and (450, 202). The Baltimore 45 crosses near (347, 135) and (343, 202). Jackson starts close to the left hash with Flowers on his left. Use the yard stripes and sideline as the camera zooms out, then follow the two cuts relative to the hash rows.
+
+| Recording | Board | Evidence |
+| --- | --- | --- |
+| ~5.55 s | Snap | Jackson in shotgun. Flowers (4) releases from the backfield. |
+| 7.20 s | +1.65 s | Carlies closes on Jackson. Haulcy is driving down on the left. |
+| ~7.80 s | +2.25 s | Jackson delivers around Carlies as Flowers clears Haulcy. |
+| ~8.80 s | +3.25 s | Catch near the Indianapolis 47. The ball is difficult to see, so the play record anchors the depth. |
+| 10.55 s | +5.00 s | Flowers has crossed the logo toward the right hash and starts back left. |
+| 12.55 s | +7.00 s | He cuts through the pursuit near the Indianapolis 30. |
+| 14.55 s | +9.00 s | Lane (6) engages the corner near the left numbers. |
+| ~16.05 s | +10.50 s | Flowers reaches the goal line. |
+
+The nflverse play record splits the 54 yards into seven air yards and 47 after the catch. Next Gen Stats reports 48 after the catch in [Baltimore’s review](https://www.baltimoreravens.com/news/ravens-declan-doyle-new-offense-colts-film-breakdown-week-1-2026). The review identifies the pump fake, rush and block. It describes the choice route as a likely interpretation. The board cannot establish the route options.
+
+## Henry to the left pylon · Q2 5:12
+
+Play 1648, first and ten at the Indianapolis 32. In the 01.20.17 recording, the Indianapolis 30 and 40 cross the far hash row near (484, 290) and (175, 325) in the 1080 × 580 frame at 7.27 s. Henry is near the 39. The near hash row and the left sideline provide lateral scale. The camera pans and zooms, so later anchors use the visible stripes, the first-down line at the 22 and the pylon.
+
+| Recording | Board | Evidence |
+| --- | --- | --- |
+| ~7.30 s | Snap | Smythe (80) is already moving in from the right wing. Jackson is under center. |
+| 8.40 s | +1.10 s | Henry takes the handoff well behind the line. |
+| 9.45 s | +2.15 s | Henry turns upfield inside Stanley’s block. His feet are partly obscured here. |
+| 11.00 s | +3.70 s | Bateman (7) has met the first safety. Moore (17) is crossing from the right toward No. 0. |
+| 12.30 s | +5.00 s | Moore gets between the safety and Henry. |
+| 13.40 s | +6.10 s | Henry runs outside the block near the left sideline. |
+| ~14.50 s | +7.20 s | Henry crosses just inside the pylon. |
+
+Baltimore’s review credits both receivers. The play record describes the run as left tackle. Interior assignments, contact points and trailing paths after players leave the sideline view are estimates. Both touchdown boards use timed waypoints for all 22 players and stop shortly after the scoring frame.

@@ -97,6 +97,8 @@ def interact():
         pg.keyboard.press('Escape')
         pg.wait_for_selector('#f-boot dialog',state='hidden')
         for sel, stop, answer, finish, outcome in [
+            ('#f-oz', 3.7, 'Moore (17)', 7.4, 'Touchdown.'),
+            ('#f-choice', 1.65, 'Cross behind the safety', 10.75, 'Touchdown.'),
             ('#f-arc', .9, 'Give to Henry', 4.85, 'Touchdown.'),
             ('#f-pressure', .8, 'Robinson (95)', 2.85, 'Incomplete.')
         ]:
