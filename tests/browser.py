@@ -50,7 +50,7 @@ def check_widths(pg):
         assert pg.evaluate('document.documentElement.scrollWidth <= innerWidth'), width
         assert pg.evaluate("""() => {
             const spreads = [...document.querySelectorAll('.cover-spread,.part-open,.study.broad')];
-            return spreads.length === 8 && spreads.every(el => {
+            return spreads.length === 9 && spreads.every(el => {
                 const {left,right} = el.getBoundingClientRect();
                 return Math.abs(left)<1 && Math.abs(right-document.documentElement.clientWidth)<1;
             });
@@ -139,6 +139,11 @@ def interact():
         click('#f-boot','Zoom in')
         pg.keyboard.press('Escape')
         pg.wait_for_selector('#f-boot dialog',state='hidden')
+        # The raised formation and its overhead reference show the same eleven.
+        roles = pg.locator('#f-field > svg .field-player text').all_text_contents()
+        assert sorted(roles) == sorted('LT LG C RG RT QB RB X H Y Z'.split())
+        assert pg.locator('#field-overhead .board .pl').count() == len(roles)
+        assert not pg.is_visible('#field-overhead')
         # Study prompts leave the original controls in place, even on a second guess.
         assert pg.locator('#broadcast svg text').all_text_contents().count('S')==2
         assert not pg.is_visible('#motion-read .motion-after')
@@ -148,9 +153,15 @@ def interact():
             assert pg.is_visible('#motion-read .motion-after')
             assert pg.locator('#motion-read .study-time input').input_value()=='1'
         shade=pg.locator('#shade-study input')
-        for key,tech in [('Home','2i'),('ArrowRight','2'),('End','3')]:
+        for key,tech,side in [('Home','2i',-1),('ArrowRight','2',0),('End','3',1)]:
             shade.press(key)
             assert tech+' technique' in pg.inner_text('#shade-study figcaption')
+            assert pg.locator('#shade-study .lineman').evaluate_all("""(players, side) => {
+                const helmet = role => players.find(p=>p.textContent.trim()===role)
+                    .querySelector('circle').getBoundingClientRect();
+                const dt=helmet('DT'), rg=helmet('RG');
+                return players.length===6 && dt.bottom<rg.top && Math.sign(dt.x-rg.x)===side;
+            }""", side)
         for call,word in [('Cover 4','quarter'),('Cover 3','third'),('Cover 2','half')]:
             click('#shell-study',call)
             assert word in pg.inner_text('#shell-study figcaption')
@@ -351,6 +362,18 @@ def interact():
         click('#sideline','Pause')
         assert '17' in pg.locator('#sideline svg text').all_text_contents()
         assert full.input_value()==before and full.get_attribute('max')=='3.7'
+        pg.locator('.field-plan summary').click()
+        assert pg.locator('#field-overhead .board svg').evaluate("""svg => {
+            const bounds=svg.getBoundingClientRect();
+            return [...svg.querySelectorAll('.callout')].every(label=>{
+                const box=label.getBoundingClientRect();
+                return box.left>=bounds.left && box.right<=bounds.right;
+            });
+        }""")
+        click('#field-overhead','Expand')
+        pg.keyboard.press('Escape')
+        pg.wait_for_selector('#field-overhead dialog',state='hidden')
+        pg.locator('.field-plan summary').click()
         check_cue('#motion-read .motion-before .actions',2)
         assert pg.evaluate("!cues.some(b=>b.matches('[data-replay]'))")
         check_cue('#smash-study .actions',2)

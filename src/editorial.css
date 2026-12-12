@@ -309,9 +309,9 @@ section.chapter h2{font-size:clamp(2rem,4.4vw,3rem);letter-spacing:-.04em;line-h
 .study figcaption{margin-top:1rem}
 .study .actions,.study-time{display:flex;gap:.6rem;align-items:center;justify-content:center;flex-wrap:wrap}
 .study .actions{margin:1rem auto}
-.study .action,.study .quiet{min-height:44px;padding:.55rem .95rem;font:600 .86rem/1.3 var(--sans)}
+.study :is(.actions,.study-time) .action,.study .quiet{min-height:44px;padding:.55rem .95rem;font:600 .86rem/1.3 var(--sans)}
 .study .quiet{background:none;color:var(--purple-ink);border:0;cursor:pointer;text-decoration:underline;text-underline-offset:.2rem}
-.study .action[aria-pressed=true],.study-time .action{background:var(--purple-ink);color:var(--paper);border-color:transparent}
+.study .actions .action[aria-pressed=true],.study-time .action{background:var(--purple-ink);color:var(--paper);border-color:transparent}
 .study-time{margin-top:.7rem;flex-wrap:nowrap}
 .study-time .action{min-width:5.7rem}
 .study-time input,.shade-control input{accent-color:var(--purple-ink);width:100%;height:2.6rem;min-width:0;cursor:pointer}
@@ -332,6 +332,13 @@ main{container-type:inline-size}
   padding:clamp(1.8rem,4vw,4rem) max(var(--left),4vw);color-scheme:light
 }
 .study.broad>svg{max-width:60rem;margin:.75rem auto}
+.field-script{font-family:var(--serif-d);font-weight:650;font-style:italic}
+.field-distance{font-family:var(--mono);letter-spacing:-.04em}
+.field-note{paint-order:stroke;stroke:#30694e;stroke-linejoin:round;stroke-width:6px}
+#f-field figcaption{max-width:var(--wide)}
+.field-plan{margin-top:1rem}
+.field-plan summary{max-width:var(--col);margin:auto;color:var(--purple-ink);font:600 .88rem/1.45 var(--sans);cursor:pointer;padding:.65rem 0}
+#field-overhead{margin:1rem auto 0}
 #shade-study>svg{max-width:51rem;margin:0 auto}
 #sideline>svg{max-width:53rem}
 .shade-control{max-width:28rem;margin:auto}
@@ -354,7 +361,11 @@ main{container-type:inline-size}
 @media(max-width:600px){
   .detail{display:block}
   .detail figcaption{margin-top:1rem}
-  .study .action,.study .quiet{padding:.5rem .7rem;font-size:.81rem}
+  .study :is(.actions,.study-time) .action,.study .quiet{padding:.5rem .7rem;font-size:.81rem}
+  #f-field>svg{width:calc(100% + 1rem);margin-inline:-.5rem}
+  .field-line{font-size:32px;letter-spacing:-.02em}
+  .field-script{font-size:42px}
+  .field-distance{font-size:37px}
   .study .actions{gap:.35rem}
   .study-time{gap:.5rem}
   #rush-study .twins{max-width:24rem;grid-template-columns:1fr}

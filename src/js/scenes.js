@@ -941,13 +941,13 @@ function persScene(k) {
 /* ===================== STATIC TEACHING BOARDS ===================== */
 const sc_field = {
   generic: true,
-  title: 'The field as a coach sees it', tag: 'Anatomy', static: true, los: 35, first: 45, view: { y0: -12, y1: 18 }, t: [0, 0], noSnap: true,
+  title: 'The field as a coach sees it', tag: 'Anatomy', static: true, los: 35, first: 45, view: { x0: 0, x1: FW, y0: -12, y1: 18 }, t: [0, 0], noSnap: true,
   players: formation('11'),
   extra: (g, X, Y) => {
     const box = sv('rect', { x: X(T(-7.5)), y: Y(7), width: 15 * S, height: 7 * S, style: 'fill:none;stroke:var(--rush);stroke-width:1.6;stroke-dasharray:6 4' }, g);
     const lab = (x, y, t, anchor) => { const e = sv('text', { x: X(x), y: Y(y), class: 'callout', 'text-anchor': anchor || 'middle' }, g); e.textContent = t; };
-    lab(MID, 7.6, 'THE BOX (≈ 7 yds deep, tackle to tackle +)');
-    lab(2.2, 0.6, 'LINE OF SCRIMMAGE', 'start'); lab(2.2, 10.6, 'LINE TO GAIN (1st down)', 'start');
+    lab(MID, 7.6, 'THE BOX');
+    lab(2.2, 0.6, 'LINE OF SCRIMMAGE', 'start'); lab(2.2, 10.6, 'LINE TO GAIN', 'start');
     lab(HL, -10.6, 'LEFT HASH', 'end'); lab(HR, -10.6, 'RIGHT HASH', 'start');
     lab(MID, 15.6, '← 53⅓ yards sideline to sideline →');
   }

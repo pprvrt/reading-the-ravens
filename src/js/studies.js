@@ -133,6 +133,20 @@ const studies = (() => {
 
   function shade(root) {
     const slider=root.querySelector('input'), svg=root.querySelector('svg');
+    function lineman(x,role) {
+      const def=role==='DT', y=def?105:201, facing=def?-1:1;
+      const jersey=def?paper:role==='RG'?purple:'#544863';
+      // Mirror the pads and helmet across the line. Keep the letters upright.
+      return `<g class="lineman" transform="translate(${x} ${y})">
+        <g transform="scale(1 ${facing})">
+          <path d="M-39 8 Q-46 -15 -31 -23 Q0 -34 31 -23 Q46 -15 39 8 L29 23 Q0 32 -29 23Z" fill="${jersey}" stroke="#241934" stroke-width="3"/>
+          <path d="M-34 -11l7 25M34 -11l-7 25" stroke="${def?'#266579':'#e0b656'}" stroke-width="4" fill="none"/>
+          ${ring([0,-19],20,def?'#dceae8':'#21152f',`stroke="${def?ink:paper}" stroke-width="2"`)}
+          ${line([0,-38],[0,-1],def?'#266579':'#ac8fcb',4)}
+        </g>
+        ${label([0,13*facing],role,def?ink:paper,17)}
+      </g>`;
+    }
     slider.oninput=()=>{
       const v=+slider.value, tx=484+(v-1)*32;
       let s='';
@@ -144,16 +158,10 @@ const studies = (() => {
         s+=label([x,266],'CBAABC'[i],active?purple:'#726451',28);
       }
       s+=line([10,153],[730,153],'#649eaa',3);
-      for(let i=0;i<5;i++){
-        const x=142+114*i;
-        s+=`<g transform="translate(${x} 201)"><path d="M-39 8 Q-46 -15 -31 -23 Q0 -34 31 -23 Q46 -15 39 8 L29 23 Q0 32 -29 23Z" fill="${i===3?purple:'#544863'}" stroke="#241934" stroke-width="3"/><path d="M-34 -11l7 25M34 -11l-7 25" stroke="#e0b656" stroke-width="4" fill="none"/></g>`;
-        s+=ring([x,182],20,'#21152f','stroke="#fcfaf0" stroke-width="2"');
-        s+=line([x,163],[x,200],'#ac8fcb',4);
-        s+=label([x,214],['LT','LG','C','RG','RT'][i],paper,17);
-      }
+      OLN.forEach((role,i)=>{ s+=lineman(142+114*i,role); });
       svg.innerHTML=s+ball([370,153])+label([tx,48],['2i','2','3'][v],purple,34)
         +line([tx,73],[tx,185],'#bb7615',2.5,'stroke-dasharray="5 6"')
-        +disc([tx,111],'DT',true,25)+label([148,66],'DEFENSE',ink,17,'letter-spacing="3"')+label([148,109],'↓',ink,30);
+        +lineman(tx,'DT')+label([148,66],'DEFENSE',ink,17,'letter-spacing="3"')+label([148,109],'↓',ink,30);
       slider.setAttribute('aria-valuetext',['2i, inside shoulder','2, head up','3, outside shoulder'][v]);
       root.querySelector('figcaption').innerHTML=[
         '<b>2i technique.</b> Inside shoulder, closer to the A gap between guard and center.',
@@ -284,6 +292,86 @@ const studies = (() => {
     root.querySelector('svg').innerHTML=s+'<path d="M653 157 Q654 191 608 210 l7 -13 m-7 13 l15 2" stroke="#ffd46b" stroke-width="3" fill="none" stroke-linecap="round"/>';
   }
 
+  // Project field coordinates before drawing the paint, marks and players.
+  // Both raised views use the same turf from different angles.
+  function perspective([tl,tr,br,bl],ratio) {
+    return (across,depth) => pt(pt(tl,tr,across),pt(bl,br,across),
+      depth*ratio/(1-depth*(1-ratio)));
+  }
+  function turf(id,top,depth,paint) {
+    const [tl,,br,bl]=top, down=([x,y])=>[x,y+depth];
+    return `<defs>
+      <filter id="${id}-grain"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="3" seed="31"/><feColorMatrix type="saturate" values="0"/></filter>
+      <clipPath id="${id}-clip">${poly(top,'white')}</clipPath></defs>`
+      +poly(top.map(([x,y])=>[x-6,y+depth+8]),'#422c181e')
+      +poly([tl,bl,down(bl),down(tl)],'#112e2c')+poly([bl,br,down(br),down(bl)],'#284736')
+      +line([bl[0],bl[1]+6],[br[0],br[1]+6],'#486f3d',9)
+      +poly(top,'#236046')+paint
+      +`<g clip-path="url(#${id}-clip)"><rect width="100%" height="100%" filter="url(#${id}-grain)" opacity=".23"/></g>`;
+  }
+
+  function field(root) {
+    const svg=root.querySelector('svg');
+    const {view:{y0,y1},los,first,players}=sc_field;
+    const gain=first-los;
+    const top=[[24,139],[858,65],[1060,472],[100,557]];
+    const [tl,tr,br,bl]=top;
+    const project=perspective(top,(tr[0]-tl[0])/(br[0]-bl[0]));
+    const at=(x,y)=>project(x/FW,(y1-y)/(y1-y0));
+    const area=(x1,x2,a,b)=>[at(x1,a),at(x2,a),at(x2,b),at(x1,b)];
+    const along=([x,y],text,color,size,props='')=>label([x,y],text,color,size,
+      `transform="rotate(-5 ${x} ${y})" ${props}`);
+    const blue='#78d1ff', chalk='#fff9e9', plum='#49257b';
+    let paint='', marks='';
+    for(let y=y0+1;y<y1;y++) {
+      if((los+y)%5===0) {
+        if((los+y)%10===0) paint+=poly(area(0,FW,y-5,y),'white','opacity=".055"');
+        if(y!==0 && y!==gain) marks+=line(at(0,y),at(FW,y),chalk,2,'opacity=".58"');
+      }
+      for(const x of [1,HL,HR,FW-1]){
+        marks+=line(at(x-.35,y),at(x+.35,y),chalk,2.4,'opacity=".78"');
+      }
+    }
+    let s=turf(root.id,top,32,paint)+marks+line(tl,bl,chalk,6)+line(tr,br,chalk,6);
+    // Keep the yard numbers in the plane of the grass.
+    for(const y of [-5,5,15]) {
+      for(const x of y===5?[9]:[9,FW-9]){
+        s+=along(at(x,y),los+y,chalk,41,'opacity=".46" style="font-family:var(--serif-d)"');
+      }
+    }
+    s+=poly(area(MID-7.5,MID+7.5,0,7),'#fff4ac',
+      'fill-opacity=".11" stroke="#fff5c9" stroke-width="3" stroke-dasharray="10 7"');
+    s+=along(at(MID,3.55),'The box',chalk,31,'class="field-script field-note"');
+    for(const [y,c,text] of [[gain,gold,'Line to gain'],[0,blue,'Line of scrimmage']]){
+      s+=line(at(0,y),at(FW,y),c,5.5);
+      s+=along(at(2.1,y+1.65),text,c,24,'class="field-line" style="text-anchor:start"');
+    }
+    // Dimension lines separate the ten yards to gain from the field's width.
+    const a=at(49,.6),b=at(49,gain-.6),mid=pt(a,b,.5);
+    s+=arrow([mid,a],chalk,3)+arrow([mid,b],chalk,3);
+    s+=along(at(42.8,gain/2),'10 yards',chalk,25,'class="field-distance field-note"');
+    const edge=t=>{const [x,y]=pt(tl,tr,t);return [x,y-38];};
+    s+=arrow([edge(.34),edge(0)],plum,2.5)+arrow([edge(.66),edge(1)],plum,2.5);
+    s+=along(edge(.5),'53⅓ yards',plum,28,'class="field-distance"');
+    for(const [x,dir,text] of [[HL,-1,'Left hash'],[HR,1,'Right hash']]){
+      const [cx,cy]=at(x,-9);
+      const base=cy+127;
+      s+=line([cx,cy],[cx+dir*45,base],chalk,6)+line([cx,cy],[cx+dir*45,base],plum,2.8);
+      s+=ring([cx,cy],6.5,plum,'stroke="#fff9e9" stroke-width="3"');
+      s+=label([cx+dir*60,base],text,plum,29,`class="field-script" style="text-anchor:${dir<0?'end':'start'}"`);
+    }
+    for(const p of players){
+      const [x,y]=at(p.x,p.y);
+      const r=p.id==='QB'||p.id==='RB'?14:16;
+      s+=`<g class="field-player" transform="translate(${x} ${y+3})">
+        ${ring([-1,4],r+2,'#19261f','opacity=".48"')}
+        ${ring([0,2],r+1,'#291143')}
+        ${disc([0,-3],p.lab,false,r)}
+      </g>`;
+    }
+    svg.innerHTML=s+ball(at(MID,0));
+  }
+
   function sideline(root) {
     // Use the very same smoothed player tracks as the full-field replay.
     // The top edge is x=0, oriented with the left pylon on the right.
@@ -291,23 +379,15 @@ const studies = (() => {
     const start=scene.moments[0][0];
     const trio=['RB','Z','FS'].map(id=>scene.players.find(p=>p.id===id));
     const tracks=trio.map(p=>p.kf);
-    function project([x,y]) {
-      const a=x/17,b=(y-4)/31;
-      return pt(pt([50,75],[599,24],b),pt([130,344],[714,292],b),a*.84/(1-a*.16));
-    }
-    const quad=(x,y,w,h)=>[[x,y],[x,y+h],[x+w,y+h],[x+w,y]].map(project);
-    const top=quad(0,4,17,31),[tl,tr,br,bl]=top, down=([x,y])=>[x,y+26];
+    const top=[[50,75],[599,24],[714,292],[130,344]],[tl,tr,br,bl]=top;
+    const position=perspective(top,.84);
+    const project=([x,y])=>position((y-4)/31,x/17);
+    const stripe=(y,h)=>[[0,y],[0,y+h],[17,y+h],[17,y]].map(project);
     const svg=root.querySelector('svg');
-    let s=`<defs>
-      <filter id="turf-grain"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="3" seed="31"/><feColorMatrix type="saturate" values="0"/></filter>
-      <clipPath id="turf-clip">${poly(top,'white')}</clipPath></defs>`;
-    s+=poly(top.map(([x,y])=>[x-6,y+34]),'#422c181e');
-    s+=poly([tl,bl,down(bl),down(tl)],'#112e2c')+poly([bl,br,down(br),down(bl)],'#284736');
-    s+=line([bl[0],bl[1]+6],[br[0],br[1]+6],'#486f3d',9);
-    s+=poly(top,'#236046');
-    for(let y=7;y<32;y+=10) s+=poly(quad(0,y,17,5),'white','opacity=".05"');
-    s+=poly(quad(0,32,17,3),'#153830');
-    s+='<g clip-path="url(#turf-clip)"><rect width="740" height="390" filter="url(#turf-grain)" opacity=".23"/></g>';
+    let paint='';
+    for(let y=7;y<32;y+=10) paint+=poly(stripe(y,5),'white','opacity=".05"');
+    paint+=poly(stripe(32,3),'#153830');
+    let s=turf(root.id,top,26,paint);
     for(let y=7;y<=32;y+=5){
       s+=line(project([0,y]),project([17,y]),paper,y===32?4:1.75,y===32?'':'opacity=".5"');
       if(y===12||y===22){
@@ -367,6 +447,6 @@ const studies = (() => {
     },{once:true});
   }
 
-  return {'motion-read':motion,'shade-study':shade,'shell-study':shells,
+  return {'f-field':field,'motion-read':motion,'shade-study':shade,'shell-study':shells,
     'rush-study':rush,'smash-study':smash,'sideline':sideline,'broadcast':broadcast};
 })();

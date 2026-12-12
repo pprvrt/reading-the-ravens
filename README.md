@@ -67,6 +67,8 @@ The validators exit with a failure if the publication is stale, a content check 
 
 ## Field studies
 
+Chapter 1 projects the same eleven offensive players onto raised turf and an optional overhead diagram. In Chapter 4 the tackle faces the right guard across the line. Compare their helmet positions at 2i, 2 and 3.
+
 The comparison in Chapter 3 pairs two illustrated endings on one clock. Read 3’s alternate look changes the receiver to a back splitting out. In Chapter 15, compare Gap (pull) and Fake pull at 0.5 seconds, then advance past the exchange.
 
 The raised [sideline view](docs/index.html#sideline) sits directly below the Chapter 11 touchdown replay. It identifies the blocker once the reader answers the question above or plays or scrubs the close-up. It projects three tracks from the same reconstruction and opens at 5.1 seconds. Play runs the whole excerpt at half speed. The alignment, coverage, pressure, route and broadcast drawings are teaching examples.
