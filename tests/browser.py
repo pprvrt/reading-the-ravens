@@ -463,6 +463,21 @@ def interact():
         assert index.locator('details[open]').count()==0
         listed=index.locator('a[href^="#f-"]').evaluate_all('links=>links.map(a=>a.hash.slice(1))')
         assert sorted(listed)==sorted(pg.locator('.fig.opening').evaluate_all('plays=>plays.map(p=>p.id)'))
+        # Both menus should land on the illustrated opener, before its first chapter.
+        parts=pg.locator('.part-open').evaluate_all('els=>els.map(e=>[e.id,e.dataset.part])')
+        assert len(parts)==4 and all(key and title for key,title in parts)
+        assert pg.locator('#jump optgroup').evaluate_all(
+            'groups=>groups.map(g=>[g.label,g.children.length])'
+        )==[['Parts',4],['Chapters',17],['Reference',2]]
+        assert pg.locator('#jump optgroup[label="Parts"] option').evaluate_all(
+            'opts=>opts.map(o=>[o.value,o.textContent])'
+        )==parts
+        assert pg.locator('#toc .part a').evaluate_all('links=>links.map(a=>[a.hash.slice(1),a.textContent])')==parts
+        for key,title in parts:
+            pg.select_option('#jump',key)
+            pg.wait_for_function('t=>document.getElementById("now").textContent===t',arg=title)
+            assert 0<=pg.locator('#'+key).bounding_box()['y']<120
+            assert pg.locator('#jump').input_value()==''
         pg.goto(PAGE+'#opening-source')
         pg.locator('#opening-source').wait_for(state='visible')
         assert index.locator('details').first.evaluate('d=>d.open')

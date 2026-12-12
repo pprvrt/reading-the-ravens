@@ -284,13 +284,18 @@ function boot() {
 
   const chapters = [...document.querySelectorAll('section.chapter, .part-open')];
   const tocOl = document.querySelector('#toc ol'), sel = $('jump');
+  const [parts, numbered, reference] = sel.querySelectorAll('optgroup');
+  const navTitle = c => c.dataset.part || c.dataset.title;
   let n = 0;
   chapters.forEach(c => {
-    if (c.classList.contains('part-open')) { hx('li', { class: 'part' }, tocOl, c.dataset.part); return; }
-    const isNum = c.id !== 'glossary' && c.id !== 'sources';
+    const isPart = c.classList.contains('part-open');
+    const isNum = !isPart && c.id !== 'glossary' && c.id !== 'sources';
     if (isNum) { n++; const cn = c.querySelector('.chapnum b'); if (cn) cn.textContent = n; }
-    const li = hx('li', null, tocOl, '<span>' + (isNum ? n : '') + '</span><a href="#' + c.id + '">' + c.dataset.title + '</a>');
-    const o = hx('option', { value: c.id }, sel, (isNum ? n + '. ' : '') + c.dataset.title);
+    const li = hx('li', isPart ? { class: 'part' } : null, tocOl);
+    if (!isPart) hx('span', null, li, isNum ? n : '');
+    hx('a', { href: '#' + c.id }, li, navTitle(c));
+    const group = isPart ? parts : isNum ? numbered : reference;
+    hx('option', { value: c.id }, group, (isNum ? n + '. ' : '') + navTitle(c));
   });
   sel.onchange = () => { if (sel.value) { const t = $(sel.value); t.scrollIntoView({ behavior: RM ? 'auto' : 'smooth' }); sel.value = ''; } };
   const now = $('now'), tagline = now.textContent, prog = $('progress');
@@ -299,7 +304,7 @@ function boot() {
   try { saved = localStorage.getItem('ravens-chapter'); } catch {}
   if (chapters.some(c=>c.id && c.id===saved)) {
     resume.href='#'+saved;
-    resume.textContent='Resume · '+$(saved).dataset.title;
+    resume.textContent='Resume · '+navTitle($(saved));
     resume.hidden=false;
   }
   // Keep the space for the stills. Readers who skip a question get the
@@ -331,7 +336,7 @@ function boot() {
     if (cur?.id) {
       try { localStorage.setItem('ravens-chapter',cur.id); } catch {}
     }
-    now.textContent = cur ? (cur.dataset.title || cur.dataset.part) : tagline;
+    now.textContent = cur ? navTitle(cur) : tagline;
   };
   window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
 }

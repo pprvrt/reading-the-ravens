@@ -4,8 +4,12 @@
     <a class="brand" href="#cover" aria-label="Reading the Ravens, return to cover">
       <img src="art:ravens.svg" alt="" width="1922" height="932">Reading the <span>Ravens</span></a>
     <div class="now" id="now">What to watch besides the ball</div>
-    <label class="sr" for="jump" style="position:absolute;left:-9999px">Jump to chapter</label>
-    <select id="jump" aria-label="Jump to chapter"><option value="">Chapters</option></select>
+    <select id="jump" aria-label="Contents — jump to a part or chapter">
+      <option value="" selected disabled hidden>Contents</option>
+      <optgroup label="Parts"></optgroup>
+      <optgroup label="Chapters"></optgroup>
+      <optgroup label="Reference"></optgroup>
+    </select>
   </div>
   <div class="progress" id="progress"></div>
 </div>
@@ -42,7 +46,7 @@
 </div>
 
 <!-- ===================== PART I ===================== -->
-<div class="col part-open" data-part="Part I · The Language">
+<div class="col part-open" id="language-of-the-game" data-part="Part I · The Language of the Game">
   <svg class="chapter-art" viewBox="0 0 360 200" aria-hidden="true">
     <g stroke="currentColor" fill="none" stroke-width="2.5">
       <circle cx="231" cy="93" r="79" fill="#edb346" stroke="none"/>
@@ -489,7 +493,7 @@
 </section>
 
 <!-- ===================== PART II ===================== -->
-<div class="col part-open reverse" data-part="Part II · Ravens Offense">
+<div class="col part-open reverse" id="ravens-offense" data-part="Part II · Ravens Offense">
   <img class="portrait" loading="lazy" src="art:run" alt="Derrick Henry carries the ball under his left arm and stiff-arms a Jets defender with his right." width="1200" height="800">
   <span class="kicker">Part II</span>
   <h2>The 2026 Ravens Offense</h2>
@@ -622,7 +626,7 @@
 </section>
 
 <!-- ===================== PART III ===================== -->
-<div class="col part-open defense" data-part="Part III · Ravens Defense">
+<div class="col part-open defense" id="ravens-defense" data-part="Part III · Ravens Defense">
   <img class="portrait" loading="lazy" src="art:defense" alt="Ravens safety Kyle Hamilton, No. 14, wraps up Colts quarterback Gardner Minshew from behind." width="1200" height="800">
   <span class="kicker">Part III</span>
   <h2>The 2026 Ravens Defense</h2>
@@ -683,7 +687,7 @@
 </section>
 
 <!-- ===================== PART IV ===================== -->
-<div class="col part-open reverse reading" id="reading-the-game" data-part="Part IV · Reading the Game" data-title="Reading the Game">
+<div class="col part-open reverse reading" id="reading-the-game" data-part="Part IV · Reading the Game">
   <img class="portrait" loading="lazy" src="art:minter" alt="Jesse Minter watches the field from the sideline in a purple Ravens hoodie, black cap and coaching headset." width="1536" height="1024">
   <span class="kicker">Part IV</span>
   <h2>Reading the Game</h2>
