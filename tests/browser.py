@@ -284,8 +284,11 @@ def interact():
             term=pg.locator('#glossary-list').get_by_text(card.locator('h6').inner_text(),exact=True)
             paths="els => els.map(el=>el.getAttribute('points'))"
             assert sketch.locator('polyline').evaluate_all(paths)==term.locator('..').locator('polyline').evaluate_all(paths)
-        scrub(pg,'#f-covs',1.8)
-        for label in ('Cover 3 match','Cover 3 buzz'):
+        assert pg.locator('#ch-snap .turn [data-player="Nate Wiggins"]').count()==1
+        pg.locator('#turn-example').click()
+        assert pg.locator('#f-covs .seg [aria-pressed=true]').inner_text()=='Cover 3'
+        assert pg.locator('#f-covs .scrub').input_value()=='1.8'
+        for label in ('Cover 4','Cover 3 match','Cover 3 buzz'):
             click('#f-covs',label)
             assert pg.locator('#f-covs .scrub').input_value()=='1.8'
         for c in ['Cover 0', 'Cover 1', 'Cover 2', 'Cover 3', 'Cover 4', 'Cover 6']:

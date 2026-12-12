@@ -523,15 +523,23 @@ function Board(host, scene, o) {
     setPlaying(true);
     last = performance.now(); raf = requestAnimationFrame(frame);
   };
-  self.pause = function () { cancelAnimationFrame(raf); setPlaying(false); };
+  let autoplay;
+  self.pause = function () {
+    // A scrub or a link to a specific frame takes precedence over first view.
+    autoplay?.disconnect();
+    cancelAnimationFrame(raf);
+    setPlaying(false);
+  };
   if (play) play.innerHTML = icon(false);
   self.setScene(scene);
   // autoplay once in view
   if (!o.static && !RM && 'IntersectionObserver' in window && !o.noAuto) {
-    const io = new IntersectionObserver(es => es.forEach(e => {
-      if (e.isIntersecting && e.intersectionRatio > .55 && !self.autod) { self.autod = true; self.play(); io.disconnect(); }
-    }), { threshold: [0, .55, .8] });
-    io.observe(board);
+    autoplay = new IntersectionObserver(entries => {
+      if (!entries.some(e => e.isIntersecting && e.intersectionRatio > .55)) return;
+      autoplay.disconnect();
+      self.play();
+    }, { threshold: [0, .55, .8] });
+    autoplay.observe(board);
   }
   return self;
 }

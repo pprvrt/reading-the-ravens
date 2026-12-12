@@ -212,9 +212,18 @@ function boot() {
   safe(() => Figure($('f-rush3'), [{ scene: sc_rush3 }]), 'rush3');
   safe(() => Figure($('f-lines'), [['Run (zone)', 'run'], ['Pass', 'pass'], ['Play-action', 'pa'], ['Screen', 'screen'], ['Gap (pull)', 'gap'], ['Fake pull', 'fakePull']].map(([l, k]) => ({ label: l, scene: lineScene(k) })),
     { title: 'Six plays from the same formation', src: 'Ravens 12 personnel, under center', segLabel: 'Compare the first step', noAuto:true }), 'lines');
-  safe(() => Figure($('f-covs'), ['C0', 'C1', 'C2', 'C3', 'C4', 'C6'].map(c => ({
-    label: COVS[c].name, scene: Object.assign(buildLab(c, 'verts', { noThrow: true, tEnd: 2.2, beats: [[-0.8, COVS[c].pre], [0, COVS[c].tell], [1.0, 'Against four vertical routes, watch who carries each receiver deep and who stays underneath.']], recon: 'Simulated against four verticals so every defender must show his deep responsibility. Opponent defense, Ravens offense.' }), { title: COVS[c].name + ': what it looks like before and at the snap', tag: COVS[c].name })
-  })).concat(threeVariant('match'), threeVariant('buzz')), { title: 'The coverage gallery', src: 'Simulated · scrub to 0.5 s to compare the tells', segLabel: 'Choose a coverage' }), 'covs');
+  safe(() => {
+    const gallery = $('f-covs');
+    const board = Figure(gallery, ['C0', 'C1', 'C2', 'C3', 'C4', 'C6'].map(c => ({
+      label: COVS[c].name, scene: Object.assign(buildLab(c, 'verts', { noThrow: true, tEnd: 2.2, beats: [[-0.8, COVS[c].pre], [0, COVS[c].tell], [1.0, 'Against four vertical routes, watch who carries each receiver deep and who stays underneath.']], recon: 'Simulated against four verticals so every defender must show his deep responsibility. Opponent defense, Ravens offense.' }), { title: COVS[c].name + ': what it looks like before and at the snap', tag: COVS[c].name })
+    })).concat(threeVariant('match'), threeVariant('buzz')), { title: 'The coverage gallery', src: 'Simulated · switch calls to compare the same instant', segLabel: 'Choose a coverage' });
+    $('turn-example').addEventListener('click', e => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const cover3 = [...gallery.querySelectorAll('.seg button')].find(b => b.textContent === COVS.C3.name);
+      cover3.click();
+      board.seek(1.8);
+    });
+  }, 'covs');
   const CB = {
     smash: ['C2', [[-0.8, 'Smash to both sides. On each side #1 (here: X on the left, Z on the right) runs a hitch and #2 (here: H on the left, Y on the right) a corner route. The defense is in Cover 2: two deep safeties, corners at about five yards.'], [0, 'Snap. #1 (X, Z) sprints five yards; #2 (H, Y) pushes straight upfield, aiming at the deep safety to hold him inside.'], [0.7, 'The hitch stops and turns. The Cover 2 corner, responsible for the flat, must choose: come up on the hitch or sink under the corner route.'], [1.25, '#2 (H, Y) breaks toward the sideline at 45 degrees: the corner route. Two receivers at two depths, one cornerback between them.'], [2.0, 'The corner stayed on the hitch, so the ball goes over his head to the corner route before the deep-half safety can cover the 15 yards to the sideline.']]],
     flood: ['C3', [[-0.8, 'Flood to the right: #1 (here: Z) runs a go, #2 (here: Y) a sail route, the back (here: RB) a flat route. The defense is in Cover 3.'], [0, 'Snap. The go route runs straight at the deep-third corner and drives him toward the sideline and deep.'], [0.9, 'The back releases into the flat, the lowest level. Y stems vertically to eight yards.'], [1.5, 'Y breaks for the sideline at 12 to 14 yards, the middle level, into the space the corner vacated. The curl-flat defender is now between two receivers.'], [2.3, 'He widened to the flat route, so the quarterback throws the sail behind him. Had he sunk under the sail, the flat would have been the throw.']]],
