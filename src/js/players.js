@@ -66,7 +66,7 @@ function playerCards() {
     hx('dt',null,item,label);
     return hx('dd',null,item);
   });
-  let active, pinned, timer;
+  let active, pinned, timer, anchor;
   function hide() {
     clearTimeout(timer);
     if (!active) return;
@@ -94,6 +94,7 @@ function playerCards() {
     ref.setAttribute('aria-describedby',card.id);
     ref.setAttribute('aria-expanded','true');
     const r = ref.getBoundingClientRect();
+    anchor = r;
     const x = r.left + (r.width-card.offsetWidth)/2;
     const y = r.top-card.offsetHeight-10;
     const top = ref.closest('dialog') ? 8 : document.querySelector('.topbar').getBoundingClientRect().bottom;
@@ -131,7 +132,12 @@ function playerCards() {
     else if (e.target.matches('.player') && ['Enter',' '].includes(e.key)) e.stopPropagation();
   },true);
   document.addEventListener('close',hide,true);
-  document.addEventListener('scroll',hide,true);
+  // A queued scroll event can arrive just after the pointer lands on a name.
+  document.addEventListener('scroll',()=>{
+    if (!active) return;
+    const rect = active.getBoundingClientRect();
+    if (rect.top !== anchor.top || rect.left !== anchor.left) hide();
+  },true);
   window.addEventListener('resize',hide);
   // A film caption may change while the pointer is stationary.
   new MutationObserver(()=>{ if (active && !active.isConnected) hide(); })

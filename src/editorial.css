@@ -1,4 +1,4 @@
-/* The cover is printed on the same warm stock in both reading themes. */
+/* Masthead */
 .topbar-in{height:3.5rem;gap:1.75rem}
 .topbar .brand{display:flex;align-items:center;font:700 1.35rem/1 var(--serif-d);letter-spacing:-.04em;text-decoration:none;color:var(--ink)}
 .brand img{width:3.45rem;height:auto;flex:none;margin-right:.45rem}
@@ -7,28 +7,44 @@
 .topbar select{border:0;border-bottom:1px solid var(--ink);border-radius:0;font-weight:600;min-height:2.2rem;cursor:pointer}
 [id]{scroll-margin-top:4.2rem}
 header.hero{padding-top:0}
-/* Extend the paper to the viewport edges while keeping type on the article grid. */
+body{--page-stock:var(--paper);--brush-top:brush(top);--brush-bottom:brush(bottom)}
+/* Paint the diagonal edges behind the artwork so the players can break the silhouette. */
 .cover-spread,.part-open{
   --cut:clamp(2rem,5vw,6rem);
   --inset:max(4vw,(100% - var(--wide))/2);
   margin-inline:calc(-1 * var(--left)) calc(-1 * var(--right));
   padding-inline:max(var(--left),var(--inset)) max(var(--right),var(--inset));
   display:grid;align-items:center;isolation:isolate;position:relative;
-  overflow:hidden;color:#191723;background:var(--stock)
+  overflow:hidden;color:#191723;background:white
 }
 .cover-spread{
-  --stock:#faf8f1;grid-template-columns:52% 48%;
-  padding-block:clamp(1.75rem,3vw,4rem) calc(var(--cut)*.72);
-  clip-path:polygon(0 0,100% 0,100% calc(100% - var(--cut)),0 100%)
+  grid-template-columns:52% 48%;
+  padding-block:var(--cut);
+  --flip:1
 }
-/* A sliver of gold follows the cut into the first film study. */
-.cover-spread:after{
-  content:"";position:absolute;inset:auto 0 0;height:calc(1.25 * var(--cut));background:#dca02e;
-  clip-path:polygon(40% 49%,100% 0,100% 24%)
+.cover-spread::before,.cover-spread::after,.part-open::before,.part-open::after{
+  content:"";position:absolute;inset:auto 0 0;height:calc(2.12 * var(--cut));
+  pointer-events:none;background:linear-gradient(var(--page-stock),color-mix(in srgb,var(--page-stock),#17132a 8%));z-index:2;
+  mask:var(--brush-bottom) center/100% 100% no-repeat;
+  transform:scale(var(--flip),-1)
+}
+.cover-spread::before,.part-open::before{
+  inset:0 0 auto;z-index:-1;transform:scaleX(calc(-1 * var(--flip)));mask-image:var(--brush-top)
 }
 .cover-copy{padding:1.5rem 1rem 2rem 0;z-index:1}
-.portrait{width:100%;height:auto;display:block;filter:brightness(1.08);mix-blend-mode:multiply;pointer-events:none}
+.portrait{width:100%;height:auto;display:block;filter:brightness(1.08);pointer-events:none}
 .cover-spread .portrait{grid-area:1/1;align-self:end;width:min(119%,57vw);justify-self:end;margin-right:-3%}
+/* The printed portraits have white corners. Follow the top of each sun
+   where it rises above the stroke, leaving the rest of the drawing intact. */
+@media(min-width:631px){
+  .portrait{
+    mask:radial-gradient(ellipse var(--sun),black 99.5%,transparent 100%),
+         linear-gradient(transparent 8%,black 13%);
+  }
+  .cover-spread{--sun:25% 37.5% at 48.5% 39%}
+  .part-open.reverse{--sun:28% 42% at 54% 43.3%}
+  .part-open.defense{--sun:28% 42% at 50% 44.5%}
+}
 .cover-copy .kicker,.part-open .kicker,.chapnum,.film-label,.quiz .qn,.seg-label{font:600 .72rem/1.5 var(--mono);letter-spacing:.115em;text-transform:uppercase}
 .cover-copy .kicker{color:#4b2887;display:flex;gap:.7rem;align-items:center}
 .cover-copy .kicker:before{content:"";width:2.25rem;height:3px;background:#c78d21}
@@ -68,10 +84,10 @@ header.hero{padding-top:0}
 
 /* Part openers */
 .part-open{
-  --stock:#f3e9d7;--ink:#191723;--ink-2:#383547;--purple-ink:#432485;--paper:var(--stock);
+  --ink:#191723;--ink-2:#383547;--purple-ink:#432485;--paper:white;
   max-width:none;grid-template-columns:46% 54%;align-content:center;
-  padding-block:calc(var(--cut) + 1rem);margin-top:clamp(3rem,6vw,7rem);border:0;
-  clip-path:polygon(0 0,100% var(--cut),100% 100%,0 calc(100% - var(--cut)))
+  padding-block:calc(var(--cut) * 1.5 + 1rem);margin-top:clamp(3rem,6vw,7rem);border:0;
+  --flip:-1
 }
 .part-open :is(.portrait,.chapter-art){grid-column:2;grid-row:1/4;justify-self:start}
 .part-open .portrait{width:min(116%,51vw);margin-left:2%}
@@ -81,14 +97,12 @@ header.hero{padding-top:0}
 .part-open h2{font-size:clamp(2.2rem,5vw,4.35rem);line-height:1;letter-spacing:-.045em;margin:.4rem 0}
 .part-open .dek{align-self:start;margin:.6rem 0 0;font-size:clamp(1.1rem,1.6vw,1.32rem);line-height:1.4;max-width:24rem}
 .part-open.reverse{
-  grid-template-columns:54% 46%;--stock:#ebe3f3;
-  clip-path:polygon(0 var(--cut),100% 0,100% calc(100% - var(--cut)),0 100%)
+  grid-template-columns:54% 46%;
+  --flip:1
 }
 .part-open.reverse :is(.portrait,.chapter-art){grid-column:1;justify-self:end;margin:0 4% 0 0}
-.part-open.defense{--stock:#e1e9ee}
 .defense .portrait{filter:brightness(1.13) contrast(1.04)}
-.part-open.reading{--stock:#eee8d9}
-.part-open:has(.portrait){padding-block:calc(var(--cut)*.85)}
+.part-open:has(.portrait){padding-block:calc(var(--cut)*1.03)}
 .part-open:has(.portrait) .dek{margin-bottom:1rem}
 .part-open:has(.portrait) .kicker{margin-top:1rem}
 .part-open+section.chapter{border:0;margin-top:1rem}
@@ -134,7 +148,8 @@ section.chapter h2{font-size:clamp(2rem,4.4vw,3rem);letter-spacing:-.04em;line-h
   .part-open .portrait{align-self:center}
 }
 @media(max-width:630px){
-  .cover-spread{display:flex;flex-direction:column;padding-top:0;text-align:center}
+  .cover-spread,.part-open:has(.portrait){padding-bottom:calc(var(--cut) * 1.4)}
+  .cover-spread{display:flex;flex-direction:column;padding-top:calc(var(--cut) + .5rem);text-align:center}
   .cover-copy{padding:1.8rem .35rem 0}
   .cover-copy .kicker{justify-content:center;letter-spacing:.1em}
   .cover-copy .kicker:before{display:none}
@@ -145,7 +160,7 @@ section.chapter h2{font-size:clamp(2rem,4.4vw,3rem);letter-spacing:-.04em;line-h
   .film-label{font-size:.62rem;letter-spacing:.03em;gap:.4rem}
   .film-label span:last-child{display:none}
   .film-label strong{font-size:.73rem}
-  .part-open,.part-open.reverse{display:flex;flex-direction:column;align-items:start;padding-block:calc(var(--cut) + 1rem);padding-inline:max(7vw,var(--left)) max(7vw,var(--right))}
+  .part-open,.part-open.reverse{display:flex;flex-direction:column;align-items:start;padding-block:calc(var(--cut) * 1.5 + 1rem);padding-inline:max(7vw,var(--left)) max(7vw,var(--right))}
   .part-open .kicker,.part-open:has(.portrait) .kicker{align-self:auto;margin-top:0}
   .part-open :is(.portrait,.chapter-art),.part-open.reverse :is(.portrait,.chapter-art){order:1;width:min(108%,28rem);margin:1rem 0 0;align-self:center}
   .part-open .chapter-art{width:min(82%,20rem)}

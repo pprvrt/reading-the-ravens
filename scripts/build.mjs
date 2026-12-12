@@ -10,7 +10,11 @@ const read = (p) => readFileSync(new URL(p, root), 'utf8');
 // Script order matters: engine → scenes → plates → film → init (init calls boot() and uses everything above).
 const JS_ORDER = ['engine', 'players', 'scenes', 'plates', 'film', 'init'];
 
-const head = read('src/head.html') + '\n<style>\n' + read('src/editorial.css') + '</style>';
+const head = read('src/head.html') + '\n<style>\n' + read('src/editorial.css')
+  .replace(/brush\((top|bottom)\)/g, (_, edge) => {
+    const mask = readFileSync(new URL(`src/art/brush-${edge}.png`, root));
+    return `url("data:image/png;base64,${mask.toString("base64")}")`;
+  }) + "</style>";
 const body = charts(read('src/body.html'), JSON.parse(read('src/statistics.json')))
   .replace('src="art:ravens.svg"', 'src="data:image/svg+xml;base64,' + Buffer.from(read('src/art/ravens.svg')).toString('base64') + '"')
   .replace(/src="art:(\w+)"/g, (_, key) => {
