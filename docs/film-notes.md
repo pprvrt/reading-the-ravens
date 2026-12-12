@@ -20,3 +20,31 @@ For the snap, resize the frame at 4.30 s to 1000 × 551. In pixels from the top 
 | 15.2 s | +10.8 s | Contact near the goal line. The final marker uses the recorded spot at the 2. |
 
 These are hand-estimated waypoints. The film does not resolve every crossing, responsibility, exact foot position or jersey. Blocking and trailing players are interpolated, especially when obscured or out of frame. Spacing adjustments separate overlapping markers. The board follows the recording’s approximate timing. Neither the recording nor broadcast frames are distributed with the guide.
+
+## Jackson at the Indianapolis 5 · Q1 8:25
+
+Play 396 in the same game file. Second and five, five-yard touchdown to the left. The supplied 00.56.15 recording shows the movement from the sideline. The reverse angle around 15.45 s confirms the starting alignment. With the offense going up the board, the near sideline is x = 0 and the goal line is y = 5. The center is about a yard inside the left hash. [Baltimore’s breakdown](https://www.baltimoreravens.com/news/ravens-declan-doyle-new-offense-colts-film-breakdown-week-1-2026) identifies the blocks and the read.
+
+| Recording | Board | Evidence |
+| --- | --- | --- |
+| 4.60 s | Snap | Stanley (79) is outside the right tackle. Hibner (88) is left of the guard. Smythe (80) is behind the right side. |
+| 5.50 s | +0.90 s | Key turns inside. Henry closes on Jackson as Smythe crosses behind the line. |
+| 6.20 s | +1.60 s | Jackson separates to the left. Key follows Henry. |
+| 7.50 s | +2.90 s | Smythe meets Gardner outside. Jackson is still about five yards behind the line. |
+| 8.15 s | +3.55 s | Jackson bends upfield with the safety coming across. |
+| ~9.25 s | +4.65 s | The ball crosses inside the left pylon. |
+
+## Hamilton’s pressure at the Baltimore 31 · Q1 12:40
+
+Play 162, second and eight. The supplied 01.00.39 recording shows Indianapolis moving right, so the far sideline is x = 0. The center is at the right hash, x ≈ 30. The reverse angle around 11.4 s looks from the defense toward the offense. Hamilton and Robinson appear on the left of that image. [Filmstudy Baltimore](https://www.filmstudybaltimore.com/defensive-notes-week-1-2026/) describes the protection and rush. The play record credits Robinson with the hit and Washington with the breakup on a pass intended for Downs.
+
+| Recording | Board | Evidence |
+| --- | --- | --- |
+| 3.20 s | −1.60 s | Jones alone in shotgun. Hamilton moves down outside the right tackle. |
+| ~4.80 s | Snap | The ball is down at 4.69 s and moving by 4.96 s. |
+| 5.60 s | +0.80 s | Travis turns in toward Hamilton. Robinson is outside him. Washington has stepped toward the left guard. |
+| 6.25 s | +1.45 s | Robinson rounds the edge as Washington backs away from the guard. |
+| ~6.85 s | +2.05 s | Jones releases as Robinson closes. |
+| ~7.05 s | +2.25 s | Washington gets a hand on the throw near the Baltimore 30. The ball trace ends here. |
+
+Both boards interpolate manually estimated positions between frames. The board separates overlapping markers for readability. Interior contact, distant receivers and players leaving the camera frame have the greatest uncertainty. The positions describe visible movement. They cannot establish the exact coverage call or what a player was looking at.

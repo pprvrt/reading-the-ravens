@@ -525,7 +525,7 @@ header.hero{padding-top:0}
 .opening .prompt{min-height:17rem;margin:.5rem 0 0}
 .opening .prompt h2{line-height:1.04;margin:.8rem 0}
 .opening .prompt p{line-height:1.45}
-.opening .pl.B.keeper .body{stroke:var(--gold-bright);stroke-width:3}
+.opening .blind .pl.read-key .body,.opening .pl.B.keeper .body{stroke:var(--gold-bright);stroke-width:3}
 .opening .fig-grid>div>.deck .live-note{display:none}
 .opening .prompt>.action{min-height:2.75rem}
 .opening .cinema .prompt{max-width:45rem;margin:1rem auto}
@@ -747,7 +747,7 @@ section.chapter h2{font-size:clamp(2rem,4.4vw,3rem);letter-spacing:-.04em;line-h
 <p class="lead">On Baltimore’s first offensive snap of the season, seven Colts stepped toward a running back who never had the ball. The play above is the whole of modern football in miniature: the offense showed the defense a picture it had to respect, the defense reacted correctly to that picture, and the reaction was the mistake. Zay Flowers caught the pass behind the linebackers, cut inside Justin Walley and <a href="https://www.baltimoreravens.com/news/ravens-declan-doyle-new-offense-colts-film-breakdown-week-1-2026">turned it into a 49-yard gain</a>.</p>
 <p>To a casual viewer that play is a nice throw and a broken tackle. To a coach it is a sequence of decisions that started before anyone lined up: which eleven players to send onto the field, where to put them, how to make the first half-second look like something else. Learning to see those decisions changes the sport from a blur around the ball into a contest you can follow, and sometimes predict.</p>
 <p>This guide builds that vision step by step. Part I is the language: the field, personnel, formations, fronts, coverages and routes, each explained from zero. Part II and Part III apply it to the 2026 Ravens offense and defense, with plays reconstructed from this season. Part IV puts it together into a routine for reading a play before the snap and in the first second after it. Every <span class="g" data-g="glossary-term">underlined term</span> has a definition on hover or tap, and animated boards can be played, paused and scrubbed. The ink drawings are stills.</p>
-<div class="assume"><b>How the diagrams were made</b>Plays labeled with a game and quarter are schematic reconstructions from published film reviews and charting (sources listed at the end). The facts those sources establish are stated under each diagram; everything else, typically exact depths, defender alignments and the routes of uninvolved receivers, is illustrative. Plays labeled "illustration" or "concept" teach a principle and are not specific snaps. The matchup lab simulates defenders with simplified rules.</div>
+<div class="assume"><b>How the diagrams were made</b>The opening play, Jackson’s goal-line read and Hamilton’s pressure were traced from game film. The clock and field position come from the play record. Player locations and timing are estimates, especially when bodies overlap. Other game diagrams use published film reviews and charting, with illustrative paths where the sources leave gaps. Plays labeled "illustration" or "concept" teach a principle and are not specific snaps. The matchup lab simulates defenders with simplified rules.</div>
 <nav class="toc" aria-label="Contents" id="toc"><ol></ol></nav>
 </div>
 
@@ -1131,7 +1131,7 @@ section.chapter h2{font-size:clamp(2rem,4.4vw,3rem);letter-spacing:-.04em;line-h
 
 <div class="col">
 <h3>The quarterback as the extra blocker</h3>
-<p>The <span class="g" data-g="read-option">read option</span> fixes box arithmetic by leaving one defender unblocked on purpose and letting the quarterback decide, after the snap, whether to hand off or keep. If the unblocked defender chases the back, the quarterback keeps; if he stays home, the back gets the ball against a box that is one defender lighter. Doyle combined it with an unbalanced line and an <span class="g" data-g="arc">arc</span> block to score on the opening drive of the season.</p>
+<p>The <span class="g" data-g="read-option">read option</span> fixes box arithmetic by leaving one defender unblocked on purpose and letting the quarterback decide, after the snap, whether to hand off or keep. If the unblocked defender chases the back, the quarterback keeps; if he stays home, the back gets the ball against a box that is one defender lighter. Watch how Doyle pairs that read with an unbalanced line and an <span class="g" data-g="arc">arc</span> block on the opening drive.</p>
 </div>
 <div id="f-arc"></div>
 
@@ -2038,46 +2038,51 @@ const sc_boot = {
   recon:'Reconstructed from the sideline coaches film and the <a href="https://www.baltimoreravens.com/video/lamar-jackson-zay-flowers-huge-passing-play-ravens-colts-week-1-highlights">broadcast replay</a>. <a href="#opening-source">Play data</a> fixes the snap, catch and spot. Positions and timing are estimates from field markings. Obscured movement, blocking assignments and late pursuit are illustrative.'
 };
 
-/* ---------- 2. Unbalanced read keeper, Week 1 TD ---------- */
+/* Week 1, play 396. Both camera angles and timing anchors in docs/film-notes.md.
+   Times follow the recording. Every path continues through the scoring frame. */
 const sc_arc = {
-  title: 'Week 1: unbalanced line, read the end, arc the corner',
-  src: 'First-drive touchdown at Indianapolis',
-  tag: 'Read option', gun: true,
-  los: 91, view: { y0: -8, y1: 13 }, t: [-1.2, 3.3], rest: -1.2, end: 2.95, pursuit: 0.85, noTackle: true,
-  players: [
-    { id: 'LG', lab: 'LG', team: 'B', side: 'off', x: T(-2.2), y: -0.9, m: [[T(0.4), 0.7]], kind: 'block', v: 3.4, on: 'T1' },
-    { id: 'C', lab: 'C', team: 'B', side: 'off', x: MID, y: -0.9, m: [[T(2), 0.8]], kind: 'block', v: 3.4 },
-    { id: 'RG', lab: 'RG', team: 'B', side: 'off', x: T(2.2), y: -0.9, m: [[T(4), 0.8]], kind: 'block', v: 3.4, on: 'T2' },
-    { id: 'RT', lab: 'RT', team: 'B', side: 'off', x: T(4.4), y: -0.9, m: [[T(5.8), 0.6], [T(6), 2.8]], kind: 'block', v: 3.4, on: 'WL' },
-    pB('LT', 'LT', T(6.6), -0.9, [[T(8), 0.4]], { kind: 'block', v: 3.4, name: 'Ronnie Stanley, aligned on the right', on: 'E2' }),
-    pB('TE', 'Y', T(-4.4), -1.1, [[T(-3.2), 1.8], [T(-1.8), 3.6]], { kind: 'block', v: 4.5, d: 0.1, name: 'Durham Smythe', on: 'M' }),
-    pB('W', 'U', T(-6.4), -2.2, [[T(-7.6), -0.6], [T(-9.2), 1.8], [T(-9.6), 3.0]], { kind: 'block', v: 6, name: 'Matthew Hibner', on: 'GAR' }),
-    pB('QB', 'QB', MID, -4.5, [[T(0.4), -4.7, 0.55], [T(-3), -3.6], [T(-6.5), -1], [T(-9.4), 3], [T(-10.5), 7], [T(-10.8), 10.5]], { kind: 'run', v: 8.3, name: 'Lamar Jackson' }),
-    pB('RB', 'RB', T(1.8), -4.5, [[T(3.6), -3.4], [T(4.6), -2.2, 0.85]], { kind: 'fake', v: 6, name: 'Derrick Henry' }),
-    pB('S', 'H', 40, -1.6, [[40, 2.4], [T(12.2), 2.6]], { kind: 'block', v: 6, on: 'NB' }),
-    pB('Z', 'Z', 45.5, -0.9, [[45, 3], [44.6, 4.2]], { kind: 'block', v: 6, on: 'RC' }),
-    pOD('KEY', 'E', T(-5.8), 0.9, [[T(-4), -1.2], [T(-2.6), -2.4, 0.85]], { kind: 'rush', v: 5, name: 'Arden Key (unblocked, read)', chase: 'RB' }),
-    pOD('T1', 'T', T(-1.2), 0.9, [[T(0.6), 0.2]], { kind: 'rush', v: 3 }),
-    pOD('T2', 'T', T(3.3), 0.9, [[T(4.5), -0.1]], { kind: 'rush', v: 3 }),
-    pOD('E2', 'E', T(8.8), 0.9, [[T(9.2), -0.4]], { kind: 'rush', v: 3 }),
-    pOD('M', 'M', T(-2.5), 4.5, [[T(-1.8), 3.9]], { v: 4 }),
-    pOD('WL', 'W', T(3), 4.5, [[T(5.5), 3]], { v: 4 }),
-    pOD('NB', 'N', T(11.5), 3.5, [[T(12), 2.2]], { v: 4 }),
-    pOD('RC', 'CB', 45, 4, [[44.6, 4.8]], { v: 4 }),
-    pOD('GAR', 'CB', T(-9.8), 3.4, [[T(-9.6), 3.6], [T(-9.2), 3.2, 1.0]], { v: 3, name: 'Sauce Gardner (edge defender)' }),
-    pOD('FS', 'FS', T(1), 8, [[T(-4), 8.2], [T(-9), 9.6], [T(-10.4), 10.8, 3.1]], { v: 6.5 }),
-    pOD('SS', 'SS', T(8), 7.5, [[T(6), 6.5]], { v: 4 }),
+  title: 'Five yards out. Read the edge.',
+  src: 'Film reconstruction · Week 1 at Indianapolis · Q1 8:25 · 2nd & 5',
+  tag: 'IND 5 · Left pylon', gun:true, los:95, first:100,
+  alt:'Jackson keeps left as Key follows Henry inside. Smythe crosses the formation to block Gardner and Jackson beats the safety to the goal line.',
+  view:{y0:-10,y1:12}, t:[-1.2,4.85], rest:-1.2, end:4.85,
+  spacing:1.75, trailSeconds:1.1, pathUntil:2.6,
+  moments:[[.9,'Read Key'],[1.6,'Keep'],[2.9,'Edge block'],[4.65,'Goal line']],
+  players:[
+    pB('LG','LG',23.2,-.9,[[24,.1,.9],[24.8,1.2,2],[24.6,1.8,3],[23.5,2.4,4.85]],{kind:'block'}),
+    pB('C','C',24.5,-.6,[[25.6,.4,.9],[26.2,1.1,2],[26.5,1.5,3],[27,1.1,4.85]],{kind:'block'}),
+    pB('RG','RG',26,-.9,[[27,.1,.9],[27.5,1.3,2],[27.5,1.7,3],[28.2,1,4.85]],{kind:'block'}),
+    pB('RT','RT',27.8,-1,[[28.7,.3,.9],[29,2.2,2],[28,3.8,3],[26,5,4.85]],{kind:'block'}),
+    pB('LT','79',29.8,-1,[[31,.4,.9],[31,2,2],[30.4,3,3],[28.8,4,4.85]],{kind:'block',name:'Ronnie Stanley'}),
+    pB('TE','88',21.5,-1,[[21.8,1.6,.9],[22.4,3,1.5],[21,3.4,2.2],[18,4,3],[14,5,4],[12,6,4.85]],{kind:'block',name:'Matthew Hibner'}),
+    pB('W','80',27.1,-3.3,[[25.4,-3.2,.45],[22.6,-2.8,.9],[19.1,-3.2,1.4],[15,-2.4,2],[12.6,-.4,2.6],[12.2,1.2,3.1],[12.6,2.4,3.8],[11.3,3.9,4.85]],{kind:'block',name:'Durham Smythe'}),
+    pB('QB','8',24.5,-4.5,[[24.6,-4.7,.45],[24.4,-5,.9],[23.7,-5.5,1.25],[22.2,-5.9,1.65],[19.4,-6,2.15],[16,-5.8,2.65],[12.4,-5,3.1],[9.1,-3.5,3.55],[6.3,-1,3.95],[4.3,1.7,4.3],[2.5,4.6,4.65],[1.6,6,4.85]],{kind:'run',name:'Lamar Jackson',pathUntil:4.65}),
+    pB('RB','22',24.35,-7.7,[[24.5,-7.2,.45],[24.9,-5.5,.9],[25.2,-3.3,1.35],[25.4,-1.2,1.8],[25.4,.15,2.35],[25.1,.55,2.9],[25.1,.55,4.85]],{kind:'fake',name:'Derrick Henry'}),
+    pB('S','89',35.7,-1.9,[[35,1,.9],[33,4,1.6],[31.7,6.6,2.3],[31,8.3,2.9],[29.5,8.7,3.7],[26,8.1,4.85]],{kind:'route',name:'Mark Andrews'}),
+    pB('Z','7',42.3,-.9,[[44,1,.9],[47.2,4,1.8],[48.8,5.8,2.7],[48,7.3,3.7],[46,8,4.85]],{kind:'block',name:'Rashod Bateman'}),
+    pOD('KEY','E',19.7,.7,[[20.6,-.3,.45],[21.9,-1.7,.9],[23.6,-2,1.3],[24,-1.1,1.8],[24,.1,2.4],[23.9,.45,3],[23.9,.45,4.85]],{kind:'rush',name:'Arden Key',after:'stay'}),
+    pOD('T1','T',23.6,.8,[[24.6,1,.9],[25.2,1.8,2],[25.6,2.7,3],[25,3,4.85]],{kind:'rush',after:'stay'}),
+    pOD('T2','T',25.4,.9,[[26.5,1.3,.9],[27.3,2.5,2],[26.8,2.8,3],[26.3,3.3,4.85]],{kind:'rush'}),
+    pOD('T3','T',28,.8,[[28.6,1.1,.9],[28,2.1,2],[29,2.4,3],[29.8,1.5,4.85]],{kind:'rush'}),
+    pOD('E2','DE',31.4,.9,[[32,1.6,.9],[31.5,3.2,2],[31,4.3,3],[29.5,5.2,4.85]],{kind:'rush'}),
+    pOD('M','M',24.4,4.5,[[22.2,3,.9],[22.4,4.4,1.6],[21,4.8,2.2],[17.6,5.4,3],[13,6.8,4],[9,7.5,4.85]]),
+    pOD('NB','51',27.7,4,[[28.8,3.5,.9],[28,3.7,2],[25,4,3],[20,5,4],[15,6,4.85]]),
+    pOD('RC','CB',42.6,1.9,[[44,2.6,.9],[47,5.6,1.8],[47.7,7.1,2.7],[46.9,8.4,3.7],[44.5,8.5,4.85]]),
+    pOD('GAR','1',19.95,3.5,[[19.9,2.7,.9],[19.5,3,1.5],[17.2,2,2],[14.2,.8,2.6],[13.5,1.4,3.1],[14,2.6,3.8],[10.5,2.8,4.85]],{name:'Sauce Gardner'}),
+    pOD('FS','25',22.6,6.8,[[23,7,.9],[22,7.7,1.6],[19.6,7.5,2.2],[16.4,6.6,2.8],[12.6,6.2,3.4],[8.2,5.7,4],[4.3,5.8,4.6],[2.8,6.2,4.85]]),
+    pOD('SS','S',34.8,5.5,[[34,6.3,.9],[33,7.8,1.6],[32.5,9,2.3],[31.3,10,3],[28.8,10,3.7],[24.5,9,4.85]])
   ],
-  rings: [[0.2, 0.95, 'KEY'], [1.0, 1.9, 'W'], [1.9, 3.4, 'FS']],
-  beats: [
-    [-1.2, 'Pre-snap. The line is <span class="g" data-g="unbalanced">unbalanced</span>: left tackle Ronnie Stanley has moved to the right side, leaving only the left guard and a tight end left of the center. The defense shifts its strength right, and cornerback Sauce Gardner becomes the edge defender on the light side.'],
-    [0, 'Snap. The line zone-blocks to the right and Henry runs right. Everything says run strong.'],
-    [0.45, 'The <span class="g" data-g="read-option">read</span>. Nobody blocks end Arden Key; he is the read. Key crashes inside on Henry, so Lamar pulls the ball and runs where Key used to be.'],
-    [1.0, 'Tight end Matthew Hibner <span class="g" data-g="arc">arcs</span> around the edge and blocks Gardner; Durham Smythe climbs to the linebacker.'],
-    [1.9, 'Two blocks, one defender left: the free safety. The play becomes a footrace from the hash to the pylon.'],
-    [2.85, 'Touchdown.']
+  rings:[[-1.2,1.1,'KEY'],[1.4,3.1,'W'],[3.2,4.6,'FS']],
+  beats:[
+    [-1.2,'Find 79. Left tackle Ronnie Stanley is on the right, with only a guard and tight end 88 left of center.'],
+    [0,'Watch 80 cross behind the line. Henry (22) comes straight downhill from behind Jackson (8).'],
+    [.9,'Key squeezes inside. Jackson pulls the ball back and slips outside him.'],
+    [1.6,'Key follows Henry into the pile. Hibner (88) is already upfield.'],
+    [2.9,'Smythe (80) gets outside Key and meets Gardner. Jackson runs around the block.'],
+    [3.55,'Watch the angle of the safety (25). Jackson has room to turn upfield before the safety can get across.'],
+    [4.65,'Jackson reaches the goal line inside the left pylon. Five yards on the scoresheet. Look how far he ran sideways.']
   ],
-  recon: 'Reconstruction from Steven Ruiz\'s breakdown quoted in the Ravens\' film review: unbalanced line with Stanley on the right, read of Arden Key, arc block on Sauce Gardner, blocks by Hibner and Smythe, footrace with the free safety. Yard line, receiver alignment and depths are illustrative.'
+  recon:'Film reconstruction · Colts, Week 1, Q1 8:25. The sideline view supplies the movement and the end-zone replay confirms the formation. Positions and timing are estimates, especially inside the pile. <a href="https://www.baltimoreravens.com/news/ravens-declan-doyle-new-offense-colts-film-breakdown-week-1-2026">Baltimore’s film review</a>.'
 };
 
 /* ---------- 3. Flowers from the backfield, choice route vs blitz ---------- */
@@ -2298,46 +2303,48 @@ const sc_disguise = {
 
 /* ---------- Ravens defense: Week 1 pressure ---------- */
 const sc_pressure = {
-  title: 'Week 1: the wrong four rushers',
-  src: 'Colts at own 30 · 1st quarter, 12:40 (Filmstudy Baltimore)',
-  tag: 'Simulated pressure', gun: true,
-  los: 30, view: { y0: -9, y1: 19 }, t: [-1.5, 2.2], rest: -1.5, end: 1.9,
-  players: [
-    pO('LT', 'LT', OLX[0], -0.9, [[T(-4.8), -2.4]], { kind: 'pp' }),
-    pO('LG', 'LG', OLX[1], -0.9, [[OLX[1], -2.4]], { kind: 'pp' }),
-    pO('C', 'C', OLX[2], -0.9, [[OLX[2], -2.4]], { kind: 'pp' }),
-    pO('RG', 'RG', OLX[3], -0.9, [[T(2.6), -2.2]], { kind: 'pp' }),
-    pO('RT', 'RT', OLX[4], -0.9, [[T(3.9), -1.4]], { kind: 'block', v: 3, name: 'Jalen Travis (turns inside)' }),
-    pO('QB', 'QB', MID, -5, [[MID, -6, 0.5], { w: 0.5 }, [T(-0.4), -6.2, 1.35]], { kind: 'none', name: 'Daniel Jones' }),
-    pO('RB', 'RB', T(-1.8), -5, [[T(-4), -3.5]], { kind: 'block', v: 4 }),
-    pO('X', 'X', 7, -0.9, [[7, 18]], { v: 8 }),
-    pO('H', 'H', 15.6, -1.6, [[16.3, 3], [22.5, 6.4], [26, 7.5]], { v: 8 }),
-    pO('Y', 'Y', 37, -1.6, [[37, 15]], { v: 7 }),
-    pO('Z', 'Z', 46, -0.9, [[46, 6], [49, 6.5]], { v: 7.5 }),
-    pBD('TH', 'E', T(-7.6), 1, [[T(-6), -1.8]], { kind: 'rush', v: 3 }),
-    pBD('CC', 'T', T(-1.2), 0.9, [[T(-1), -1.9]], { kind: 'rush', v: 3 }),
-    pBD('BW', 'BW', T(3.2), 0.9, [[T(2.6), 3], [T(0.8), 6.4], [T(0.4), 7.1, 1.7]], { v: 4.3, name: 'Broderick Washington (drops)' }),
-    pBD('TR', 'TR', T(7.8), 1, [[T(6.8), -1.4], [T(3.6), -4.4], [T(1.4), -5.6]], { kind: 'rush', v: 6.6, name: 'Tavius Robinson' }),
-    pBD('KH', 'KH', T(6.2), 8, [[T(3.4), 1], [T(3.6), -1.0]], { kind: 'rush', v: 6, name: 'Kyle Hamilton', pre: { t0: -1.4, pts: [[T(4.6), 3.8]], v: 3.6 } }),
-    pBD('RS', 'M', T(-2.4), 4.8, [[T(-3.8), 7.2]], { v: 4 }),
-    pBD('TS', 'W', T(10), 5, [[T(13), 7.6]], { v: 4.5 }),
-    pBD('JH', 'S', 16, 5, [[12.5, 7.5]], { v: 4.5 }),
-    pBD('NW', 'CB', 7.4, 7, [[7.8, 16]], { v: 6.5 }),
-    pBD('MH', 'CB', 46, 7, [[45.5, 16]], { v: 6.5 }),
-    pBD('MS', 'S', MID, 13, [[MID, 16.5]], { v: 5 }),
+  title:'Who gets a free run at Jones?',
+  src:'Film reconstruction · Week 1 at Indianapolis · Q1 12:40 · 2nd & 8',
+  tag:'BAL 31 · Empty backfield', gun:true, los:69, first:77,
+  alt:'Hamilton draws the right tackle inside. Robinson hits Jones from outside and Washington drops away from the line to knock down the throw.',
+  view:{y0:-11,y1:16}, t:[-1.6,2.85], rest:-1.6, end:2.85,
+  spacing:1.75, trailSeconds:.85, pathUntil:2.25, passPlay:true,
+  moments:[[.8,'Read the tackle'],[1.45,'Free edge'],[2.05,'Throw'],[2.25,'Breakup']],
+  players:[
+    pO('LT','LT',26.4,-1,[[25,-2.8,.8],[24.8,-4.6,1.5],[25.6,-6.2,2.2],[26,-7,2.85]],{kind:'pp'}),
+    pO('LG','LG',28.2,-.9,[[28,-2.9,.8],[27.5,-3.6,1.5],[27.3,-4.4,2.85]],{kind:'pp'}),
+    pO('C','C',30,-.6,[[29.7,-2.4,.8],[29.5,-3.7,1.5],[29,-4.7,2.85]],{kind:'pp'}),
+    pO('RG','RG',31.8,-.9,[[31.4,-2.7,.8],[31,-4.2,1.5],[30.8,-5.7,2.85]],{kind:'pp'}),
+    pO('RT','RT',33.6,-1,[[33.9,-2.1,.4],[33.1,-2.7,.8],[33,-4,1.45],[32.8,-5,2.2],[32.5,-5.8,2.85]],{kind:'pp',name:'Jalen Travis'}),
+    pO('QB','17',30,-4.7,[[30,-5.1,.4],[29.9,-6.7,.95],[29.8,-7.7,1.5],[29.7,-7.5,2.05],[29.5,-7.7,2.25],[28.3,-8.1,2.85]],{kind:'none',name:'Daniel Jones'}),
+    pO('X','X',12,-.9,[[12,2,.8],[11,5.7,1.45],[8,6.6,2],[3,6.5,2.85]],{kind:'route'}),
+    pO('H','H',17.2,-.8,[[16,1,.8],[15,4,1.5],[14,8,2.15],[13,13,2.85]],{kind:'route'}),
+    pO('F','F',18.6,-1.7,[[20.5,1.5,.8],[21,3,1.3],[20,4,2],[17,4,2.85]],{kind:'route'}),
+    pO('Y','2',36.4,-1.3,[[36,2,.8],[35.5,3.5,1.15],[33,5,1.7],[29.8,6,2.35],[27,6,2.85]],{kind:'route',name:'Josh Downs'}),
+    pO('Z','Z',44,-.9,[[45,1.5,.8],[46,5,1.5],[47,8,2.15],[48,12,2.85]],{kind:'route'}),
+    pBD('DE','15',23.8,.75,[[23.3,-2,.8],[23.4,-5,1.5],[24.8,-7,2.2],[26.5,-8,2.85]],{kind:'rush'}),
+    pBD('BW','96',28.55,.7,[[28.5,-1.6,.75],[29,-1.4,1.2],[30,-.3,1.75],[30.3,.6,2.1],[30.2,.9,2.25],[29,1.6,2.85]],{kind:'drop',name:'Broderick Washington'}),
+    pBD('DT','99',32.5,.7,[[31.4,-1,.8],[31,-2.9,1.5],[31,-4,2.1],[31,-4.8,2.85]],{kind:'rush'}),
+    pBD('TR','95',35.5,.7,[[36,-1.1,.5],[35.8,-3,.9],[35,-5.1,1.3],[33.7,-6.6,1.65],[31,-7.7,2.15],[29.7,-8.4,2.85]],{kind:'rush',name:'Tavius Robinson'}),
+    pBD('KH','14',35.6,5.8,[[34.4,1.6,.4],[33,-.7,.8],[33,-2.7,1.3],[33,-3.7,2],[33,-4.5,2.85]],{kind:'rush',name:'Kyle Hamilton',pre:{t0:-1.6,pts:[[35.5,4.7,-.6],[35.3,3.5,0]]}}),
+    pBD('M','0',23.5,3,[[25.5,3,.8],[26,4,1.5],[27.5,5,2.45],[26.5,4.7,2.85]],{kind:'drop'}),
+    pBD('LC','CB',12,6,[[12,7,.8],[11,8.5,1.5],[8,9,2.85]]),
+    pBD('NC','CB',17,1.4,[[17.5,2,.8],[16.4,4.4,1.5],[15.6,8,2.15],[14.7,12,2.85]]),
+    pBD('FS','S',18.5,9.5,[[19,9,.8],[20,8.3,1.5],[20,8,2.85]],{after:'stay'}),
+    pBD('SS','S',34,11.5,[[34,9,.8],[33,8,1.5],[31,7,2.4],[28,6,2.85]],{pre:{t0:-1.6,pts:[[34,9,0]]}}),
+    pBD('RC','CB',42,8,[[43,9,.8],[45,10,1.5],[47,13.7,2.85]])
   ],
-  ball: [{ t: 1.4, pass: 'BW', at: 1.72 }, { t: 1.74, hold: '' }],
-  rings: [[-1.4, 0.3, 'KH'], [0.3, 1.1, 'TR'], [0.7, 2.2, 'BW']],
-  labels: [{ t0: 1.72, t1: 2.2, x: T(0), y: 16.8, text: 'Pass broken up' }],
-  beats: [
-    [-1.5, 'Pre-snap. Kyle Hamilton walks down from safety depth into the box, over the gap between the right guard and right tackle. The protection now has to account for a possible fifth rusher.'],
-    [0, 'Snap. Hamilton blitzes the <span class="g" data-g="gaps">B-gap</span>. Right tackle Jalen Travis must take the most dangerous inside rusher, so he turns in on Hamilton.'],
-    [0.5, 'That leaves Tavius Robinson coming free off the right edge: nobody in the protection is assigned to him.'],
-    [0.8, 'The second layer of the trick: defensive tackle Broderick Washington does not rush. He drops into the short middle, the window a quarterback throws to when he sees a blitz.'],
-    [1.4, 'Hurried by Robinson, Daniel Jones throws over the middle on time…'],
-    [1.75, '…into Washington, who knocks it down. Four rushers, as on any normal down, but not the four the protection expected. That is the idea of a <span class="g" data-g="sim">simulated pressure</span>.']
+  ball:[{t:2.05,pass:'BW',at:2.25},{t:2.25,hold:''}],
+  rings:[[-1.6,.8,'KH'],[.8,2.1,'TR'],[1.45,2.85,'BW']],
+  beats:[
+    [-1.6,'Five receivers spread the field. Nobody is beside Daniel Jones (17) to pick up a free rusher.'],
+    [0,'Kyle Hamilton (14) attacks the gap between the right guard and tackle. Watch the right tackle’s first two steps.'],
+    [.8,'Jalen Travis turns inside to meet Hamilton. Tavius Robinson (95) has a clear path around him.'],
+    [1.45,'Look back at 96. Broderick Washington started toward the left guard. Now he’s backing into the throwing lane.'],
+    [2.05,'Jones gets the ball away as Robinson reaches him. Josh Downs (2) is crossing behind Washington.'],
+    [2.25,'Washington knocks the pass down just beyond the line. Hamilton rushed in his place, so Baltimore still sent only four.']
   ],
-  recon: 'Reconstruction from Filmstudy Baltimore\'s Week 1 defensive notes (Q1, 12:40): Hamilton\'s B-gap blitz drew RT Jalen Travis inside, Robinson rushed unblocked off the offensive right side for a QB hit, and Washington broke up the pass after dropping into coverage. Receiver routes, the coverage behind the rush and the exact rush count are illustrative.'
+  recon:'Film reconstruction · Colts, Week 1, Q1 12:40. The end-zone replay checks the alignment. Paths and timing are estimated from the sideline view. The coverage call is unknown. <a href="https://www.filmstudybaltimore.com/defensive-notes-week-1-2026/">Filmstudy Baltimore’s defensive notes</a>.'
 };
 
 /* ---------- Ravens defense: big nickel run fit ---------- */
@@ -3564,7 +3571,7 @@ function filmTools(B, host, board, svg, ctrl) {
     for (const e of sc.ball || []) if (e.pass) {
       const quick = e.at-e.t < .15;
       moments.set(e.t,quick ? 'Exchange' : 'Release');
-      moments.set(e.at,quick ? 'Handoff' : 'Arrival');
+      if (!moments.has(e.at)) moments.set(e.at,quick ? 'Handoff' : 'Arrival');
     }
     for (const [t] of sc.beats || []) if (!moments.has(t)) moments.set(t,(t>0?'+':'')+t+'s');
     moments.set(B.t1,'Finish');
@@ -3610,35 +3617,90 @@ function filmTools(B, host, board, svg, ctrl) {
   };
 }
 
-function opening(host) {
+const openingRead = {
+  scene:sc_boot, keeper:true, focus:true, kicker:'1st &amp; 10 · BAL 49 · Q1 10:27',
+  setup:'Baltimore’s first snap of the season. You’re a Colts linebacker, and Derrick Henry is eight yards deep. Wait for him to get up to speed and you’ll have to tackle him in open space. Step forward too soon and you leave a hole behind you.',
+  alt:'Jackson turns right as Henry closes on him. The line steps right.',
+  intro:['Watch the backfield.', 'Find Lamar Jackson (QB) and Henry (RB) in purple. Press Play and watch Henry close in on Jackson. The play will pause as they meet.'],
+  question:['Who keeps the ball?', 'The line steps right. Henry follows. Jackson reaches out with the ball. You have one step to decide.'],
+  options:['Jackson','Henry'], correct:0,
+  results:['Henry sold the fake.','You spotted the fake.'],
+  reveal:'Jackson keeps it. Find the QB in gold. Watch him peel left as Henry draws the Colts right.',
+  story(t,mesh,tell) {
+    if (t < mesh) tell('Watch their first step.', 'The blockers move right together. Henry comes up behind them.');
+    else if (t < 3.3) tell('Watch Jackson go left.', 'Henry keeps running right. As the Colts close in on him, look for Zay Flowers (4) slipping behind them.');
+    else if (t < 5.1) tell('Now follow the throw.', 'Jackson lets go. Flowers breaks back toward the left sideline with Justin Walley (27) on his inside shoulder.');
+    else if (t < 10.8) tell('One man to beat.', 'Flowers catches it at the 30. Watch him plant his foot near the sideline and cut back inside Walley.');
+    else tell('Forty-nine yards.', 'Walley finally catches Flowers at the 2. On the replay, watch how far the deep safety comes forward for a handoff that never happens.');
+  }
+};
+
+const goalRead = {
+  scene:sc_arc, keeper:true, kicker:'2nd &amp; 5 · IND 5 · Q1 8:25',
+  setup:'Back to Baltimore’s opening drive. Five yards to the end zone. This time you’re Lamar Jackson. Your left tackle has lined up on the right, and the defender on your left has a clear path into the backfield.',
+  key:'KEY', alt:'Arden Key comes in from the left edge toward Henry as Smythe crosses behind the line.',
+  intro:['Find the end marked E.', 'Press Play and watch Arden Key. You’re holding the ball out for Derrick Henry (22). Key’s first two steps will tell you whether to let go.'],
+  question:['Give or keep?', 'Key has crossed the line and turned toward Henry. Your tight end (80) is crossing behind the line. Where do you want the ball?'],
+  options:['Give to Henry','Keep left'], correct:1,
+  results:['Key is waiting for Henry.','You read Key.'],
+  reveal:'Jackson (8) pulls the ball back. Watch 80 now. If he can reach the cornerback (1), Jackson has a lane to the pylon.',
+  story(t,stop,tell) {
+    if (t < stop) tell('Read the end.', 'Watch Key step toward Henry as 80 crosses the formation.');
+    else if (t < 3.1) tell('Follow the block.', 'Key tackles Henry. Smythe (80) loops around them to take on Gardner (1).');
+    else if (t < 4.65) tell('Race to the corner.', 'The safety (25) has to get all the way across. Jackson turns upfield.');
+    else tell('Touchdown.', 'Five yards on the scoresheet. Jackson ran more than twenty yards sideways to find them.');
+  }
+};
+
+const pressureRead = {
+  scene:sc_pressure, kicker:'2nd &amp; 8 · BAL 31 · Q1 12:40',
+  setup:'Indianapolis has sent all five receivers out wide. Daniel Jones is alone in the backfield. You’re his right tackle, and a safety is creeping toward the gap on your inside shoulder.',
+  key:'RT', alt:'The right tackle steps inside toward Hamilton (14). Robinson (95) is outside the tackle.',
+  intro:['Watch the right tackle.', 'Find RT in white. Tavius Robinson (95) is outside you. Kyle Hamilton (14) is walking down. Press Play and watch where your first step takes you.'],
+  question:['Who comes free?', 'You’ve turned toward the guard. Jones is still dropping back, and there’s no running back to help you. Who can get to him untouched?'],
+  options:['Hamilton (14)','Robinson (95)'], correct:1,
+  results:['Hamilton draws the block.','You spotted the open edge.'],
+  reveal:'Robinson (95) has a straight run at Jones. Now find 96 on the other side. Watch what he does as Jones starts to throw.',
+  story(t,stop,tell) {
+    if (t < stop) tell('Two threats, one tackle.', 'Watch Hamilton (14) attack the gap inside the right tackle.');
+    else if (t < 2.25) tell('Watch 96.', 'As Robinson closes on Jones, Broderick Washington backs away from the guard and into the throwing lane.');
+    else tell('Incomplete.', 'Robinson hits Jones. Washington knocks down the pass. Hamilton took Washington’s place in the rush, so Baltimore still sent only four.');
+  }
+};
+
+function filmRead(host,read) {
+  const {scene} = read;
   host.className = 'fig opening';
-  hx('p',{class:'setup'},host,'Baltimore’s first snap of the season. You’re a Colts linebacker, and Derrick Henry is eight yards deep. Wait for him to get up to speed and you’ll have to tackle him in open space. Step forward too soon and you leave a hole behind you.');
+  hx('p',{class:'setup'},host,read.setup);
   const grid = hx('div',{class:'fig-grid'},host);
   const left = hx('div',null,grid);
   const prompt = hx('div',{class:'prompt'},grid);
-  hx('div',{class:'kicker'},prompt,'1st &amp; 10 · BAL 49 · Q1 10:27');
+  hx('div',{class:'kicker'},prompt,read.kicker);
   const story = hx('div',{'aria-live':'polite','aria-atomic':'true'},prompt);
   const heading = hx('h2',null,story);
   const copy = hx('p',null,story);
   const choices = hx('div',{class:'tools',hidden:''},prompt);
   const review = hx('details',{class:'snap-review',hidden:''},host);
   hx('summary',null,review,'Play-by-play, players and sources');
-  const B = Board(left,sc_boot,{noAuto:true,beatsHost:review});
+  const B = Board(left,scene,{noAuto:true,beatsHost:review});
   review.append(left.querySelector('.cast'),left.querySelector('.recon'));
-  const mesh = sc_boot.moments[0][0];
+  const mesh = scene.moments[0][0];
   const deck = left.querySelector('.deck');
   const resume = action(prompt,'Continue the play',()=>{
     play.focus({preventScroll:true});
     B.play();
   });
   const play = deck.querySelector('.btn');
-  const focus = hx('select',{'aria-label':'Highlight players'},deck.querySelector('.view-options .tools'));
-  for (const [label,ids] of [['All players',''],['Henry','RB'],['Run reaction','M W SL FS'],['Flowers vs. Walley','X LC']])
-    hx('option',{value:ids},focus,label);
-  focus.onchange = () => {
-    const ids = focus.value.split(' ');
-    for (const [id,p] of Object.entries(B.P)) p.g.style.opacity = !focus.value || ids.includes(id) ? 1 : .28;
-  };
+  if (read.key) B.P[read.key].g.classList.add('read-key');
+  if (read.focus) {
+    const focus = hx('select',{'aria-label':'Highlight players'},deck.querySelector('.view-options .tools'));
+    for (const [label,ids] of [['All players',''],['Henry','RB'],['Run reaction','M W SL FS'],['Flowers vs. Walley','X LC']])
+      hx('option',{value:ids},focus,label);
+    focus.onchange = () => {
+      const ids = focus.value.split(' ');
+      for (const [id,p] of Object.entries(B.P)) p.g.style.opacity = !focus.value || ids.includes(id) ? 1 : .28;
+    };
+  }
   const dialog = left.querySelector('dialog');
   // Keep the question accessible when the diagram is expanded.
   dialog.addEventListener('toggle',()=>{
@@ -3647,7 +3709,7 @@ function opening(host) {
   });
   let answered = false, result;
   function tell(title,text) {
-    if (heading.textContent === title) return;
+    if (heading.textContent === title && copy.textContent === text) return;
     heading.textContent = title;
     copy.textContent = text;
   }
@@ -3655,24 +3717,20 @@ function opening(host) {
     const frozen = t >= mesh && B.limited;
     choices.hidden = !frozen || answered;
     resume.hidden = !frozen || !answered;
-    B.P.QB.g.classList.toggle('keeper',frozen && answered);
+    B.P.QB.g.classList.toggle('keeper',frozen && answered && read.keeper);
     if (B.limited) {
-      if (!frozen) tell('Watch the backfield.', 'Find Lamar Jackson (QB) and Henry (RB) in purple. Press Play and watch Henry close in on Jackson. The play will pause as they meet.');
-      else if (answered) tell(result, 'Jackson keeps it. Find the QB in gold. Watch him peel left as Henry draws the Colts right.');
-      else tell('Who keeps the ball?', 'The line steps right. Henry follows. Jackson reaches out with the ball. You have one step to decide.');
+      if (!frozen) tell(...read.intro);
+      else if (answered) tell(result,read.reveal);
+      else tell(...read.question);
       return;
     }
-    if (t < mesh) tell('Watch their first step.', 'The blockers move right together. Henry comes up behind them.');
-    else if (t < 3.3) tell('Watch Jackson go left.', 'Henry keeps running right. As the Colts close in on him, look for Zay Flowers (4) slipping behind them.');
-    else if (t < 5.1) tell('Now follow the throw.', 'Jackson lets go. Flowers breaks back toward the left sideline with Justin Walley (27) on his inside shoulder.');
-    else if (t < 10.8) tell('One man to beat.', 'Flowers catches it at the 30. Watch him plant his foot near the sideline and cut back inside Walley.');
-    else tell('Forty-nine yards.', 'Walley finally catches Flowers at the 2. On the replay, watch how far the deep safety comes forward for a handoff that never happens.');
+    read.story(t,mesh,tell);
   };
-  B.limit(mesh,'Jackson turns right as Henry closes on him. The line steps right.',true);
-  for (const label of ['Jackson','Henry']) {
+  B.limit(mesh,read.alt,true);
+  for (const [index,label] of read.options.entries()) {
     action(choices,label,()=>{
       answered = true;
-      result = label==='Jackson'?'You spotted the fake.':'Henry sold the fake.';
+      result = read.results[Number(index===read.correct)];
       deck.classList.remove('conceal');
       B.onSeek(B.t);
       resume.focus({preventScroll:true});
@@ -3683,7 +3741,7 @@ function opening(host) {
     if (!answered || !B.limited) return;
     B.limit(null);
     B.layer('Clean');
-    B.follow();
+    if (scene.preview) B.follow();
     review.hidden = false;
   };
 }
@@ -4078,18 +4136,18 @@ function boot() {
 
   const safe = (fn, id) => { try { fn(); } catch (e) { console.error('mount failed: ' + id, e); } };
   const $ = id => document.getElementById(id);
-  safe(() => opening($('f-boot')), 'boot');
+  safe(() => filmRead($('f-boot'),openingRead), 'boot');
   safe(() => { const f = $('f-field'); const B = Figure(f, [{ scene: sc_field }]); f.querySelector('.fig-grid > div:last-child').innerHTML = '<div class="verdict"><h6>Read it like a coach</h6><p class="why">The blue <b>line of scrimmage</b> and the yellow <b>line to gain</b> frame every down. The two rows of <b>hash marks</b> decide where the ball is spotted. The dashed rectangle is <b>the box</b>, where run defense is decided. This is the Ravens\' 11 personnel in the shotgun: five linemen (LT to RT), a quarterback, a running back, a tight end (Y) and three receivers (X, H, Z).</p></div>'; }, 'field');
   safe(() => mountPersonnel($('f-pers')), 'pers');
   safe(() => { const f = $('f-gaps'); Figure(f, [{ scene: sc_gaps }], { narrow: true }); f.querySelector('.fig-grid > div:last-child').innerHTML = '<div class="verdict"><h6>Two vocabularies</h6><p class="why"><b>Gaps</b> (letters) are spaces; defenders are assigned to them. <b>Techniques</b> (numbers) are alignments; defensive linemen are named by them. Even numbers are head-up on a blocker, odd numbers are on a shoulder, and an "i" marks an inside shoulder. A "3-technique" lines up on the outside shoulder of a guard and attacks the B-gap. Numbering systems differ between staffs; this is a common one.</p></div>'; }, 'gaps');
   safe(() => { const f = $('f-tree'); Figure(f, [{ scene: sc_tree }], { narrow: true }); f.querySelector('.fig-grid > div:last-child').innerHTML = '<div class="verdict"><h6>Odd numbers break out, even numbers break in</h6><p class="why">In this common system, routes that break toward the sideline carry odd numbers and routes that break toward the middle carry even numbers, with the 9 (go) straight ahead. Depth matters as much as direction: a 5-yard out and a 15-yard out attack different defenders. A play call can combine numbers, so "896" tells three receivers to run a post, a go and a dig.</p></div>'; }, 'tree');
   safe(() => Figure($('f-oz'), [{ scene: sc_oz }]), 'oz');
-  safe(() => Figure($('f-arc'), [{ scene: sc_arc }]), 'arc');
+  safe(() => filmRead($('f-arc'),goalRead), 'arc');
   safe(() => Figure($('f-rpo'), [{ scene: sc_rpo }]), 'rpo');
   safe(() => Figure($('f-choice'), [{ scene: sc_choice }]), 'choice');
   safe(() => Figure($('f-screen'), [{ scene: sc_screen }]), 'screen');
   safe(() => Figure($('f-disguise'), [{ scene: sc_disguise }]), 'disguise');
-  safe(() => Figure($('f-pressure'), [{ scene: sc_pressure }]), 'pressure');
+  safe(() => filmRead($('f-pressure'),pressureRead), 'pressure');
   safe(() => Figure($('f-fit'), [{ scene: sc_fit }]), 'fit');
   safe(() => Figure($('f-rush3'), [{ scene: sc_rush3 }]), 'rush3');
   safe(() => Figure($('f-lines'), [['Run (zone)', 'run'], ['Pass', 'pass'], ['Play-action', 'pa'], ['Screen', 'screen'], ['Gap (pull)', 'gap']].map(([l, k]) => ({ label: l, scene: lineScene(k) })),

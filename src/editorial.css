@@ -48,7 +48,7 @@ header.hero{padding-top:0}
 .opening .prompt{min-height:17rem;margin:.5rem 0 0}
 .opening .prompt h2{line-height:1.04;margin:.8rem 0}
 .opening .prompt p{line-height:1.45}
-.opening .pl.B.keeper .body{stroke:var(--gold-bright);stroke-width:3}
+.opening .blind .pl.read-key .body,.opening .pl.B.keeper .body{stroke:var(--gold-bright);stroke-width:3}
 .opening .fig-grid>div>.deck .live-note{display:none}
 .opening .prompt>.action{min-height:2.75rem}
 .opening .cinema .prompt{max-width:45rem;margin:1rem auto}

@@ -104,7 +104,7 @@ function filmTools(B, host, board, svg, ctrl) {
     for (const e of sc.ball || []) if (e.pass) {
       const quick = e.at-e.t < .15;
       moments.set(e.t,quick ? 'Exchange' : 'Release');
-      moments.set(e.at,quick ? 'Handoff' : 'Arrival');
+      if (!moments.has(e.at)) moments.set(e.at,quick ? 'Handoff' : 'Arrival');
     }
     for (const [t] of sc.beats || []) if (!moments.has(t)) moments.set(t,(t>0?'+':'')+t+'s');
     moments.set(B.t1,'Finish');
@@ -150,35 +150,90 @@ function filmTools(B, host, board, svg, ctrl) {
   };
 }
 
-function opening(host) {
+const openingRead = {
+  scene:sc_boot, keeper:true, focus:true, kicker:'1st &amp; 10 · BAL 49 · Q1 10:27',
+  setup:'Baltimore’s first snap of the season. You’re a Colts linebacker, and Derrick Henry is eight yards deep. Wait for him to get up to speed and you’ll have to tackle him in open space. Step forward too soon and you leave a hole behind you.',
+  alt:'Jackson turns right as Henry closes on him. The line steps right.',
+  intro:['Watch the backfield.', 'Find Lamar Jackson (QB) and Henry (RB) in purple. Press Play and watch Henry close in on Jackson. The play will pause as they meet.'],
+  question:['Who keeps the ball?', 'The line steps right. Henry follows. Jackson reaches out with the ball. You have one step to decide.'],
+  options:['Jackson','Henry'], correct:0,
+  results:['Henry sold the fake.','You spotted the fake.'],
+  reveal:'Jackson keeps it. Find the QB in gold. Watch him peel left as Henry draws the Colts right.',
+  story(t,mesh,tell) {
+    if (t < mesh) tell('Watch their first step.', 'The blockers move right together. Henry comes up behind them.');
+    else if (t < 3.3) tell('Watch Jackson go left.', 'Henry keeps running right. As the Colts close in on him, look for Zay Flowers (4) slipping behind them.');
+    else if (t < 5.1) tell('Now follow the throw.', 'Jackson lets go. Flowers breaks back toward the left sideline with Justin Walley (27) on his inside shoulder.');
+    else if (t < 10.8) tell('One man to beat.', 'Flowers catches it at the 30. Watch him plant his foot near the sideline and cut back inside Walley.');
+    else tell('Forty-nine yards.', 'Walley finally catches Flowers at the 2. On the replay, watch how far the deep safety comes forward for a handoff that never happens.');
+  }
+};
+
+const goalRead = {
+  scene:sc_arc, keeper:true, kicker:'2nd &amp; 5 · IND 5 · Q1 8:25',
+  setup:'Back to Baltimore’s opening drive. Five yards to the end zone. This time you’re Lamar Jackson. Your left tackle has lined up on the right, and the defender on your left has a clear path into the backfield.',
+  key:'KEY', alt:'Arden Key comes in from the left edge toward Henry as Smythe crosses behind the line.',
+  intro:['Find the end marked E.', 'Press Play and watch Arden Key. You’re holding the ball out for Derrick Henry (22). Key’s first two steps will tell you whether to let go.'],
+  question:['Give or keep?', 'Key has crossed the line and turned toward Henry. Your tight end (80) is crossing behind the line. Where do you want the ball?'],
+  options:['Give to Henry','Keep left'], correct:1,
+  results:['Key is waiting for Henry.','You read Key.'],
+  reveal:'Jackson (8) pulls the ball back. Watch 80 now. If he can reach the cornerback (1), Jackson has a lane to the pylon.',
+  story(t,stop,tell) {
+    if (t < stop) tell('Read the end.', 'Watch Key step toward Henry as 80 crosses the formation.');
+    else if (t < 3.1) tell('Follow the block.', 'Key tackles Henry. Smythe (80) loops around them to take on Gardner (1).');
+    else if (t < 4.65) tell('Race to the corner.', 'The safety (25) has to get all the way across. Jackson turns upfield.');
+    else tell('Touchdown.', 'Five yards on the scoresheet. Jackson ran more than twenty yards sideways to find them.');
+  }
+};
+
+const pressureRead = {
+  scene:sc_pressure, kicker:'2nd &amp; 8 · BAL 31 · Q1 12:40',
+  setup:'Indianapolis has sent all five receivers out wide. Daniel Jones is alone in the backfield. You’re his right tackle, and a safety is creeping toward the gap on your inside shoulder.',
+  key:'RT', alt:'The right tackle steps inside toward Hamilton (14). Robinson (95) is outside the tackle.',
+  intro:['Watch the right tackle.', 'Find RT in white. Tavius Robinson (95) is outside you. Kyle Hamilton (14) is walking down. Press Play and watch where your first step takes you.'],
+  question:['Who comes free?', 'You’ve turned toward the guard. Jones is still dropping back, and there’s no running back to help you. Who can get to him untouched?'],
+  options:['Hamilton (14)','Robinson (95)'], correct:1,
+  results:['Hamilton draws the block.','You spotted the open edge.'],
+  reveal:'Robinson (95) has a straight run at Jones. Now find 96 on the other side. Watch what he does as Jones starts to throw.',
+  story(t,stop,tell) {
+    if (t < stop) tell('Two threats, one tackle.', 'Watch Hamilton (14) attack the gap inside the right tackle.');
+    else if (t < 2.25) tell('Watch 96.', 'As Robinson closes on Jones, Broderick Washington backs away from the guard and into the throwing lane.');
+    else tell('Incomplete.', 'Robinson hits Jones. Washington knocks down the pass. Hamilton took Washington’s place in the rush, so Baltimore still sent only four.');
+  }
+};
+
+function filmRead(host,read) {
+  const {scene} = read;
   host.className = 'fig opening';
-  hx('p',{class:'setup'},host,'Baltimore’s first snap of the season. You’re a Colts linebacker, and Derrick Henry is eight yards deep. Wait for him to get up to speed and you’ll have to tackle him in open space. Step forward too soon and you leave a hole behind you.');
+  hx('p',{class:'setup'},host,read.setup);
   const grid = hx('div',{class:'fig-grid'},host);
   const left = hx('div',null,grid);
   const prompt = hx('div',{class:'prompt'},grid);
-  hx('div',{class:'kicker'},prompt,'1st &amp; 10 · BAL 49 · Q1 10:27');
+  hx('div',{class:'kicker'},prompt,read.kicker);
   const story = hx('div',{'aria-live':'polite','aria-atomic':'true'},prompt);
   const heading = hx('h2',null,story);
   const copy = hx('p',null,story);
   const choices = hx('div',{class:'tools',hidden:''},prompt);
   const review = hx('details',{class:'snap-review',hidden:''},host);
   hx('summary',null,review,'Play-by-play, players and sources');
-  const B = Board(left,sc_boot,{noAuto:true,beatsHost:review});
+  const B = Board(left,scene,{noAuto:true,beatsHost:review});
   review.append(left.querySelector('.cast'),left.querySelector('.recon'));
-  const mesh = sc_boot.moments[0][0];
+  const mesh = scene.moments[0][0];
   const deck = left.querySelector('.deck');
   const resume = action(prompt,'Continue the play',()=>{
     play.focus({preventScroll:true});
     B.play();
   });
   const play = deck.querySelector('.btn');
-  const focus = hx('select',{'aria-label':'Highlight players'},deck.querySelector('.view-options .tools'));
-  for (const [label,ids] of [['All players',''],['Henry','RB'],['Run reaction','M W SL FS'],['Flowers vs. Walley','X LC']])
-    hx('option',{value:ids},focus,label);
-  focus.onchange = () => {
-    const ids = focus.value.split(' ');
-    for (const [id,p] of Object.entries(B.P)) p.g.style.opacity = !focus.value || ids.includes(id) ? 1 : .28;
-  };
+  if (read.key) B.P[read.key].g.classList.add('read-key');
+  if (read.focus) {
+    const focus = hx('select',{'aria-label':'Highlight players'},deck.querySelector('.view-options .tools'));
+    for (const [label,ids] of [['All players',''],['Henry','RB'],['Run reaction','M W SL FS'],['Flowers vs. Walley','X LC']])
+      hx('option',{value:ids},focus,label);
+    focus.onchange = () => {
+      const ids = focus.value.split(' ');
+      for (const [id,p] of Object.entries(B.P)) p.g.style.opacity = !focus.value || ids.includes(id) ? 1 : .28;
+    };
+  }
   const dialog = left.querySelector('dialog');
   // Keep the question accessible when the diagram is expanded.
   dialog.addEventListener('toggle',()=>{
@@ -187,7 +242,7 @@ function opening(host) {
   });
   let answered = false, result;
   function tell(title,text) {
-    if (heading.textContent === title) return;
+    if (heading.textContent === title && copy.textContent === text) return;
     heading.textContent = title;
     copy.textContent = text;
   }
@@ -195,24 +250,20 @@ function opening(host) {
     const frozen = t >= mesh && B.limited;
     choices.hidden = !frozen || answered;
     resume.hidden = !frozen || !answered;
-    B.P.QB.g.classList.toggle('keeper',frozen && answered);
+    B.P.QB.g.classList.toggle('keeper',frozen && answered && read.keeper);
     if (B.limited) {
-      if (!frozen) tell('Watch the backfield.', 'Find Lamar Jackson (QB) and Henry (RB) in purple. Press Play and watch Henry close in on Jackson. The play will pause as they meet.');
-      else if (answered) tell(result, 'Jackson keeps it. Find the QB in gold. Watch him peel left as Henry draws the Colts right.');
-      else tell('Who keeps the ball?', 'The line steps right. Henry follows. Jackson reaches out with the ball. You have one step to decide.');
+      if (!frozen) tell(...read.intro);
+      else if (answered) tell(result,read.reveal);
+      else tell(...read.question);
       return;
     }
-    if (t < mesh) tell('Watch their first step.', 'The blockers move right together. Henry comes up behind them.');
-    else if (t < 3.3) tell('Watch Jackson go left.', 'Henry keeps running right. As the Colts close in on him, look for Zay Flowers (4) slipping behind them.');
-    else if (t < 5.1) tell('Now follow the throw.', 'Jackson lets go. Flowers breaks back toward the left sideline with Justin Walley (27) on his inside shoulder.');
-    else if (t < 10.8) tell('One man to beat.', 'Flowers catches it at the 30. Watch him plant his foot near the sideline and cut back inside Walley.');
-    else tell('Forty-nine yards.', 'Walley finally catches Flowers at the 2. On the replay, watch how far the deep safety comes forward for a handoff that never happens.');
+    read.story(t,mesh,tell);
   };
-  B.limit(mesh,'Jackson turns right as Henry closes on him. The line steps right.',true);
-  for (const label of ['Jackson','Henry']) {
+  B.limit(mesh,read.alt,true);
+  for (const [index,label] of read.options.entries()) {
     action(choices,label,()=>{
       answered = true;
-      result = label==='Jackson'?'You spotted the fake.':'Henry sold the fake.';
+      result = read.results[Number(index===read.correct)];
       deck.classList.remove('conceal');
       B.onSeek(B.t);
       resume.focus({preventScroll:true});
@@ -223,7 +274,7 @@ function opening(host) {
     if (!answered || !B.limited) return;
     B.limit(null);
     B.layer('Clean');
-    B.follow();
+    if (scene.preview) B.follow();
     review.hidden = false;
   };
 }

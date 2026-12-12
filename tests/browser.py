@@ -96,6 +96,23 @@ def interact():
         click('#f-boot','Zoom in')
         pg.keyboard.press('Escape')
         pg.wait_for_selector('#f-boot dialog',state='hidden')
+        for sel, stop, answer, finish, outcome in [
+            ('#f-arc', .9, 'Give to Henry', 4.85, 'Touchdown.'),
+            ('#f-pressure', .8, 'Robinson (95)', 2.85, 'Incomplete.')
+        ]:
+            assert not pg.is_visible(sel+' .prompt .tools')
+            scrub(pg,sel,stop)
+            board = pg.locator(sel+' .board svg')
+            view = board.get_attribute('viewBox')
+            click(sel,answer)
+            assert float(pg.locator(sel+' .scrub').input_value()) == stop
+            assert board.get_attribute('viewBox') == view
+            assert not pg.is_visible(sel+' .snap-review')
+            click(sel,'Continue the play')
+            assert board.get_attribute('viewBox') == view
+            assert pg.is_visible(sel+' .snap-review')
+            scrub(pg,sel,finish)
+            assert pg.locator(sel+' .prompt h2').inner_text() == outcome
         for i in range(1,8):
             q = pg.locator(f'#q{i}')
             assert q.locator('.blind').count()==1

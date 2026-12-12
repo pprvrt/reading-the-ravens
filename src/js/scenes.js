@@ -70,46 +70,51 @@ const sc_boot = {
   recon:'Reconstructed from the sideline coaches film and the <a href="https://www.baltimoreravens.com/video/lamar-jackson-zay-flowers-huge-passing-play-ravens-colts-week-1-highlights">broadcast replay</a>. <a href="#opening-source">Play data</a> fixes the snap, catch and spot. Positions and timing are estimates from field markings. Obscured movement, blocking assignments and late pursuit are illustrative.'
 };
 
-/* ---------- 2. Unbalanced read keeper, Week 1 TD ---------- */
+/* Week 1, play 396. Both camera angles and timing anchors in docs/film-notes.md.
+   Times follow the recording. Every path continues through the scoring frame. */
 const sc_arc = {
-  title: 'Week 1: unbalanced line, read the end, arc the corner',
-  src: 'First-drive touchdown at Indianapolis',
-  tag: 'Read option', gun: true,
-  los: 91, view: { y0: -8, y1: 13 }, t: [-1.2, 3.3], rest: -1.2, end: 2.95, pursuit: 0.85, noTackle: true,
-  players: [
-    { id: 'LG', lab: 'LG', team: 'B', side: 'off', x: T(-2.2), y: -0.9, m: [[T(0.4), 0.7]], kind: 'block', v: 3.4, on: 'T1' },
-    { id: 'C', lab: 'C', team: 'B', side: 'off', x: MID, y: -0.9, m: [[T(2), 0.8]], kind: 'block', v: 3.4 },
-    { id: 'RG', lab: 'RG', team: 'B', side: 'off', x: T(2.2), y: -0.9, m: [[T(4), 0.8]], kind: 'block', v: 3.4, on: 'T2' },
-    { id: 'RT', lab: 'RT', team: 'B', side: 'off', x: T(4.4), y: -0.9, m: [[T(5.8), 0.6], [T(6), 2.8]], kind: 'block', v: 3.4, on: 'WL' },
-    pB('LT', 'LT', T(6.6), -0.9, [[T(8), 0.4]], { kind: 'block', v: 3.4, name: 'Ronnie Stanley, aligned on the right', on: 'E2' }),
-    pB('TE', 'Y', T(-4.4), -1.1, [[T(-3.2), 1.8], [T(-1.8), 3.6]], { kind: 'block', v: 4.5, d: 0.1, name: 'Durham Smythe', on: 'M' }),
-    pB('W', 'U', T(-6.4), -2.2, [[T(-7.6), -0.6], [T(-9.2), 1.8], [T(-9.6), 3.0]], { kind: 'block', v: 6, name: 'Matthew Hibner', on: 'GAR' }),
-    pB('QB', 'QB', MID, -4.5, [[T(0.4), -4.7, 0.55], [T(-3), -3.6], [T(-6.5), -1], [T(-9.4), 3], [T(-10.5), 7], [T(-10.8), 10.5]], { kind: 'run', v: 8.3, name: 'Lamar Jackson' }),
-    pB('RB', 'RB', T(1.8), -4.5, [[T(3.6), -3.4], [T(4.6), -2.2, 0.85]], { kind: 'fake', v: 6, name: 'Derrick Henry' }),
-    pB('S', 'H', 40, -1.6, [[40, 2.4], [T(12.2), 2.6]], { kind: 'block', v: 6, on: 'NB' }),
-    pB('Z', 'Z', 45.5, -0.9, [[45, 3], [44.6, 4.2]], { kind: 'block', v: 6, on: 'RC' }),
-    pOD('KEY', 'E', T(-5.8), 0.9, [[T(-4), -1.2], [T(-2.6), -2.4, 0.85]], { kind: 'rush', v: 5, name: 'Arden Key (unblocked, read)', chase: 'RB' }),
-    pOD('T1', 'T', T(-1.2), 0.9, [[T(0.6), 0.2]], { kind: 'rush', v: 3 }),
-    pOD('T2', 'T', T(3.3), 0.9, [[T(4.5), -0.1]], { kind: 'rush', v: 3 }),
-    pOD('E2', 'E', T(8.8), 0.9, [[T(9.2), -0.4]], { kind: 'rush', v: 3 }),
-    pOD('M', 'M', T(-2.5), 4.5, [[T(-1.8), 3.9]], { v: 4 }),
-    pOD('WL', 'W', T(3), 4.5, [[T(5.5), 3]], { v: 4 }),
-    pOD('NB', 'N', T(11.5), 3.5, [[T(12), 2.2]], { v: 4 }),
-    pOD('RC', 'CB', 45, 4, [[44.6, 4.8]], { v: 4 }),
-    pOD('GAR', 'CB', T(-9.8), 3.4, [[T(-9.6), 3.6], [T(-9.2), 3.2, 1.0]], { v: 3, name: 'Sauce Gardner (edge defender)' }),
-    pOD('FS', 'FS', T(1), 8, [[T(-4), 8.2], [T(-9), 9.6], [T(-10.4), 10.8, 3.1]], { v: 6.5 }),
-    pOD('SS', 'SS', T(8), 7.5, [[T(6), 6.5]], { v: 4 }),
+  title: 'Five yards out. Read the edge.',
+  src: 'Film reconstruction · Week 1 at Indianapolis · Q1 8:25 · 2nd & 5',
+  tag: 'IND 5 · Left pylon', gun:true, los:95, first:100,
+  alt:'Jackson keeps left as Key follows Henry inside. Smythe crosses the formation to block Gardner and Jackson beats the safety to the goal line.',
+  view:{y0:-10,y1:12}, t:[-1.2,4.85], rest:-1.2, end:4.85,
+  spacing:1.75, trailSeconds:1.1, pathUntil:2.6,
+  moments:[[.9,'Read Key'],[1.6,'Keep'],[2.9,'Edge block'],[4.65,'Goal line']],
+  players:[
+    pB('LG','LG',23.2,-.9,[[24,.1,.9],[24.8,1.2,2],[24.6,1.8,3],[23.5,2.4,4.85]],{kind:'block'}),
+    pB('C','C',24.5,-.6,[[25.6,.4,.9],[26.2,1.1,2],[26.5,1.5,3],[27,1.1,4.85]],{kind:'block'}),
+    pB('RG','RG',26,-.9,[[27,.1,.9],[27.5,1.3,2],[27.5,1.7,3],[28.2,1,4.85]],{kind:'block'}),
+    pB('RT','RT',27.8,-1,[[28.7,.3,.9],[29,2.2,2],[28,3.8,3],[26,5,4.85]],{kind:'block'}),
+    pB('LT','79',29.8,-1,[[31,.4,.9],[31,2,2],[30.4,3,3],[28.8,4,4.85]],{kind:'block',name:'Ronnie Stanley'}),
+    pB('TE','88',21.5,-1,[[21.8,1.6,.9],[22.4,3,1.5],[21,3.4,2.2],[18,4,3],[14,5,4],[12,6,4.85]],{kind:'block',name:'Matthew Hibner'}),
+    pB('W','80',27.1,-3.3,[[25.4,-3.2,.45],[22.6,-2.8,.9],[19.1,-3.2,1.4],[15,-2.4,2],[12.6,-.4,2.6],[12.2,1.2,3.1],[12.6,2.4,3.8],[11.3,3.9,4.85]],{kind:'block',name:'Durham Smythe'}),
+    pB('QB','8',24.5,-4.5,[[24.6,-4.7,.45],[24.4,-5,.9],[23.7,-5.5,1.25],[22.2,-5.9,1.65],[19.4,-6,2.15],[16,-5.8,2.65],[12.4,-5,3.1],[9.1,-3.5,3.55],[6.3,-1,3.95],[4.3,1.7,4.3],[2.5,4.6,4.65],[1.6,6,4.85]],{kind:'run',name:'Lamar Jackson',pathUntil:4.65}),
+    pB('RB','22',24.35,-7.7,[[24.5,-7.2,.45],[24.9,-5.5,.9],[25.2,-3.3,1.35],[25.4,-1.2,1.8],[25.4,.15,2.35],[25.1,.55,2.9],[25.1,.55,4.85]],{kind:'fake',name:'Derrick Henry'}),
+    pB('S','89',35.7,-1.9,[[35,1,.9],[33,4,1.6],[31.7,6.6,2.3],[31,8.3,2.9],[29.5,8.7,3.7],[26,8.1,4.85]],{kind:'route',name:'Mark Andrews'}),
+    pB('Z','7',42.3,-.9,[[44,1,.9],[47.2,4,1.8],[48.8,5.8,2.7],[48,7.3,3.7],[46,8,4.85]],{kind:'block',name:'Rashod Bateman'}),
+    pOD('KEY','E',19.7,.7,[[20.6,-.3,.45],[21.9,-1.7,.9],[23.6,-2,1.3],[24,-1.1,1.8],[24,.1,2.4],[23.9,.45,3],[23.9,.45,4.85]],{kind:'rush',name:'Arden Key',after:'stay'}),
+    pOD('T1','T',23.6,.8,[[24.6,1,.9],[25.2,1.8,2],[25.6,2.7,3],[25,3,4.85]],{kind:'rush',after:'stay'}),
+    pOD('T2','T',25.4,.9,[[26.5,1.3,.9],[27.3,2.5,2],[26.8,2.8,3],[26.3,3.3,4.85]],{kind:'rush'}),
+    pOD('T3','T',28,.8,[[28.6,1.1,.9],[28,2.1,2],[29,2.4,3],[29.8,1.5,4.85]],{kind:'rush'}),
+    pOD('E2','DE',31.4,.9,[[32,1.6,.9],[31.5,3.2,2],[31,4.3,3],[29.5,5.2,4.85]],{kind:'rush'}),
+    pOD('M','M',24.4,4.5,[[22.2,3,.9],[22.4,4.4,1.6],[21,4.8,2.2],[17.6,5.4,3],[13,6.8,4],[9,7.5,4.85]]),
+    pOD('NB','51',27.7,4,[[28.8,3.5,.9],[28,3.7,2],[25,4,3],[20,5,4],[15,6,4.85]]),
+    pOD('RC','CB',42.6,1.9,[[44,2.6,.9],[47,5.6,1.8],[47.7,7.1,2.7],[46.9,8.4,3.7],[44.5,8.5,4.85]]),
+    pOD('GAR','1',19.95,3.5,[[19.9,2.7,.9],[19.5,3,1.5],[17.2,2,2],[14.2,.8,2.6],[13.5,1.4,3.1],[14,2.6,3.8],[10.5,2.8,4.85]],{name:'Sauce Gardner'}),
+    pOD('FS','25',22.6,6.8,[[23,7,.9],[22,7.7,1.6],[19.6,7.5,2.2],[16.4,6.6,2.8],[12.6,6.2,3.4],[8.2,5.7,4],[4.3,5.8,4.6],[2.8,6.2,4.85]]),
+    pOD('SS','S',34.8,5.5,[[34,6.3,.9],[33,7.8,1.6],[32.5,9,2.3],[31.3,10,3],[28.8,10,3.7],[24.5,9,4.85]])
   ],
-  rings: [[0.2, 0.95, 'KEY'], [1.0, 1.9, 'W'], [1.9, 3.4, 'FS']],
-  beats: [
-    [-1.2, 'Pre-snap. The line is <span class="g" data-g="unbalanced">unbalanced</span>: left tackle Ronnie Stanley has moved to the right side, leaving only the left guard and a tight end left of the center. The defense shifts its strength right, and cornerback Sauce Gardner becomes the edge defender on the light side.'],
-    [0, 'Snap. The line zone-blocks to the right and Henry runs right. Everything says run strong.'],
-    [0.45, 'The <span class="g" data-g="read-option">read</span>. Nobody blocks end Arden Key; he is the read. Key crashes inside on Henry, so Lamar pulls the ball and runs where Key used to be.'],
-    [1.0, 'Tight end Matthew Hibner <span class="g" data-g="arc">arcs</span> around the edge and blocks Gardner; Durham Smythe climbs to the linebacker.'],
-    [1.9, 'Two blocks, one defender left: the free safety. The play becomes a footrace from the hash to the pylon.'],
-    [2.85, 'Touchdown.']
+  rings:[[-1.2,1.1,'KEY'],[1.4,3.1,'W'],[3.2,4.6,'FS']],
+  beats:[
+    [-1.2,'Find 79. Left tackle Ronnie Stanley is on the right, with only a guard and tight end 88 left of center.'],
+    [0,'Watch 80 cross behind the line. Henry (22) comes straight downhill from behind Jackson (8).'],
+    [.9,'Key squeezes inside. Jackson pulls the ball back and slips outside him.'],
+    [1.6,'Key follows Henry into the pile. Hibner (88) is already upfield.'],
+    [2.9,'Smythe (80) gets outside Key and meets Gardner. Jackson runs around the block.'],
+    [3.55,'Watch the angle of the safety (25). Jackson has room to turn upfield before the safety can get across.'],
+    [4.65,'Jackson reaches the goal line inside the left pylon. Five yards on the scoresheet. Look how far he ran sideways.']
   ],
-  recon: 'Reconstruction from Steven Ruiz\'s breakdown quoted in the Ravens\' film review: unbalanced line with Stanley on the right, read of Arden Key, arc block on Sauce Gardner, blocks by Hibner and Smythe, footrace with the free safety. Yard line, receiver alignment and depths are illustrative.'
+  recon:'Film reconstruction · Colts, Week 1, Q1 8:25. The sideline view supplies the movement and the end-zone replay confirms the formation. Positions and timing are estimates, especially inside the pile. <a href="https://www.baltimoreravens.com/news/ravens-declan-doyle-new-offense-colts-film-breakdown-week-1-2026">Baltimore’s film review</a>.'
 };
 
 /* ---------- 3. Flowers from the backfield, choice route vs blitz ---------- */
@@ -330,46 +335,48 @@ const sc_disguise = {
 
 /* ---------- Ravens defense: Week 1 pressure ---------- */
 const sc_pressure = {
-  title: 'Week 1: the wrong four rushers',
-  src: 'Colts at own 30 · 1st quarter, 12:40 (Filmstudy Baltimore)',
-  tag: 'Simulated pressure', gun: true,
-  los: 30, view: { y0: -9, y1: 19 }, t: [-1.5, 2.2], rest: -1.5, end: 1.9,
-  players: [
-    pO('LT', 'LT', OLX[0], -0.9, [[T(-4.8), -2.4]], { kind: 'pp' }),
-    pO('LG', 'LG', OLX[1], -0.9, [[OLX[1], -2.4]], { kind: 'pp' }),
-    pO('C', 'C', OLX[2], -0.9, [[OLX[2], -2.4]], { kind: 'pp' }),
-    pO('RG', 'RG', OLX[3], -0.9, [[T(2.6), -2.2]], { kind: 'pp' }),
-    pO('RT', 'RT', OLX[4], -0.9, [[T(3.9), -1.4]], { kind: 'block', v: 3, name: 'Jalen Travis (turns inside)' }),
-    pO('QB', 'QB', MID, -5, [[MID, -6, 0.5], { w: 0.5 }, [T(-0.4), -6.2, 1.35]], { kind: 'none', name: 'Daniel Jones' }),
-    pO('RB', 'RB', T(-1.8), -5, [[T(-4), -3.5]], { kind: 'block', v: 4 }),
-    pO('X', 'X', 7, -0.9, [[7, 18]], { v: 8 }),
-    pO('H', 'H', 15.6, -1.6, [[16.3, 3], [22.5, 6.4], [26, 7.5]], { v: 8 }),
-    pO('Y', 'Y', 37, -1.6, [[37, 15]], { v: 7 }),
-    pO('Z', 'Z', 46, -0.9, [[46, 6], [49, 6.5]], { v: 7.5 }),
-    pBD('TH', 'E', T(-7.6), 1, [[T(-6), -1.8]], { kind: 'rush', v: 3 }),
-    pBD('CC', 'T', T(-1.2), 0.9, [[T(-1), -1.9]], { kind: 'rush', v: 3 }),
-    pBD('BW', 'BW', T(3.2), 0.9, [[T(2.6), 3], [T(0.8), 6.4], [T(0.4), 7.1, 1.7]], { v: 4.3, name: 'Broderick Washington (drops)' }),
-    pBD('TR', 'TR', T(7.8), 1, [[T(6.8), -1.4], [T(3.6), -4.4], [T(1.4), -5.6]], { kind: 'rush', v: 6.6, name: 'Tavius Robinson' }),
-    pBD('KH', 'KH', T(6.2), 8, [[T(3.4), 1], [T(3.6), -1.0]], { kind: 'rush', v: 6, name: 'Kyle Hamilton', pre: { t0: -1.4, pts: [[T(4.6), 3.8]], v: 3.6 } }),
-    pBD('RS', 'M', T(-2.4), 4.8, [[T(-3.8), 7.2]], { v: 4 }),
-    pBD('TS', 'W', T(10), 5, [[T(13), 7.6]], { v: 4.5 }),
-    pBD('JH', 'S', 16, 5, [[12.5, 7.5]], { v: 4.5 }),
-    pBD('NW', 'CB', 7.4, 7, [[7.8, 16]], { v: 6.5 }),
-    pBD('MH', 'CB', 46, 7, [[45.5, 16]], { v: 6.5 }),
-    pBD('MS', 'S', MID, 13, [[MID, 16.5]], { v: 5 }),
+  title:'Who gets a free run at Jones?',
+  src:'Film reconstruction · Week 1 at Indianapolis · Q1 12:40 · 2nd & 8',
+  tag:'BAL 31 · Empty backfield', gun:true, los:69, first:77,
+  alt:'Hamilton draws the right tackle inside. Robinson hits Jones from outside and Washington drops away from the line to knock down the throw.',
+  view:{y0:-11,y1:16}, t:[-1.6,2.85], rest:-1.6, end:2.85,
+  spacing:1.75, trailSeconds:.85, pathUntil:2.25, passPlay:true,
+  moments:[[.8,'Read the tackle'],[1.45,'Free edge'],[2.05,'Throw'],[2.25,'Breakup']],
+  players:[
+    pO('LT','LT',26.4,-1,[[25,-2.8,.8],[24.8,-4.6,1.5],[25.6,-6.2,2.2],[26,-7,2.85]],{kind:'pp'}),
+    pO('LG','LG',28.2,-.9,[[28,-2.9,.8],[27.5,-3.6,1.5],[27.3,-4.4,2.85]],{kind:'pp'}),
+    pO('C','C',30,-.6,[[29.7,-2.4,.8],[29.5,-3.7,1.5],[29,-4.7,2.85]],{kind:'pp'}),
+    pO('RG','RG',31.8,-.9,[[31.4,-2.7,.8],[31,-4.2,1.5],[30.8,-5.7,2.85]],{kind:'pp'}),
+    pO('RT','RT',33.6,-1,[[33.9,-2.1,.4],[33.1,-2.7,.8],[33,-4,1.45],[32.8,-5,2.2],[32.5,-5.8,2.85]],{kind:'pp',name:'Jalen Travis'}),
+    pO('QB','17',30,-4.7,[[30,-5.1,.4],[29.9,-6.7,.95],[29.8,-7.7,1.5],[29.7,-7.5,2.05],[29.5,-7.7,2.25],[28.3,-8.1,2.85]],{kind:'none',name:'Daniel Jones'}),
+    pO('X','X',12,-.9,[[12,2,.8],[11,5.7,1.45],[8,6.6,2],[3,6.5,2.85]],{kind:'route'}),
+    pO('H','H',17.2,-.8,[[16,1,.8],[15,4,1.5],[14,8,2.15],[13,13,2.85]],{kind:'route'}),
+    pO('F','F',18.6,-1.7,[[20.5,1.5,.8],[21,3,1.3],[20,4,2],[17,4,2.85]],{kind:'route'}),
+    pO('Y','2',36.4,-1.3,[[36,2,.8],[35.5,3.5,1.15],[33,5,1.7],[29.8,6,2.35],[27,6,2.85]],{kind:'route',name:'Josh Downs'}),
+    pO('Z','Z',44,-.9,[[45,1.5,.8],[46,5,1.5],[47,8,2.15],[48,12,2.85]],{kind:'route'}),
+    pBD('DE','15',23.8,.75,[[23.3,-2,.8],[23.4,-5,1.5],[24.8,-7,2.2],[26.5,-8,2.85]],{kind:'rush'}),
+    pBD('BW','96',28.55,.7,[[28.5,-1.6,.75],[29,-1.4,1.2],[30,-.3,1.75],[30.3,.6,2.1],[30.2,.9,2.25],[29,1.6,2.85]],{kind:'drop',name:'Broderick Washington'}),
+    pBD('DT','99',32.5,.7,[[31.4,-1,.8],[31,-2.9,1.5],[31,-4,2.1],[31,-4.8,2.85]],{kind:'rush'}),
+    pBD('TR','95',35.5,.7,[[36,-1.1,.5],[35.8,-3,.9],[35,-5.1,1.3],[33.7,-6.6,1.65],[31,-7.7,2.15],[29.7,-8.4,2.85]],{kind:'rush',name:'Tavius Robinson'}),
+    pBD('KH','14',35.6,5.8,[[34.4,1.6,.4],[33,-.7,.8],[33,-2.7,1.3],[33,-3.7,2],[33,-4.5,2.85]],{kind:'rush',name:'Kyle Hamilton',pre:{t0:-1.6,pts:[[35.5,4.7,-.6],[35.3,3.5,0]]}}),
+    pBD('M','0',23.5,3,[[25.5,3,.8],[26,4,1.5],[27.5,5,2.45],[26.5,4.7,2.85]],{kind:'drop'}),
+    pBD('LC','CB',12,6,[[12,7,.8],[11,8.5,1.5],[8,9,2.85]]),
+    pBD('NC','CB',17,1.4,[[17.5,2,.8],[16.4,4.4,1.5],[15.6,8,2.15],[14.7,12,2.85]]),
+    pBD('FS','S',18.5,9.5,[[19,9,.8],[20,8.3,1.5],[20,8,2.85]],{after:'stay'}),
+    pBD('SS','S',34,11.5,[[34,9,.8],[33,8,1.5],[31,7,2.4],[28,6,2.85]],{pre:{t0:-1.6,pts:[[34,9,0]]}}),
+    pBD('RC','CB',42,8,[[43,9,.8],[45,10,1.5],[47,13.7,2.85]])
   ],
-  ball: [{ t: 1.4, pass: 'BW', at: 1.72 }, { t: 1.74, hold: '' }],
-  rings: [[-1.4, 0.3, 'KH'], [0.3, 1.1, 'TR'], [0.7, 2.2, 'BW']],
-  labels: [{ t0: 1.72, t1: 2.2, x: T(0), y: 16.8, text: 'Pass broken up' }],
-  beats: [
-    [-1.5, 'Pre-snap. Kyle Hamilton walks down from safety depth into the box, over the gap between the right guard and right tackle. The protection now has to account for a possible fifth rusher.'],
-    [0, 'Snap. Hamilton blitzes the <span class="g" data-g="gaps">B-gap</span>. Right tackle Jalen Travis must take the most dangerous inside rusher, so he turns in on Hamilton.'],
-    [0.5, 'That leaves Tavius Robinson coming free off the right edge: nobody in the protection is assigned to him.'],
-    [0.8, 'The second layer of the trick: defensive tackle Broderick Washington does not rush. He drops into the short middle, the window a quarterback throws to when he sees a blitz.'],
-    [1.4, 'Hurried by Robinson, Daniel Jones throws over the middle on time…'],
-    [1.75, '…into Washington, who knocks it down. Four rushers, as on any normal down, but not the four the protection expected. That is the idea of a <span class="g" data-g="sim">simulated pressure</span>.']
+  ball:[{t:2.05,pass:'BW',at:2.25},{t:2.25,hold:''}],
+  rings:[[-1.6,.8,'KH'],[.8,2.1,'TR'],[1.45,2.85,'BW']],
+  beats:[
+    [-1.6,'Five receivers spread the field. Nobody is beside Daniel Jones (17) to pick up a free rusher.'],
+    [0,'Kyle Hamilton (14) attacks the gap between the right guard and tackle. Watch the right tackle’s first two steps.'],
+    [.8,'Jalen Travis turns inside to meet Hamilton. Tavius Robinson (95) has a clear path around him.'],
+    [1.45,'Look back at 96. Broderick Washington started toward the left guard. Now he’s backing into the throwing lane.'],
+    [2.05,'Jones gets the ball away as Robinson reaches him. Josh Downs (2) is crossing behind Washington.'],
+    [2.25,'Washington knocks the pass down just beyond the line. Hamilton rushed in his place, so Baltimore still sent only four.']
   ],
-  recon: 'Reconstruction from Filmstudy Baltimore\'s Week 1 defensive notes (Q1, 12:40): Hamilton\'s B-gap blitz drew RT Jalen Travis inside, Robinson rushed unblocked off the offensive right side for a QB hit, and Washington broke up the pass after dropping into coverage. Receiver routes, the coverage behind the rush and the exact rush count are illustrative.'
+  recon:'Film reconstruction · Colts, Week 1, Q1 12:40. The end-zone replay checks the alignment. Paths and timing are estimated from the sideline view. The coverage call is unknown. <a href="https://www.filmstudybaltimore.com/defensive-notes-week-1-2026/">Filmstudy Baltimore’s defensive notes</a>.'
 };
 
 /* ---------- Ravens defense: big nickel run fit ---------- */

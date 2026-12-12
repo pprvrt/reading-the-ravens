@@ -11,6 +11,29 @@ for (const chart of Object.values(data.charts)) {
   assert(chart.rows.every(r=>r.definition && r.name));
 }
 eval(SOURCE + `
+// Week 1 film reads. Check the rendered tracks after marker separation.
+for (const scene of [sc_arc,sc_pressure]) {
+  finalize(scene);
+  for (const side of ['off','def']) assert.equal(scene.players.filter(p=>p.side===side).length,11);
+  const roster = Object.fromEntries(scene.players.map(p=>[p.id,p]));
+  const xy = (id,t) => posAt(roster[id].kf,t);
+  if (scene === sc_arc) {
+    assert.deepEqual([scene.los,scene.first],[95,100]);
+    assert(xy('LT',0)[0] > xy('RT',0)[0]);
+    assert(xy('W',0)[0] > xy('C',0)[0] && xy('W',1.6)[0] < xy('KEY',1.6)[0]);
+    assert(xy('KEY',.9)[0] > xy('KEY',0)[0]+1.5);
+    assert(ballAt(scene,roster,4.6).y < 5 && ballAt(scene,roster,4.7).y >= 5);
+  } else {
+    assert.deepEqual([scene.los,scene.first],[69,77]);
+    assert(!roster.RB);
+    assert.equal(scene.players.filter(p=>p.kind==='rush').length,4);
+    assert(xy('KH',-1.6)[1] > xy('KH',0)[1]+2);
+    assert(xy('TR',.8)[0] > xy('RT',.8)[0]+2);
+    assert(xy('BW',.8)[1] < -1 && xy('BW',2.25)[1] > 0);
+    assert(ballAt(scene,roster,2.2).air);
+    assert.equal(ballAt(scene,roster,2.25),null);
+  }
+}
 // nflverse 2026_01_BAL_IND, play 325. Distances are relative to the snap.
 const boot = finalize(sc_boot);
 assert.equal(boot.los,49);
