@@ -1338,18 +1338,21 @@ const sc_odd_iz = {
 };
 
 // Compare the same four vertical releases against alternate Cover 3 rules.
+// The raised shell study uses this two-high rotation as its starting look.
+const C3_BUZZ = {
+  ...COVS.C3.a,
+  F: [19,13,'zone',MID,21],
+  S: [36,13,'zone',31.8,9.4],
+  W: [33,5,'zone',42.2,8]
+};
+
 function threeVariant(variant) {
   const match = variant === 'match';
   const base = COVS.C3;
-  const a = {...base.a};
-  if (match) {
-    a.S = [35.6,9,'match','Y',42.2,8];
-    a.N = [16.2,5.4,'match','H',11,8];
-  } else {
-    a.F = [19,13,'zone',MID,21];
-    a.S = [36,13,'zone',31.8,9.4];
-    a.W = [33,5,'zone',42.2,8];
-  }
+  const a = match ? { ...base.a,
+    S: [35.6,9,'match','Y',42.2,8],
+    N: [16.2,5.4,'match','H',11,8]
+  } : C3_BUZZ;
   const name = match ? 'Cover 3 match' : 'Cover 3 buzz';
   const beats = [
     [-.8, match ? base.pre : 'Two safeties start deep. Watch S on the right.'],

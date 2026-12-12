@@ -174,39 +174,87 @@ const studies = (() => {
 
   function shells(root) {
     const svg=root.querySelector('svg'), buttons=root.querySelectorAll('button');
-    const start=[[95,180],[260,101],[500,101],[665,180]];
+    // Keep the same two-high disguise for all three calls. Both axes are
+    // in yards. The gallery's assignments end with the x,y drop landmark,
+    // before its simulation adjusts for the routes and the quarterback.
+    const top=[[23,104],[628,51],[755,320],[78,379]], [tl,tr,br,bl]=top;
+    const project=perspective(top,(tr[0]-tl[0])/(br[0]-bl[0]));
+    const at=(x,y)=>project(x/FW,(27-y)/31);
+    const start=['LC','F','S','RC'].map(id=>C3_BUZZ[id].slice(0,2));
+    const origins=start.map(p=>at(...p));
     const calls=[
-      {count:2,end:[[92,201],[190,59],[570,59],[668,201]],
-       text:'Each safety takes a deep half. In this example both corners stay short. Watch the space behind them.'},
-      {count:4,end:[[95,59],[285,59],[475,59],[665,59]],
-       text:'The corners drop alongside the safeties. Against four vertical routes, each of these four defenders takes a deep quarter.'},
-      {count:3,end:[[127,59],[254,194],[380,59],[633,59]],
-       text:'The left safety comes down. The other safety takes the middle third. The corners take the two outside thirds.'}
+      {coverage:COVS.C2,roles:['LC','S','F','RC'],
+       text:'The corners stay short. Each safety covers a deep half behind them.'},
+      {coverage:COVS.C4,roles:['LC','S','F','RC'],
+       text:'Against four deep routes, both corners drop back. Each defender covers a quarter.'},
+      {coverage:{...COVS.C3,a:C3_BUZZ},roles:['LC','F','S','RC'],
+       text:'In Cover 3 buzz, the right safety drops inside. His partner takes the middle third.'}
     ];
+    let paint='', marks='';
+    for(let y=-3;y<27;y++) {
+      if(y%10===0) paint+=poly([at(0,y),at(FW,y),at(FW,y+5),at(0,y+5)],'white','opacity=".055"');
+      if(y && y%5===0) marks+=line(at(0,y),at(FW,y),paper,1.7,'opacity=".48"');
+      for(const x of [1,HL,HR,FW-1]){
+        marks+=line(at(x-.35,y),at(x+.35,y),paper,1.7,'opacity=".65"');
+      }
+    }
+    const corner=k=>k===0||k===3;
+    const color=k=>corner(k)?paper:gold;
+    svg.innerHTML=turf(root.id,top,24,paint)+marks
+      +line(tl,bl,paper,4)+line(tr,br,paper,4)+line(at(0,0),at(FW,0),'#78d1ff',4)+ball(at(MID,0))
+      +'<g class="deep-zones"></g>'
+      +origins.map((p,k)=>`<g class="drop" stroke="${color(k)}">
+        ${ring(p,10,'none','stroke-width="2" stroke-dasharray="4 3"')}
+        <path stroke-width="3" stroke-dasharray="7 5"/>
+      </g>`).join('')
+      +start.map((_,k)=>`<g class="defender"><g>
+        ${disc([0,1],'',true,20,ink,corner(k)?'#899690':'#b57820')}
+        ${disc([0,-3],corner(k)?'CB':'S',true,20,ink,color(k))}
+      </g></g>`).join('');
+    const zones=svg.querySelector('.deep-zones');
+    const defenders=svg.querySelectorAll('.defender'), trails=svg.querySelectorAll('.drop path');
+    function zone(z,j,deepZones) {
+      const count=deepZones.length;
+      const l=j/count, r=(j+1)/count, mid=(l+r)/2;
+      const edge=x=>{const [a,b]=pt(tl,tr,x);return [a,b-25];};
+      const [x,y]=edge(mid), plum='#482384';
+      const fraction={2:'½',3:'⅓',4:'¼'}[count];
+      // Project both radii so the oval follows the yard lines and the
+      // receding sidelines, while the player and lettering stay upright.
+      // Inset the rim slightly so adjacent quarters remain distinct.
+      const [cx,cy]=at(z.cx,z.cy), [ax,ay]=at(z.cx+z.rx-.5,z.cy), [bx,by]=at(z.cx,z.cy-z.ry);
+      const tint=j%2?'#9ae7ee':'#ccb6ff';
+      return `<g class="deep-zone">`
+        +`<ellipse rx="1" ry="1" transform="matrix(${ax-cx} ${ay-cy} ${bx-cx} ${by-cy} ${cx} ${cy})"
+          fill="${tint}" fill-opacity=".4" stroke="${tint}" vector-effect="non-scaling-stroke"/>`
+        +`<path d="M${edge(mid-.047)}L${edge(l+.009)}l1 7M${edge(mid+.047)}L${edge(r-.009)}l1 7" fill="none" stroke="${plum}" stroke-width="2"/>`
+        +label([x,y],fraction,plum,32,`transform="rotate(-5 ${x} ${y})" style="font-family:var(--serif-d)"`)
+        +'</g>';
+    }
     let frame;
     function select(i,animate) {
       cancelAnimationFrame(frame);
-      const {count,end,text}=calls[i];
+      const {coverage,roles,text}=calls[i];
+      const end=roles.map(id=>coverage.a[id].slice(-2));
       buttons.forEach((b,k)=>b.setAttribute('aria-pressed',String(i===k)));
       root.querySelector('figcaption').textContent=text;
-      svg.setAttribute('aria-label',text);
+      svg.setAttribute('aria-label',buttons[i].textContent+'. '+text);
+      zones.innerHTML=coverage.zones.filter(z=>z.cy>13).map(zone).join('');
       const begin=performance.now();
       function tick(now) {
-        const t=animate?Math.min(1,(now-begin)/1550):1;
+        // Hold the common look briefly, then allow time for a 12-yard drop.
+        const t=animate?Math.max(0,Math.min(1,(now-begin-280)/2200)):1;
         const u=t*t*(3-2*t);
-        let s=grid(760,284,243);
-        for(let j=0;j<count;j++){
-          const w=760/count;
-          s+=`<path d="M${j*w+5} 8h${w-10}l-5 104 -17 -5 -8 12 -23 -9 -12 7 -32 -8 -12 6 -${w-124} -6Z" fill="${j%2?'#8ebabc':'#b198ff'}" opacity="${.31*Math.max(0,2*u-1)}"/>`;
-        }
+        zones.setAttribute('opacity',Math.max(0,2*u-1));
         start.forEach((p,k)=>{
-          const corner=k===0||k===3;
-          const pos=pt(p,end[k],u);
-          s+=ring(p,11,'none','stroke="#c2d7d0" stroke-width="1.6" stroke-dasharray="4 3"');
-          s+=line(p,pos,corner?'#c2d7d0':gold,2.4,'stroke-dasharray="6 5"');
-          s+=disc(pos,corner?'CB':'S',true,20,corner?ink:gold,corner?paper:gold);
+          const pos=at(...pt(p,end[k],u));
+          const [x,y]=origins[k];
+          // A squatting corner can still be standing on his starting mark.
+          const distance=Math.hypot(pos[0]-x,pos[1]-y);
+          trails[k].parentNode.setAttribute('opacity',Math.min(1,Math.max(0,(distance-24)/12)));
+          trails[k].setAttribute('d',`M${origins[k]}L${pos}`);
+          defenders[k].setAttribute('transform',`translate(${pos})`);
         });
-        svg.innerHTML=s+ball([380,243]);
         if(t<1) frame=requestAnimationFrame(tick);
       }
       tick(begin);
@@ -293,7 +341,7 @@ const studies = (() => {
   }
 
   // Project field coordinates before drawing the paint, marks and players.
-  // Both raised views use the same turf from different angles.
+  // The raised views use the same turf from different angles.
   function perspective([tl,tr,br,bl],ratio) {
     return (across,depth) => pt(pt(tl,tr,across),pt(bl,br,across),
       depth*ratio/(1-depth*(1-ratio)));

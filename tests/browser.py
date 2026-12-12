@@ -177,9 +177,24 @@ def interact():
                 const dt=helmet('DT'), rg=helmet('RG');
                 return players.length===6 && dt.bottom<rg.top && Math.sign(dt.x-rg.x)===side;
             }""", side)
-        for call,word in [('Cover 4','quarter'),('Cover 3','third'),('Cover 2','half')]:
+        # All three calls disguise their responsibilities with the same shell.
+        # Project each defender into the oval's own coordinates to check who is deep.
+        shell=pg.locator('#shell-study')
+        starts=shell.locator('.drop circle').evaluate_all("dots=>dots.map(d=>[d.cx.baseVal.value,d.cy.baseVal.value])")
+        for call,word,deep in [('Cover 4','quarter',[0,1,2,3]),('Cover 3','third',[0,1,3]),('Cover 2','half',[1,2])]:
             click('#shell-study',call)
-            assert word in pg.inner_text('#shell-study figcaption')
+            assert shell.locator('[aria-pressed=true]').inner_text()==call
+            assert word in shell.locator('figcaption').inner_text()
+            assert shell.locator('svg').get_attribute('aria-label').startswith(call)
+            assert shell.locator('.drop circle').evaluate_all("dots=>dots.map(d=>[d.cx.baseVal.value,d.cy.baseVal.value])")==starts
+            assert shell.evaluate("""el=>{
+                const players=[...el.querySelectorAll('.defender')];
+                return [...el.querySelectorAll('.deep-zone ellipse')].map(oval=>{
+                    const inverse=oval.getCTM().inverse();
+                    return players.findIndex(player=>oval.isPointInFill(
+                        new DOMPoint().matrixTransform(player.getCTM()).matrixTransform(inverse)));
+                });
+            }""")==deep
         click('#smash-study','Take the short throw')
         assert 'safety arrives late' in pg.inner_text('#smash-study figcaption')
         click('#smash-study','Sink deeper')
