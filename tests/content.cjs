@@ -3,6 +3,22 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const article = fs.readFileSync('docs/index.html','utf8');
 const data = require('../src/statistics.json');
+// Link previews must work without the article's JavaScript or embedded images.
+const head = article.slice(0, article.indexOf('<style>'));
+const meta = Object.fromEntries([...head.matchAll(/<meta (?:name|property)="([^"]+)" content="([^"]+)"/g)]
+  .map(([,key,value]) => [key,value]));
+assert.equal(meta['twitter:card'], 'summary_large_image');
+assert.equal(meta['og:url'], 'https://pprvrt.github.io/reading-the-ravens/');
+assert.equal(meta['og:image'], meta['og:url'] + 'share.png');
+for (const key of ['title','description','image','image:alt']) {
+  assert(meta['og:'+key], key);
+  assert.equal(meta['twitter:'+key], meta['og:'+key]);
+}
+const card = fs.readFileSync('docs/share.png');
+assert.equal(card.toString('hex',0,8), '89504e470d0a1a0a');
+assert.equal(card.readUInt32BE(16), Number(meta['og:image:width']));
+assert.equal(card.readUInt32BE(20), Number(meta['og:image:height']));
+
 assert.equal((article.match(/<figure class="barfig">/g)||[]).length,Object.keys(data.charts).length);
 assert(!article.includes('<!-- chart'));
 for (const [,id] of article.matchAll(/href="#([a-z0-9-]+)"/g)) assert(article.includes('id="'+id+'"'),id);

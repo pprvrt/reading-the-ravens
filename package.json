@@ -5,6 +5,7 @@
   "description": "What to watch besides the ball. Learn to read an NFL play through film stills and interactive replays of the 2026 Baltimore Ravens.",
   "scripts": {
     "roster": "node scripts/roster.mjs",
+    "card": "playwright screenshot --viewport-size 1200,630 --wait-for-selector body.ready --timeout 20000 src/share.html docs/share.png",
     "build": "node scripts/build.mjs",
     "check": "node scripts/build.mjs --check && node tests/content.cjs && node tests/validate.cjs && node tests/occlusion.cjs && node tests/teams.cjs",
     "test:browser": "python3 tests/browser.py interact"

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Reading the Ravens · Share card</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,72,600;0,72,700;1,72,500&amp;family=IBM+Plex+Mono:wght@600&amp;display=swap">
+<style>
+  body{margin:0;width:1200px;height:630px;position:relative;overflow:hidden;background:white;color:#191723;font-family:Newsreader,serif}
+  .brush{position:absolute;left:0;width:100%;height:107px;filter:url(#ink)}
+  .top{top:0;transform:scaleX(-1)}
+  .bottom{bottom:0;transform:scaleY(-1)}
+  .portrait{position:absolute;width:674px;top:91px;left:1px;filter:brightness(1.08)}
+  main{position:absolute;top:168px;left:646px}
+  header{display:flex;align-items:center;font-size:42px;font-weight:700;letter-spacing:-.04em}
+  header img{width:85px;margin-right:12px}
+  em{color:#432485;font-weight:500}
+  h1{font-size:77px;letter-spacing:-.045em;line-height:.98;font-weight:600;margin:42px 0 0}
+  p{display:flex;align-items:center;margin-top:27px;font:600 23px "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:2px;color:#432485}
+  p::before{content:"";width:53px;height:4px;background:#d29118;margin-right:16px}
+</style>
+<svg width="0" height="0" aria-hidden="true">
+  <filter id="ink">
+    <feFlood flood-color="#271653"/>
+    <feComposite in2="SourceGraphic" operator="in"/>
+  </filter>
+</svg>
+<img class="brush top" src="art/brush-top.png" alt="">
+<img class="portrait" src="art/cover.webp" alt="">
+<img class="brush bottom" src="art/brush-bottom.png" alt="">
+<main>
+  <header><img src="art/ravens.svg" alt=""><span>Reading the <em>Ravens</em></span></header>
+  <h1>What to watch<br>besides <em>the ball.</em></h1>
+  <p>11 plays, step by step</p>
+</main>
+<script>
+  // Only export after the actual typefaces and artwork have loaded.
+  window.addEventListener('load', async () => {
+    await Promise.all([...document.images].map(image => image.decode()));
+    await document.fonts.ready;
+    const styles = ['600 77px Newsreader', '700 42px Newsreader', 'italic 500 77px Newsreader', '600 23px "IBM Plex Mono"'];
+    const fonts = await Promise.all(styles.map(style => document.fonts.load(style)));
+    if (fonts.every(matches => matches.length > 0)) {
+      document.body.classList.add('ready');
+    }
+  });
+</script>
+</html>

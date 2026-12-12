@@ -23,6 +23,7 @@ The guide spans 17 chapters and includes [eleven film studies](#plays-traced-fro
 ```
 src/
   head.html        <title>, meta, fonts, base CSS (theme tokens on :root, dark mode)
+  share.html       social card layout using the cover portrait and brush edges
   editorial.css    cover, chapter spreads, responsive typography and field palettes
   art/             illustrations, vector masthead and local roster headshots
     film/          eight cropped WebP frames for four photo features
@@ -49,6 +50,7 @@ tests/
   browser.py       Playwright: interaction run, element screenshots, animation contact sheets
 docs/
   index.html       generated page served by GitHub Pages
+  share.png        public 1200 × 630 image for X and Open Graph previews
   film-notes.md    film timing, field landmarks, evidence and estimates
 ```
 
@@ -74,6 +76,10 @@ python3 tests/browser.py frames "#f-prog" 0.5,1.4,2.7,3.6 prog.png "Scramble dri
 ```
 
 The validators exit with a failure if the publication is stale, a content check fails, a marker moves too fast, a player stops unexpectedly, labels obscure players, markers overlap for too long or team colors conflict. For a local Chromium installation, set `CHROMIUM_PATH` to the executable before running the browser tests.
+
+## Sharing the guide
+
+The [share card](docs/share.png) is a separate file so social crawlers can fetch it directly. After changing [its layout](src/share.html) or the cover artwork, run `npm run card` with the Playwright environment active and Google Fonts reachable. Commit the updated PNG. The regular build needs no browser. The preview text and absolute URLs live in [src/head.html](src/head.html).
 
 ## Field studies
 
