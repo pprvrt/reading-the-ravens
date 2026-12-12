@@ -116,6 +116,44 @@ for (const scene of [sc_arc,sc_pressure,sc_oz,sc_choice,sc_screen,sc_pick,sc_str
     assert.equal(ballAt(scene,roster,2.25),null);
   }
 }
+// Final 23 seconds in Rio, plays 4420, 4489 and 4569. Keep the two misses
+// distinct from the catch even when the reader scrubs through a deflection.
+for (const scene of [sc_fade,sc_out,sc_drive]) {
+  finalize(scene);
+  for (const side of ['off','def']) assert.equal(scene.players.filter(p=>p.side===side).length,11);
+  const roster = Object.fromEntries(scene.players.map(p=>[p.id,p]));
+  const xy = (id,t) => posAt(roster[id].kf,t);
+  const ball = t => ballAt(scene,roster,t);
+  const gap = (a,b) => Math.hypot(a.x-b.x,a.y-b.y);
+  const stop = scene.moments[0][0];
+  const pass = scene.ball[0];
+  assert(stop < pass.t && !ball(stop).air && ball(pass.t).air);
+  assert(gap(ball(pass.t-.001),ball(pass.t)) < .03);
+  if (scene === sc_drive) {
+    assert.deepEqual([scene.los,scene.first],[35,45]);
+    assert(xy('ZF',stop)[0] > HR && xy('ZF',stop)[1] > 15);
+    const caught = ball(5.05);
+    assert(ball(5.049).air && !caught.air && gap(ball(5.049),caught) < .03);
+    assert(caught.x > HL && caught.x < HR && Math.abs(caught.y-27) < .05);
+    assert(Math.abs(ball(scene.end).y-caught.y) < .25);
+    continue;
+  }
+  assert(ball(pass.at-.001).x > FW);
+  assert.equal(ball(pass.at),null);
+  assert.equal(ball(scene.end),null);
+  assert(ball(pass.at-.001).air);
+  if (scene === sc_fade) {
+    assert.deepEqual([scene.los,scene.first],[98,100]);
+    assert(xy('GP',stop)[0]-xy('MS',stop)[0] > 10);
+    assert(gap(ball(2.699),ball(2.701)) < .04);
+    assert.equal(pass.tip.id,'NW');
+    assert(xy('GP',2.7)[1] > 8 && xy('NW',2.7)[1] > 8);
+  } else {
+    assert.deepEqual([scene.los,scene.first],[95,100]);
+    assert(!pass.tip && xy('GP',2.4)[0]-xy('GP',stop)[0] > 3);
+    assert(Math.abs(xy('GP',2.4)[1]-5) < .6 && xy('NW',2.4)[1] > 7);
+  }
+}
 // nflverse 2026_01_BAL_IND, play 325. Distances are relative to the snap.
 const boot = finalize(sc_boot);
 assert.equal(boot.los,49);

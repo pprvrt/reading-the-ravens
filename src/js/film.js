@@ -296,6 +296,55 @@ const stripRead = {
   }
 };
 
+const fadeRead = {
+  scene:sc_fade, situation:{game:'BAL at DAL', down:'1st & Goal', spot:'BAL 2', clock:'Q4 0:23'}, showBall:true,
+  setup:'Baltimore leads 31–28. A pass interference call against Nate Wiggins just gave Dallas the ball at the two. Now he faces the only wide receiver on the field, George Pickens.',
+  key:'MS', alt:'Pickens (3) and Wiggins (2) are on the right. Malaki Starks (24) is moving inside toward the linemen.',
+  intro:['Find the nearest safety.', 'Find Malaki Starks (24), the safety closest to Pickens (3). As Dak Prescott takes the snap, watch which way Starks steps.'],
+  question:['Can Starks get there?', 'Prescott is about to throw to the back right corner. Look at how much ground separates Starks from Pickens. Who can play the ball?'],
+  options:['Both defenders','Wiggins alone'], correct:1,
+  results:['Too far for Starks.','It’s one on one.'],
+  reveal:'Starks has stepped inside toward the linemen. Wiggins has to run with Pickens all the way to the back pylon. Watch the space between them as the ball comes down.',
+  story(t,stop,tell) {
+    if (t < stop) tell('Find the nearest safety.', 'Watch the first steps of Starks (24) as the back comes forward.');
+    else if (t < 2.7) tell('Over the rush.', 'Prescott lifts the ball over Zion Young (9). Wiggins is still within reach of Pickens.');
+    else tell('Wiggins breaks it up.', 'Pickens reaches for the fade in the back corner. Wiggins gets a hand in. Twenty seconds left.');
+  }
+};
+
+const outRead = {
+  scene:sc_out, situation:{game:'BAL at DAL', down:'3rd & Goal', spot:'BAL 5', clock:'Q4 0:14'}, showBall:true,
+  setup:'A false start costs Dallas five yards. Prescott scrambles for two and Dallas spends its last timeout. A tackle in bounds could cost the Cowboys their tying kick. On the right, Pickens is facing Wiggins again.',
+  key:'GP', alt:'Pickens (3) runs at Wiggins (2) on the right. They reach the goal line together as Prescott sets to throw.',
+  intro:['Same two players.', 'Last time, Pickens took Wiggins deep into the end zone. Watch how much room Wiggins gives him as they approach the goal line this time.'],
+  question:['Which pylon now?', 'Wiggins is a step deeper. If you’re Pickens, where can you turn to put space between you and the cornerback?'],
+  options:['Front pylon','Back pylon'], correct:0,
+  results:['Wiggins has depth.','There’s room in front.'],
+  reveal:'Pickens can cut toward the sideline just across the goal line. Watch Prescott’s release, then watch when the gap opens.',
+  story(t,stop,tell) {
+    if (t < stop) tell('Same two players.', 'Follow Pickens (3) up to the goal line. Wiggins (2) stays a step ahead.');
+    else if (t < 2.15) tell('The ball is leaving.', 'Prescott has to decide before he can see how much room Pickens will have.');
+    else tell('The throw is gone.', 'Pickens separates on the quick out, but Prescott has already thrown it away. The clock stops at ten seconds. Dallas can kick.');
+  }
+};
+
+const driveRead = {
+  scene:sc_drive, situation:{game:'BAL at DAL', down:'1st & 10', spot:'BAL 35', clock:'Q4 0:07'}, showBall:true,
+  setup:'Brandon Aubrey ties it at 31. The kickoff goes for a touchback. Baltimore has seven seconds, one timeout and a long way to go for a field goal. You’re Lamar Jackson. Where can you put the ball?',
+  key:'ZF', alt:'Jackson slides to his right. Walker (81) heads for the left sideline. Flowers (4) has passed midfield with a defender outside him.',
+  intro:['Find Flowers in the slot.', 'Zay Flowers (4) starts between Mark Andrews (89) and Rashod Bateman (7). Follow him past midfield, then find the deepest defender.'],
+  question:['Does he need the sideline?', 'Devontez Walker (81) is heading for the sideline. Flowers has room inside, underneath the deep safety. Can you afford to throw there?'],
+  options:['Only the sideline','The middle works'], correct:1,
+  results:['One timeout left.','You can stop the clock.'],
+  reveal:'Baltimore saved its last timeout. Watch how early Jackson throws. Every step Flowers takes after the catch would cost time.',
+  story(t,stop,tell) {
+    if (t < stop) tell('Find Flowers in the slot.', 'Andrews crosses first. Flowers runs deeper, with Reddy Steward (27) on his outside shoulder.');
+    else if (t < 5.05) tell('Between the defenders.', 'Jackson throws before Flowers reaches the middle. The ball passes over 13 and drops in front of 11.');
+    else if (t < 5.95) tell('Down at the Dallas 38.', 'Flowers makes the catch for 27 yards. Now someone has to stop the clock.');
+    else tell('One second left.', 'Jackson calls the timeout himself. Tyler Loop has a chance from 56 yards.');
+  }
+};
+
 const pressureRead = {
   scene:sc_pressure, situation:{down:'2nd & 8', spot:'BAL 31', clock:'Q1 12:40'},
   setup:'Indianapolis has sent all five receivers out wide. Daniel Jones is alone in the backfield. You’re his right tackle, and a safety is creeping toward the gap on your inside shoulder.',

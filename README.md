@@ -1,10 +1,12 @@
 # Reading the Ravens
 
-An interactive, NYT-style field guide to modern football: animated plays, coverages, fronts and pre-snap reads, explained through the 2026 Baltimore Ravens.
+[Read the guide](https://pprvrt.github.io/reading-the-ravens/) · [Start with the opening snap](https://pprvrt.github.io/reading-the-ravens/#f-boot) · [Film notes](docs/film-notes.md)
 
-The page is one self-contained HTML file. It has no framework and no runtime dependencies; the only external request is for Google Fonts, and the page falls back to system fonts without them.
+An interactive field guide to modern football through the 2026 Baltimore Ravens. Start with a play, make a prediction while the action is paused, then follow the players through the finish. The October 30 edition covers statistics through Week 7.
 
-*Not affiliated with the Baltimore Ravens or the NFL. Diagrams are schematic; reconstructed plays are labelled with what the sources establish and what is illustrative.*
+The build embeds the article, illustrations, roster portraits, CSS and JavaScript in one HTML file. It runs offline with system fonts. The only network requests on page load are for Google Fonts.
+
+*Independent of the Baltimore Ravens and the NFL. The film studies use estimated positions. The guide identifies illustrative plays and simulations separately.*
 
 ## Contents
 
@@ -12,9 +14,9 @@ The page is one self-contained HTML file. It has no framework and no runtime dep
 - **Part II · Ravens offense.** Chapter 11, Doyle's system: perimeter blocking, the zone and gap run game, duo, trap and toss, the read option, RPOs, designed quarterback runs, play-action, the choice route and screens.
 - **Part III · Ravens defense.** Chapter 12, Minter's defense (disguise, simulated pressure, the run-defense trade), and Chapter 13, how offenses attack it.
 - **Part IV · Reading the game.** Chapters 14–17: before the snap, at the snap, situations (including the red zone and the two-minute drill) and special teams.
-- **Glossary and sources.** About 115 glossary terms, each also shown as a hover definition; full source list.
+- **Glossary and sources.** The glossary lists 116 terms. Hover, focus or tap a marked term for its definition, or a player’s name for a roster card.
 
-Interactive elements: animated boards with play, pause, scrub and speed controls; a coverage-versus-concept lab (6 coverages × 5 concepts); a blind quarterback drill, seven scored reads with five alternate looks; 38 static playbook plates in ink-on-paper style.
+The guide spans 17 chapters and includes [eleven film studies](#plays-traced-from-film), 38 playbook plates, a matchup lab with six coverages and five concepts, blind quarterback practice and seven scored reads with five alternate looks.
 
 ## Layout
 
@@ -30,7 +32,7 @@ src/
     engine.js      field geometry, path timing, after-path simulation, spacing, Board and Figure UI
     scenes.js      animated plays (film reconstructions and generic illustrations), lab data, fronts, personnel
     plates.js      static playbook plates (PLATES), quarterback progression scene, glossary additions
-    film.js        Film and Playbook palettes, event shortcuts, opening, scored reads and quarterback practice
+    film.js        playback controls, film questions, scored reads, concept sketches and quarterback practice
     studies.js     paired reads, alignment, coverage, pressure, broadcast framing and raised turf
     players.js     roster name matching, number pills and player cards
     init.js        glossary, quizzes, lab mounting, boot(): mounts every figure, numbers chapters, builds the TOC
@@ -45,18 +47,25 @@ tests/
   teams.cjs        colours: offense and defense never share a team colour within a scene
   browser.py       Playwright: interaction run, element screenshots, animation contact sheets
 docs/
-  index.html       the built page, served by GitHub Pages (generated: do not edit by hand)
+  index.html       generated page served by GitHub Pages
+  film-notes.md    film timing, field landmarks, evidence and estimates
 ```
 
 ## Build and check
 
+Use Node.js 18 or newer. The build and validators need no package install. Open [docs/index.html](docs/index.html) locally after building.
+
 ```sh
 npm run build          # writes docs/index.html
 npm run check          # Node validators (no install needed)
-npm run test:browser   # Playwright interaction run (needs: pip install playwright pillow && python3 -m playwright install chromium)
+
+# Optional browser checks in a Python environment
+python3 -m pip install playwright pillow
+python3 -m playwright install chromium
+npm run test:browser
 ```
 
-Screenshots and frame sheets:
+The browser utilities write screenshots and frame sheets to the ignored `tests/shots/` directory.
 
 ```sh
 python3 tests/browser.py shots 390 dark "#f-prog@3.6,[data-plates=quick]"
@@ -69,15 +78,35 @@ The validators exit with a failure if the publication is stale, a content check 
 
 Chapter 1 projects the same eleven offensive players onto raised turf and an optional overhead diagram. In Chapter 4 the tackle faces the right guard across the line. Compare their helmet positions at 2i, 2 and 3.
 
-The comparison in Chapter 3 pairs two illustrated endings on one clock. Read 3’s alternate look changes the receiver to a back splitting out. In Chapter 15, compare Gap (pull) and Fake pull at 0.5 seconds, then advance past the exchange.
+The comparison in Chapter 3 pairs two illustrated endings on one clock. Read 3’s alternate look changes the receiver to a back splitting out. In Chapter 15, compare Gap (pull) and Fake pull at 0.5 seconds, then advance past the exchange. In [The turn](https://pprvrt.github.io/reading-the-ravens/#wiggins-turn), follow Nate Wiggins’s hips across three poses.
 
-The raised [sideline view](docs/index.html#sideline) sits directly below the Chapter 11 touchdown replay. It identifies the blocker once the reader answers the question above or plays or scrubs the close-up. It projects three tracks from the same reconstruction and opens at 5.1 seconds. Play runs the whole excerpt at half speed. The alignment, coverage, pressure, route and broadcast drawings are teaching examples.
+The raised [sideline view](https://pprvrt.github.io/reading-the-ravens/#sideline) sits directly below the Chapter 11 touchdown replay. It identifies the blocker once the reader answers the question above or plays or scrubs the close-up. It projects three tracks from the same reconstruction and opens at 5.1 seconds. Play runs the whole excerpt at half speed. The alignment, coverage, pressure, route and broadcast drawings are teaching examples.
 
 ## Film room
 
+### Plays traced from film
+
+Each link opens the interactive replay in the published guide. The [film notes](docs/film-notes.md) document the reference frames, timing and uncertainties. The project includes the estimated tracks and source links. The original recordings and game stills stay outside the build.
+
+| Where | Game | Clock | What to watch |
+| --- | --- | --- | --- |
+| Opening | Week 1 · at Indianapolis | Q1 10:27 | [Jackson and Henry sell the handoff](https://pprvrt.github.io/reading-the-ravens/#f-boot) |
+| Chapter 11 | Week 1 · at Indianapolis | Q2 5:12 | [Moore’s block ahead of Henry](https://pprvrt.github.io/reading-the-ravens/#f-oz) |
+| Chapter 11 | Week 1 · at Indianapolis | Q1 8:25 | [Jackson reads the edge](https://pprvrt.github.io/reading-the-ravens/#f-arc) |
+| Chapter 11 | Week 1 · at Indianapolis | Q2 7:04 | [Flowers releases from the backfield](https://pprvrt.github.io/reading-the-ravens/#f-choice) |
+| Chapter 11 | Week 7 · vs. Cincinnati | Q1 13:45 | [Flowers cuts inside on the screen](https://pprvrt.github.io/reading-the-ravens/#f-screen) |
+| Chapter 12 | Week 1 · at Indianapolis | Q1 12:40 | [Hamilton draws the tackle inside](https://pprvrt.github.io/reading-the-ravens/#f-pressure) |
+| Chapter 12 | Week 4 · vs. Tennessee | Q1 14:18 | [Simpson intercepts a deflection](https://pprvrt.github.io/reading-the-ravens/#f-pick) |
+| Chapter 13 | Week 4 · vs. Tennessee | Q2 0:46 | [Hamilton forces a fumble](https://pprvrt.github.io/reading-the-ravens/#f-strip) |
+| Chapter 16 | Week 3 · Dallas in Rio | Q4 0:23 | [Wiggins contests the fade](https://pprvrt.github.io/reading-the-ravens/#f-fade) |
+| Chapter 16 | Week 3 · Dallas in Rio | Q4 0:14 | [Pickens turns toward the front pylon](https://pprvrt.github.io/reading-the-ravens/#f-out) |
+| Chapter 16 | Week 3 · Dallas in Rio | Q4 0:07 | [Jackson finds Flowers with one timeout left](https://pprvrt.github.io/reading-the-ravens/#f-drive) |
+
+### Playback and practice
+
 Use the layer menu to isolate routes, coverage or protection. The TV crop is an illustrative view centered on the line. Switching calls in the coverage and line galleries preserves the current time. Expand opens a zoomable dialog. Escape returns to the article.
 
-The eight film studies share one timeline between “Play the snap” in the prompt and the controls below the field. At the pause, the choices take the button’s place. Answering holds the frame until the reader continues. Each set of choices glows briefly when it comes into view, unless the reader prefers reduced motion.
+In each study, “Play the snap” and the controls below the field operate the same timeline. At the pause, the choices take the button’s place. Answering holds the frame. “Continue the play” unlocks the full timeline, coaching layers and the play-by-play with sources. Each set of choices glows briefly when it comes into view, unless the reader prefers reduced motion.
 
 The film studies and quizzes restrict the timeline and hide coaching overlays until the prediction. The quiz score records first attempts for this page visit. The browser stores only the most recent chapter ID for the resume link.
 
@@ -85,12 +114,7 @@ The lab uses authored coaching verdicts and release times. In blind practice the
 
 ## Publishing
 
-The site is published with GitHub Pages from the `docs/` folder.
-
-1. One time: on GitHub, **Settings → Pages → Build and deployment → Deploy from a branch**, branch `main`, folder `/docs`.
-2. Each update: edit `src/`, run `npm run build` (and `npm run check`), then commit and push, including `docs/index.html`.
-
-The page appears at `https://<user>.github.io/reading-the-ravens/` a minute or so after each push.
+[GitHub Pages](https://pprvrt.github.io/reading-the-ravens/) serves `docs/` from `main`. Edit the sources, run `npm run build` and `npm run check`, then commit the source changes and the generated `docs/index.html` together. Pushing to `main` publishes that build.
 
 ## Editing guide
 
@@ -100,7 +124,7 @@ Edit `src/body.html`. Chapter numbers are assigned at load time in document orde
 
 Glossary terms: wrap a word in `<span class="g" data-g="key">word</span>` and define `key` in `GLOSS` (`src/js/init.js`) or `GLOSS_ADD` (`src/js/plates.js`) as `['Title', 'Definition']`. The glossary section is generated from these.
 
-### Statistics
+### Roster and statistics
 
 Run `npm run roster` with `cwebp` installed to refresh the [official Ravens roster](https://www.baltimoreravens.com/team/players-roster/) and local portraits. Review roster changes, short names in `src/js/players.js` and the retrieval date in `src/body.html` before rebuilding. The regular build reads the saved snapshot and photos offline.
 
@@ -120,7 +144,8 @@ A scene object:
 | `t [t0,t1]`, `rest`, `end` | timeline, start frame, whistle |
 | `gun` | shotgun snap (ball reaches the QB at 0.32 s) |
 | `players` | `{id, lab, team 'B'/'O', side 'off'/'def', x, y, m, kind, v, d, pre, on, chase, after:'stay', name}` |
-| `ball` | events `{t, pass:id, at}` (throw/handoff, caught at `at`) and `{t, hold:id}` |
+| `ball` | `{t, hold:id}` sets possession. A pass `{t, pass:id, at}` reaches the receiver at `at`. Add `miss:[x,y]` to end the flight without a catch or `tip:{id,t}` for a deflection. For a fumble, use `{t, from:id, loose:id, at, hold:''}` and set possession on recovery. |
+| `moments` | `[time,label]` entries. The first entry sets the prediction pause for a film study. |
 | `beats` | `[time, html]` captions synced to the timeline |
 | `rings`, `labels`, `zones` | highlights `[t0,t1,id]`, callouts `{t0,t1,x,y,text,anchor}`, coverage zones |
 | `generic` | concept illustration: replaces player initials with role letters, hides names |
@@ -145,6 +170,6 @@ Mount a set with `<div data-plates="key" data-title="Playbook · …" data-sub="
 
 ## Sources and method
 
-Statistics come from Sharp Football Analysis, FTN Data via nflverse (as published by muffed.ai), NFL Next Gen Stats and team and press reporting, all listed in the page. The matchup lab is a rules-based simulation, not tracking data.
+Statistics come from Sharp Football Analysis, FTN Data via nflverse (as published by muffed.ai), NFL Next Gen Stats and team and press reporting, all listed in the page. The matchup lab simulates coverage using simplified rules. See the [film notes](docs/film-notes.md) for the manual reconstruction method.
 
 Further reading: Pat Kirwan, *Take Your Eye Off the Ball*; Chris B. Brown, *The Essential Smart Football* and *The Art of Smart Football*; Tim Layden, *Blood, Sweat and Chalk*; Bill Walsh, *Finding the Winning Edge*.

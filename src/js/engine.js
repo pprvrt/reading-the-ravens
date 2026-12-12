@@ -63,6 +63,7 @@ function finalize(sc) {
   function ball(t) {
     let holder = null, fl = null;
     for (const e of sc._ev) { if (e.t > t) break; if (e.hold != null) { holder = e.hold; fl = null; } if (e.pass) { if (t < e.at) fl = e; else { holder = e.pass; fl = null; } } }
+    if (fl?.miss) return { air:true, holder:null, target:null, x:fl.miss[0], y:fl.miss[1] };
     if (fl && !fl.snap && S[fl.pass]) { const s = S[fl.pass], r = fl.at - t; return { air: true, holder: null, target: fl.pass, x: s.x + s.vx * r, y: s.y + s.vy * r }; }
     if (fl && fl.snap) holder = 'QB';
     if (holder && S[holder]) return { air: false, holder, x: S[holder].x, y: S[holder].y };
@@ -209,7 +210,12 @@ function plen(pts) { let s = 0; for (let i = 1; i < pts.length; i++) s += Math.h
 function ballEvents(sc) {
   const ev = [];
   if (!sc.noSnap) { ev.push({ t: -60, hold: sc.snapFrom || 'C' }); ev.push({ t: 0, pass: 'QB', at: sc.gun ? 0.32 : 0.1, snap: 1 }); }
-  return ev.concat(sc.ball || []).sort((a, b) => a.t - b.t);
+  for (const e of sc.ball || []) {
+    ev.push(e);
+    // A miss ends at a field coordinate. Never give the intended receiver possession.
+    if (e.miss) ev.push({t:e.at, hold:''});
+  }
+  return ev.sort((a, b) => a.t - b.t);
 }
 // Use the same point on the marker for possession and both ends of a throw.
 function ballAnchor(player, t) {
@@ -233,8 +239,8 @@ function ballAt(sc, P, t) {
     // A deflection changes the flight path without awarding a reception.
     const tip = fl.tip;
     const start = tip && t >= tip.t ? tip : {id:fl.from || holder,t:fl.t};
-    const end = tip && t < tip.t ? tip : {id:fl.pass,t:fl.at};
-    const from = ballAnchor(P[start.id],start.t), to = ballAnchor(P[end.id],end.t);
+    const end = tip && t < tip.t ? tip : {id:fl.pass,t:fl.at,xy:fl.miss};
+    const from = ballAnchor(P[start.id],start.t), to = end.xy || ballAnchor(P[end.id],end.t);
     const u = (t - start.t) / (end.t - start.t);
     return { x: from[0] + (to[0] - from[0]) * u, y: from[1] + (to[1] - from[1]) * u, air: !fl.snap, u };
   }
@@ -379,7 +385,7 @@ function Board(host, scene, o) {
       if (e.pass && !e.snap && P[e.pass]) {
         const holderAt = (() => { let h = null; for (const x of sc._ev) { if (x.t > e.t) break; if (x.hold != null) h = x.hold; if (x.pass && x !== e && x.at <= e.t) h = x.pass; } return e.from || h; })();
         if (!holderAt || !P[holderAt]) return;
-        const a = ballAnchor(P[holderAt], e.t), b = ballAnchor(P[e.pass], e.at);
+        const a = ballAnchor(P[holderAt], e.t), b = e.miss || ballAnchor(P[e.pass], e.at);
         if (e.tip) {
           const tip = ballAnchor(P[e.tip.id],e.tip.t);
           sv('polyline',{points:[a,tip,b].map(([x,y])=>X(x)+','+Y(y)).join(' '),fill:'none',class:'ballpath'},gBallP);

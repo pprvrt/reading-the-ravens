@@ -394,6 +394,147 @@ const sc_pressure = {
   recon:'Film reconstruction · Colts, Week 1, Q1 12:40. The end-zone replay checks the alignment. Paths and timing are estimated from the sideline view. The coverage call is unknown. <a href="https://www.filmstudybaltimore.com/defensive-notes-week-1-2026/">Filmstudy Baltimore’s defensive notes</a>.'
 };
 
+/* Rio, Week 3. Both Dallas throws go to the right of the formation.
+   Keep the sideline and both pylons visible, with room for an incompletion. */
+function rightCorner(g,X,Y) {
+  const goal = 100-this.los, {x0,x1,y0} = this.view;
+  sv('path',{d:`M${X(x0)} 0 H${X(x1)} V${Y(y0)} H${X(FW)} V${Y(goal+10)} H${X(x0)} Z`,fill:'var(--paper)'},g);
+  sv('path',{d:`M${X(x0)} ${Y(goal+10)} H${X(FW)} V${Y(y0)}`,fill:'none',stroke:'var(--ink)',opacity:.78,'stroke-width':3},g);
+  for (const y of [goal,goal+10])
+    sv('rect',{x:X(FW)-3,y:Y(y)-3,width:6,height:6,rx:1,fill:'var(--gold-bright)',stroke:'var(--paper)'},g);
+}
+
+const sc_fade = {
+  title:'Wiggins at the back pylon', tag:'Goal-line fade', los:98, first:100,
+  alt:'Prescott throws over the rush. Pickens fades toward the back right corner. Wiggins stays with him and breaks up the pass.',
+  view:{x0:17,x1:56.5,y0:-9.75,y1:14}, extraBelow:rightCorner,
+  t:[-1.3,3.35], rest:-1.3, end:3.35, spacing:1.75, trailSeconds:.85, pathUntil:1.2,
+  moments:[[1.15,'Look for help'],[2.7,'Contested pass'],[3.15,'Incomplete']],
+  players:[
+    pO('LT','60',26.95,-.95,[[26.3,-.6,.5],[25.2,-.4,1.2],[24.6,.2,2],[24,.8,3.35]],{kind:'pp'}),
+    pO('LG','66',28.3,-.9,[[27.9,-.6,.55],[26.5,-.4,1.25],[25.4,-.5,2],[25.3,.3,3.35]],{kind:'pp'}),
+    pO('C','56',29.75,-.6,[[29.2,-.35,.4],[28.1,-.5,1.2],[27.2,-.3,2],[27.5,-.9,3.35]],{kind:'pp'}),
+    pO('RG','52',31.2,-.85,[[30.8,-.4,.4],[30.4,.45,1.25],[30.6,1,2.1],[31,1.2,3.35]],{kind:'block'}),
+    pO('RT','78',32.55,-.95,[[32.9,-.35,.4],[32.1,-.15,1.2],[31.5,-.1,2],[31.2,.25,3.35]],{kind:'pp'}),
+    pO('Y','87',34,-.9,[[34,-.5,.4],[32.9,-.6,1.1],[31.2,-1.7,1.85],[31,-1.9,3.35]],{kind:'block'}),
+    pO('U','89',25.55,-.9,[[25,-.6,.4],[24,-.3,1.3],[23.6,.75,2.3],[24.5,1.5,3.35]],{kind:'block'}),
+    pO('H','86',24.3,-1.65,[[24.2,-1.2,.6],[23.7,-.3,1.3],[22.8,1.2,2.35],[23.1,2,3.35]],{kind:'block'}),
+    pO('QB','4',29.75,-1.65,[[30,-2.25,.33],[30,-3.35,.7],[30.2,-3.65,1.2],[30,-3.25,2],[29.8,-3.5,3.35]],{kind:'none',name:'Dak Prescott'}),
+    pO('RB','33',29.75,-7.3,[[29.2,-6.2,.5],[28.3,-4.7,1.2],[28,-3.3,2],[28.2,-2.4,3.35]],{kind:'pp',name:'Javonte Williams'}),
+    pO('GP','3',42.5,-2,[[42.9,-1.7,.35],[43.6,-.9,.75],[44.7,.55,1.05],[45.4,1.2,1.2],[46.3,2.1,1.45],[47.7,3.5,1.75],[49,5.6,2.1],[50.4,7.15,2.4],[51.6,8.85,2.7],[52.3,9.95,3],[53.4,10.6,3.35]],{kind:'route',name:'George Pickens'}),
+    pBD('NW','2',42.8,.4,[[43,.65,.35],[43.4,1.05,.75],[44.3,2,1.05],[44.8,2.6,1.2],[45.7,3.45,1.45],[47,4.9,1.75],[48.5,6.65,2.1],[49.6,8,2.4],[50.55,9.3,2.7],[51.1,10.1,3],[51.9,10.7,3.35]],{name:'Nate Wiggins'}),
+    pBD('ZY','9',35.4,.95,[[35,-.1,.5],[33.5,-1.2,1.1],[33.1,-1.7,1.4],[32.1,-2.6,2.1],[33.8,-3.4,3.35]],{kind:'rush',name:'Zion Young'}),
+    pBD('MS','24',34,1.65,[[33.4,1.6,.4],[32.4,1.3,1],[32.4,1,1.35],[33.3,.75,1.8],[34.4,1.2,2.25],[36.3,2.3,2.7],[38.1,2.7,3.35]],{name:'Malaki Starks'}),
+    pBD('BW','96',32.4,.65,[[32.7,.3,.4],[32.8,-.7,1.1],[32.4,-.55,1.8],[32,.1,3.35]],{kind:'rush',name:'Broderick Washington Jr.'}),
+    pBD('TJ','98',31.1,.65,[[30.9,.55,.5],[30.6,.3,1.2],[30.4,.7,1.8],[30.1,1,3.35]],{kind:'rush',name:'Travis Jones'}),
+    pBD('JJ','94',28.9,.8,[[28.2,.8,.5],[28,.35,1.25],[26.5,.35,2.1],[26.8,-1.1,3.35]],{kind:'rush',name:'John Jenkins'}),
+    pBD('NM','92',27.1,.75,[[26.7,.45,.5],[25.7,.4,1.2],[25,.2,2],[25.6,.8,3.35]],{kind:'rush',name:'Nnamdi Madubuike'}),
+    pBD('TR','95',22.8,.6,[[22.5,-.4,.6],[22.2,-1,1.2],[22.1,-1.4,2.25],[22.2,-.3,3.35]],{kind:'rush',name:'Tavius Robinson'}),
+    pBD('RS','0',30.1,2.15,[[29.5,1.8,.55],[29,.3,1.15],[29.2,-1.7,1.8],[30,-1.5,2.4],[30,-.2,3.35]],{name:'Roquan Smith'}),
+    pBD('MH','44',25.4,1,[[24.5,.7,.5],[23.8,.6,1.2],[24.7,1,2],[25.4,1.6,3.35]],{name:'Marlon Humphrey'}),
+    pBD('KH','14',24.3,2.1,[[23.6,1.8,.6],[23.3,1.45,1.3],[23.5,2.1,2],[23.9,2.8,3.35]],{name:'Kyle Hamilton'})
+  ],
+  ball:[{t:1.2,pass:'GP',tip:{id:'NW',t:2.7},miss:[54.9,10.85],at:3.15}],
+  rings:[[-1.3,1.15,'MS'],[1.2,3.15,'NW']],
+  beats:[
+    [-1.3,'Dallas has three tight ends and one wide receiver. Pickens (3) is alone on the right.'],
+    [0,'Prescott takes the snap under center. The back comes forward and the line steps left.'],
+    [1.15,'Starks (24) has stepped inside toward the linemen. Wiggins (2) is running with Pickens.'],
+    [1.2,'Prescott lofts the ball over Zion Young (9) toward the back corner.'],
+    [2.7,'Wiggins contests the pass before Pickens can secure it.'],
+    [3.15,'Incomplete. Twenty seconds remain.']
+  ],
+  recon:'Week 3 in Rio · Q4 0:23. The <a href="https://www.nflgsis.com/2026/REG/03/60222/Gamebook.pdf#page=16">gamebook</a> credits Wiggins with the breakup. Both angles show the contest. The contact point and the flight beyond it are approximate.'
+};
+
+const sc_out = {
+  title:'Back to Pickens', tag:'Quick out', gun:true, los:95, first:100,
+  alt:'Pickens pushes upfield against Wiggins, then breaks toward the front right pylon. Prescott has already thrown the ball away.',
+  view:{x0:6.5,x1:56.5,y0:-11,y1:17}, extraBelow:rightCorner,
+  t:[-1.9,3.35], rest:-1.9, end:3.35, spacing:1.85, trailSeconds:1, pathUntil:1.8,
+  moments:[[1.65,'Read Pickens'],[2.15,'Front pylon'],[2.95,'Out of bounds']],
+  players:[
+    pO('LT','60',26.55,-1.2,[[25.6,-2,.55],[25.5,-3.3,1],[25.9,-4.2,1.8],[26,-4.3,2.4],[26.5,-5.7,3.35]],{kind:'pp'}),
+    pO('LG','66',28.1,-.9,[[27.9,-1.7,.45],[27.8,-2.8,1.1],[28.1,-4,1.8],[28.4,-3.9,2.4],[28.8,-4.3,3.35]],{kind:'pp'}),
+    pO('C','56',29.75,-.65,[[30.3,-1.2,.45],[30.5,-2.5,1.1],[30.3,-3.6,1.8],[29.9,-4.2,2.6],[30.1,-4.6,3.35]],{kind:'pp'}),
+    pO('RG','52',31.4,-1,[[31.6,-2,.45],[31,-3.5,1.1],[30.7,-4.8,1.8],[31.5,-5.1,2.6],[32.1,-5.4,3.35]],{kind:'pp'}),
+    pO('RT','77',33,-1.15,[[32.9,-2.25,.4],[33,-3.8,1],[32.6,-5.3,1.7],[31.5,-6.8,2.35],[30.3,-7.2,3.35]],{kind:'pp'}),
+    pO('QB','4',29.75,-4.7,[[29.7,-5,.35],[30,-6.4,.85],[30.35,-7.1,1.35],[30.4,-7.3,1.8],[30.2,-6.5,2.3],[29.2,-6,3.35]],{kind:'none',name:'Dak Prescott'}),
+    pO('RB','33',27.3,-4.65,[[27.1,-4.8,.5],[25.5,-5,1.05],[22.6,-5.9,1.8],[20.7,-6.4,2.35],[18.4,-8.4,3.35]],{kind:'route',name:'Javonte Williams'}),
+    pO('Y','87',23.9,-.85,[[23.3,-.25,.5],[22.6,-.4,1],[20.7,-1.4,1.75],[19.2,-2.25,2.2],[17.6,-2.7,3.35]],{kind:'route',name:'Jake Ferguson'}),
+    pO('X','88',19.1,-.8,[[18.8,.1,.45],[18.4,2.55,1],[17.9,4.7,1.4],[17.5,6.1,1.8],[17,7.6,2.3],[16.4,7.95,3.35]],{kind:'route',name:'CeeDee Lamb'}),
+    pO('H','19',11.1,-2.5,[[18.3,-2,.4],[20.7,-.8,1],[22,.55,1.45],[23.6,2.4,1.9],[26.7,4.7,2.55],[30.8,6.7,3.35]],{kind:'route',name:'Ryan Flournoy',pre:{t0:-1.55,pts:[[12.65,-2.6,-.75],[15.65,-2.7,0]]}}),
+    pO('GP','3',42.3,-1.2,[[42.9,-.9,.35],[43.5,-.35,.6],[44.7,1.2,1],[45.7,2.7,1.4],[46.5,4.1,1.65],[47,4.65,1.8],[48.2,5,1.95],[49.7,5.25,2.2],[51.4,5.4,2.6],[52.6,5.65,3],[53.65,6,3.35]],{kind:'route',name:'George Pickens'}),
+    pBD('NW','2',42.55,1,[[42.9,1.1,.35],[43.5,1.65,.6],[44.3,2.8,1],[45.25,4.15,1.4],[46.05,5.45,1.65],[46.7,6.1,1.8],[47.4,6.9,2.05],[48.2,7.65,2.4],[50.75,8.35,2.95],[52.4,8.25,3.35]],{name:'Nate Wiggins'}),
+    pBD('MS','24',36.6,5.9,[[36.9,6.2,.6],[37.6,6.35,1],[39.1,6.6,1.6],[40.8,7.4,2.2],[43.1,7.65,3.35]],{name:'Malaki Starks'}),
+    pBD('JH','21',21,5.5,[[20.6,5.9,.5],[19.7,6.7,1],[18.5,7.25,1.5],[17.6,8.25,2],[16.1,8.7,2.75],[16,8.3,3.35]],{name:'Jaylinn Hawkins'}),
+    pBD('MH','44',11.4,.9,[[17,2.5,.5],[18.25,3.1,1],[19.6,4.2,1.5],[21.5,6.55,2],[25.4,8.6,2.7],[27.4,9.3,3.35]],{name:'Marlon Humphrey',pre:{t0:-1.55,pts:[[12.6,1,-.75],[15.55,1.4,0]]}}),
+    pBD('CR','29',18.5,1.35,[[18.7,1.2,.5],[19.9,1.4,1],[21,1.8,1.4],[22.8,3,1.95],[26,5,2.55],[30.3,6.4,3.35]],{name:'Chandler Rivers'}),
+    pBD('KH','14',23.5,1.95,[[23.6,1.75,.45],[22.6,1,1.1],[21.6,.1,1.65],[19.9,-.6,2.2],[17,-1,3.35]],{name:'Kyle Hamilton'}),
+    pBD('RS','0',27.55,1.4,[[27.4,1,.4],[25.2,-.25,1],[23.6,-2.4,1.7],[22.5,-3.35,2.2],[21.3,-4.6,3.35]],{name:'Roquan Smith'}),
+    pBD('TS','32',32.6,1.05,[[32.1,.65,.55],[31.2,-.7,1.1],[30.6,-1.55,1.8],[31.6,-1.15,2.45],[33.6,-.7,3.35]],{name:'Trenton Simpson'}),
+    pBD('TH','91',22.4,.7,[[23.1,-.8,.5],[24.8,-2.2,1.1],[25.8,-3.4,1.8],[26.5,-4.1,2.45],[27.2,-5.3,3.35]],{kind:'rush',name:'Trey Hendrickson'}),
+    pBD('NM','92',30.7,.7,[[31.6,-1,.6],[31.9,-2.5,1.1],[31.7,-3.65,1.8],[32,-4.25,2.4],[32.5,-4.6,3.35]],{kind:'rush',name:'Nnamdi Madubuike'}),
+    pBD('TR','95',36.3,.75,[[35.6,-1.15,.45],[34.8,-3.7,1.05],[32.9,-5.7,1.8],[31.6,-6.95,2.3],[30.9,-7.6,3.35]],{kind:'rush',name:'Tavius Robinson'})
+  ],
+  ball:[{t:1.8,pass:'GP',miss:[55.85,9],at:2.95}],
+  rings:[[-1.9,0,'H'],[0,2.65,'GP']],
+  beats:[
+    [-1.9,'Ryan Flournoy (19) moves in from the left. Pickens (3) and Wiggins (2) are on the far right again.'],
+    [0,'Dallas snaps the ball with Flournoy moving. Pickens heads upfield.'],
+    [1.65,'Pickens and Wiggins are still together near the goal line.'],
+    [1.8,'Prescott lets go. Pickens is just starting his turn.'],
+    [2.15,'Pickens breaks out toward the front pylon. Wiggins is deeper in the end zone.'],
+    [2.95,'The throw sails out of bounds. Dallas still has time to kick.']
+  ],
+  recon:'Week 3 in Rio · Q4 0:14. <a href="https://www.nfl.com/news/how-the-cowboys-let-one-slip-away-against-the-ravens-in-brazil">Brian Schottenheimer described the quick out and the instruction to throw it away</a>. The sideline angle shows the break. The end-zone view helps time the release. The ball’s exit point is approximate.'
+};
+
+
+/* Baltimore's last offensive snap in Rio. Middle of the field, one timeout. */
+const sc_drive = {
+  title:'Seven seconds in Rio', tag:'Two-minute drill', gun:true, los:35, first:45,
+  alt:'Jackson slides to his right. Flowers bends in from the right slot and catches the ball between the hashes at the Dallas 38. Baltimore calls timeout with one second left.',
+  view:{x0:0,x1:FW,y0:-15,y1:39},
+  t:[-1.25,5.95], rest:-1.25, end:5.95, spacing:1.9, trailSeconds:1.25, pathUntil:3.4,
+  moments:[[3.35,'Read the clock'],[5.05,'Catch · DAL 38'],[5.95,'Timeout']],
+  players:[
+    pB('LT','76',20,-1.2,[[19.75,-2.4,.65],[20.6,-3.3,1.4],[22,-5,2.25],[22.5,-6,3.75],[22.2,-2,5.2],[22.6,.5,5.95]],{kind:'pp',name:'Carson Vinson'}),
+    pB('LG','74',21.8,-1,[[21.65,-2,.65],[22,-3.2,1.4],[23.7,-4,2.25],[21.6,-6,3.75],[21.5,-1,5.2],[20.9,1,5.95]],{kind:'pp',name:'John Simpson'}),
+    pB('C','71',23.55,-.65,[[23.3,-1.6,.65],[23.3,-2.6,1.4],[23.9,-3.8,2.25],[23.3,-5,3.75],[25,-4,4.35],[28,-3,5.2],[28.7,-.5,5.95]],{kind:'pp',name:'Vega Ioane'}),
+    pB('RG','72',25.3,-1,[[25.4,-2,.65],[25.4,-3.2,1.4],[24.9,-5,2.25],[24.5,-5,3.75],[25.9,-1,5.2],[26.5,2,5.95]],{kind:'pp',name:'Andrew Vorhees'}),
+    pB('RT','70',27,-1.3,[[27.2,-2.4,.65],[27.2,-3.6,1.4],[26.2,-4.5,2.25],[29,-5,3.75],[31.7,-1.5,5.2],[32.6,1,5.95]],{kind:'pp',name:'Roger Rosengarten'}),
+    pB('QB','8',23.5,-5,[[22.7,-6.9,.8],[22.2,-10.6,1.65],[23.9,-10.9,2.3],[25.8,-10.7,2.8],[28,-9.25,3.4],[28.7,-7,4.2],[30,-3.2,5.05],[31,1.5,5.95]],{kind:'none',name:'Lamar Jackson'}),
+    pB('RB','43',21.2,-5.2,[[20,-4.7,.85],[17,-3.6,1.75],[14,-2,2.4],[8,-.3,3.35],[4.3,1,4],[2.2,4.7,5],[2,6.6,5.95]],{kind:'route',name:'Justice Hill'}),
+    pB('X','81',11,-1.3,[[10.8,.8,.85],[12.1,7.6,1.8],[12.7,12.4,2.4],[10.9,15.2,2.85],[8,18.3,3.4],[4,19.65,4.2],[1.5,20.25,5],[1.25,21,5.95]],{kind:'route',name:'Devontez Walker'}),
+    pB('Y','89',31.4,-1.45,[[31,1.3,.8],[31.7,6,1.75],[28.8,9.3,2.4],[25.3,10,2.8],[21.3,11,3.4],[16.7,11,4.25],[13.5,11,5],[13,12,5.95]],{kind:'route',name:'Mark Andrews'}),
+    pB('ZF','4',37,-1.75,[[36.4,1.15,.85],[36.7,7.9,1.8],[37.2,13,2.4],[36.8,16.3,2.8],[36.5,20.5,3.4],[34,23.2,3.85],[31.9,24.9,4.25],[29.1,26,4.7],[27.9,26.45,5.05],[27.65,26.45,5.35],[27.6,26.45,5.95]],{kind:'route',name:'Zay Flowers'}),
+    pB('Z','7',45.5,-1.2,[[45,1,.8],[45.7,8,1.8],[45,12.8,2.4],[43.4,15,2.8],[42.4,16,3.2],[41.5,17,3.5],[38.6,18.6,4.25],[34.6,20,5],[31.7,23,5.95]],{kind:'route',name:'Rashod Bateman'}),
+    pOD('NB','27',38,3.9,[[38,5.1,.85],[38.5,10.4,1.8],[39,14.5,2.4],[39,17,2.8],[40,21.4,3.4],[36,25.8,4.25],[31.8,27.1,4.9],[30.6,27.3,5.05],[29.3,27.1,5.35],[29,26.9,5.95]],{name:'Reddy Steward'}),
+    pOD('RC','21',46.6,9.6,[[47.6,13.5,1.8],[47,16.4,2.4],[43.8,18.7,3.4],[39.6,20.5,4.25],[35.5,22,5],[33,24,5.95]]),
+    pOD('LC','CB',11,7.6,[[11.8,13.8,1.8],[10.9,17.7,2.4],[11.7,21,3.4],[7.7,22,4.25],[3.8,25,5],[1.8,27,5.95]]),
+    pOD('SS','13',32,3,[[32.4,5.1,1],[32.5,8,1.8],[30,10,2.4],[27,13,3.4],[26.9,14.4,4.2],[26,18.2,5],[26.5,23.7,5.95]]),
+    pOD('M','14',22,13.4,[[23,14,2.35],[19,13,3.4],[16.9,11.9,4.2],[12,12,5],[11.4,12.6,5.95]]),
+    pOD('FS','11',33.7,16,[[29,21.7,1.8],[29.5,26,2.4],[29,31.2,3.4],[29,34,4.15],[25.9,32.7,5.05],[26.9,27.9,5.95]]),
+    pOD('W','55',23.55,3.5,[[21.9,2,1],[18.8,1.2,1.8],[15.4,1.6,2.4],[9.5,2.7,3.4],[5,4.5,4.2],[6,7,5],[8,8,5.95]]),
+    pOD('E','6',17.8,1,[[19,-3,1],[21,-4,2.5],[23,-6,3.5],[24,-1.5,5],[24.5,4,5.95]],{kind:'rush'}),
+    pOD('T','92',21.6,.8,[[22,-1,1],[20,-4,2.3],[22,-6,3.4],[23,-4,5],[24,-1,5.95]],{kind:'rush'}),
+    pOD('T2','7',27,.9,[[26,-1,1],[26,-3.3,2.3],[30,-5,3.4],[32,-2,5.05],[33.5,2.1,5.95]],{kind:'rush'}),
+    pOD('E2','40',29.4,1.35,[[29,-.75,.8],[28,-4,1.7],[25,-7,2.6],[27,-8.5,3.4],[28,-9,3.85],[30,-5,5],[31,0,5.95]],{kind:'rush'})
+  ],
+  ball:[{t:3.4,pass:'ZF',at:5.05}],
+  rings:[[-1.25,5.95,'ZF']],
+  beats:[
+    [-1.25,'One timeout left. Zay Flowers (4) lines up between Mark Andrews (89) and Rashod Bateman (7).'],
+    [0,'Justice Hill (43) releases to the left. Flowers pushes upfield.'],
+    [2.4,'Jackson slides right. Andrews crosses underneath and Flowers clears midfield.'],
+    [3.4,'Jackson releases as Flowers starts to bend inside, behind 13 and in front of 11.'],
+    [5.05,'Flowers catches the ball at the Dallas 38. Reddy Steward (27) closes from his right.'],
+    [5.95,'Jackson calls timeout with one second left.']
+  ],
+  recon:'Week 3 in Rio · Q4 0:07. The <a href="https://www.nflgsis.com/2026/REG/03/60222/Gamebook.pdf#page=16">gamebook</a> gives the spot, tackle and timeout. The sideline view shows the route. The end-zone view shows the space between defenders. The timeout marks the end of the sequence. Its exact timing on the film is approximate.'
+};
+
 /* Titans at Ravens, play 93. The offense attacks screen left in the recording.
    On this board the near sideline is x=0, including on the return. */
 const sc_pick = {

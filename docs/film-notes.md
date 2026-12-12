@@ -137,3 +137,21 @@ The 10.44.59 recording looks out from Cincinnati’s end zone. Baltimore moves t
 | ~18.65 s | +9.0 s | Flowers crosses the goal line to the right of the hash marks. |
 
 The positions are hand estimates. The other angle helps locate the receivers and identify blocks. The linemen overlap at midfield and the camera loses several trailing players. Their paths between sightings and after they leave the frame are approximate. The diagram shows the paths of the blocks without assigning a specific blocking rule. Only the marker data ships with the page.
+
+# Baltimore at Dallas · September 27, 2026
+
+## Twenty-three seconds in Rio · Q4
+
+The [NFL gamebook, page 16](https://www.nflgsis.com/2026/REG/03/60222/Gamebook.pdf#page=16) gives the spots, clock, pass defense, tackle and timeouts. The corresponding [nflverse play records](https://github.com/nflverse/nflverse-data/releases/tag/pbp) are 4420, 4489 and 4569 in `2026_03_BAL_DAL`. The two angles in each recording show a single play. The game clock is distinct from the recording times below. Each board starts its own clock at the snap.
+
+| Recording and play | Sideline view | End-zone view | Board |
+| --- | --- | --- | --- |
+| 11.47.31 · 0:23 · Fade | Snap ~5.1 s, release ~6.3 s, contest ~7.7 s | Snap ~17.0 s, release ~18.2 s, contest ~19.7 s | Pause +1.15 s, release +1.2 s, breakup ~+2.7 s |
+| 11.49.37 · 0:14 · Quick out | Snap ~6.7 s, break ~8.5 s, separation ~8.9 s | Snap ~19.7 s, release ~21.5 s | Pause +1.65 s, release +1.8 s, separation ~+2.15 s |
+| 11.51.15 · 0:07 · Completion | Snap ~5.7 s, release ~9.15 s, catch ~10.8 s | Snap ~19.6 s, release ~23.0 s, catch ~24.7 s | Pause +3.35 s, release +3.4 s, catch +5.05 s |
+
+**Dallas at the two and the five.** On each play the front and back right pylons, goal line and hash marks establish the ground plane. The front pylon is two yards beyond the first snap and five beyond the second. The end-zone view helps place the linemen and time Prescott’s release. On first down the gamebook credits Wiggins with the breakup. On third down the film shows Pickens separating toward the front corner after the release. [Prescott and Brian Schottenheimer described the decision to throw it away](https://www.nfl.com/news/how-the-cowboys-let-one-slip-away-against-the-ravens-in-brazil). The exact point of contact and the paths out of bounds are estimates. Neither board gives Pickens possession.
+
+**Baltimore at its 35.** Follow the yard stripes and hash marks as the sideline camera pans. The end-zone view places Flowers between Bateman and Andrews and shows the gap between the underneath defender and the deep safety. The completion at the Dallas 38 accounts for all 27 yards. The board ends with the [timeout Jackson called with one second left](https://www.baltimoreravens.com/news/lamar-jackson-zay-flowers-last-second-play-ravens-cowboys-week-3). Its on-screen timing is approximate.
+
+The markers interpolate between manually estimated waypoints. Bodies in the line, the far side of the field and the ends of routes outside the crop are less certain. An unreadable outside corner is labeled CB. The board separates overlapping markers, so the distance between two markers in contact is exaggerated. The recordings and stills are excluded from the build.

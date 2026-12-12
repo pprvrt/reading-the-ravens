@@ -195,6 +195,9 @@ def interact():
             ('#f-arc', .9, 'Give to Henry', 4.85, 'Touchdown.'),
             ('#f-pick', 3.65, 'Simpson (32)', 9.3, 'A 24-yard return.'),
             ('#f-strip', 5.95, 'Hawkins (S)', 9.3, 'Baltimore ball.'),
+            ('#f-fade', 1.15, 'Wiggins alone', 3.35, 'Wiggins breaks it up.'),
+            ('#f-out', 1.65, 'Front pylon', 3.35, 'The throw is gone.'),
+            ('#f-drive', 3.35, 'The middle works', 5.95, 'One second left.'),
             ('#f-pressure', .8, 'Robinson (95)', 2.85, 'Incomplete.')
         ]:
             assert not pg.is_visible(sel+' .prompt .tools')

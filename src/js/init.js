@@ -208,6 +208,9 @@ function boot() {
   safe(() => filmRead($('f-pressure'),pressureRead), 'pressure');
   safe(() => filmRead($('f-pick'),pickRead), 'pick');
   safe(() => filmRead($('f-strip'),stripRead), 'strip');
+  safe(() => filmRead($('f-fade'),fadeRead), 'fade');
+  safe(() => filmRead($('f-out'),outRead), 'out');
+  safe(() => filmRead($('f-drive'),driveRead), 'drive');
   safe(() => Figure($('f-fit'), [{ scene: sc_fit }]), 'fit');
   safe(() => Figure($('f-rush3'), [{ scene: sc_rush3 }]), 'rush3');
   safe(() => Figure($('f-lines'), [['Run (zone)', 'run'], ['Pass', 'pass'], ['Play-action', 'pa'], ['Screen', 'screen'], ['Gap (pull)', 'gap'], ['Fake pull', 'fakePull']].map(([l, k]) => ({ label: l, scene: lineScene(k) })),
