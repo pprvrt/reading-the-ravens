@@ -73,8 +73,6 @@ The comparison in Chapter 3 pairs two illustrated endings on one clock. Read 3â€
 
 The raised [sideline view](docs/index.html#sideline) sits directly below the Chapter 11 touchdown replay. It identifies the blocker once the reader answers the question above or plays or scrubs the close-up. It projects three tracks from the same reconstruction and opens at 5.1 seconds. Play runs the whole excerpt at half speed. The alignment, coverage, pressure, route and broadcast drawings are teaching examples.
 
-See the [design notes](design/field-study/notes.md) and [coverage and blocking review](design/field-study/coverage-and-blocking.md) for background.
-
 ## Film room
 
 Use the layer menu to isolate routes, coverage or protection. The TV crop is an illustrative view centered on the line. Switching calls in the coverage and line galleries preserves the current time. Expand opens a zoomable dialog. Escape returns to the article.
