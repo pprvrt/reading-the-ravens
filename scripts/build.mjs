@@ -8,7 +8,7 @@ const root = new URL('../', import.meta.url);
 const read = (p) => readFileSync(new URL(p, root), 'utf8');
 
 // Script order matters: engine → scenes → plates → film → init (init calls boot() and uses everything above).
-const JS_ORDER = ['engine', 'scenes', 'plates', 'film', 'init'];
+const JS_ORDER = ['engine', 'players', 'scenes', 'plates', 'film', 'init'];
 
 const head = read('src/head.html') + '\n<style>\n' + read('src/editorial.css') + '</style>';
 const body = charts(read('src/body.html'), JSON.parse(read('src/statistics.json')))
@@ -17,7 +17,12 @@ const body = charts(read('src/body.html'), JSON.parse(read('src/statistics.json'
     const bytes = readFileSync(new URL('src/art/'+key+'.webp', root));
     return 'src="data:image/webp;base64,' + bytes.toString('base64') + '"';
   });
-const js = JS_ORDER.map((n) => read(`src/js/${n}.js`)).join('');
+const {players} = JSON.parse(read('src/roster.json'));
+for (const player of Object.values(players)) {
+  const image = readFileSync(new URL('src/art/players/'+player.slug+'.webp', root));
+  player.photo = 'data:image/webp;base64,' + image.toString('base64');
+}
+const js = 'const ROSTER = ' + JSON.stringify(players).replaceAll('<','\\u003c') + ';\n' + JS_ORDER.map((n) => read(`src/js/${n}.js`)).join('');
 
 const html =
   '<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n' +

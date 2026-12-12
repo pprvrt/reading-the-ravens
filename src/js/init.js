@@ -185,6 +185,10 @@ function boot() {
 
   const safe = (fn, id) => { try { fn(); } catch (e) { console.error('mount failed: ' + id, e); } };
   const $ = id => document.getElementById(id);
+  safe(() => {
+    playerCards();
+    document.querySelectorAll('main p, main li, main h3, .stat .l, .assume').forEach(markPlayers);
+  }, 'roster');
   safe(() => filmRead($('f-boot'),openingRead), 'boot');
   safe(() => { const f = $('f-field'); const B = Figure(f, [{ scene: sc_field }]); f.querySelector('.fig-grid > div:last-child').innerHTML = '<div class="verdict"><h6>Read it like a coach</h6><p class="why">The blue <b>line of scrimmage</b> and the yellow <b>line to gain</b> frame every down. The two rows of <b>hash marks</b> decide where the ball is spotted. The dashed rectangle is <b>the box</b>, where run defense is decided. This is the Ravens\' 11 personnel in the shotgun: five linemen (LT to RT), a quarterback, a running back, a tight end (Y) and three receivers (X, H, Z).</p></div>'; }, 'field');
   safe(() => mountPersonnel($('f-pers')), 'pers');

@@ -4,6 +4,7 @@
   "private": true,
   "description": "An interactive, NYT-style field guide to modern football: animated plays, coverages, fronts and pre-snap reads, explained through the 2026 Baltimore Ravens.",
   "scripts": {
+    "roster": "node scripts/roster.mjs",
     "build": "node scripts/build.mjs",
     "check": "node scripts/build.mjs --check && node tests/content.cjs && node tests/validate.cjs && node tests/occlusion.cjs && node tests/teams.cjs",
     "test:browser": "python3 tests/browser.py interact"

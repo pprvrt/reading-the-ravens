@@ -58,7 +58,7 @@ const sc_boot = {
   ball:[{t:3.3,pass:'X',at:5.1}],
   rings:[[0,1.25,'RB'],[1.25,3.3,'QB'],[3.3,10.8,'X'],[4.4,6.5,'LC']],
   beats:[
-    [-1.2,'First-and-10 at the Baltimore 49. Jackson is under center on the right hash. Find No. 4, Zay Flowers, just inside No. 7 on the left.'],
+    [-1.2,'First-and-10 at the Baltimore 49. Jackson is under center on the right hash. Find Zay Flowers just inside No. 7 on the left.'],
     [0,'Snap. The line steps right. Watch the deep safety come forward from the opposite hash.'],
     [1.2,'Jackson shows the ball to Henry about five yards behind the line. Seven Colts react to the run fake, according to Baltimore’s film review.'],
     [1.9,'Jackson <span class="g" data-g="boot">boots</span> left. Flowers works inside against Justin Walley (27) while Bateman (7) heads for the sideline.'],

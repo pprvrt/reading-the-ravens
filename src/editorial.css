@@ -233,3 +233,26 @@ section.chapter h2{font-size:clamp(2rem,4.4vw,3rem);letter-spacing:-.04em;line-h
 @media(orientation:landscape) and (max-height:550px){
   .cinema .viewport{grid-row:1/7}
 }
+
+/* Roster references inherit the surrounding type and line height. */
+.player{all:unset;display:inline;white-space:nowrap;cursor:pointer;color:inherit;font:inherit;letter-spacing:inherit}
+.player:focus-visible{outline:2px solid var(--purple-ink);outline-offset:3px;border-radius:2px}
+.jersey{display:inline-block;vertical-align:.12em;margin-left:.28em;padding:.1em .38em;
+  min-width:1.75em;text-align:center;border-radius:1em;font:600 max(.62rem,.62em)/1.18 var(--mono);
+  letter-spacing:0;color:var(--purple-ink);background:var(--purple-wash)}
+.player[aria-expanded=true]{color:var(--purple-ink)}
+.player[aria-expanded=true] .jersey{color:var(--paper);background:var(--purple-ink)}
+#player-card{position:fixed;z-index:60;display:grid;grid-template-columns:5rem minmax(0,1fr);
+  width:min(21rem,100vw - 20px);padding:1rem;gap:.88rem 1rem;align-items:center;
+  text-align:left;color:var(--ink);background:var(--paper);border:1px solid var(--rule);
+  border-radius:8px;box-shadow:0 12px 36px #10092929,0 2px 6px #10092912;
+  font:500 .9rem/1.25 var(--sans);letter-spacing:normal}
+#player-card img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:4px;background:var(--wash)}
+#player-card .position,#player-card dt{font:600 .65rem/1.35 var(--mono);letter-spacing:.075em;text-transform:uppercase}
+#player-card .position{color:var(--purple-ink);white-space:pre-wrap}
+#player-card .position::before{content:"";display:block;width:1.7rem;height:2px;background:var(--gold-bright);margin-bottom:.45rem}
+#player-card strong{display:block;margin-top:.25rem;font:700 1.52rem/1.03 var(--serif-d);letter-spacing:-.035em;text-wrap:balance}
+#player-card dl{grid-column:1/-1;display:grid;grid-template-columns:18% 24% minmax(0,1fr);gap:.65rem;border-top:1px solid var(--rule);padding-top:.75rem;margin:0}
+#player-card dt{color:var(--muted)}
+#player-card dd{margin:.16rem 0 0;font-weight:600;overflow-wrap:anywhere}
+@media print{#player-card{display:none!important}}

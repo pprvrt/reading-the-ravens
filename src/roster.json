@@ -1,0 +1,743 @@
+{
+  "source": "https://www.baltimoreravens.com/team/players-roster/",
+  "players": {
+    "Rasheen Ali": {
+      "number": 26,
+      "position": "RB",
+      "age": "25",
+      "experience": "3",
+      "college": "Marshall",
+      "slug": "rasheen-ali",
+      "photo": "https://static.clubs.nfl.com/image/upload/t_thumb_squared_2x/f_png/ravens/kdoi2q0d29sjykebdsoy.png"
+    },
+    "Mark Andrews": {
+      "number": 89,
+      "position": "TE",
+      "age": "31",
+      "experience": "9",
+      "college": "Oklahoma",
+      "slug": "mark-andrews",
+      "photo": "https://static.clubs.nfl.com/image/upload/t_thumb_squared_2x/f_png/ravens/gxuuw0uydbylphkpbuue.png"
+    },
+    "Chidobe Awuzie": {
+      "number": 3,
+      "position": "CB",
+      "age": "31",
+      "experience": "10",
+      "college": "Colorado",
+      "slug": "chidobe-awuzie",
+      "photo": "https://static.clubs.nfl.com/image/upload/t_thumb_squared_2x/f_png/ravens/dzatujq0glufx21m9bqv.png"
+    },
+    "Rashod Bateman": {
+      "number": 7,
+      "position": "WR",
+      "age": "27",
+      "experience": "6",
+      "college": "Minnesota",
+      "slug": "rashod-bateman",
+      "photo": "https://static.clubs.nfl.com/image/upload/t_thumb_squared_2x/f_png/ravens/rb25oqiocrf25npvzr3u.png"
+    },
+    "Jacoby Brissett": {
+      "number": 11,
+      "position": "QB",
+      "age": "34",
+      "experience": "11",
+      "college": "N.C. State",
+      "slug": "jacoby-brissett",
+      "photo": "https://static.clubs.nfl.com/image/upload/t_thumb_squared_2x/f_auto/ravens/djchh1la7p0gqw6lwhvh.jpg"
+    },
+    "Teddye Buchanan": {
+      "number": 40,
+      "position": "ILB",
+      "age": "24",
+      "experience": "2",
+      "college": "California",
+      "slug": "teddye-buchanan",
+      "photo": "https://static.clubs.nfl.com/image/upload/t_thumb_squared_2x/f_png/ravens/etssohnguv8yzxbwy9le.png"
+    },
+    "Ethan Burke": {
+      "number": 97,
+      "position": "OLB",
+      "age": "23",
+      "experience": "R",
+      "college": "Texas",
+      "slug": "ethan-burke",
+      "photo": "https://static.clubs.nfl.com/image/upload/t_thumb_squared_2x/f_png/ravens/vohdbhjuokltpdr9wd4s.png"
+    },
+    "Calais Campbell": {
+      "number": 93,
+      "position": "DL",
+      "age": "40",
+      "experience": "19",
+      "college": "Miami (Fla.)",
+      "slug": "calais-campbell",
+      "photo": "https://static.clubs.nfl.com/image/upload/t_thumb_squared_2x/f_png/ravens/digaoc2x0okx7qb4ndmq.png"
+    },
+    "Josh Cuevas": {
+      "number": 85,
+      "position": "TE",
+      "age": "24",
+      "experience": "R",
+      "college": "Alabama",
+      "slug": "josh-cuevas",
+      "photo": "https://static.clubs.nfl.com/image/upload/t_thumb_squared_2x/f_png/ravens/yzpltp7sqngnnyxishg7.png"
+    },
+    "Ryan Eckley": {
+      "number": 30,
+      "position": "P",
+      "age": "22",
+      "experience": "R",
+      "college": "Michigan State",
+      "slug": "ryan-eckley",
+      "photo": "https://static.clubs.nfl.com/image/upload/t_thumb_squared_2x/f_png/ravens/legstesgxcwxevw1b4h3.png"
+    },
+    "Chuma Edoga": {
+      "number": 62,
+      "position": "OT",
+      "age": "29",
+      "experience": "8",
+      "college": "USC",
+      "slug": "chuma-edoga",
+      "photo": "https://static.clubs.nfl.com/image/upload/t_thumb_squared_2x/f_png/ravens/hrfqxsu61brlyvbvagdu.png"
+    },
+    "Joe Fagnano": {
+      "number": 12,
+      "position": "QB",
+      "age": "25",
+      "experience": "R",
+      "college": "Connecticut",
+      "slug": "joe-fagnano",
+      "photo": "https://static.clubs.nfl.com/image/upload/t_thumb_squared_2x/f_png/ravens/yzxfraylx8qoiykh2idp.png"
+    },
+    "Zay Flowers": {
+      "number": 4,
+      "position": "WR",
+      "age": "26",
+      "experience": "4",
+      "college": "Boston College",
+      "slug": "zay-flowers",
+      "photo": "https://static.clubs.nfl.com/image/upload/t_thumb_squared_2x/f_png/ravens/ajoxudso5vbedq2t0n8c.png"
+    },
+    "Mike Green": {
+      "number": 15,
+      "position": "OLB",
+      "age": "23",
+      "experience": "2",
+      "college": "Marshall",
+      "slug": "mike-green",
+      "photo": "https://static.clubs.nfl.com/image/upload/t_thumb_squared_2x/f_png/ravens/f5xiid1kix7pcf95imax.png"
+    },
+    "Kyle Hamilton": {
+      "number": 14,
+      "position": "S",
+      "age": "25",
+      "experience": "5",
+      "college": "Notre Dame",
+      "slug": "kyle-hamilton",
+      "photo": "https://static.clubs.nfl.com/image/upload/t_thumb_squared_2x/f_png/ravens/ldeyasslbjssgx7zrwwq.png"
+    },
+    "Jaylinn Hawkins": {
+      "number": 21,
+      "position": "S",
+      "age": "29",
+      "experience": "7",
+      "college": "California",
+      "slug": "jaylinn-hawkins",
+      "photo": "https://static.clubs.nfl.com/image/upload/t_thumb_squared_2x/f_png/ravens/i8yi3utrhjosqjuztyxm.png"
+    },
+    "Trey Hendrickson": {
+      "number": 91,
+      "position": "OLB",
+      "age": "32",
+      "experience": "10",
+      "college": "Florida Atlantic",
+      "slug": "trey-hendrickson-x3131",
+      "photo": "https://static.clubs.nfl.com/image/upload/t_thumb_squared_2x/f_png/ravens/purax70dl4nvdc0nwjlj.png"
+    },
+    "Derrick Henry": {
+      "number": 22,
+      "position": "RB",
+      "age": "32",
+      "experience": "11",
+      "college": "Alabama",
+      "slug": "derrick-henry-x7588",
+      "photo": "https://static.clubs.nfl.com/image/upload/t_thumb_squared_2x/f_png/ravens/uv7ddncikj9ersdhqhly.png"
+    },
+    "Matt Hibner": {
+      "number": 88,
+      "position": "TE",
+      "age": "24",
+      "experience": "R",
+      "college": "SMU",
+      "slug": "matt-hibner",
+      "photo": "https://static.clubs.nfl.com/image/upload/t_thumb_squared_2x/f_png/ravens/vxrptanprdhtwbp8nfog.png"
+    },
+    "Jay Higgins IV": {
+      "number": 49,
+      "position": "ILB",
+      "age": "24",
+      "experience": "2",
+      "college": "Iowa",
+      "slug": "jay-higgins",
+      "photo": "https://static.clubs.nfl.com/image/upload/t_thumb_squared_2x/f_png/ravens/cgk222hbnu7kuwxn5xcr.png"
+    },
+    "Justice Hill": {
+      "number": 43,
+      "position": "RB",
+      "age": "29",
+      "experience": "8",
+      "college": "Oklahoma State",
+      "slug": "justice-hill",
+      "photo": "https://static.clubs.nfl.com/image/upload/t_thumb_squared_2x/f_png/ravens/z8o6xnmxwmjykkpk2isg.png"
+    },
+    "Marlon Humphrey": {
+      "number": 44,
+      "position": "CB",
+      "age": "30",
+      "experience": "10",
+      "college": "Alabama",
+      "slug": "marlon-humphrey",
+      "photo": "https://static.clubs.nfl.com/image/upload/t_thumb_squared_2x/f_png/ravens/zsdvjoayltmalwns94sv.png"
+    },
+    "Vega Ioane": {
+      "number": 71,
+      "position": "G",
+      "age": "22",
+      "experience": "R",
+      "college": "Penn State",
+      "slug": "olaivavega-ioane",
+      "photo": "https://static.clubs.nfl.com/image/upload/t_thumb_squared_2x/f_png/ravens/cic8kmqlhwywlnlv6h5w.png"
+    },
+    "Keondre Jackson": {
+      "number": 39,
+      "position": "S",
+      "age": "24",
+      "experience": "2",
+      "college": "Illinois State",
+      "slug": "keondre-jackson",
+      "photo": "https://static.clubs.nfl.com/image/upload/t_thumb_squared_2x/f_png/ravens/iorwqoo47rpmm0aqesb8.png"
+    },
+    "John Jenkins": {
+      "number": 94,
+      "position": "NT",
+      "age": "37",
+      "experience": "14",
+      "college": "Georgia",
+      "slug": "john-jenkins",
+      "photo": "https://static.clubs.nfl.com/image/upload/t_thumb_squared_2x/f_png/ravens/v0h1jrpp6fk4sy6dlaju.png"
+    },
+    "Emery Jones Jr.": {
+      "number": 51,
+      "position": "G/T",
+      "age": "22",
+      "experience": "2",
+      "college": "LSU",
+      "slug": "emery-jones-jr",
+      "photo": "https://static.clubs.nfl.com/image/upload/t_thumb_squared_2x/f_png/ravens/vcapqfk84p8nfzbtfpkk.png"
+    },
+    "Travis Jones": {
+      "number": 98,
+      "position": "DL",
+      "age": "27",
+      "experience": "5",
+      "college": "Connecticut",
+      "slug": "travis-jones",
+      "photo": "https://static.clubs.nfl.com/image/upload/t_thumb_squared_2x/f_png/ravens/nvisiwyswct3ljhmmuoo.png"
+    },
+    "Cam Jurgens": {
+      "number": 64,
+      "position": "C",
+      "age": "27",
+      "experience": "5",
+      "college": "Nebraska",
+      "slug": "cam-jurgens",
+      "photo": "https://static.clubs.nfl.com/image/upload/t_thumb_squared_2x/f_png/ravens/bjna1h2e6caraoai5air.png"
+    },
+    "Ja'Kobi Lane": {
+      "number": 6,
+      "position": "WR",
+      "age": "22",
+      "experience": "R",
+      "college": "USC",
+      "slug": "ja-kobi-lane",
+      "photo": "https://static.clubs.nfl.com/image/upload/t_thumb_squared_2x/f_png/ravens/xizrjclmfgfoom2zxzlm.png"
+    },
+    "Nnamdi Madubuike": {
+      "number": 92,
+      "position": "DL",
+      "age": "29",
+      "experience": "7",
+      "college": "Texas A&M",
+      "slug": "justin-madubuike",
+      "photo": "https://static.clubs.nfl.com/image/upload/t_thumb_squared_2x/f_png/ravens/ue84fsuv4cqiinykuudg.png"
+    },
+    "Keyon Martin": {
+      "number": 38,
+      "position": "CB",
+      "age": "25",
+      "experience": "2",
+      "college": "Louisiana-Lafayette",
+      "slug": "keyon-martin",
+      "photo": "https://static.clubs.nfl.com/image/upload/t_thumb_squared_2x/f_png/ravens/vdstbwdklah5tvx0utpi.png"
+    },
+    "Nick Moore": {
+      "number": 46,
+      "position": "LS",
+      "age": "34",
+      "experience": "5",
+      "college": "Georgia",
+      "slug": "nick-moore",
+      "photo": "https://static.clubs.nfl.com/image/upload/t_thumb_squared_2x/f_png/ravens/mhovrympkrmkss6xbr5m.png"
+    },
+    "Ryan Neuzil": {
+      "number": 58,
+      "position": "OL",
+      "age": "29",
+      "experience": "5",
+      "college": "Appalachian State",
+      "slug": "ryan-neuzil",
+      "photo": "https://static.clubs.nfl.com/image/upload/t_thumb_squared_2x/f_auto/ravens/dg3ud7axspbs6dq3akt6.jpg"
+    },
+    "Riley Patterson": {
+      "number": 35,
+      "position": "K",
+      "age": "27",
+      "experience": "6",
+      "college": "Memphis",
+      "slug": "riley-patterson",
+      "photo": "https://static.clubs.nfl.com/image/upload/t_thumb_squared_2x/f_png/ravens/ruwemrjdfwu2oenequxi.png"
+    },
+    "Aeneas Peebles": {
+      "number": 90,
+      "position": "DL",
+      "age": "25",
+      "experience": "2",
+      "college": "Virginia Tech",
+      "slug": "aeneas-peebles",
+      "photo": "https://static.clubs.nfl.com/image/upload/t_thumb_squared_2x/f_png/ravens/mz1rxs9tmk1hik22kni9.png"
+    },
+    "Adam Randall": {
+      "number": 23,
+      "position": "RB",
+      "age": "22",
+      "experience": "R",
+      "college": "Clemson",
+      "slug": "adam-randall",
+      "photo": "https://static.clubs.nfl.com/image/upload/t_thumb_squared_2x/f_png/ravens/oaqfz4a333yzz9jxiala.png"
+    },
+    "Chandler Rivers": {
+      "number": 29,
+      "position": "CB",
+      "age": "23",
+      "experience": "R",
+      "college": "Duke",
+      "slug": "chandler-rivers",
+      "photo": "https://static.clubs.nfl.com/image/upload/t_thumb_squared_2x/f_png/ravens/hslptrzdenj3e4cuzcxn.png"
+    },
+    "Roger Rosengarten": {
+      "number": 70,
+      "position": "T",
+      "age": "24",
+      "experience": "3",
+      "college": "Washington",
+      "slug": "roger-rosengarten",
+      "photo": "https://static.clubs.nfl.com/image/upload/t_thumb_squared_2x/f_png/ravens/f3nhtdhqmzmaugybiaqr.png"
+    },
+    "Elijah Sarratt": {
+      "number": 13,
+      "position": "WR",
+      "age": "23",
+      "experience": "R",
+      "college": "Indiana",
+      "slug": "elijah-sarratt",
+      "photo": "https://static.clubs.nfl.com/image/upload/t_thumb_squared_2x/f_png/ravens/doqdyrkbqgoacfosjms2.png"
+    },
+    "John Simpson": {
+      "number": 74,
+      "position": "G",
+      "age": "29",
+      "experience": "7",
+      "college": "Clemson",
+      "slug": "john-simpson",
+      "photo": "https://static.clubs.nfl.com/image/upload/t_thumb_squared_2x/f_png/ravens/hwivmti23vnfjmbamt65.png"
+    },
+    "Trenton Simpson": {
+      "number": 32,
+      "position": "ILB",
+      "age": "25",
+      "experience": "4",
+      "college": "Clemson",
+      "slug": "trenton-simpson",
+      "photo": "https://static.clubs.nfl.com/image/upload/t_thumb_squared_2x/f_png/ravens/zmimaoz7rwv6ipkhnhtu.png"
+    },
+    "Roquan Smith": {
+      "number": 0,
+      "position": "ILB",
+      "age": "29",
+      "experience": "9",
+      "college": "Georgia",
+      "slug": "roquan-smith",
+      "photo": "https://static.clubs.nfl.com/image/upload/t_thumb_squared_2x/f_png/ravens/zrbzel4eybrzs7wymn4t.png"
+    },
+    "Ronnie Stanley": {
+      "number": 79,
+      "position": "T",
+      "age": "32",
+      "experience": "11",
+      "college": "Notre Dame",
+      "slug": "ronnie-stanley",
+      "photo": "https://static.clubs.nfl.com/image/upload/t_thumb_squared_2x/f_png/ravens/rxpw7bz3txehte27ofht.png"
+    },
+    "Malaki Starks": {
+      "number": 24,
+      "position": "S",
+      "age": "23",
+      "experience": "2",
+      "college": "Georgia",
+      "slug": "malaki-starks",
+      "photo": "https://static.clubs.nfl.com/image/upload/t_thumb_squared_2x/f_png/ravens/ni1b8yladtzi26irshwc.png"
+    },
+    "T.J. Tampa Jr.": {
+      "number": 27,
+      "position": "CB",
+      "age": "24",
+      "experience": "3",
+      "college": "Iowa State",
+      "slug": "t-j-tampa",
+      "photo": "https://static.clubs.nfl.com/image/upload/t_thumb_squared_2x/f_png/ravens/c2cdeao4irquvdkfqepf.png"
+    },
+    "Carson Vinson": {
+      "number": 76,
+      "position": "T",
+      "age": "25",
+      "experience": "2",
+      "college": "Alabama A&M",
+      "slug": "carson-vinson",
+      "photo": "https://static.clubs.nfl.com/image/upload/t_thumb_squared_2x/f_png/ravens/bdbne4kxclzlimjmbcac.png"
+    },
+    "Devontez Walker": {
+      "number": 81,
+      "position": "WR",
+      "age": "25",
+      "experience": "3",
+      "college": "North Carolina",
+      "slug": "devontez-walker",
+      "photo": "https://static.clubs.nfl.com/image/upload/t_thumb_squared_2x/f_png/ravens/qbzladm5mdwdj5gh1c4c.png"
+    },
+    "K'Von Wallace": {
+      "number": 25,
+      "position": "S",
+      "age": "29",
+      "experience": "6",
+      "college": "Clemson",
+      "slug": "k-von-wallace",
+      "photo": "https://static.clubs.nfl.com/image/upload/t_thumb_squared_2x/f_png/ravens/mrq1mcupwwnp3ywj1nhy.png"
+    },
+    "Broderick Washington Jr.": {
+      "number": 96,
+      "position": "DL",
+      "age": "30",
+      "experience": "7",
+      "college": "Texas Tech",
+      "slug": "broderick-washington",
+      "photo": "https://static.clubs.nfl.com/image/upload/t_thumb_squared_2x/f_png/ravens/i276auofic4uskfajgrl.png"
+    },
+    "Nate Wiggins": {
+      "number": 2,
+      "position": "CB",
+      "age": "23",
+      "experience": "3",
+      "college": "Clemson",
+      "slug": "nate-wiggins",
+      "photo": "https://static.clubs.nfl.com/image/upload/t_thumb_squared_2x/f_png/ravens/z9zkig7ddulg0abgdulo.png"
+    },
+    "Zion Young": {
+      "number": 9,
+      "position": "OLB",
+      "age": "22",
+      "experience": "R",
+      "college": "Missouri",
+      "slug": "zion-young",
+      "photo": "https://static.clubs.nfl.com/image/upload/t_thumb_squared_2x/f_png/ravens/lqj9kbg97v7mo5zegwil.png"
+    },
+    "Jovaughn Gwyn": {
+      "number": 54,
+      "position": "OL",
+      "age": "27",
+      "experience": "4",
+      "college": "South Carolina",
+      "slug": "jovaughn-gwyn",
+      "photo": "https://static.clubs.nfl.com/image/upload/t_thumb_squared_2x/f_png/ravens/x4awg0yzoq9uq3rumnpr.png"
+    },
+    "Tyler Huntley": {
+      "number": 5,
+      "position": "QB",
+      "age": "28",
+      "experience": "7",
+      "college": "Utah",
+      "slug": "tyler-huntley",
+      "photo": "https://static.clubs.nfl.com/image/upload/t_thumb_squared_2x/f_png/ravens/oy2aowwqjuns9vt33efv.png"
+    },
+    "Lamar Jackson": {
+      "number": 8,
+      "position": "QB",
+      "age": "29",
+      "experience": "9",
+      "college": "Louisville",
+      "slug": "lamar-jackson",
+      "photo": "https://static.clubs.nfl.com/image/upload/t_thumb_squared_2x/f_png/ravens/yiaoqckysmn488fmmxtj.png"
+    },
+    "Tyler Loop": {
+      "number": 33,
+      "position": "K",
+      "age": "25",
+      "experience": "2",
+      "college": "Arizona",
+      "slug": "tyler-loop",
+      "photo": "https://static.clubs.nfl.com/image/upload/t_thumb_squared_2x/f_png/ravens/nv9v17g6ukseilzqweb6.png"
+    },
+    "Danny Pinter": {
+      "number": 63,
+      "position": "C",
+      "age": "30",
+      "experience": "6",
+      "college": "Ball State",
+      "slug": "danny-pinter",
+      "photo": "https://static.clubs.nfl.com/image/upload/t_thumb_squared_2x/f_png/ravens/stvzkuaoosydjv4tkgbn.png"
+    },
+    "Ethan Pocic": {
+      "number": 77,
+      "position": "C",
+      "age": "31",
+      "experience": "10",
+      "college": "LSU",
+      "slug": "ethan-pocic",
+      "photo": "https://static.clubs.nfl.com/image/upload/t_thumb_squared_2x/f_png/ravens/udhfnwvzm87kecr3xkme.png"
+    },
+    "Jahquez Robinson": {
+      "number": 41,
+      "position": "S",
+      "age": "25",
+      "experience": "R",
+      "college": "Auburn",
+      "slug": "jahquez-robinson",
+      "photo": "https://static.clubs.nfl.com/image/upload/t_thumb_squared_2x/f_png/ravens/jhordbmahrf0klnvgfjr.png"
+    },
+    "Tavius Robinson": {
+      "number": 95,
+      "position": "OLB",
+      "age": "27",
+      "experience": "4",
+      "college": "Mississippi",
+      "slug": "tavius-robinson",
+      "photo": "https://static.clubs.nfl.com/image/upload/t_thumb_squared_2x/f_png/ravens/ymulbwiqnlbod7rjgrvp.png"
+    },
+    "Durham Smythe": {
+      "number": 80,
+      "position": "TE",
+      "age": "31",
+      "experience": "9",
+      "college": "Notre Dame",
+      "slug": "durham-smythe",
+      "photo": "https://static.clubs.nfl.com/image/upload/t_thumb_squared_2x/f_png/ravens/lvfsww2suxwvxhdoqwdc.png"
+    },
+    "Skylar Thompson": {
+      "number": 11,
+      "position": "QB",
+      "age": "29",
+      "experience": "5",
+      "college": "Kansas State",
+      "slug": "skylar-thompson",
+      "photo": "https://static.clubs.nfl.com/image/upload/t_thumb_squared_2x/f_png/ravens/nhak6gyck3vd2h1o0rog.png"
+    },
+    "Bilhal Kone": {
+      "number": 31,
+      "position": "CB",
+      "age": "24",
+      "experience": "2",
+      "college": "Western Michigan",
+      "slug": "bilhal-kone",
+      "photo": "https://static.clubs.nfl.com/image/upload/t_thumb_squared_2x/f_png/ravens/ltv807setcolaiwc9oic.png"
+    },
+    "A.J. Arcuri": {
+      "number": 68,
+      "position": "OL",
+      "age": "29",
+      "experience": "2",
+      "college": "Michigan State",
+      "slug": "a-j-arcuri",
+      "photo": "https://static.clubs.nfl.com/image/upload/t_thumb_squared_2x/f_png/ravens/kzy4wlgdwukk26afk7db.png"
+    },
+    "Rayshaun Benny": {
+      "number": 99,
+      "position": "DL",
+      "age": "24",
+      "experience": "R",
+      "college": "Michigan",
+      "slug": "rayshaun-benny",
+      "photo": "https://static.clubs.nfl.com/image/upload/t_thumb_squared_2x/f_png/ravens/oxuekhicdanncuqilcnt.png"
+    },
+    "Devin Duvernay": {
+      "number": null,
+      "position": "WR",
+      "age": "29",
+      "experience": "7",
+      "college": "Texas",
+      "slug": "devin-duvernay",
+      "photo": "https://static.clubs.nfl.com/image/private/t_thumb_squared_2x/f_auto/ravens/nleboyqcvbzu40zrhlnx.jpg"
+    },
+    "Kyle Hergel": {
+      "number": 60,
+      "position": "G",
+      "age": "27",
+      "experience": "2",
+      "college": "Boston College",
+      "slug": "kyle-hergel",
+      "photo": "https://static.clubs.nfl.com/image/upload/t_thumb_squared_2x/f_png/ravens/ln1uwg7hmzahsouv9nnc.png"
+    },
+    "Adisa Isaac": {
+      "number": 50,
+      "position": "OLB",
+      "age": "25",
+      "experience": "3",
+      "college": "Penn State",
+      "slug": "adisa-isaac",
+      "photo": "https://static.clubs.nfl.com/image/upload/t_thumb_squared_2x/f_png/ravens/rln5cqoxlztply4tpc74.png"
+    },
+    "Rayshawn Jenkins": {
+      "number": 36,
+      "position": "SAF",
+      "age": "32",
+      "experience": "10",
+      "college": "Miami",
+      "slug": "rayshawn-jenkins",
+      "photo": "https://static.clubs.nfl.com/image/upload/t_thumb_squared_2x/f_auto/ravens/mito819lk4zbskohvuwq.jpg"
+    },
+    "Carl Jones Jr.": {
+      "number": 48,
+      "position": "LB",
+      "age": "25",
+      "experience": "2",
+      "college": "UCLA",
+      "slug": "carl-jones",
+      "photo": "https://static.clubs.nfl.com/image/upload/t_thumb_squared_2x/f_png/ravens/i9onfi4mhzwn5r7cd31b.png"
+    },
+    "Michael Jordan": {
+      "number": 67,
+      "position": "G",
+      "age": "28",
+      "experience": "7",
+      "college": "Ohio State",
+      "slug": "michael-jordan",
+      "photo": "https://static.clubs.nfl.com/image/upload/t_thumb_squared_2x/f_auto/ravens/hxfh01fz1ka2etebwa1p.jpg"
+    },
+    "Gage Larvadain": {
+      "number": 82,
+      "position": "WR",
+      "age": "23",
+      "experience": "2",
+      "college": "South Carolina",
+      "slug": "gage-larvadain",
+      "photo": "https://static.clubs.nfl.com/image/upload/t_thumb_squared_2x/f_png/ravens/yddfyfjrzpk6tzny5nsg.png"
+    },
+    "Chris Moore": {
+      "number": 17,
+      "position": "WR",
+      "age": "33",
+      "experience": "10",
+      "college": "Cincinnati",
+      "slug": "chris-moore",
+      "photo": "https://static.clubs.nfl.com/image/upload/t_thumb_squared_2x/f_png/ravens/yv3uvyx5cg7tgndojavm.png"
+    },
+    "David Olajiga": {
+      "number": 65,
+      "position": "DL",
+      "age": "29",
+      "experience": "1",
+      "college": "Central Missouri",
+      "slug": "david-olajiga",
+      "photo": "https://static.clubs.nfl.com/image/upload/t_thumb_squared_2x/f_png/ravens/u1stlctslsebzqxldc3f.png"
+    },
+    "Amani Oruwariye": {
+      "number": 28,
+      "position": "CB",
+      "age": "30",
+      "experience": "6",
+      "college": "Penn State",
+      "slug": "amani-oruwariye",
+      "photo": "https://static.clubs.nfl.com/image/upload/t_thumb_squared_2x/f_png/ravens/pdbn51tiwzgqfx15wqiq.png"
+    },
+    "Ty Pezza": {
+      "number": 84,
+      "position": "TE",
+      "age": "24",
+      "experience": "R",
+      "college": "Brown",
+      "slug": "ty-pezza",
+      "photo": "https://static.clubs.nfl.com/image/upload/t_thumb_squared_2x/f_png/ravens/g0bl5ps7wzydekwlegie.png"
+    },
+    "Austin Reed": {
+      "number": 16,
+      "position": "QB",
+      "age": "26",
+      "experience": "1",
+      "college": "Western Kentucky",
+      "slug": "austin-reed",
+      "photo": "https://static.clubs.nfl.com/image/upload/t_thumb_squared_2x/f_auto/ravens/v40ahyhvcrud8vuowtlu.jpg"
+    },
+    "Kaimon Rucker": {
+      "number": 56,
+      "position": "OLB",
+      "age": "24",
+      "experience": "1",
+      "college": "North Carolina",
+      "slug": "kaimon-rucker",
+      "photo": "https://static.clubs.nfl.com/image/upload/t_thumb_squared_2x/f_png/ravens/y4wagemotxjgfxioxkce.png"
+    },
+    "Lucas Scott": {
+      "number": 47,
+      "position": "FB",
+      "age": "23",
+      "experience": "1",
+      "college": "Army",
+      "slug": "lucas-scott",
+      "photo": "https://static.clubs.nfl.com/image/upload/t_thumb_squared_2x/f_png/ravens/a0g2yih5yzhdlo09jnhm.png"
+    },
+    "Ihmir Smith-Marsette": {
+      "number": 86,
+      "position": "WR",
+      "age": "27",
+      "experience": "5",
+      "college": "Iowa",
+      "slug": "ihmir-smith-marsette",
+      "photo": "https://static.clubs.nfl.com/image/upload/t_thumb_squared_2x/f_png/ravens/vima0oqmbo8iiyjcwzwh.png"
+    },
+    "Nick Vannett": {
+      "number": 87,
+      "position": "TE",
+      "age": "33",
+      "experience": "11",
+      "college": "Ohio State",
+      "slug": "nick-vannett",
+      "photo": "https://static.clubs.nfl.com/image/upload/t_thumb_squared_2x/f_png/ravens/dfinsq1amvww0q6rqkn0.png"
+    },
+    "Lardarius Webb Jr.": {
+      "number": 34,
+      "position": "CB",
+      "age": "23",
+      "experience": "R",
+      "college": "Wake Forest",
+      "slug": "lardarius-webb-jr",
+      "photo": "https://static.clubs.nfl.com/image/upload/t_thumb_squared_2x/f_png/ravens/shahsywqpk1uqmixmzpo.png"
+    },
+    "Gerad Lichtenhan": {
+      "number": 78,
+      "position": "T",
+      "age": "25",
+      "experience": "1",
+      "college": "Oregon State",
+      "slug": "gerad-lichtenhan",
+      "photo": "https://static.clubs.nfl.com/image/upload/t_thumb_squared_2x/f_png/ravens/vwdr174jr7gilwiqij65.png"
+    }
+  }
+}

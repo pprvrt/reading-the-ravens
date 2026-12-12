@@ -122,6 +122,7 @@ function filmTools(B, host, board, svg, ctrl) {
     const tmp = document.createElement('div');
     tmp.innerHTML = beat?.[1] || '';
     caption.textContent = tmp.textContent;
+    if (!deck.closest('.opening')) markPlayers(caption);
   };
   B.limit = (time, alt, concealBall=false) => {
     B.pause();
@@ -151,7 +152,7 @@ function filmTools(B, host, board, svg, ctrl) {
 }
 
 const openingRead = {
-  scene:sc_boot, keeper:true, focus:true, kicker:'1st &amp; 10 · BAL 49 · Q1 10:27',
+  scene:sc_boot, showBall:true, exchange:true, keeper:true, focus:true, kicker:'1st &amp; 10 · BAL 49 · Q1 10:27',
   setup:'Baltimore’s first snap of the season. You’re a Colts linebacker, and Derrick Henry is eight yards deep. Wait for him to get up to speed and you’ll have to tackle him in open space. Step forward too soon and you leave a hole behind you.',
   alt:'Jackson turns right as Henry closes on him. The line steps right.',
   intro:['Watch the backfield.', 'Find Lamar Jackson (QB) and Henry (RB) in purple. Press Play and watch Henry close in on Jackson. The play will pause as they meet.'],
@@ -278,7 +279,7 @@ const pressureRead = {
 function filmRead(host,read) {
   const {scene} = read;
   host.className = 'fig opening';
-  hx('p',{class:'setup'},host,read.setup);
+  markPlayers(hx('p',{class:'setup'},host,read.setup));
   const grid = hx('div',{class:'fig-grid'},host);
   const left = hx('div',null,grid);
   const prompt = hx('div',{class:'prompt'},grid);
@@ -314,14 +315,25 @@ function filmRead(host,read) {
     if (dialog.open) dialog.append(prompt);
     else grid.append(prompt);
   });
-  let answered = false, result;
+  let answered = false, result, lastCopy;
   function tell(title,text) {
-    if (heading.textContent === title && copy.textContent === text) return;
+    if (heading.textContent === title && lastCopy === text) return;
     heading.textContent = title;
+    lastCopy = text;
     copy.textContent = text;
+    markPlayers(copy);
   }
   B.onSeek = t => {
     const frozen = t >= stop && B.limited;
+    // Leave the snap visible. At the mesh, show the ball between both
+    // players until the reader answers, without revealing the keeper.
+    if (read.exchange && B.limited && !answered && t > stop-.3) {
+      const u = (t-stop+.3)/.3;
+      const ball = ballAt(scene,B.P,t);
+      const [qx,qy] = B.P.QB.pos, [rx,ry] = B.P.RB.pos;
+      B.ballEl.setAttribute('cx',B.X(ball.x + u*((qx+rx)/2-ball.x)));
+      B.ballEl.setAttribute('cy',B.Y(ball.y + u*((qy+ry)/2-ball.y)));
+    }
     choices.hidden = !frozen || answered;
     resume.hidden = !frozen || !answered;
     B.P.QB.g.classList.toggle('keeper',frozen && answered && read.keeper);
@@ -339,7 +351,7 @@ function filmRead(host,read) {
       answered = true;
       result = read.results[Number(index===read.correct)];
       deck.classList.remove('conceal');
-      B.onSeek(B.t);
+      B.seek(B.t);
       resume.focus({preventScroll:true});
     });
   }

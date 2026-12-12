@@ -418,11 +418,18 @@ function Board(host, scene, o) {
     // cast
     const cast = sc.generic ? [] : sc.players.filter(p => p.name);
     castEl.innerHTML = cast.length ? cast.map(p => `<span><span class="sw" style="background:var(${p.team === 'O' ? '--opp' : '--purple'})"></span><b>${p.lab || p.id}</b> ${p.name}</span>`).join('') : '';
+    for (const [i,entry] of [...castEl.children].entries()) {
+      if (cast[i].team !== 'B') continue;
+      markPlayers(entry);
+      const marker = entry.querySelector('b');
+      if (marker.textContent === entry.querySelector('.jersey')?.textContent) marker.remove();
+    }
     castEl.hidden = !cast.length;
     reconEl.innerHTML = sc.recon || ''; reconEl.hidden = !sc.recon;
+    if (sc.recon) markPlayers(reconEl);
     self.resetTools(sc);
     self.limit(null);
-    if (beatsEl) initTerms(beatsEl);
+    if (beatsEl) { markPlayers(beatsEl); initTerms(beatsEl); }
     self.seek(keepT != null ? keepT : (sc.rest != null ? sc.rest : self.t0));
   };
 

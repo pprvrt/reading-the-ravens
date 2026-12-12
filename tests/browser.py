@@ -70,12 +70,38 @@ def interact():
         for portrait in portraits.all():
             portrait.scroll_into_view_if_needed()
             portrait.evaluate('img => img.decode()')
+        # Official names take priority over ambiguous surnames. Keep No. 0.
+        assert pg.locator('#sources .player, svg .player, .player .player').count() == 0
+        assert pg.locator('[data-player="Keondre Jackson"] .jersey').first.inner_text() == '39'
+        assert pg.locator('[data-player="Roquan Smith"] .jersey').first.inner_text() == '0'
+        assert pg.locator('#f-pressure [data-player*="Jones"]').count() == 0
+        lamar = pg.locator('#f-boot .prompt [data-player="Lamar Jackson"]').first
+        lamar.hover()
+        card = pg.locator('#player-card')
+        assert card.is_visible() and 'Louisville' in card.inner_text()
+        assert card.locator('img').evaluate('img=>img.decode().then(()=>img.naturalWidth===200)')
+        pg.keyboard.press('Escape')
+        assert not card.is_visible()
+        lamar.focus()
+        assert card.is_visible()
+        pg.keyboard.press('Escape')
+        assert not card.is_visible()
+        ball = pg.locator('#f-boot .ballc')
+        assert ball.is_visible()
+        scrub(pg,'#f-boot',0)
+        snap_y = float(ball.get_attribute('cy'))
+        scrub(pg,'#f-boot',.3)
+        assert ball.is_visible() and float(ball.get_attribute('cy')) > snap_y
+        scrub(pg,'#f-boot',-1.2)
         assert not pg.is_visible('#f-boot .prompt .tools')
         click('#f-boot','Play')
         pg.wait_for_function("document.querySelector('#f-boot .scrub').value === '1.2'")
         field = pg.locator('#f-boot .board svg')
         crop = field.get_attribute('viewBox')
+        assert ball.is_visible()
+        mesh_y = ball.get_attribute('cy')
         click('#f-boot','Jackson')
+        assert ball.is_visible() and ball.get_attribute('cy') != mesh_y
         assert field.get_attribute('viewBox') == crop
         assert pg.locator('#f-boot .scrub').input_value() == '1.2'
         assert pg.is_visible('#f-boot .keeper')
@@ -195,6 +221,14 @@ def interact():
 
         b, pg, errs = open_page(p,390,844,dark=True,motion='no-preference')
         pg.set_default_timeout(10000)
+        henry = pg.locator('#f-boot .setup .player').first
+        henry.click()
+        card = pg.locator('#player-card')
+        assert card.is_visible() and 'Alabama' in card.inner_text()
+        box = card.bounding_box()
+        assert box['x']>=0 and box['x']+box['width']<=390
+        henry.click()
+        assert not card.is_visible()
         click('#f-boot','Play')
         pg.wait_for_function("document.querySelector('#f-boot .scrub').value === '1.2'")
         click('#f-boot','Henry')

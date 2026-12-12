@@ -22,7 +22,8 @@ Interactive elements: animated boards with play, pause, scrub and speed controls
 src/
   head.html        <title>, meta, fonts, base CSS (theme tokens on :root, dark mode)
   editorial.css    cover, chapter spreads, responsive typography and field palettes
-  art/             original AI-generated WebP illustrations embedded at build time
+  art/             illustrations, vector masthead and local roster headshots
+  roster.json      official roster snapshot and source image URLs
   statistics.json  historical chart values, comparison groups and sources
   body.html        the article: chapters, figure mount points, glossary/sources sections
   js/
@@ -30,9 +31,11 @@ src/
     scenes.js      animated plays (film reconstructions and generic illustrations), lab data, fronts, personnel
     plates.js      static playbook plates (PLATES), quarterback progression scene, glossary additions
     film.js        Film and Playbook palettes, event shortcuts, opening, scored reads and quarterback practice
+    players.js     roster name matching, number pills and player cards
     init.js        glossary, quizzes, lab mounting, boot(): mounts every figure, numbers chapters, builds the TOC
 scripts/
   charts.mjs       renders the three historical charts
+  roster.mjs       refreshes the roster and converts headshots to WebP
   build.mjs        concatenates src/ into docs/index.html
 tests/
   content.cjs      kickoff alignment, chart sources, links and lab targets
@@ -87,6 +90,8 @@ Edit `src/body.html`. Chapter numbers are assigned at load time in document orde
 Glossary terms: wrap a word in `<span class="g" data-g="key">word</span>` and define `key` in `GLOSS` (`src/js/init.js`) or `GLOSS_ADD` (`src/js/plates.js`) as `['Title', 'Definition']`. The glossary section is generated from these.
 
 ### Statistics
+
+Run `npm run roster` with `cwebp` installed to refresh the [official Ravens roster](https://www.baltimoreravens.com/team/players-roster/) and local portraits. Review roster changes, short names in `src/js/players.js` and the retrieval date in `src/body.html` before rebuilding. The regular build reads the saved snapshot and photos offline.
 
 Edit chart rows and source URLs in `src/statistics.json`. The October edition preserved rates but lacked retrieval dates and most raw counts. Leave unavailable fields unknown. For a new snapshot record the retrieval date, sample, numerators and denominators where available, and update the surrounding prose and edition date. Run the build before checking the generated page.
 
