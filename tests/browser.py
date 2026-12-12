@@ -109,10 +109,13 @@ def interact():
                 ['ch-formation', 1], ['ch-pressure', 1], ['ch-doyle', 3], ['ch-situations', 3]]
         assert pg.locator('.film-row.pending').count() == 2
         portraits = pg.locator('img.portrait')
-        assert portraits.count() == 3
+        assert portraits.count() == 4
+        assert pg.locator('#reading-the-game img.portrait').get_attribute('alt').startswith('Jesse Minter')
         for portrait in portraits.all():
             portrait.scroll_into_view_if_needed()
             portrait.evaluate('img => img.decode()')
+            assert portrait.evaluate("""img => img.naturalWidth === +img.getAttribute('width')
+                && img.naturalHeight === +img.getAttribute('height')""")
         # Official names take priority over ambiguous surnames. Keep No. 0.
         assert pg.locator('#sources .player, svg .player, .player .player').count() == 0
         assert pg.locator('[data-player="Keondre Jackson"] .jersey').first.inner_text() == '39'
