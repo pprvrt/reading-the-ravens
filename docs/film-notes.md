@@ -31,7 +31,7 @@ For the snap, resize the frame at 4.30 s to 1000 × 551. In pixels from the top 
 | 10.5–12.3 s | +6.1–7.9 s | Flowers turns back inside. Andrews gets ahead of him. |
 | 15.2 s | +10.8 s | Contact near the goal line. The final marker uses the recorded spot at the 2. |
 
-These are hand-estimated waypoints. The film does not resolve every crossing, responsibility, exact foot position or jersey. Blocking and trailing players are interpolated, especially when obscured or out of frame. Spacing adjustments separate overlapping markers. The board follows the recording’s approximate timing. Neither the recording nor broadcast frames are distributed with the guide.
+These are hand-estimated waypoints. The film does not resolve every crossing, responsibility, exact foot position or jersey. Blocking and trailing players are interpolated, especially when obscured or out of frame. Spacing adjustments separate overlapping markers. The board follows the recording’s approximate timing. The guide pairs the coaches film frame at 5.61 s with the board at +1.2 s in [Where the facts come from](./#sources). The full recording and CBS footage stay outside the guide.
 
 ## Jackson at the Indianapolis 5 · Q1 8:25
 

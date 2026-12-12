@@ -188,6 +188,8 @@ Mount a set with `<div data-plates="key" data-title="Playbook · …" data-sub="
 
 ## Sources and method
 
-Statistics come from Sharp Football Analysis, FTN Data via nflverse (as published by muffed.ai), NFL Next Gen Stats and team and press reporting, all listed in the page. The matchup lab simulates coverage using simplified rules. See the [film notes](docs/film-notes.md) for the manual reconstruction method.
+The [source guide](https://pprvrt.github.io/reading-the-ravens/#sources) pairs a frame of the opening fake with the same instant in the replay. The diagram reuses the opening play’s estimated positions at 1.2 seconds, viewed from the sideline. The [film notes](docs/film-notes.md) document all eleven manual reconstructions. The matchup lab simulates coverage using simplified rules.
+
+Statistics come from Sharp Football Analysis, FTN Data via nflverse (as published by muffed.ai), NFL Next Gen Stats and team and press reporting. Six expandable sections group the references by topic.
 
 Further reading: Pat Kirwan, *Take Your Eye Off the Ball*; Chris B. Brown, *The Essential Smart Football* and *The Art of Smart Football*; Tim Layden, *Blood, Sweat and Chalk*; Bill Walsh, *Finding the Winning Edge*.

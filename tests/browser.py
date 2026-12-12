@@ -389,6 +389,19 @@ def interact():
         assert pg.evaluate("[...document.querySelectorAll('.g')].every(e=>GLOSS[e.dataset.g])")
         assert pg.locator('.plate').count()==38
         assert pg.locator('.matrix button').count()==30
+        # The source guide pairs the same still with the paused replay and
+        # links back to each reconstructed play, including the opening fake.
+        example=pg.locator('#source-example')
+        assert example.locator('img').get_attribute('src')==pg.locator('#film-fake img').get_attribute('src')
+        assert example.locator('svg text').all_text_contents()[-2:]==['8','22']
+        index=pg.locator('#sources .source-index')
+        assert index.locator('details').count()==6
+        assert index.locator('details[open]').count()==0
+        listed=index.locator('a[href^="#f-"]').evaluate_all('links=>links.map(a=>a.hash.slice(1))')
+        assert sorted(listed)==sorted(pg.locator('.fig.opening').evaluate_all('plays=>plays.map(p=>p.id)'))
+        pg.goto(PAGE+'#opening-source')
+        pg.locator('#opening-source').wait_for(state='visible')
+        assert index.locator('details').first.evaluate('d=>d.open')
         print('errors', errs[:10] or 'none')
         b.close()
         if errs:

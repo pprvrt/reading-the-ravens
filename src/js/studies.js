@@ -495,6 +495,39 @@ const studies = (() => {
     },{once:true});
   }
 
-  return {'f-field':field,'motion-read':motion,'shade-study':shade,'shell-study':shells,
+  function sourceExample(root) {
+    // Reuse the opening still and the paused replay. Turn the board to face
+    // the same way as the camera. The two axes use different scales here.
+    const still=document.querySelector('#film-fake .film-frame').cloneNode(true);
+    hx('span',null,still,'Coaches film');
+    root.prepend(still);
+    const scene=finalize(sc_boot);
+    const time=scene.moments[0][0];
+    const project=([x,y])=>[307-28*y,190-12.6*(x-HR)];
+    let s='<rect width="600" height="284" fill="#18383a"/>';
+    for(let i=-9;i<=11;i++) {
+      const x=project([HR,i])[0];
+      if((scene.los+i)%5===0) s+=line([x,0],[x,284],paper,3,'opacity=".45"');
+      if(i===1||i===-9) s+=label([x,58],scene.los+i,paper,34,'opacity=".5" letter-spacing="8" style="font-family:var(--serif-d)"');
+      for(const hash of [HL,HR]) {
+        const y=project([hash,i])[1];
+        s+=line([x-4,y],[x+4,y],paper,3,'opacity=".6"');
+      }
+    }
+    s+=line([307,0],[307,284],'#66bdeb',3);
+    for(const player of scene.players) {
+      if(player.id==='QB'||player.id==='RB') continue;
+      s+=disc(project(posAt(player.kf,time)),'',player.side==='def',7);
+    }
+    for(const [id,number] of [['QB','8'],['RB','22']]) {
+      const track=scene.players.find(p=>p.id===id).kf;
+      const path=Array.from({length:13},(_,i)=>project(posAt(track,time*i/12)));
+      s+=`<polyline points="${path.join(' ')}" fill="none" stroke="${gold}" stroke-width="3" stroke-dasharray="6 4"/>`;
+      s+=disc(path.at(-1),number,false,16,gold);
+    }
+    root.querySelector('svg').innerHTML=s;
+  }
+
+  return {'source-example':sourceExample,'f-field':field,'motion-read':motion,'shade-study':shade,'shell-study':shells,
     'rush-study':rush,'smash-study':smash,'sideline':sideline,'broadcast':broadcast};
 })();
