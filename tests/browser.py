@@ -49,8 +49,8 @@ def check_widths(pg):
         pg.set_viewport_size({'width':width,'height':844})
         assert pg.evaluate('document.documentElement.scrollWidth <= innerWidth'), width
         assert pg.evaluate("""() => {
-            const spreads = [...document.querySelectorAll('.cover-spread,.part-open')];
-            return spreads.length === 5 && spreads.every(el => {
+            const spreads = [...document.querySelectorAll('.cover-spread,.part-open,.study.broad')];
+            return spreads.length === 8 && spreads.every(el => {
                 const {left,right} = el.getBoundingClientRect();
                 return Math.abs(left)<1 && Math.abs(right-document.documentElement.clientWidth)<1;
             });
@@ -122,6 +122,29 @@ def interact():
         click('#f-boot','Zoom in')
         pg.keyboard.press('Escape')
         pg.wait_for_selector('#f-boot dialog',state='hidden')
+        # Study prompts leave the original controls in place, even on a second guess.
+        assert pg.locator('#broadcast svg text').all_text_contents().count('S')==2
+        assert not pg.is_visible('#motion-read .motion-after')
+        for choice in ['Zone','Man']:
+            click('#motion-read',choice)
+            assert pg.locator('#motion-read [aria-pressed=true]').inner_text()==choice
+            assert pg.is_visible('#motion-read .motion-after')
+            assert pg.locator('#motion-read .study-time input').input_value()=='1'
+        shade=pg.locator('#shade-study input')
+        for key,tech in [('Home','2i'),('ArrowRight','2'),('End','3')]:
+            shade.press(key)
+            assert tech+' technique' in pg.inner_text('#shade-study figcaption')
+        for call,word in [('Cover 4','quarter'),('Cover 3','third'),('Cover 2','half')]:
+            click('#shell-study',call)
+            assert word in pg.inner_text('#shell-study figcaption')
+        click('#smash-study','Take the short throw')
+        assert 'safety arrives late' in pg.inner_text('#smash-study figcaption')
+        click('#smash-study','Sink deeper')
+        assert 'high-low' in pg.inner_text('#smash-study figcaption')
+        for img in pg.locator('.detail img').all():
+            img.scroll_into_view_if_needed()
+            img.evaluate('img=>img.decode()')
+        assert not pg.is_visible('#sideline')
         for sel, stop, answer, finish, outcome in [
             ('#f-oz', 3.7, 'Moore (17)', 7.4, 'Touchdown.'),
             ('#f-choice', 1.65, 'Cross behind the safety', 10.75, 'Touchdown.'),
@@ -141,7 +164,21 @@ def interact():
             click(sel,'Continue the play')
             assert board.get_attribute('viewBox') == view
             assert pg.is_visible(sel+' .snap-review')
+            if sel == '#f-oz':
+                assert not pg.is_visible('#sideline')
             scrub(pg,sel,finish)
+            if sel == '#f-oz':
+                assert pg.is_visible('#sideline')
+                assert 'Moore' in pg.locator('#sideline svg').text_content()
+                click('#sideline','Play')
+                pg.wait_for_function("Number(document.querySelector('#sideline input').value)<4.8")
+                click('#sideline','Pause')
+                seek=pg.locator('#sideline input')
+                seek.press('End')
+                assert seek.input_value()=='7.4'
+                assert 'Moore' not in pg.locator('#sideline svg').text_content()
+                seek.press('Home')
+                assert seek.input_value()=='3.7'
             assert pg.locator(sel+' .prompt h2').inner_text() == outcome
         for i in range(1,8):
             q = pg.locator(f'#q{i}')
@@ -184,6 +221,18 @@ def interact():
         click('#q1','Different look')
         pg.locator('#q1 .opt').filter(has_text='21 personnel').click()
         assert 'Correct.' in pg.inner_text('#q1 .answer')
+        for n,option,why in [(3,'Likely man','zone defense'),(5,'Account for five','Four rush')]:
+            click(f'#q{n}','Try again')
+            pg.locator(f'#q{n} .opt').filter(has_text=option).click()
+            result=pg.inner_text(f'#q{n} .answer')
+            assert 'Correct.' in result and why in result
+        click('#q3','Different look')
+        assert 'back splits out' in pg.inner_text('#q3 h5')
+        assert pg.is_visible('#q3 .blind')
+        pg.locator('#q3 .opt').filter(has_text='W stays outside').click()
+        assert 'Correct.' in pg.inner_text('#q3 .answer')
+        click('#q3','Different look')
+        assert 'nickel' in pg.inner_text('#q3 h5')
         assert pg.locator('.sketch').count()==5
         scrub(pg,'#f-covs',1.8)
         for label in ('Cover 3 match','Cover 3 buzz'):
@@ -193,8 +242,10 @@ def interact():
             for r in ['Smash', 'Flood', 'Mesh', 'Four verticals', 'Dagger']:
                 pg.click(f'#lab .seg button:text-is("{c}")')
                 pg.click(f'#lab .seg button:text-is("{r}")')
-        for t in ['Pass', 'Play-action', 'Screen', 'Gap (pull)']:
+        scrub(pg,'#f-lines',.5)
+        for t in ['Pass', 'Play-action', 'Screen', 'Gap (pull)', 'Fake pull']:
             pg.click(f'#f-lines .seg button:text-is("{t}")')
+            assert pg.locator('#f-lines .scrub').input_value()=='0.5'
         for k in ['12', '21', '22', '13', '10']:
             pg.click(f'#f-pers .seg button:text-is("{k}")')
         pg.click('#f-prog .seg button:text-is("Scramble drill")')

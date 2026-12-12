@@ -11,6 +11,33 @@ for (const chart of Object.values(data.charts)) {
   assert(chart.rows.every(r=>r.definition && r.name));
 }
 eval(SOURCE + `
+// Read 5 shows five at the line. Two drop and a fourth rusher comes from depth.
+const mug = finalize(sc_q_mug).players.filter(p=>p.side==='def');
+const ids = filter => mug.filter(filter).map(p=>p.id).sort();
+assert.deepEqual(ids(p=>posAt(p.kf,-.6)[1]<2), ['NM','RS','TB','TH','TR']);
+assert.deepEqual(ids(p=>posAt(p.kf,1.5)[1]<0), ['KH','NM','RS','TH']);
+assert.equal(mug.find(p=>p.id==='KH').y,6);
+
+// At the comparison freeze the pull, mesh and ball must look alike.
+// Check rendered positions, including marker separation and smoothing.
+const pulls = ['gap','fakePull'].map(kind=>{
+  const scene=finalize(lineScene(kind));
+  const players=Object.fromEntries(scene.players.map(p=>[p.id,p]));
+  const at=(id,t)=>posAt(players[id].kf,t);
+  const ball=t=>ballAt(scene,players,t);
+  const [x,y]=ballAnchor(players[kind==='gap'?'RB':'QB'],1.5);
+  assert.deepEqual(ball(1.5),{x,y,air:false});
+  return {at,ball};
+});
+for(const t of [0,.25,.5]){
+  for(const id of ['LG','QB','RB']){
+    const [a,b]=pulls.map(p=>p.at(id,t));
+    assert(Math.hypot(a[0]-b[0],a[1]-b[1])<.25,id+' at '+t);
+  }
+  const [a,b]=pulls.map(p=>p.ball(t));
+  assert(Math.hypot(a.x-b.x,a.y-b.y)<.25);
+}
+assert(pulls[0].at('LG',2.4)[1]>1 && pulls[1].at('LG',2.4)[1]<0);
 // Film reads. Check the rendered tracks after marker separation.
 for (const scene of [sc_arc,sc_pressure,sc_oz,sc_choice,sc_pick,sc_strip]) {
   finalize(scene);

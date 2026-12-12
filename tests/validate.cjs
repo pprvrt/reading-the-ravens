@@ -2,8 +2,8 @@
 // playing before the end of a scene. Run: node tests/validate.cjs
 const { SOURCE } = require('./_load.cjs');
 eval(SOURCE + `
-const list=[['boot',sc_boot],['arc',sc_arc],['choice',sc_choice],['oz',sc_oz],['screen',sc_screen],['rpo',sc_rpo],['disguise',sc_disguise],['pressure',sc_pressure],['pick',sc_pick],['strip',sc_strip],['fit',sc_fit],['rush3',sc_rush3],['q_motion',sc_q_motion],['q_box',sc_q_box],['q_mug',sc_q_mug],['prog-check',progScene('check')],['prog-scramble',progScene('scramble')]];
-['run','pass','pa','screen','gap'].forEach(k=>list.push(['line-'+k,lineScene(k)]));
+const list=[['boot',sc_boot],['arc',sc_arc],['choice',sc_choice],['oz',sc_oz],['screen',sc_screen],['rpo',sc_rpo],['disguise',sc_disguise],['pressure',sc_pressure],['pick',sc_pick],['strip',sc_strip],['fit',sc_fit],['rush3',sc_rush3],['q_motion',sc_q_motion],['q_empty',sc_q_empty],['q_box',sc_q_box],['q_mug',sc_q_mug],['prog-check',progScene('check')],['prog-scramble',progScene('scramble')]];
+['run','pass','pa','screen','gap','fakePull'].forEach(k=>list.push(['line-'+k,lineScene(k)]));
 for(const c in COVS) for(const r in ROUTES) list.push(['lab-'+c+'-'+r,buildLab(c,r)]);
 for(const c in COVS) for(const r in ROUTES) for(const target of ['X','H','Y','Z','RB']) list.push([c+r+target,buildLab(c,r,{target})]);
 for(const c in COVS) for(const r in ROUTES) list.push(['read-'+c+r,buildLab(c,r,{noThrow:true,tEnd:3.2})]);

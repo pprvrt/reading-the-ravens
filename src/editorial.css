@@ -273,3 +273,74 @@ section.chapter h2{font-size:clamp(2rem,4.4vw,3rem);letter-spacing:-.04em;line-h
 #player-card dt{color:var(--muted)}
 #player-card dd{margin:.16rem 0 0;font-weight:600;overflow-wrap:anywhere}
 @media print{#player-card{display:none!important}}
+
+/* Field studies stay on the article grid. The wide drawings bleed to the
+   page edges, with warm stock under the ink in either reading theme. */
+.study,.detail{margin:2.6rem auto}
+.study{padding-block:1.35rem;border-block:1px solid var(--rule)}
+.study-intro,.study figcaption,.study-time{max-width:var(--col);margin-inline:auto}
+.eyebrow{display:flex;align-items:center;gap:.65rem;color:var(--purple-ink);font:600 .72rem/1.5 var(--mono);letter-spacing:.085em;text-transform:uppercase}
+.eyebrow:before{content:"";height:3px;width:1.75rem;background:#cb901c}
+.study h3{margin:.65rem 0;font:650 clamp(2rem,4vw,3rem)/1.04 var(--serif-d);letter-spacing:-.04em}
+.study h3 em{color:var(--purple-ink)}
+.study h4{font:600 1.55rem/1.17 var(--serif-d);letter-spacing:-.02em;color:inherit;text-transform:none;margin:0 0 .85rem}
+.study p,.detail p{line-height:1.45;text-wrap:pretty;margin:0}
+.study svg,.detail svg,.detail img{display:block;width:100%;height:auto}
+.study figcaption,.detail figcaption p,.feedback{font:500 .92rem/1.55 var(--sans);color:var(--ink-2)}
+.study figcaption{margin-top:1rem}
+.study .actions,.study-time{display:flex;gap:.6rem;align-items:center;justify-content:center;flex-wrap:wrap}
+.study .actions{margin:1rem auto}
+.study .action,.study .quiet{min-height:44px;padding:.55rem .95rem;font:600 .86rem/1.3 var(--sans)}
+.study .quiet{background:none;color:var(--purple-ink);border:0;cursor:pointer;text-decoration:underline;text-underline-offset:.2rem}
+.study .action[aria-pressed=true],.study-time .action{background:var(--purple-ink);color:var(--paper);border-color:transparent}
+.study-time{margin-top:.7rem;flex-wrap:nowrap}
+.study-time .action{min-width:5.7rem}
+.study-time input,.shade-control input{accent-color:var(--purple-ink);width:100%;height:2.6rem;min-width:0;cursor:pointer}
+.twins,.motion-before{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:1.3rem auto}
+.motion-before{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);align-items:center;gap:2rem}
+.motion-before .actions{justify-content:flex-start;gap:.4rem;margin:0}
+.motion-before .feedback:not(:empty){margin-top:.65rem}
+.motion-after{border-top:1px solid var(--rule);padding-top:1.25rem}
+.motion-after h4{max-width:var(--col);margin-inline:auto}
+.dilemma,.motion-after{max-width:50rem;margin-inline:auto}
+#smash-study svg{margin:1.2rem auto;max-width:var(--col)}
+#smash-study figcaption{min-height:3.2em}
+main{container-type:inline-size}
+.study.broad{
+  --paper:#f8f3e7;--ink:#1d1926;--ink-2:#383146;--purple-ink:#482384;--rule:#d7cdbb;--purple-wash:#e9e2f5;
+  color:var(--ink);background:var(--paper);border:none;position:relative;
+  margin-inline:calc((100% - 100cqi)/2 - var(--left)) calc((100% - 100cqi)/2 - var(--right));
+  padding:clamp(1.8rem,4vw,4rem) max(var(--left),4vw);color-scheme:light
+}
+.study.broad>svg{max-width:60rem;margin:.75rem auto}
+#shade-study>svg{max-width:51rem;margin:0 auto}
+#sideline>svg{max-width:53rem}
+.shade-control{max-width:28rem;margin:auto}
+.landmarks{display:flex;justify-content:space-between;font:600 .8rem/1.4 var(--mono);color:var(--purple-ink)}
+#shade-study figcaption,#shell-study figcaption{text-align:center;min-height:3em}
+#shell-study .action{border-color:var(--purple-ink)}
+.extra{margin-block:1.4rem}
+.extra summary{cursor:pointer;color:var(--purple-ink);font:600 .9rem/1.5 var(--sans)}
+.detail{display:grid;grid-template-columns:1.15fr 1fr;gap:1.35rem;align-items:center;border-block:1px solid var(--rule);padding-block:1.15rem}
+.detail>div{background:#faf7ef}
+.detail img{mix-blend-mode:multiply}
+.detail .eyebrow{margin-bottom:.55rem}
+.detail.turn{display:block}
+.detail.turn>div{padding:.5rem}
+.detail.turn figcaption{margin-top:1rem}
+@media(max-width:850px){
+  .motion-before{grid-template-columns:1fr;gap:1.3rem}
+  .twins{gap:.65rem}
+}
+@media(max-width:600px){
+  .detail{display:block}
+  .detail figcaption{margin-top:1rem}
+  .study .action,.study .quiet{padding:.5rem .7rem;font-size:.81rem}
+  .study .actions{gap:.35rem}
+  .study-time{gap:.5rem}
+  #rush-study .twins{max-width:24rem;grid-template-columns:1fr}
+  .motion-after .twins{gap:.4rem}
+  .landmarks{font-size:.68rem}
+  .study figcaption,.detail figcaption p,.feedback{font-size:.865rem}
+  .study h4{font-size:1.32rem}
+}

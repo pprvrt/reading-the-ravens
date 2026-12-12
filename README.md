@@ -14,7 +14,7 @@ The page is one self-contained HTML file. It has no framework and no runtime dep
 - **Part IV · Reading the game.** Chapters 14–17: before the snap, at the snap, situations (including the red zone and the two-minute drill) and special teams.
 - **Glossary and sources.** About 115 glossary terms, each also shown as a hover definition; full source list.
 
-Interactive elements: animated boards with play, pause, scrub and speed controls; a coverage-versus-concept lab (6 coverages × 5 concepts); a blind quarterback drill, seven scored reads with four alternate looks; 38 static playbook plates in ink-on-paper style.
+Interactive elements: animated boards with play, pause, scrub and speed controls; a coverage-versus-concept lab (6 coverages × 5 concepts); a blind quarterback drill, seven scored reads with five alternate looks; 38 static playbook plates in ink-on-paper style.
 
 ## Layout
 
@@ -31,6 +31,7 @@ src/
     scenes.js      animated plays (film reconstructions and generic illustrations), lab data, fronts, personnel
     plates.js      static playbook plates (PLATES), quarterback progression scene, glossary additions
     film.js        Film and Playbook palettes, event shortcuts, opening, scored reads and quarterback practice
+    studies.js     paired reads, alignment, coverage, pressure, broadcast framing and raised turf
     players.js     roster name matching, number pills and player cards
     init.js        glossary, quizzes, lab mounting, boot(): mounts every figure, numbers chapters, builds the TOC
 scripts/
@@ -38,7 +39,7 @@ scripts/
   roster.mjs       refreshes the roster and converts headshots to WebP
   build.mjs        concatenates src/ into docs/index.html
 tests/
-  content.cjs      kickoff alignment, chart sources, links and lab targets
+  content.cjs      alignment, pressure count, guard timing, possession, sources, links and lab targets
   validate.cjs     motion: speeds above human limits, players who stop before the end of a play
   occlusion.cjs    legibility: player counts, overlapping markers, out-of-view players, labels hiding players
   teams.cjs        colours: offense and defense never share a team colour within a scene
@@ -63,6 +64,14 @@ python3 tests/browser.py frames "#f-prog" 0.5,1.4,2.7,3.6 prog.png "Scramble dri
 ```
 
 The validators exit with a failure if the publication is stale, a content check fails, a marker moves too fast, a player stops unexpectedly, labels obscure players, markers overlap for too long or team colors conflict. For a local Chromium installation, set `CHROMIUM_PATH` to the executable before running the browser tests.
+
+## Field studies
+
+The comparison in Chapter 3 pairs two illustrated endings on one clock. Read 3’s alternate look changes the receiver to a back splitting out. In Chapter 15, compare Gap (pull) and Fake pull at 0.5 seconds, then advance past the exchange.
+
+The raised sideline view appears after the Chapter 11 touchdown replay finishes. It projects three tracks from the same reconstruction and opens at 5.1 seconds. Play runs the whole excerpt at half speed. The alignment, coverage, pressure, route and broadcast drawings are teaching examples.
+
+See the [design notes](design/field-study/notes.md) and [coverage and blocking review](design/field-study/coverage-and-blocking.md) for background.
 
 ## Film room
 

@@ -284,7 +284,7 @@ const sc_rpo = {
   rings: [[0, 0.85, 'NB'], [0.85, 2.7, 'H']],
   beats: [
     [-0.6, 'Pre-snap. The nickel defender aligns between the box and the slot receiver. He is responsible for the run if it bounces outside and for the slot receiver if he runs a quick route. He cannot do both.'],
-    [0, 'Snap. The line run-blocks inside zone to the left, so they never pass-set. Under NFL rules linemen may not be more than a yard downfield when a pass that crosses the line is thrown, which is why RPO throws come out fast and short.'],
+    [0, 'Snap. The line blocks inside zone to the left. Why throw so quickly? Watch the guards. Before release, an ineligible lineman can’t get his entire body more than a yard beyond the line unless he maintains a legal block started within that yard on his initial charge.'],
     [0.5, 'The QB rides the ball in Henry\'s belly with his eyes on the nickel. If the nickel stays wide, it is a handoff into a box with one fewer defender.'],
     [0.8, 'The nickel triggers on the run. Lamar pulls the ball and throws the slant into the space he just left.'],
     [1.2, 'The defense guessed right on the run and still lost. That is the point of the RPO: the defender\'s correct reaction becomes the wrong one.']
@@ -565,7 +565,7 @@ const sc_rush3 = {
   recon: 'Illustration of the pattern described in Week 7 post-game analysis: three- and four-man rushes with extra droppers, a clean pocket, completions over the middle to Tee Higgins, and Keondre Jackson targeted in an expanded role. Not a reconstruction of a specific snap; the receiver is generic.'
 };
 
-/* ---------- "The line tells you": five variants from one pre-snap picture ---------- */
+/* ---------- "The line tells you": six variants from one pre-snap picture ---------- */
 function lineScene(kind) {
   const base = {
     los: 40, first: 50, view: { y0: -10, y1: 20 }, t: [-0.4, 2.6], rest: -0.4, tag: 'Watch the linemen', generic: true
@@ -598,7 +598,7 @@ function lineScene(kind) {
     ball: [{ t: 0.6, pass: 'RB', at: 0.66 }], rings: [[0, 0.8, 'LG'], [0, 0.8, 'RG']], end: 2.4,
     beats: [
       [-0.4, 'Pre-snap: 12 personnel, the quarterback under center. Same picture for all five variants.'],
-      [0, 'At the snap the linemen fire out low, pads down, and move forward or sideways together. Coaches call this "low hats." A lineman who steps toward the defense is almost never protecting a pass.'],
+      [0, 'The linemen fire out low, pads down, and move forward or sideways together. Coaches call this “low hats.” Lean run, then check for a fake.'],
       [0.6, 'Linebackers read the guards: when the guards come forward, they "trigger" downhill. Now watch the second level flow with the play.'],
       [1.2, 'Everything is moving the same direction: zone. The back picks his hole off the blocks.']
     ]
@@ -635,7 +635,7 @@ function lineScene(kind) {
     beats: [
       [-0.4, 'Same pre-snap picture.'],
       [0, 'Low hats again: the linemen fire forward as if blocking a run. Their goal is to fool the linebackers, who read them.'],
-      [0.5, 'The tell is subtle: the linemen stop at the line. On a legal pass they cannot be more than one yard downfield when the ball is thrown, so they "sell" the run without climbing to the second level.'],
+      [0.5, 'The line sells the run but stays close to the blue line. Watch the quarterback pull the ball back as the linebackers step up.'],
       [0.9, 'Linebackers step up for the run, then realize. Every step forward is a step they must recover before the routes behind them break open.']
     ]
   });
@@ -660,6 +660,37 @@ function lineScene(kind) {
       [0.9, 'Those linemen release laterally to form a convoy in front of the back. The defense\'s best rushers are now behind the play.']
     ]
   });
+  if (kind === 'fakePull') {
+    // Match the guard's release and the exchange, then hold him in protection.
+    // Use the existing play-action routes. This is a coaching illustration.
+    const fake = lineScene('pa');
+    const run = lineScene('gap');
+    const byId = Object.fromEntries(run.players.map(p=>[p.id,p]));
+    for (const p of fake.players) {
+      const runPlayer = byId[p.id];
+      if (['LT','C','RG','RT','E1','T1','T2'].includes(p.id)) p.m=runPlayer.m;
+      if (['LT','LG','C','RG','RT','E1','T1','T2','RB'].includes(p.id)) p.v=runPlayer.v;
+      if (p.id==='LG') {
+        p.m=[...byId.LG.m.slice(0,2),[T(6.7),-1.6]];
+        p.kind='pp';
+        p.on='E2';
+      }
+      if (p.id==='QB') p.m=[byId.QB.m[0],[T(1.3),-6.5],[T(.3),-8]];
+      if (p.id==='RB') p.m=byId.RB.m.slice(0,3);
+      if (p.id==='W') p.m=[[T(1.6),4],[T(4.6),3.6],[T(4.6),6]];
+      if (p.id==='M') p.m=[[T(4.4),3.4],[T(6),3],[T(7),6.5]];
+      if (p.id==='E2') p.m=[[T(8),0],[T(7.5),-2.7]];
+    }
+    fake.title='Play-action off a guard pull';
+    fake.rings=[[0,1.2,'LG'],[.7,1.5,'QB'],[1.5,2.6,'U']];
+    fake.beats=[
+      [-.4,'Same formation. Find the left guard.'],
+      [0,'He pulls to the right, just as on the gap run. Who follows?'],
+      [.6,'Jackson keeps the ball. The guard stays in protection.'],
+      [1.5,'Find U crossing from the left. The linebackers stepped toward the run and left space behind them.']
+    ];
+    return fake;
+  }
   if (kind === 'gap') return Object.assign(base, {
     title: 'Gap scheme: someone pulls',
     players: [
@@ -679,7 +710,7 @@ function lineScene(kind) {
       [-0.4, 'Same pre-snap picture.'],
       [0, 'One lineman steps backward and runs along the line behind his teammates: a <span class="g" data-g="pull">pull</span>. The rest of the line blocks down, toward the center.'],
       [0.6, 'Linebackers are taught "follow the guard": a pulling guard leads them to the point of attack. That is why offenses use fake pulls on play-action and screens.'],
-      [1.1, 'The puller turns up through the hole and blocks the linebacker. Gap schemes create a new gap with a moving blocker; zone schemes move everyone together.']
+      [1.1, 'Here the guard turns up through the hole to meet a linebacker. Follow the back through the lane behind him.']
     ]
   });
 }
@@ -726,7 +757,7 @@ const VERDICT = {
   smash: {
     C0: ['win', 'X', 0.85, 'Throw the hitch now', 'Cover 0 sends six and leaves every receiver alone with no safety behind him. The ball must come out before the free rusher arrives, and the five-yard hitch is the fastest throw on the field. The pressed corner has no help, so a sharp break wins.'],
     C1: ['ok', 'Y', 2.05, 'A one-on-one, not a read', 'Man coverage spoils the high-low idea: the corner follows the hitch, the man defender trails the corner route, and the free safety can drive on either corner route. Smash becomes isolated matchups. Throw where the leverage is best: here, the tight end against a safety.'],
-    C2: ['win', 'Y', 2.0, 'Smash beats Cover 2', 'This is the concept\'s reason to exist. The Cover 2 corner squats in the flat and cannot cover the hitch in front of him and the corner route behind him. The deep-half safety starts near the hash and arrives late to the sideline. Throw the corner route over the corner\'s head.', { F: { slow: 0.8 }, W: { key: 'RB' } }],
+    C2: ['win', 'Y', 2.0, 'Throw the corner route', 'The cornerback sits on the hitch and the half-field safety gets to the sideline late. Throw over the cornerback. If he sinks and the safety widens earlier, look back to the hitch.', { F: { slow: 0.8 }, W: { key: 'RB' } }],
     C3: ['ok', 'X', 1.05, 'Take the hitch', 'The deep-third corner bails at the snap, so the corner route runs straight into him. The hitch is open underneath because the curl-flat defender is aligned inside. A reliable five or six yards.', { N: { key: 'H' }, S: { key: 'Y' } }],
     C4: ['loss', 'RB', 2.25, 'Quarters takes it away', 'The quarters safety reads the slot: when #2 goes vertical on the corner route, the safety carries him. The corner sits on top of #1 and drives on the hitch. Two defenders for two routes; the checkdown is what is left.'],
     C6: ['win', 'H', 2.05, 'Throw to the Cover 2 side', 'Cover 6 is quarters on one side and Cover 2 on the other. On the left the corner squats and the half-field safety is stretched exactly as against Cover 2, so the corner route is open there. On the quarters side smash is covered. The quarterback must know which half is which before the snap.', { S: { slow: 0.8 }, N: { key: 'RB' } }] },
@@ -734,13 +765,13 @@ const VERDICT = {
     C0: ['loss', 'RB', 1.15, 'Too slow for zero', 'A three-level flood needs about two and a half seconds. Cover 0 brings six and covers everyone man-to-man, so the levels stretch nobody. The quarterback throws hot to the back in the flat for a short gain.'],
     C1: ['ok', 'Y', 2.35, 'Win the matchup or nothing', 'Every receiver has his own defender, so three levels overload no one. Flood becomes the tight end against a safety on the sail route: a matchup an offense with a strong tight end likes, not a schematic win.'],
     C2: ['ok', 'RB', 1.6, 'The flat is free, the sail is a race', 'The squatting corner must choose between the flat route in front of him and the sail route behind him. If he sinks, the flat is open; if he jumps the flat, the deep-half safety has a long way to the sail. The usual answer is the flat for a modest gain.', { RC: { key: 'Y' } }],
-    C3: ['win', 'Y', 2.3, 'Flood beats Cover 3', 'The classic Cover 3 beater. Three receivers attack two defenders on one side: the deep-third corner must carry the go route, which leaves the curl-flat defender alone between the sail behind him and the flat in front of him. Read him and throw the other one.', { S: { key: 'RB' } }],
+    C3: ['win', 'Y', 2.3, 'The sail opens behind the flat defender', 'The deep corner carries the go route. The defender underneath jumps toward the back in the flat. Throw the sail behind him. If he sinks instead, check the back.', { S: { key: 'RB' } }],
     C4: ['ok', 'RB', 1.6, 'Quarters helps over the sail', 'The quarters safety sees the slot break outside and helps over the top of the sail; the corner runs with the go route. The flat is open early, but only for a short gain.', { W: { key: 'Y' } }],
     C6: ['loss', 'RB', 1.6, 'Wrong side of Cover 6', 'The flood ran into the quarters half of Cover 6, where two deep defenders sit over three routes. Against Cover 6 the call belongs on the Cover 2 side, or behind a motion that flips the strength.', { W: { key: 'Y' } }] },
   mesh: {
-    C0: ['win', 'H', 2.2, 'Crossers kill man coverage', 'Crossing routes are poison for man coverage, and Cover 0 has no help inside. The two shallow crossers pass inches apart; their defenders collide in the traffic and one receiver runs away from his man.'],
+    C0: ['win', 'H', 2.2, 'Hit the shallow crosser', 'In this zero look there is no help inside. The two shallow crossers pass inches apart; their defenders collide in the traffic and one receiver runs away from his man.'],
     C1: ['win', 'Y', 2.25, 'Rub the man defenders', 'Same logic as against zero. The robber can take away one crosser, but the second runs away from his trailing defender into open grass. Mesh is a standard third-down answer to Cover 1.', { W: { key: 'H' } }],
-    C2: ['ok', 'H', 1.95, 'Sit down in the window', 'Zone defenders do not chase across the field, so there is no collision. The crossers find the windows between five underneath defenders and sit. A completion, with little room to run after it.'],
+    C2: ['ok', 'H', 1.95, 'Sit down in the window', 'The defenders pass the crossers off here, avoiding the traffic. The crossers find the windows between five underneath defenders and sit. A completion, with little room to run after it.'],
     C3: ['ok', 'H', 1.9, 'Under the hooks', 'Against Cover 3 the crossers run underneath the two hook defenders. The throw is easy; the yards after the catch depend on how fast the curl-flat defender closes.'],
     C4: ['win', 'Y', 2.0, 'Too few defenders underneath', 'Quarters keeps only three defenders underneath, and its safeties start around ten yards deep. Two crossers at five yards outnumber the hook defender, and the safeties are too deep to drive on them.', { M: { key: 'H' } }],
     C6: ['ok', 'H', 1.95, 'Workable, not ideal', 'Underneath, Cover 6 looks like quarters on one side and Cover 2 on the other. The crossers work, but the windows are tighter than against pure quarters.'] },
@@ -968,6 +999,33 @@ const sc_q_motion = {
     [0, 'At the snap the nickel trails him back across the field: man coverage, with one deep safety. Cover 1.']
   ]
 };
+// Read 3, second look. W travels with the back and then takes the flat.
+// The other underneath defenders stretch across the middle in a three-deep zone.
+const sc_q_empty = {
+  generic:true, title:'The back splits out', gun:true, los:40, view:{y0:-9,y1:23},
+  t:[-2.6,2.7], rest:-.15, passPlay:true,
+  players:[
+    ...offense2x2('B',{
+      X:[[7,19]], H:[[16,10],[11,12]], Y:[[37.4,17]], Z:[[46.3,18]],
+      RB:[[41,2.6],[38,4],[25,4.6]], RBk:'route'
+    }).map(p=>p.id==='RB' ? {...p, v:7.8, pre:{t0:-2.45,pts:[[41,-2.5]],v:6.4}} : p),
+    ...sc_q_motion.players.filter(p=>p.kind==='rush').map(p=>({...p})),
+    pOD('LC','CB',7,6,[[8,13],[9,20]],{v:5.7}),
+    pOD('RC','CB',46,6,[[45,14],[44,20]],{v:5.7}),
+    pOD('FS','FS',MID,14,[[28,18],[31,20]],{v:3}),
+    pOD('N','N',16,5,[[12,7],[9,9]],{v:3.2}),
+    pOD('M','M',24,5,[[22,8],[24,7]],{v:2.4}),
+    pOD('S','S',34,10,[[33,8],[32,6],[28,6]],{v:3.5}),
+    pOD('W','W',29,5,[[41,6],[44,6],[47,7]],{pre:{t0:-2.25,pts:[[41,5]],v:6.2},v:3})
+  ],
+  rings:[[-2.25,-.1,'W'],[1.1,2.65,'S']],
+  beats:[
+    [-2.6,'The back leaves the backfield and lines up between Y and Z.'],
+    [-1.4,'The linebacker marked W follows him out.'],
+    [0,'Watch the back cut inside. Does W follow again?'],
+    [1.4,'W widens to the flat. The safety inside takes the crosser. Three defenders stay deep.']
+  ]
+};
 const sc_q_box = {
   generic: true,
   title: 'Count the box', tag: 'Pre-snap', static: false, los: 40, first: 50, view: { y0: -9, y1: 32 }, t: [-0.5, 3.6], rest: -0.5, end: 3.4,
@@ -1006,7 +1064,7 @@ const sc_q_mug = {
     pBD('X1', 'S', 37, 6, [[39.4, 7.6]], { v: 4 }),
   ],
   rings: [[-0.6, 0.1, 'RS'], [-0.6, 0.1, 'TB'], [0.3, 1.4, 'TR'], [0.3, 1.4, 'TB'], [0.3, 1.4, 'KH']],
-  beats: [[-0.6, 'Two linebackers stand in the A-gaps, on either side of the center. The center cannot block both; the protection has to commit before the snap.'], [0, 'At the snap only one of the two linebackers rushes; the other drops. An edge rusher drops too, while a safety blitzes from depth.'], [0.9, 'Four rushers again, but from places the protection did not plan for. This is how a defense "creeps" pressure without sending extra men.']]
+  beats: [[-0.6, 'Five on the line. Two linebackers threaten the A-gaps on either side of the center. Check the safety behind them.'], [0, 'One linebacker and the left edge drop. The safety rushes from six yards deep.'], [0.9, 'Three from the line plus the safety. Count four rushers and seven in coverage.']]
 };
 
 /* ===================== DEFENSIVE FRONTS ===================== */

@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reading the Ravens · Three field studies</title>
+<style>
+:root{
+ --paper:#fcf9f1;--ink:#221c2c;--grape:#4d2789;--ochre:#b37911;--pencil:#554c5a;
+ --body:Georgia,'Times New Roman',serif;--mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;color:var(--foreground,#211b2c);font:16px/1.4 var(--font-sans,system-ui)}
+main{max-width:1070px;margin:auto}
+button{color:inherit;background:transparent;border:0;font:inherit;cursor:pointer;padding:0}
+button:focus-visible,input:focus-visible{outline:3px solid #ca9530;outline-offset:3px}
+nav,.row{display:flex;align-items:center;gap:12px}
+nav{margin:0 0 12px;border-bottom:1px solid var(--border,#bbb7bf);gap:22px}
+nav button{padding:10px 0;border-bottom:3px solid transparent;opacity:.72;font-size:14px;font-weight:600;min-height:44px}
+nav button[aria-pressed=true]{border-color:currentColor;opacity:1}
+button:hover{text-decoration:underline;text-underline-offset:3px}
+[hidden]{display:none!important}
+article{background:var(--paper);color:var(--ink);border-radius:var(--radius,10px);padding:24px 24px 18px;overflow:hidden}
+header,.copy{max-width:660px;margin:0 auto}
+.k,output,.smallcap{font:700 11px/1.55 var(--mono);letter-spacing:.085em;text-transform:uppercase}
+.k{color:var(--grape);display:flex;align-items:center;gap:10px}
+.k:before{content:'';width:25px;height:3px;background:#d7971a}
+h1,h2,p,figure{margin:0}
+h1{font:700 clamp(31px,5.6vw,48px)/1.01 var(--body);letter-spacing:-.048em;margin:8px 0 10px;text-wrap:balance}
+em{color:var(--grape)}
+p{font:18px/1.4 var(--body);text-wrap:pretty}
+#modeNote,.credit,figcaption,.note{font:13px/1.5 var(--font-sans,system-ui);color:var(--pencil)}
+.credit{font-size:11px;margin-top:8px;line-height:1.55}
+.styles{margin:14px 0 0;gap:18px}
+.styles button,.textbtn{min-height:36px;font-size:13px;font-weight:650;color:var(--pencil);border-bottom:2px solid transparent}
+.styles [aria-pressed=true],.textbtn{color:var(--grape);border-color:var(--grape)}
+.styles output{margin-left:auto;color:var(--grape);white-space:nowrap;letter-spacing:0}
+svg{width:100%;height:auto;display:block;overflow:visible}
+#pitch{margin:0 auto;max-width:800px}
+.transport{height:44px}
+.transport button,.answer button{font-weight:650;font-size:14px;min-height:40px;padding:8px 16px;color:#fff;background:var(--grape);border-radius:3px;white-space:nowrap}
+.transport button{min-width:94px}
+input[type=range]{accent-color:var(--grape);width:100%;margin:0;cursor:pointer;min-width:0;height:38px}
+#caption{margin:12px 0 4px;line-height:1.33;min-height:2.66em}
+#modeNote{border-top:1px solid #d5cdbf;margin-top:14px;padding-top:10px;min-height:4em}
+#pair{margin-top:9px}
+#motion{margin:15px auto 10px;max-width:840px}
+.ink{width:100%;mix-blend-mode:multiply;display:block;max-width:470px;margin:4px auto 0}
+#ask{font:700 22px/1.15 var(--body);letter-spacing:-.02em;margin:8px 0 12px}
+.answer{gap:8px;flex-wrap:wrap}
+.answer button{padding:9px 14px}
+.answer button[data-replay]{padding-inline:6px;color:var(--grape);background:none}
+.answer button[aria-pressed=false]{background:#e8e1ee;color:var(--grape)}
+#feedback{font:17px/1.4 var(--body);margin-top:11px}
+#compare{margin-top:12px}
+#compare p{margin:8px 0}
+#compare figure{border-top:1px solid #cec7b6;padding:14px 0 4px;margin-top:16px}
+#compare figcaption{max-width:455px;margin:4px auto}
+#frontart{margin:14px 0 0}
+#alignment{margin:10px auto 0}
+#alignment label{display:block;font:600 13px/1.4 var(--font-sans,system-ui)}
+#alignment .row{justify-content:space-between;font:600 12px var(--mono);color:var(--grape)}
+#aside{margin-top:19px;border-top:1px solid #d6cdb9;padding:14px 0 2px}
+#aside p{margin:6px 0;font:17px/1.45 var(--body)}
+#alignNote{min-height:3em;margin-top:12px}
+#film .copy{max-width:800px}
+@media(max-width:560px){
+ article{padding:16px}nav{gap:13px;justify-content:space-between}nav button{font-size:12px}
+ .k{font-size:10px}.k:before{width:18px}
+ .styles{gap:10px}.styles button{font-size:12px}
+ .styles output{font-size:10px}
+ .answer button{font-size:13px;min-height:42px}
+ p{font-size:17px}#caption{min-height:4em}
+ #pitch,#frontart{width:calc(100% + 24px);margin-left:-12px}
+ #motion{width:calc(100% + 16px);margin-left:-8px}
+ #ask{font-size:20px}
+}
+</style>
+<main>
+<nav aria-label="Design studies">
+ <button data-panel="film" aria-pressed="true">Three field styles</button>
+ <button data-panel="tutor" aria-pressed="false">Read the motion</button>
+ <button data-panel="spread" aria-pressed="false">At the line</button>
+</nav>
+<article id="film">
+<header>
+<div class="k">Indianapolis &nbsp; / &nbsp; Q2 &nbsp; 5:12</div>
+<h1>Who clears <em>the sideline?</em></h1>
+<p>Henry has the ball. A safety is closing from the inside. Watch how Moore, No. 17, gets between them.</p>
+</header>
+<div class="copy">
+<div class="row styles" id="styles" role="group" aria-label="Field treatment">
+ <button data-style="turf" aria-pressed="true">Raised turf</button>
+ <button data-style="ink" aria-pressed="false">Overhead</button>
+ <button data-style="comic" aria-pressed="false">Comic</button>
+ <output id="time" for="seek"></output>
+</div>
+<svg id="pitch" viewBox="0 0 740 390" role="img" aria-label="Henry runs up the left sideline. Moore cuts across the safety’s pursuit. Only these three players are shown."></svg>
+<div class="row transport"><button id="play">▶ Play</button><input id="seek" type="range" min="3.7" max="7.2" step="0.01" value="5.1" aria-label="Time after snap in seconds"></div>
+<p id="caption"></p>
+<div id="modeNote"></div>
+<div class="credit">Estimated paths from the guide’s Indianapolis reconstruction. Three players isolated. Change the view at any point to compare the same instant.</div>
+</div>
+</article>
+
+<article hidden id="tutor">
+<header>
+<div class="k">Chapter 3 &nbsp; / &nbsp; Motion</div>
+<h1>He followed. <em>What do you know?</em></h1>
+<p>Your slot receiver, H, crosses the formation. The nickel defender, N, travels with him. The ball hasn’t moved.</p>
+</header>
+<svg id="motion" viewBox="0 0 700 244" role="img" aria-label="Selected players. H crosses from left to right before the snap. Nickel N follows him."></svg>
+<div class="copy">
+<div id="ask">Which coverage would you suspect first?</div>
+<div class="row answer" id="answer"><button data-guess="man">Man</button><button data-guess="zone">Zone</button><button class="textbtn" data-replay>↺ Motion</button></div>
+<div id="feedback" aria-live="polite"></div>
+<div id="compare" hidden>
+ <p id="follow">Now H cuts back across the field. Watch N and the middle linebacker, M. Who stays with H?</p>
+ <div class="row"><button id="next" class="textbtn">See both endings →</button><button id="reset" class="textbtn">Start over</button></div>
+ <div id="twins" hidden>
+ <svg id="pair" viewBox="0 0 700 303" role="img" aria-label="Two synchronized examples. In the first the nickel stays with H. In the second the nickel releases H to a teammate and holds his zone."></svg>
+ <div class="row"><input type="range" value="1" min="0" max="1" step=".005" id="pairtime" aria-label="Compare both defenses from snap to finish"></div>
+ <p><b>Same motion, different jobs.</b> In the first call, N stays with H. In the second, N lets H cross into a teammate’s area. The defense showed a man clue, then played zone.</p>
+ <p class="note">Two teaching examples. Match coverages can also send a defender with a receiver after the snap. Check what the other defenders do.</p>
+ <figure>
+  <div class="k">Look closer &nbsp; / &nbsp; The turn</div>
+  <img src="turn.png" class="ink" width="1774" height="887" style="height:auto" alt="Three drawings of a defensive back, square, opening his hips and then running.">
+  <figcaption>Freeze on the middle drawing. His hips are turning while his eyes are still upfield. On the next replay, watch who he runs with after the turn.</figcaption>
+ </figure>
+ <div id="test">
+  <p><b>Try it on the next snap.</b> This time a linebacker follows a back out wide. The broadcast cuts away before the snap. What can you tell a friend?</p>
+  <div class="row answer"><button data-check="guess">I’d lean man</button><button data-check="known">I know it’s man</button></div>
+  <p class="note" id="reason" role="status"></p>
+ </div>
+ </div>
+</div>
+</div>
+</article>
+
+<article hidden id="spread">
+<header>
+<div class="k">Chapter 4 &nbsp; / &nbsp; Gaps and techniques</div>
+<h1>Half a step <em>changes the name.</em></h1>
+<p>Find the right guard, RG. Move the defender across his shoulders. Which gap is he closer to now?</p>
+</header>
+<svg id="frontart" viewBox="0 0 740 337" role="img" aria-label="Offensive line. The A gap lies between center and guard, the B gap between guard and tackle."></svg>
+<div class="copy">
+ <div id="alignment">
+ <label for="shade">Move the defensive tackle</label>
+ <input id="shade" type="range" min="0" max="2" step="1" value="2" aria-describedby="alignNote">
+ <div class="row"><span>Inside · 2i</span><span>Head up · 2</span><span>Outside · 3</span></div>
+ </div>
+ <p id="alignNote" aria-live="polite"></p>
+ <div id="aside"><div class="k">Test it on film</div><p>Pause just before the snap to name his alignment. Advance two steps. Did he attack the nearest gap or cross the guard’s face?</p><p class="note">The number describes where he lined up. His assignment depends on the call.</p></div>
+</div>
+</article>
+</main>
+<script>
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const tracks=
+[[3.7,[11.55,7.67],[15.11,11.15],[14.4,13.43]],[3.8,[11.05,7.96],[14.36,11.61],[13.91,13.73]],[3.9,[10.54,8.3],[13.65,11.99],[13.43,14.06]],[4,[10.02,8.65],[13.01,12.36],[12.95,14.45]],[4.1,[9.44,9.05],[12.44,12.82],[12.47,14.86]],[4.2,[8.91,9.65],[11.88,13.29],[12.01,15.26]],[4.3,[8.37,10.3],[11.3,13.81],[11.55,15.63]],[4.4,[7.79,10.94],[10.73,14.34],[11.11,16.02]],[4.5,[7.23,11.6],[10.16,14.88],[10.75,16.53]],[4.6,[6.78,12.37],[9.59,15.44],[10.41,17.06]],[4.7,[6.32,13.12],[9.04,16.03],[10.06,17.56]],[4.8,[5.83,13.86],[8.58,16.64],[9.7,18.06]],[4.9,[5.35,14.59],[8.13,17.25],[9.34,18.56]],[5,[4.9,15.36],[7.69,17.85],[8.97,19.07]],[5.1,[4.55,16.13],[7.26,18.45],[8.61,19.58]],[5.2,[4.23,16.86],[6.83,19.06],[8.34,20.1]],[5.3,[3.92,17.6],[6.49,19.65],[8.09,20.61]],[5.4,[3.68,18.36],[6.25,20.26],[7.82,21.12]],[5.5,[3.45,19.13],[6,20.84],[7.56,21.64]],[5.6,[3.22,19.92],[5.73,21.42],[7.32,22.18]],[5.7,[3.01,20.71],[5.47,21.99],[7.07,22.72]],[5.8,[2.87,21.53],[5.21,22.56],[6.83,23.26]],[5.9,[2.75,22.35],[4.96,23.15],[6.6,23.82]],[6,[2.63,23.17],[4.72,23.76],[6.38,24.39]],[6.1,[2.5,23.99],[4.49,24.36],[6.16,24.95]],[6.2,[2.34,24.72],[4.25,24.97],[5.94,25.52]],[6.3,[2.17,25.42],[4.02,25.59],[5.73,26.09]],[6.4,[2.02,26.12],[3.79,26.22],[5.53,26.66]],[6.5,[1.88,26.82],[3.6,26.84],[5.33,27.23]],[6.6,[1.76,27.47],[3.52,27.44],[5.22,27.78]],[6.7,[1.64,28.12],[3.41,28.03],[5.12,28.33]],[6.8,[1.54,28.78],[3.29,28.63],[5.02,28.87]],[6.9,[1.44,29.45],[3.16,29.22],[4.91,29.43]],[7,[1.33,30.18],[3.03,29.82],[4.8,29.98]],[7.1,[1.22,30.91],[2.9,30.41],[4.69,30.53]],[7.2,[1.13,31.64],[2.82,30.99],[4.58,31.08]]];
+const mix=(a,b,t)=>a+(b-a)*t, pt=(a,b,t)=>a.map((v,i)=>mix(v,b[i],t));
+const line=(a,b,c,w=2,props='')=>`<path d="M${a}L${b}" fill="none" stroke="${c}" stroke-width="${w}" ${props}/>`;
+const poly=(points,c,extra='')=>`<polygon points="${points.join(' ')}" fill="${c}" ${extra}/>`;
+const route=(points,c,w=3,more='')=>`<polyline points="${points.join(' ')}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round" ${more}/>`;
+const label=([x,y],s,c='#fff',size=18,props='')=>`<text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central" fill="${c}" font-family="Arial,sans-serif" font-weight="800" font-size="${size}" ${props}>${s}</text>`;
+const ring=([x,y],r,c,props='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" ${props}/>`;
+const ink='#20182c',gold='#ffd46b',paper='#fffdf2',purple='#562693';
+function disc(p,name,def=false,r=18,edge=def?ink:paper,fill=def?paper:purple){
+ const [x,y]=p;
+ return (def?`<rect x="${x-r}" y="${y-r}" width="${r*2}" height="${r*2}" rx="${.28*r}" fill="${fill}" stroke="${edge}" stroke-width="2.4"/>`:ring(p,r,fill,`stroke="${edge}" stroke-width="2.5"`))+label([x,y+.8],name,def?ink:paper,r*1.04);
+}
+const ball=([x,y])=>`<g transform="translate(${x} ${y}) rotate(-30)"><ellipse rx="11" ry="6.8" fill="#b85625" stroke="#fff4cc" stroke-width="2"/><path d="M-5 0H5M-3 -2v4M0 -2v4M3 -2v4" stroke="white" fill="none" stroke-width="1.3"/></g>`;
+function grain(id){
+ return `<defs><filter id="${id}" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="3" seed="31" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><pattern id="dots" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2.5" cy="2.5" r="1.1" fill="#21153a" opacity=".34"/></pattern></defs>`;
+}
+const seek=$('#seek'), play=$('#play'), pitch=$('#pitch');
+let style='turf',raf=0, motionRAF=0;
+function project([x,y]){
+ const a=x/17,b=(y-4)/31;
+ if(style==='turf'){
+  const depth=a*0.84/(1-a*.16);
+  return pt(pt([50,75],[599,24],b),pt([130,344],[714,292],b),depth);
+ }
+ return [32+676*b,35+316*a];
+}
+function field(){
+ const turf=style==='turf', pop=style==='comic';
+ const quad=(x,y,w,h)=>[[x,y],[x,y+h],[x+w,y+h],[x+w,y]].map(project);
+ const A=quad(0,4,17,31),[tl,tr,br,bl]=A, down=([x,y])=>[x,y+26];
+ let s=grain('rough');
+ if(turf){
+  s+=poly(A.map(p=>[p[0]-6,p[1]+34]),'#e3daca');
+  s+=poly([tl,bl,down(bl),down(tl)],'#112e2c')+poly([bl,br,down(br),down(bl)],'#284736');
+  s+=line([bl[0],bl[1]+6],[br[0],br[1]+6],'#486f3d',9);
+  for(let i=0;i<240;i++){
+   const [x,y]=pt(bl,br,i/240);
+   s+=ring([x,y+18+5*Math.sin(i*i)],.45+Math.abs(Math.cos(i*13)),'#12271f','opacity=".6"');
+  }
+  for(let i=0;i<331;i++){
+   const [x,y]=pt(bl,br,i/331);
+   s+=line([x,y+1],[x+1,y+3+Math.sin(i*17)*3.2],'#558056',1.8);
+  }
+ }
+ s+=poly(A,turf?'#236046':pop?'#f0e2c4':'#153438');
+ for(let y=7;y<32;y+=10)s+=poly(quad(0,y,17,5),pop?'#ead9b8':'#fff',pop?'':'opacity=".05"');
+ s+=poly(quad(0,32,17,3),pop?'#d9b056':'#153830');
+ s+='<clipPath id="top">'+poly(A,'white')+'</clipPath><g clip-path="url(#top)">';
+ s+=poly(quad(0,4,17,31),'white',pop?'filter="url(#rough)" opacity=".13"':'filter="url(#rough)" opacity=".23"');
+ s+='</g>';
+ if(pop)s+=poly(A,'url(#dots)','opacity=".37"');
+ const chalk=pop?'#685841':paper;
+ for(let y=7;y<=32;y+=5){
+   s+=line(project([0,y]),project([17,y]),chalk,y===32?4:1.75,y===32?'':'opacity=".5"');
+   if((32-y)%10===0&&y<32){
+    let [x,yy]=project([12,y]);
+    s+=label([x,yy],32-y,chalk,41,`opacity=".39" transform="rotate(${turf?-5:0},${x},${yy})" style="font-family:Georgia,serif;font-weight:bold"`);
+   }
+ }
+ for(let y=5;y<32;y++){
+  for(let x of [0,16.3])s+=line(project([x,y]),project([x+.63,y]),chalk,1.8,'opacity=".68"');
+ }
+ s+=line(tl,tr,chalk,5)+line(bl,br,chalk,2);
+ if(pop)s+=poly(A,'none',`stroke="${ink}" stroke-width="4"`);
+ const [gx,gy]=project([8.5,33.5]);
+ s+=label([gx,gy],'IND',pop?ink:paper,22,`letter-spacing="4" transform="rotate(${turf?-110:-90} ${gx} ${gy})"`);
+ const [px,py]=project([0,32]);
+ s+=`<rect x="${px-5}" y="${py-12}" width="10" height="16" fill="#ec6e32" stroke="#ffe2aa" stroke-width="1.5"/>`;
+ pitch.innerHTML=s+'<g id="players"></g>';
+}
+function sample(t){
+ const z=(t-3.7)*10,i=Math.max(0,Math.min(34,Math.floor(z)));
+ return [1,2,3].map(n=>pt(tracks[i][n],tracks[i+1][n],z-i));
+}
+function burst([x,y]){
+ const path=Array.from({length:28},(_,i)=>{
+ const a=i/28*2*Math.PI,r=i%2?25:43+11*Math.sin(i*3.55);
+ return [x+r*Math.cos(a)*1.13,y+r*Math.sin(a)];
+ });
+ return poly(path,'#ffc844',`stroke="${ink}" stroke-width="3"`);
+}
+function draw(){
+ const t=+seek.value, pop=style==='comic', turf=style==='turf', pts=sample(t).map(project);
+ const [henry,moore,safety]=pts, frozen=t>=4.94&&t<5.55;
+ let s='';
+ for(let k=0;k<3;k++){
+   let trail=Array.from({length:27},(_,i)=>project(sample(mix(Math.max(3.7,t-1.6),t,i/26))[k]));
+   const color=k===0?(pop?purple:gold):k===1?(pop?ink:'#decafa'):(pop?'#90642c':'white');
+   if(pop){
+     for(let j=-1;j<2;j++)s+=route(trail.slice(2+Math.abs(j)*4).map(([x,y])=>[x,y+j*6]),color,j===0?4:1.7);
+   }else{
+     for(let j=1;j<trail.length;j++)s+=line(trail[j-1],trail[j],color,(k===0?7:4)*Math.sqrt(j/26),`opacity="${.15+.68*j/26}"`);
+   }
+ }
+ if(pop&&frozen)s+=burst(pt(moore,safety,.5));
+ const radius=16-(turf?3.5:1.75)*Math.min(1,Math.max(0,(t-5.62)/.7));
+ for(let k of [2,1,0]){
+   const [x,y]=pts[k],r=radius;
+   if(turf)s+=`<ellipse cx="${x-1}" cy="${y+4}" rx="16" ry="8" fill="#0a251b" opacity=".5"/>`;
+   if(k===0)s+=ring([x,y],r+3.4,'none',`stroke="${pop?ink:gold}" stroke-width="2.6"`);
+   if(turf)s+=disc([x,y+4], '', k===2,r,'#292135',k===2?'#808e89':'#321a56');
+   s+=disc([x,y],['22','17','0'][k],k===2,r,k===0?gold:k===2||pop?ink:paper);
+ }
+ s+=ball([henry[0]+radius-1,henry[1]-.65*radius]);
+ if(t>=4.5 && t<5.87){
+  const [x,y]=moore,tx=x+90,ty=y-77;
+  const c=pop?ink:paper;
+  s+=`<path d="M${tx-23} ${ty+13} Q${x+24} ${ty+10} ${x+13} ${y-22} l-3 -13 m3 13 l10 -7" fill="none" stroke="${c}" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>`;
+  s+=label([tx,ty],'Moore',c,22,`style="font-family:Georgia,serif;font-style:italic"`);
+ }
+ $('#players').innerHTML=s;
+ $('#time').textContent='+'+t.toFixed(2)+' s';
+ $('#caption').innerHTML=t<4.6?'<b>Find the angle.</b> Moore is coming from the right. The white square, No. 0, is trying to cut Henry off.':t<5.8?'<b>Watch No. 17.</b> Moore gets across the safety’s path. Henry can stay outside, along the top edge of the field.':'<b>Look at the pylon.</b> Henry stays closer to the sideline than either of the other two players.';
+}
+function stop(){cancelAnimationFrame(raf);raf=0;play.textContent='▶ Play'}
+play.onclick=()=>{
+ if(raf)return stop();
+ let start=+seek.value;if(start>=7.199)start=3.7;
+ const began=performance.now();play.textContent='Ⅱ Pause';
+ const frame=now=>{seek.value=start+(now-began)/2000;draw();if(+seek.value>=7.2)stop();else raf=requestAnimationFrame(frame)};
+ raf=requestAnimationFrame(frame);
+};
+seek.oninput=()=>{stop();draw()};
+function chooseStyle(b){
+ style=b.dataset.style;all('[data-style]').forEach(x=>x.setAttribute('aria-pressed',x===b));
+ $('#modeNote').textContent=({turf:'A cutaway for short replays. The raised edge makes the sideline stand out. Perspective compresses distance, so use the overhead view to judge a gap.',ink:'Use this view to judge the gap between players. Gold follows the ball and the trails fade behind each runner.',comic:'A single burst marks where the paths meet. It belongs on the replay, after the reader has made a prediction. Its timing is approximate.'})[style];
+ field();draw()
+}
+all('[data-style]').forEach(b=>b.onclick=()=>chooseStyle(b));chooseStyle($('[data-style]'));
+
+function grid(x,y,w,h,los){
+ let s=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="#16383b"/>`;
+ for(let i=1;i<=5;i++)s+=line([x+w*i/6,y],[x+w*i/6,y+h],'#c1d9cb',1,'opacity=".15"');
+ for(let i=-1;i<=1;i++)s+=line([x,los+i*62],[x+w,los+i*62],i===0?'#64bce6':'#cbdad1',2,i?'opacity=".2"':'');
+ return s;
+}
+function pre(u){
+ const H=pt([134,187],[523,187],u),N=pt([142,62],[525,62],Math.max(0,(u-.1)/.9));
+ let s=grid(0,0,700,244,130);
+ for(let i=-2;i<=2;i++)s+=disc([350+i*39,149],['LT','LG','C','RG','RT'][i+2],false,16);
+ s+=disc([350,226],'QB',false,16)+ball([350,126]);
+ for(let x of [64,636])s+=disc([x,147],x===64?'X':'Z')+disc([x,95],'CB',true,17);
+ for(let [x,y] of [[267,108],[335,108],[397,108],[453,108],[302,25],[410,25]])s+=ring([x,y],11,'#abbeb8');
+ for(let [p,name,c] of [[H,'H','#dfccff'],[N,'N',gold]]){
+  s+=line([134,p[1]],p,c,3,'stroke-dasharray="7 7"');
+  s+=ring([134,p[1]],12,'none',`stroke="${c}" stroke-width="2" opacity=".8"`);
+  s+=disc(p,name,name==='N',20,name==='N'?gold:paper);
+ }
+ $('#motion').innerHTML=s;
+}
+function pair(u){
+ let s='';
+ for(let i=0;i<2;i++){
+  const x=i*356;
+  s+=label([x+172,18],i?'B   /   ZONE':'A   /   MAN',purple,17,'letter-spacing="1.5"')+grid(x,44,344,259,224);
+  const rec=[[x+283,252],[x+263,187],[x+50,169]];
+  const n=[[x+287,143],[x+256,136],i?[x+224,101]:[x+78,137]];
+  const m=[[x+134,95],[x+133,97],i?[x+80,136]:[x+134,95]];
+  for(let [p,id] of [[m,'M'],[n,'N'],[rec,'H']]){
+   const k=u<.28?0:1,v=k===0?u/.28:(u-.28)/.72;
+   const now=pt(p[k],p[k+1],v);
+   s+=route([...p.slice(0,k+1),now],id==='H'?'#dccaef':id==='N'?gold:'#9ab2a6',3,'stroke-dasharray="6 6"');
+   s+=disc(now,id,id!=='H',17,id==='N'?gold:paper,id==='M'?'#bdd4ca':id==='N'?paper:purple);
+  }
+  s+=label([x+116,276],u<.6?'Watch N':i?'M picks up H':'N follows H',paper,19);
+ }
+ $('#pair').innerHTML=s;
+}
+function animate(fn,duration){
+ cancelAnimationFrame(motionRAF);
+ if(reduce){fn(1);return}
+ const a=performance.now();
+ function step(now){const u=Math.min(1,(now-a)/duration);fn(u);if(u<1)motionRAF=requestAnimationFrame(step)}
+ motionRAF=requestAnimationFrame(step)
+}
+pre(1);
+$('[data-replay]').onclick=()=>animate(pre,1900);
+all('[data-guess]').forEach(b=>b.onclick=()=>{
+ all('[data-guess]').forEach(x=>x.setAttribute('aria-pressed',x===b));
+ $('#feedback').innerHTML=(b.dataset.guess==='man'?'<b>That’s a good first read.</b>':'<b>Zone is possible.</b>')+' A defender who travels makes me lean man. I’d still want to see the snap.';
+ $('#compare').hidden=false;
+});
+const compareTime=$('#pairtime');
+$('#next').onclick=()=>{
+ $('#twins').hidden=false;$('#next').textContent='Replay both →';
+ pre(1);animate(u=>{compareTime.value=u;pair(u)},2550)
+};
+compareTime.oninput=()=>{cancelAnimationFrame(motionRAF);pair(+compareTime.value)};
+all('[data-check]').forEach(b=>b.onclick=()=>{
+ all('[data-check]').forEach(x=>x.setAttribute('aria-pressed',x===b));
+ $('#reason').textContent=b.dataset.check==='guess'?'Exactly. You have a useful clue. The next question is whether he carries the back across another defender’s area.':'Think of the second ending. A zone defense can travel before the snap. What evidence would change your mind?';
+});
+$('#reset').onclick=()=>{
+ cancelAnimationFrame(motionRAF);pre(1);
+ all('[data-guess],[data-check]').forEach(b=>b.removeAttribute('aria-pressed'));
+ $('#feedback').textContent=$('#reason').textContent='';
+ $('#compare').hidden=$('#twins').hidden=true;$('#next').textContent='See both endings →';$('[data-guess]').focus({preventScroll:true});
+};
+function align(){
+ const v=+$('#shade').value,tx=484+(v-1)*32;
+ let s=grain('print');
+
+ s+='<rect x="4" y="12" width="732" height="303" fill="#efe9d9"/>';
+ s+='<rect x="4" y="12" width="732" height="303" fill="white" opacity=".17" filter="url(#print)"/>';
+ for(let i=0;i<=6;i++){
+   const x=28+i*114;s+=line([x,23],[x,303],'#726a5c',1,'opacity=".3" stroke-dasharray="4 7"');
+   if(i===3)continue;
+   const mid=x+(i<3?57:-57);
+   const active=(v===0&&i===4)||(v===2&&i===5);
+   if(active)s+=`<path d="M${mid-19} 285l6 -163 21 -10 14 181 -32 2z" fill="#edb33f" opacity=".55"/>`;
+   s+=label([mid,266],i===0||i===6?'C':i===1||i===5?'B':'A',active?purple:'#796c5c',28);
+ }
+ s+=line([10,153],[730,153],'#649eaa',3);
+ for(let i=0;i<5;i++){
+  let x=142+114*i;
+  const on=i===3;
+  s+=`<g transform="translate(${x} 201)"><path d="M-39 8 Q-46 -15 -31 -23 Q0 -34 31 -23 Q46 -15 39 8 L29 23 Q0 32 -29 23Z" fill="${on?purple:'#544863'}" stroke="#241934" stroke-width="3"/><path d="M-34 -11l7 25M34 -11l-7 25" stroke="#e0b656" stroke-width="4" fill="none"/></g>`;
+  s+=ring([x,182],20,'#21152f','stroke="#fcfaf0" stroke-width="2"');
+  s+=line([x,163],[x,200],'#ac8fcb',4);
+  s+=label([x,214],['LT','LG','C','RG','RT'][i],paper,17);
+ }
+ s+=ball([370,153]);
+ s+=label([tx,48],['2i','2','3'][v],purple,34,'style="font-family:Georgia,serif"');
+ s+=line([tx,73],[tx,185],'#bb7615',2.5,'stroke-dasharray="5 6"');
+ s+=disc([tx,111],'DT',true,25);
+ s+=label([121,45],'DEFENSE',ink,15,'letter-spacing="3"')+label([123,110],'↓',ink,34);
+ $('#frontart').innerHTML=s;
+ $('#shade').setAttribute('aria-valuetext',['2i, inside shoulder','2, head up','3, outside shoulder'][v]);
+ $('#alignNote').innerHTML=['<b>2i technique.</b> His helmet is over the guard’s inside shoulder, closer to the A gap between guard and center.','<b>2 technique.</b> He’s head up on the guard. Either gap is within reach. Wait for his first step.','<b>3 technique.</b> His helmet is over the guard’s outside shoulder, closer to the B gap between guard and tackle.'][v];
+}
+$('#shade').oninput=align;align();
+all('[data-panel]').forEach(b=>b.onclick=()=>{
+ stop();cancelAnimationFrame(motionRAF);
+ all('article').forEach(el=>el.hidden=el.id!==b.dataset.panel);
+ all('[data-panel]').forEach(x=>x.setAttribute('aria-pressed',x===b));
+});
+</script>
+</html>

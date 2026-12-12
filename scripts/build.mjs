@@ -7,8 +7,8 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 const root = new URL('../', import.meta.url);
 const read = (p) => readFileSync(new URL(p, root), 'utf8');
 
-// Script order matters: engine → scenes → plates → film → init (init calls boot() and uses everything above).
-const JS_ORDER = ['engine', 'players', 'scenes', 'plates', 'film', 'init'];
+// Script order matters: engine → players → scenes → plates → film → studies → init (init calls boot() and uses everything above).
+const JS_ORDER = ['engine', 'players', 'scenes', 'plates', 'film', 'studies', 'init'];
 
 const head = read('src/head.html') + '\n<style>\n' + read('src/editorial.css')
   .replace(/brush\((top|bottom)\)/g, (_, edge) => {

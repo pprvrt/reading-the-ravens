@@ -170,7 +170,7 @@ const openingRead = {
 };
 
 const stretchRead = {
-  scene:sc_oz, situation:{down:'1st & 10', spot:'IND 32', clock:'Q2 5:12'}, showBall:true,
+  scene:sc_oz, secondLook:'sideline', situation:{down:'1st & 10', spot:'IND 32', clock:'Q2 5:12'}, showBall:true,
   setup:'Henry is seven yards deep. The Colts have crowded the line, but two safeties are waiting behind it. Even if Henry breaks through, someone has to get in front of those two.',
   key:'FS', alt:'Henry runs left. Bateman meets the first safety. The other safety, No. 0, is angling across from the right.',
   intro:['Find the last safety.', 'Look for the white square marked 0. Press Play and follow his path toward Henry (22). Watch the purple jerseys between them.'],
@@ -321,6 +321,7 @@ function filmRead(host,read) {
     if (dialog.open) dialog.append(prompt);
     else grid.append(prompt);
   });
+  const secondLook = read.secondLook && document.getElementById(read.secondLook);
   let answered = false, result, lastCopy;
   function tell(title,text) {
     if (heading.textContent === title && lastCopy === text) return;
@@ -349,6 +350,7 @@ function filmRead(host,read) {
       else tell(...read.question);
       return;
     }
+    if (secondLook && secondLook.hidden && t>=scene.end) secondLook.hidden=false;
     read.story(t,stop,tell);
   };
   B.limit(stop,read.alt,!read.showBall);
@@ -376,7 +378,7 @@ const evidence = [
   'A safety is 14 yards deep in the middle. The other defensive backs are within six yards of the line.',
   'H crosses from left to right. The nickel moves from the left slot toward the right with him.',
   'Eight defenders near the line, two corners close to the wideouts and one deep safety.',
-  'Four down linemen and two linebackers close to the center threaten the protection.',
+  'Five defenders crowd the line, including a linebacker in each A-gap. A safety is six yards deep.',
   'All five offensive linemen have retreated from the blue line.',
   'Both corners retreat downfield. One safety stays deep in the middle. Four defenders spread underneath.'
 ];
@@ -386,6 +388,11 @@ const variants = {
     explain:'Two backs and one tight end make 21. Count the fullback even when he lines up directly behind the quarterback.'}),
   2: ()=>({scene:buildLab('C2','mesh'),ans:0,evidence:'Two defenders align 13 yards deep, one on each side.',
     explain:'Two safeties split the deep field. The corners stay short after the snap, confirming Cover 2 in this example.'}),
+  3: ()=>({scene:sc_q_empty,ans:1,
+    q:'The back splits out and W follows. You lean man. What would make you reconsider after the snap?',
+    opts:['W follows the back all the way inside','W stays outside and a teammate takes the back','A lineman rushes','The quarterback drops back'],
+    evidence:'The back has split out between Y and Z. The linebacker W has moved out with him.',
+    explain:'The back cuts inside. W stays in the flat, the safety picks up the back and three defenders split the deep field. The first clue favored man. This time the defense plays Cover 3.'}),
   6: ()=>({scene:lineScene('run'),ans:0,opts:['Run: the guards step forward and right','Pass: both tackles retreat','Screen: the line releases after a pass set'],
     evidence:'The guards cross the blue line and move right.',
     explain:'Forward steps in the same direction suggest zone blocking. Play-action can copy these steps, so check the exchange next.'}),
@@ -405,7 +412,7 @@ function shuffle(values) {
 function mountQuiz(host,q,n,total) {
   host.className = 'quiz';
   hx('div',{class:'qn'},host,'Read '+n+' of '+total+' · '+q.kind);
-  hx('h5',null,host,q.q);
+  const question = hx('h5',null,host,q.q);
   const grid = hx('div',{class:'fig-grid'},host);
   const left = hx('div',null,grid), right = hx('div',null,grid);
   const opts = hx('div',{class:'opts'},right);
@@ -416,6 +423,7 @@ function mountQuiz(host,q,n,total) {
   const B = Board(left,q.scene,{noAuto:true,static:q.scene.static,beatsHost:beats});
   const original = q;
   function reset() {
+    question.textContent = q.q;
     if (B.scene !== q.scene) B.setScene(q.scene);
     B.limit(q.freeze ?? 0,q.evidence || evidence[n-1]);
     B.seek(B.stop);

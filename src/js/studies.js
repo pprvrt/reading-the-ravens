@@ -1,0 +1,353 @@
+// The small studies isolate an assignment or a movement. Only the sideline
+// replay uses film coordinates. All the other drawings are teaching examples.
+const studies = (() => {
+  const ink = '#20182c', gold = '#ffd46b', paper = '#fffdf2', purple = '#562693';
+  const mix = (a,b,t) => a+(b-a)*t;
+  const pt = (a,b,t) => a.map((v,i)=>mix(v,b[i],t));
+  const line = (a,b,c,w=2,props='') => `<path d="M${a}L${b}" fill="none" stroke="${c}" stroke-width="${w}" ${props}/>`;
+  const poly = (points,c,extra='') => `<polygon points="${points.join(' ')}" fill="${c}" ${extra}/>`;
+  const ring = ([x,y],r,c,props='') => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" ${props}/>`;
+  const label = ([x,y],s,c=paper,size=18,props='') =>
+    `<text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central" fill="${c}" font-family="var(--sans)" font-weight="800" font-size="${size}" ${props}>${s}</text>`;
+  function disc([x,y],name,def=false,r=18,edge=def?ink:paper,fill=def?paper:purple) {
+    const shape = def
+      ? `<rect x="${x-r}" y="${y-r}" width="${r*2}" height="${r*2}" rx="${.28*r}" fill="${fill}" stroke="${edge}" stroke-width="2.4"/>`
+      : ring([x,y],r,fill,`stroke="${edge}" stroke-width="2.5"`);
+    return shape + label([x,y+.6],name,def?ink:paper,r*1.04);
+  }
+  function ball([x,y]) {
+    return `<g transform="translate(${x} ${y}) rotate(-30)"><ellipse rx="11" ry="6.8" fill="#b85625" stroke="#fff4cc" stroke-width="2"/><path d="M-5 0H5M-3 -2v4M0 -2v4M3 -2v4" stroke="white" fill="none" stroke-width="1.3"/></g>`;
+  }
+  function grid(w,h,los) {
+    let s = `<rect width="${w}" height="${h}" fill="#17373a"/>`;
+    for(let i=1;i<6;i++) s+=line([w*i/6,0],[w*i/6,h],'#c1d9cb',1,'opacity=".15"');
+    for(let y=los-62;y>0;y-=62) s+=line([0,y],[w,y],'#cbdad1',2,'opacity=".2"');
+    return s+line([0,los],[w,los],'#64bce6',2);
+  }
+  function arrow(points,c,w=3) {
+    const [x,y]=points.at(-1), [a,b]=points.at(-2);
+    const angle=Math.atan2(y-b,x-a)*180/Math.PI;
+    return `<polyline points="${points.join(' ')}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round"/>
+      <path d="M-11 -7L2 0L-11 7" fill="none" stroke="${c}" stroke-width="${w}" transform="translate(${x} ${y}) rotate(${angle})"/>`;
+  }
+
+  // A single clock for both halves of a comparison. No autoplay on scroll.
+  function clock(root, draw, seconds, title, start=0, finish=1, poster=finish) {
+    const controls = root.querySelector('.study-time');
+    let raf=0, untouched=true;
+    const play = action(controls,'Play',()=>{
+      if(raf) return pause();
+      const from = untouched || +seek.value >= finish ? start : +seek.value;
+      untouched=false;
+      const began = performance.now();
+      play.textContent='Pause';
+      function tick(now) {
+        const t=from+(now-began)*(finish-start)/(seconds*1000);
+        seek.value=t;
+        render();
+        if(t>=finish) pause();
+        else raf=requestAnimationFrame(tick);
+      }
+      raf=requestAnimationFrame(tick);
+    });
+    const seek = hx('input',{type:'range',min:start,max:finish,step:.005,'aria-label':title},controls);
+    function render() {
+      const t=+seek.value;
+      seek.setAttribute('aria-valuetext',start ? t.toFixed(2)+' seconds after the snap' : Math.round(t*100)+'% of comparison');
+      draw(t);
+    }
+    function pause() {
+      cancelAnimationFrame(raf);
+      raf=0;
+      play.textContent=+seek.value>=finish?'Replay':'Play';
+    }
+    seek.oninput=()=>{ untouched=false; pause(); render(); };
+    seek.value=poster;
+    pause();
+    render();
+    return {play:()=>{pause();seek.value=start;play.click();},pause};
+  }
+
+  function motion(root) {
+    const before = root.querySelector('.motion-before svg');
+    const after = root.querySelector('.motion-after');
+    const pair = after.querySelectorAll('svg');
+    function pre(u) {
+      let s=grid(700,244,130);
+      for(let i=-2;i<=2;i++) s+=disc([350+i*39,149],['LT','LG','C','RG','RT'][i+2],false,16);
+      s+=disc([350,222],'QB',false,16)+ball([350,126]);
+      for(const x of [64,636]) s+=disc([x,147],x===64?'X':'Z')+disc([x,95],'CB',true,17);
+      for(const p of [[267,108],[335,108],[397,108],[453,108],[302,25],[410,25]]) s+=ring(p,11,'#abbeb8');
+      for(const [name,y,t,c] of [['H',187,u,'#dfccff'],['N',62,Math.max(0,(u-.1)/.9),gold]]) {
+        const p=[mix(134,523,t),y];
+        s+=line([134,y],p,c,3,'stroke-dasharray="7 7"')+ring([134,y],12,'none',`stroke="${c}" stroke-width="2"`);
+        s+=disc(p,name,name==='N',20,c);
+      }
+      before.innerHTML=s;
+    }
+    function compare(u) {
+      pair.forEach((canvas,i)=>{
+        let s=grid(344,275,213);
+        const routes={
+          H:[[283,245],[263,178],[50,157]],
+          N:[[287,134],[256,126],i?[224,94]:[80,123]],
+          M:[[134,73],[133,77],i?[80,123]:[134,73]]
+        };
+        for(const [id,p] of Object.entries(routes)){
+          const now=u<.28?pt(p[0],p[1],u/.28):pt(p[1],p[2],(u-.28)/.72);
+          const points=u<.28?[p[0],now]:[p[0],p[1],now];
+          const c=id==='N'?gold:id==='M'?'#bdd4ca':'#dccaef';
+          s+=`<polyline points="${points.join(' ')}" stroke="${c}" stroke-width="3" stroke-dasharray="6 6" fill="none"/>`;
+          s+=disc(now,id,id!=='H',18,id==='N'?gold:paper,id==='M'?c:id==='N'?paper:purple);
+        }
+        canvas.innerHTML=s+label([172,32],i?'Zone':'Man',paper,23);
+      });
+    }
+    pre(1);
+    let frame;
+    const comparison=clock(after,compare,2.7,'Watch both coverages after the snap');
+    root.querySelector('[data-replay]').onclick=()=>{
+      cancelAnimationFrame(frame);
+      comparison.pause();
+      const start=performance.now();
+      function tick(now) {
+        const u=Math.min(1,(now-start)/1900);
+        pre(u);
+        if(u<1) frame=requestAnimationFrame(tick);
+      }
+      frame=requestAnimationFrame(tick);
+    };
+    const choices=root.querySelectorAll('[data-guess]');
+    for(const choice of choices) choice.onclick=()=>{
+      cancelAnimationFrame(frame);
+      pre(1);
+      choices.forEach(b=>b.setAttribute('aria-pressed',String(b===choice)));
+      root.querySelector('.feedback').textContent=(choice.dataset.guess==='man'
+        ? 'That’s a good first read. A defender who travels often has his man.'
+        : 'Zone is possible. Travel usually points to man, but the defense can sell that look.')+' Watch what happens next.';
+      after.hidden=false;
+      if(!RM) comparison.play();
+    };
+  }
+
+  function shade(root) {
+    const slider=root.querySelector('input'), svg=root.querySelector('svg');
+    slider.oninput=()=>{
+      const v=+slider.value, tx=484+(v-1)*32;
+      let s='';
+      for(let i=0;i<6;i++) {
+        const x=85+114*i;
+        const active=(v===0&&i===3)||(v===2&&i===4);
+        s+=line([x,47],[x,295],'#726a5c',1,'opacity=".36" stroke-dasharray="4 7"');
+        if(active) s+=`<path d="M${x-19} 285l6 -163 21 -10 14 181 -32 2z" fill="#edb33f" opacity=".62"/>`;
+        s+=label([x,266],'CBAABC'[i],active?purple:'#726451',28);
+      }
+      s+=line([10,153],[730,153],'#649eaa',3);
+      for(let i=0;i<5;i++){
+        const x=142+114*i;
+        s+=`<g transform="translate(${x} 201)"><path d="M-39 8 Q-46 -15 -31 -23 Q0 -34 31 -23 Q46 -15 39 8 L29 23 Q0 32 -29 23Z" fill="${i===3?purple:'#544863'}" stroke="#241934" stroke-width="3"/><path d="M-34 -11l7 25M34 -11l-7 25" stroke="#e0b656" stroke-width="4" fill="none"/></g>`;
+        s+=ring([x,182],20,'#21152f','stroke="#fcfaf0" stroke-width="2"');
+        s+=line([x,163],[x,200],'#ac8fcb',4);
+        s+=label([x,214],['LT','LG','C','RG','RT'][i],paper,17);
+      }
+      svg.innerHTML=s+ball([370,153])+label([tx,48],['2i','2','3'][v],purple,34)
+        +line([tx,73],[tx,185],'#bb7615',2.5,'stroke-dasharray="5 6"')
+        +disc([tx,111],'DT',true,25)+label([148,66],'DEFENSE',ink,17,'letter-spacing="3"')+label([148,109],'↓',ink,30);
+      slider.setAttribute('aria-valuetext',['2i, inside shoulder','2, head up','3, outside shoulder'][v]);
+      root.querySelector('figcaption').innerHTML=[
+        '<b>2i technique.</b> Inside shoulder, closer to the A gap between guard and center.',
+        '<b>2 technique.</b> Head up on the guard. Either gap is within reach. Wait for his first step.',
+        '<b>3 technique.</b> Outside shoulder, closer to the B gap between guard and tackle.'
+      ][v];
+    };
+    slider.oninput();
+  }
+
+  function shells(root) {
+    const svg=root.querySelector('svg'), buttons=root.querySelectorAll('button');
+    const start=[[95,180],[260,101],[500,101],[665,180]];
+    const calls=[
+      {count:2,end:[[92,201],[190,59],[570,59],[668,201]],
+       text:'Each safety takes a deep half. In this example both corners stay short. Watch the space behind them.'},
+      {count:4,end:[[95,59],[285,59],[475,59],[665,59]],
+       text:'The corners drop alongside the safeties. Against four vertical routes, each of these four defenders takes a deep quarter.'},
+      {count:3,end:[[127,59],[254,194],[380,59],[633,59]],
+       text:'The left safety comes down. The other safety takes the middle third. The corners take the two outside thirds.'}
+    ];
+    let frame;
+    function select(i,animate) {
+      cancelAnimationFrame(frame);
+      const {count,end,text}=calls[i];
+      buttons.forEach((b,k)=>b.setAttribute('aria-pressed',String(i===k)));
+      root.querySelector('figcaption').textContent=text;
+      svg.setAttribute('aria-label',text);
+      const begin=performance.now();
+      function tick(now) {
+        const t=animate?Math.min(1,(now-begin)/1550):1;
+        const u=t*t*(3-2*t);
+        let s=grid(760,284,243);
+        for(let j=0;j<count;j++){
+          const w=760/count;
+          s+=`<path d="M${j*w+5} 8h${w-10}l-5 104 -17 -5 -8 12 -23 -9 -12 7 -32 -8 -12 6 -${w-124} -6Z" fill="${j%2?'#8ebabc':'#b198ff'}" opacity="${.31*Math.max(0,2*u-1)}"/>`;
+        }
+        start.forEach((p,k)=>{
+          const corner=k===0||k===3;
+          const pos=pt(p,end[k],u);
+          s+=ring(p,11,'none','stroke="#c2d7d0" stroke-width="1.6" stroke-dasharray="4 3"');
+          s+=line(p,pos,corner?'#c2d7d0':gold,2.4,'stroke-dasharray="6 5"');
+          s+=disc(pos,corner?'CB':'S',true,20,corner?ink:gold,corner?paper:gold);
+        });
+        svg.innerHTML=s+ball([380,243]);
+        if(t<1) frame=requestAnimationFrame(tick);
+      }
+      tick(begin);
+    }
+    buttons.forEach((b,i)=>b.onclick=()=>select(i,!RM));
+    select(0,false);
+  }
+
+  function rush(root) {
+    root.querySelectorAll('svg').forEach((svg,i)=>{
+      let s=grid(350,235,130);
+      const jobs=[[23,83],[112,83],[186,83],[322,83],[238,35]];
+      const threats=i?[0,2,3,4]:[0,1,2,3];
+      const paths=i?[[62,137],[161,24],[165,137],[314,189],[239,135]]
+        :[[62,137],[119,137],[199,137],[278,137],[277,23]];
+      jobs.forEach((p,j)=>{
+        const attacks=threats.includes(j);
+        s+=arrow([p,paths[j]],attacks?gold:'#a9c5cb',attacks?3.5:2);
+        s+=disc(p,['E','T','T','E','S'][j],true,14.5);
+      });
+      const tackles=i?[244,154]:[275,154];
+      [[65,154],[117,154],[171,154],[210,154],tackles].forEach((p,j)=>{
+        s+=disc(p,['LT','LG','C','RG','RT'][j],false,16,j===4?gold:paper);
+      });
+      if(i) s+=arrow([[309,196],[215,204]],gold,3.5);
+      svg.innerHTML=s+disc([171,205],'QB',false,16)+label([85,27],i?'Exchange':'Four linemen',paper,15);
+    });
+  }
+
+  function smash(root) {
+    const svg=root.querySelector('svg'),choices=root.querySelectorAll('button');
+    function show(i) {
+      choices.forEach((b,k)=>b.setAttribute('aria-pressed',String(i===k)));
+      const cb=[[516,167],[515,83],[516,130]][i];
+      const target=[[478,58],[552,194]][i];
+      let s=grid(640,306,256)+line([611,0],[611,306],paper,4);
+      s+=arrow([[294,257],[294,135],[430,49]],'#d9c0ff',4);
+      s+=arrow([[552,257],[552,185],[532,202]],'#d9c0ff',4);
+      s+=disc([294,257],'2')+disc([552,257],'1');
+      s+=line([182,82],[374,56],'#abc5bc',2,'stroke-dasharray="6 6"')+disc([182,82],'S',true,19);
+      s+=disc(cb,'CB',true,21,gold);
+      if(target) {
+        s+=ring(target,29,'#ffd46b35','stroke="#ffc956" stroke-width="3" stroke-dasharray="7 3"');
+        root.querySelector('figcaption').innerHTML=i===0
+          ? 'You took the hitch. The deeper throw has a window <b>if the safety arrives late.</b> Now try sinking with the deep route.'
+          : 'You squeezed the deep throw. The quarterback can check the short hitch before help arrives. This <b>high-low</b> combination is called <b>Smash</b>.';
+      }
+      svg.innerHTML=s;
+      svg.setAttribute('aria-label',i===2?'The outside receiver stops short. The inside receiver breaks deep toward the right sideline.':root.querySelector('figcaption').textContent);
+    }
+    choices.forEach((b,i)=>b.onclick=()=>show(i));
+    show(2);
+  }
+
+  // An angled sideline camera sees less of the near half of the field.
+  // Project the starting alignment in the Cover 2 gallery into a 16:9 frame.
+  function broadcast(root) {
+    const pos=(x,y)=>[295+19*y*(.75+.6*x/FW),10+6*x];
+    let s='<rect width="760" height="340" fill="#204843"/>';
+    for(let i=-20;i<=35;i+=5) {
+      s+=line(pos(0,i),pos(FW,i),i?'#65867b':'#81c5ef',i?1.5:3);
+      for(const x of [HL,HR]) for(let y=i+1;y<i+5;y++)
+        s+=line(pos(x-.5,y),pos(x+.5,y),'#97aca0',1.8);
+    }
+    for(const x of [0,FW]) s+=line(pos(x,-24),pos(x,36),paper,4);
+    let deep='';
+    for(const p of buildLab('C2','verts',{noThrow:true}).players) {
+      const xy=pos(p.x,p.y);
+      if(p.y>10) {
+        deep+=disc(xy,'S',true,18,ink,gold);
+      } else if(p.side==='def') {
+        s+=`<rect x="${xy[0]-6}" y="${xy[1]-6}" width="12" height="12" rx="2" fill="${paper}" stroke="${ink}"/>`;
+      } else {
+        s+=ring(xy,6.1,purple,'stroke="#eee4ff" stroke-width="1.6"');
+      }
+    }
+    s+=ball(pos(MID,0));
+    s+='<path d="M0 0H760V340H0Z M78 35H558V305H78Z" fill="#100f22" opacity=".69" fill-rule="evenodd"/>';
+    s+=deep+'<rect x="78" y="35" width="480" height="270" fill="none" stroke="#fffdf2" stroke-width="3"/>';
+    s+=label([128,63],'TV',paper,21,'letter-spacing="3"')+arrow([[165,65],[231,65]],paper,2.4);
+    s+=label([656,135],'Outside',gold,24,'style="font-family:var(--serif-d);font-style:italic"');
+    root.querySelector('svg').innerHTML=s+'<path d="M653 157 Q654 191 608 210 l7 -13 m-7 13 l15 2" stroke="#ffd46b" stroke-width="3" fill="none" stroke-linecap="round"/>';
+  }
+
+  function sideline(root) {
+    // Use the very same smoothed player tracks as the full-field replay.
+    // The top edge is x=0, oriented with the left pylon on the right.
+    const scene=finalize(sc_oz);
+    const start=scene.moments[0][0];
+    const trio=['RB','Z','FS'].map(id=>scene.players.find(p=>p.id===id));
+    const tracks=trio.map(p=>p.kf);
+    function project([x,y]) {
+      const a=x/17,b=(y-4)/31;
+      return pt(pt([50,75],[599,24],b),pt([130,344],[714,292],b),a*.84/(1-a*.16));
+    }
+    const quad=(x,y,w,h)=>[[x,y],[x,y+h],[x+w,y+h],[x+w,y]].map(project);
+    const top=quad(0,4,17,31),[tl,tr,br,bl]=top, down=([x,y])=>[x,y+26];
+    const svg=root.querySelector('svg');
+    let s=`<defs>
+      <filter id="turf-grain"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="3" seed="31"/><feColorMatrix type="saturate" values="0"/></filter>
+      <clipPath id="turf-clip">${poly(top,'white')}</clipPath></defs>`;
+    s+=poly(top.map(([x,y])=>[x-6,y+34]),'#422c181e');
+    s+=poly([tl,bl,down(bl),down(tl)],'#112e2c')+poly([bl,br,down(br),down(bl)],'#284736');
+    s+=line([bl[0],bl[1]+6],[br[0],br[1]+6],'#486f3d',9);
+    s+=poly(top,'#236046');
+    for(let y=7;y<32;y+=10) s+=poly(quad(0,y,17,5),'white','opacity=".05"');
+    s+=poly(quad(0,32,17,3),'#153830');
+    s+='<g clip-path="url(#turf-clip)"><rect width="740" height="390" filter="url(#turf-grain)" opacity=".23"/></g>';
+    for(let y=7;y<=32;y+=5){
+      s+=line(project([0,y]),project([17,y]),paper,y===32?4:1.75,y===32?'':'opacity=".5"');
+      if(y===12||y===22){
+        const [x,yy]=project([12,y]);
+        s+=label([x,yy],32-y,paper,41,`opacity=".39" transform="rotate(-5 ${x} ${yy})" style="font-family:var(--serif-d)"`);
+      }
+    }
+    for(let y=5;y<32;y++) for(const x of [0,16.3]) s+=line(project([x,y]),project([x+.63,y]),paper,1.8,'opacity=".68"');
+    const [gx,gy]=project([8.5,33.5]),[px,py]=project([0,32]);
+    svg.innerHTML=s+line(tl,tr,paper,5)+line(bl,br,paper,2)
+      +label([gx,gy],'IND',paper,22,`letter-spacing="4" transform="rotate(-110 ${gx} ${gy})"`)
+      +`<rect x="${px-5}" y="${py-12}" width="10" height="16" fill="#ec6e32" stroke="#ffe2aa" stroke-width="1.5"/><g class="pursuit"></g>`;
+    const moving=svg.querySelector('.pursuit');
+    clock(root,t=>{
+      const points=tracks.map(kf=>project(posAt(kf,t)));
+      const [henry,moore]=points;
+      let marks='';
+      tracks.forEach((kf,k)=>{
+        const trail=Array.from({length:23},(_,i)=>project(posAt(kf,mix(Math.max(start,t-1.6),t,i/22))));
+        for(let i=1;i<trail.length;i++){
+          const f=i/22;
+          marks+=line(trail[i-1],trail[i],[gold,'#decafa',paper][k],(k===0?7:4)*Math.sqrt(f),`opacity="${.15+.68*f}"`);
+        }
+      });
+      // Reduce marker size as the three paths converge at the pylon.
+      const r=16-3.5*Math.min(1,Math.max(0,(t-5.62)/.7));
+      for(const k of [2,1,0]){
+        const [x,y]=points[k];
+        marks+=disc([x,y+4],'',k===2,r,'#292135',k===2?'#808e89':'#321a56');
+        if(!k) marks+=ring([x,y],r+3.4,'none',`stroke="${gold}" stroke-width="2.6"`);
+        marks+=disc([x,y],trio[k].lab,k===2,r,[gold,paper,ink][k]);
+      }
+      marks+=ball([henry[0]+r-1,henry[1]-.65*r]);
+      if(t>=4.5 && t<5.87) {
+        const [x,y]=moore,tx=x+90,ty=y-77;
+        marks+=`<path d="M${tx-23} ${ty+13} Q${x+24} ${ty+10} ${x+13} ${y-22} l-3 -13 m3 13 l10 -7" fill="none" stroke="${paper}" stroke-width="2.3" stroke-linecap="round"/>`;
+        marks+=label([tx,ty],'Moore',paper,25,'style="font-family:var(--serif-d);font-style:italic"');
+      }
+      moving.innerHTML=marks;
+    },(scene.end-start)*2,'Second look at the sideline',start,scene.end,5.1);
+  }
+
+  return {'motion-read':motion,'shade-study':shade,'shell-study':shells,
+    'rush-study':rush,'smash-study':smash,'sideline':sideline,'broadcast':broadcast};
+})();
