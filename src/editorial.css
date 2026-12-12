@@ -68,12 +68,14 @@ body{--page-stock:var(--paper);--brush-top:brush(top);--brush-bottom:brush(botto
 .opening .fig-grid>div>.deck .live-note{display:none}
 .opening .prompt>.action{min-height:2.75rem}
 .opening .cinema .prompt{max-width:45rem;margin:1rem auto}
-.opening .cinema .kicker{color:inherit}
 .opening .tag{display:none}
 .snap-review{margin:1rem auto 0;max-width:45rem}
 .snap-review summary{font:600 .85rem var(--sans);color:var(--purple-ink);cursor:pointer;padding:.7rem 0}
 @media(max-width:820px){.opening .setup{margin-bottom:1rem}.opening .prompt{min-height:15rem}}
-.opening .kicker{font:500 .76rem var(--mono);letter-spacing:.05em}
+.opening .kicker{font:500 .76rem/1.5 var(--mono);letter-spacing:.04em;color:var(--muted)}
+.opening .kicker strong{font-weight:600;color:var(--purple-ink)}
+.opening .kicker .spot{color:var(--ink)}
+.opening .kicker .matchup{display:block;font-size:.9em;letter-spacing:.09em}
 .prompt h2{font-size:clamp(2rem,3.6vw,2.85rem);letter-spacing:-.04em}
 .prompt .tools .action{min-width:6.25rem}
 .paths{justify-content:center;gap:.5rem 2rem;margin-top:1.8rem}

@@ -152,7 +152,7 @@ function filmTools(B, host, board, svg, ctrl) {
 }
 
 const openingRead = {
-  scene:sc_boot, showBall:true, exchange:true, keeper:true, focus:true, kicker:'1st &amp; 10 · BAL 49 · Q1 10:27',
+  scene:sc_boot, showBall:true, exchange:true, keeper:true, focus:true, situation:{down:'1st & 10', spot:'BAL 49', clock:'Q1 10:27'},
   setup:'Baltimore’s first snap of the season. You’re a Colts linebacker, and Derrick Henry is eight yards deep. Wait for him to get up to speed and you’ll have to tackle him in open space. Step forward too soon and you leave a hole behind you.',
   alt:'Jackson turns right as Henry closes on him. The line steps right.',
   intro:['Watch the backfield.', 'Find Lamar Jackson (QB) and Henry (RB) in purple. Press Play and watch Henry close in on Jackson. The play will pause as they meet.'],
@@ -170,7 +170,7 @@ const openingRead = {
 };
 
 const stretchRead = {
-  scene:sc_oz, kicker:'1st &amp; 10 · IND 32 · Q2 5:12', showBall:true,
+  scene:sc_oz, situation:{down:'1st & 10', spot:'IND 32', clock:'Q2 5:12'}, showBall:true,
   setup:'Henry is seven yards deep. The Colts have crowded the line, but two safeties are waiting behind it. Even if Henry breaks through, someone has to get in front of those two.',
   key:'FS', alt:'Henry runs left. Bateman meets the first safety. The other safety, No. 0, is angling across from the right.',
   intro:['Find the last safety.', 'Look for the white square marked 0. Press Play and follow his path toward Henry (22). Watch the purple jerseys between them.'],
@@ -188,7 +188,7 @@ const stretchRead = {
 };
 
 const choiceRead = {
-  scene:sc_choice, kicker:'2nd &amp; 9 · BAL 46 · Q2 7:04',
+  scene:sc_choice, situation:{down:'2nd & 9', spot:'BAL 46', clock:'Q2 7:04'},
   setup:'Zay Flowers usually has a cornerback in front of him. This time he’s standing beside Lamar Jackson. He has a free release, but a safety upfield is watching for the quick throw.',
   key:'HAU', alt:'Flowers releases left from the backfield. Carlies rushes Jackson and the safety drives toward Flowers.',
   intro:['Watch the safety.', 'Find Flowers (4) beside Jackson (8) and the safety marked S in gold. Press Play. Watch how much ground the safety covers as Jackson sets to throw.'],
@@ -207,7 +207,7 @@ const choiceRead = {
 };
 
 const goalRead = {
-  scene:sc_arc, keeper:true, kicker:'2nd &amp; 5 · IND 5 · Q1 8:25',
+  scene:sc_arc, keeper:true, situation:{down:'2nd & 5', spot:'IND 5', clock:'Q1 8:25'},
   setup:'Back to Baltimore’s opening drive. Five yards to the end zone. This time you’re Lamar Jackson. Your left tackle has lined up on the right, and the defender on your left has a clear path into the backfield.',
   key:'KEY', alt:'Arden Key comes in from the left edge toward Henry as Smythe crosses behind the line.',
   intro:['Find the end marked E.', 'Press Play and watch Arden Key. You’re holding the ball out for Derrick Henry (22). Key’s first two steps will tell you whether to let go.'],
@@ -224,7 +224,7 @@ const goalRead = {
 };
 
 const pickRead = {
-  scene:sc_pick, kicker:'TEN at BAL · 1st &amp; 10 · BAL 43 · Q1 14:18', showBall:true,
+  scene:sc_pick, situation:{game:'TEN at BAL', down:'1st & 10', spot:'BAL 43', clock:'Q1 14:18'}, showBall:true,
   setup:'Tennessee is already in Baltimore territory on its second play. Cam Ward turns to fake the handoff. By the time he looks downfield again, Mike Green is coming around his left tackle.',
   key:'RB', alt:'Green closes from the left. Pollard releases into the middle, underneath the linebackers.',
   intro:['Find the easy throw.', 'Watch Tony Pollard, the white 20 in gold. Press Play and follow him after the fake. Who’s waiting for him in the middle?'],
@@ -243,7 +243,7 @@ const pickRead = {
 };
 
 const stripRead = {
-  scene:sc_strip, kicker:'TEN at BAL · 2nd &amp; 10 · TEN 30 · Q2 0:46', showBall:true,
+  scene:sc_strip, situation:{game:'TEN at BAL', down:'2nd & 10', spot:'TEN 30', clock:'Q2 0:46'}, showBall:true,
   setup:'Forty-six seconds before halftime. Watch the two players wearing 14. Tennessee’s Carnell Tate is the white circle on the left. Baltimore’s Kyle Hamilton is the purple square on the right.',
   key:'TATE', alt:'Tate crosses to the right, past Hawkins. Hamilton trails the catch and Starks is deeper near the sideline.',
   intro:['Follow the white 14.', 'Tate has the whole field to cross. Press Play and watch the safety marked S as Ward throws toward the right sideline.'],
@@ -261,7 +261,7 @@ const stripRead = {
 };
 
 const pressureRead = {
-  scene:sc_pressure, kicker:'2nd &amp; 8 · BAL 31 · Q1 12:40',
+  scene:sc_pressure, situation:{down:'2nd & 8', spot:'BAL 31', clock:'Q1 12:40'},
   setup:'Indianapolis has sent all five receivers out wide. Daniel Jones is alone in the backfield. You’re his right tackle, and a safety is creeping toward the gap on your inside shoulder.',
   key:'RT', alt:'The right tackle steps inside toward Hamilton (14). Robinson (95) is outside the tackle.',
   intro:['Watch the right tackle.', 'Find RT in white. Tavius Robinson (95) is outside you. Kyle Hamilton (14) is walking down. Press Play and watch where your first step takes you.'],
@@ -283,7 +283,13 @@ function filmRead(host,read) {
   const grid = hx('div',{class:'fig-grid'},host);
   const left = hx('div',null,grid);
   const prompt = hx('div',{class:'prompt'},grid);
-  hx('div',{class:'kicker'},prompt,read.kicker);
+  const {game,down,spot,clock} = read.situation;
+  const line = hx('div',{class:'kicker'},prompt);
+  if (game) hx('span',{class:'matchup'},line,game);
+  hx('strong',null,line,down);
+  line.append(' · ');
+  hx('span',{class:'spot'},line,spot);
+  line.append(' · ',clock);
   const story = hx('div',{'aria-live':'polite','aria-atomic':'true'},prompt);
   const heading = hx('h2',null,story);
   const copy = hx('p',null,story);
