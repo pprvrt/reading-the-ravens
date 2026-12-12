@@ -2,7 +2,7 @@
 // (Ravens purple vs opponent slate). Run: node tests/teams.cjs
 const { SOURCE } = require('./_load.cjs');
 eval(SOURCE + `
-const list={sc_boot,sc_arc,sc_choice,sc_oz,sc_screen,sc_fade,sc_out,sc_drive,sc_rpo,sc_disguise,sc_pressure,sc_pick,sc_strip,sc_fit,sc_rush3,sc_q_motion,sc_q_empty,sc_q_box,sc_q_mug,sc_field,sc_gaps,sc_tree,prog_check:progScene('check'),prog_scramble:progScene('scramble')};
+const list={sc_boot,sc_arc,sc_choice,sc_oz,sc_screen,sc_fade,sc_out,sc_drive,sc_rpo,sc_disguise,sc_pressure,sc_pick,sc_strip,sc_fit,sc_rush3,sc_q_motion,sc_q_empty,sc_q_box,sc_q_mug,sc_field,sc_gaps,prog_check:progScene('check'),prog_scramble:progScene('scramble')};
 ['run','pass','pa','screen','gap','fakePull'].forEach(k=>list['line-'+k]=lineScene(k));
 for(const k in PERS) list['pers'+k]=persScene(k);
 for(const c in COVS) list['lab'+c]=buildLab(c,'smash');

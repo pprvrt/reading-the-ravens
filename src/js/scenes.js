@@ -1110,21 +1110,6 @@ const sc_gaps = {
     const b = sv('text', { x: X(10.4), y: Y(2.9), class: 'callout', 'text-anchor': 'start' }, g); b.textContent = 'Gaps';
   }
 };
-const sc_tree = {
-  title: 'The route tree', tag: 'Routes', static: true, los: 40, view: { y0: -3, y1: 24, x0: 14, x1: FW }, t: [0, 0], noSnap: true,
-  players: [pB('Z', 'Z', 36, -0.9, null, { kind: 'none' })],
-  extra: (g, X, Y) => {
-    const R = [
-      ['1 Flat', [[36, 1.5], [44.5, 2.8]]], ['2 Slant', [[36, 2.5], [29, 8]]], ['3 Comeback', [[36, 15], [38.6, 12.6]]], ['4 Curl', [[36, 12], [34.4, 10.4]]],
-      ['5 Out', [[36, 9.5], [43.6, 9.5]]], ['6 Dig', [[36, 12.5], [24, 12.5]]], ['7 Corner', [[36, 11], [43.4, 18]]], ['8 Post', [[36, 11], [28, 20.4]]], ['9 Go', [[36, 22]]]];
-    R.forEach(([lab, pts]) => {
-      const all = [[36, -0.9]].concat(pts);
-      sv('polyline', { points: all.map(p => X(p[0]) + ',' + Y(p[1])).join(' '), class: 'pth B route', style: 'opacity:.85' }, g);
-      const e = pts[pts.length - 1], dx = e[0] - 36;
-      const t = sv('text', { x: X(e[0] + (dx < -0.5 ? -0.6 : dx > 0.5 ? 0.6 : 0)), y: Y(e[1] + (Math.abs(dx) <= 0.5 ? 1.2 : 0)), class: 'callout', 'text-anchor': dx < -0.5 ? 'end' : (dx > 0.5 ? 'start' : 'middle'), 'dominant-baseline': 'central' }, g); t.textContent = lab;
-    });
-  }
-};
 /* ===================== QUIZ SCENES ===================== */
 const sc_q_motion = {
   generic: true,

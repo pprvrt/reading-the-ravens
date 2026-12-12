@@ -88,6 +88,8 @@ Chapter 1 projects the same eleven offensive players onto raised turf and an opt
 
 Chapter 6’s [Two safeties. Three endings.](https://pprvrt.github.io/reading-the-ravens/#shell-study) starts all three calls from the same two-high look for comparison. The four defenders move toward the coverage gallery’s landmarks for Cover 2, Cover 4 and Cover 3 buzz. The ovals show deep responsibilities. The full gallery varies the starting alignments and models how defenders react to four vertical routes.
 
+[Watch his feet](https://pprvrt.github.io/reading-the-ravens/#ch-routes) opens Chapter 8 with a receiver planting his foot. The [route tree](https://pprvrt.github.io/reading-the-ravens/#f-tree) compares the slant and dig. Select any of the nine route names to trace its path from Z and see the example break depth. Select the same name again to restore the comparison.
+
 The comparison in Chapter 3 pairs two illustrated endings on one clock. Read 3’s alternate look changes the receiver to a back splitting out. In Chapter 15, compare Gap (pull) and Fake pull at 0.5 seconds, then advance past the exchange. In [The turn](https://pprvrt.github.io/reading-the-ravens/#wiggins-turn), follow Nate Wiggins’s hips across three poses.
 
 The raised [sideline view](https://pprvrt.github.io/reading-the-ravens/#sideline) sits directly below the Chapter 11 touchdown replay. It identifies the blocker once the reader answers the question above or plays or scrubs the close-up. It projects three tracks from the same reconstruction and opens at 5.1 seconds. Play runs the whole excerpt at half speed. The alignment, coverage, pressure, route and broadcast drawings are teaching examples.

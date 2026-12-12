@@ -948,6 +948,49 @@ section#ch-routes{padding-top:0;border-top:0}
 .dilemma,.motion-after{max-width:50rem;margin-inline:auto}
 #smash-study svg{margin:1.2rem auto;max-width:var(--col)}
 #smash-study figcaption{min-height:3.2em}
+/* The labels sit at the ends of the routes and double as controls. */
+.route-tree{
+  max-width:59rem;display:grid;grid-template-columns:1.3fr 1fr;
+  column-gap:clamp(1.6rem,4vw,3.8rem);padding-block:2rem
+}
+.tree-map{position:relative;grid-area:1/1/3/2;align-self:center;container-type:inline-size}
+.tree-map button{
+  position:absolute;display:flex;align-items:center;gap:.32em;min-height:clamp(32px,9cqi,48px);
+  font:700 clamp(.77rem,3.7cqi,1.18rem)/1.15 var(--sans);color:#fffdf2;text-shadow:0 1px 3px #153d2a;
+  padding:0 .2em;white-space:nowrap;cursor:pointer;background:none;border:0;touch-action:manipulation
+}
+.tree-map button b{
+  font:600 .88em/1 var(--mono);display:grid;place-items:center;
+  width:1.56em;height:1.56em;border-radius:50%;color:#163d34;background:#fffdf2;text-shadow:none
+}
+.tree-map button.traced{color:#ffd46b}
+.tree-map button.traced b{background:#ffd46b}
+.tree-map button:is(:hover,:focus-visible,[aria-pressed=true]){text-decoration:underline;text-underline-offset:.2em}
+.tree-map button:focus-visible{outline:2px solid white;outline-offset:1px}
+.tree-lines{opacity:.82}
+.isolated .tree-lines{opacity:.22}
+@media(prefers-reduced-motion:no-preference){
+  .isolated .tree-trace polyline{stroke-dasharray:640;animation:draw-route .48s ease-out}
+  @keyframes draw-route{from{stroke-dashoffset:640}}
+}
+.tree-intro{align-self:end}
+.tree-intro h3{margin-top:0}
+.tree-intro h3 em{font-weight:500}
+.route-tree figcaption{margin-top:1.35rem}
+/* Reserve the tallest caption at this text size so selecting a route never moves the drawing. */
+.tree-read{display:grid;padding-block:1.25rem;border-block:1px solid var(--rule);margin-bottom:1.15rem}
+.tree-read>div{grid-area:1/1}
+.tree-read>[aria-hidden=true]{visibility:hidden}
+.tree-read h4{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:.3rem;color:var(--purple-ink);margin-bottom:.5rem}
+.tree-read h4 span{font:600 .72rem/1.3 var(--mono);letter-spacing:.055em;text-transform:uppercase}
+.tree-read p{font:400 1.15rem/1.45 var(--serif);color:var(--ink)}
+.route-tree figcaption>p+p{margin-top:.7rem}
+@media(max-width:850px){
+  .route-tree{display:block;max-width:32rem;padding-block:1.4rem}
+  .tree-map{margin-top:1rem}
+  .route-tree figcaption{margin-top:.7rem}
+  .tree-read{padding-top:.6rem;border-top:0}
+}
 main{container-type:inline-size}
 .study.broad,.route-open{
   margin-inline:calc((100% - 100cqi)/2 - var(--left)) calc((100% - 100cqi)/2 - var(--right))
@@ -1425,9 +1468,27 @@ main{container-type:inline-size}
 </header>
 <div class="col">
 <p>He’s cutting to your left. See how far that cleat lands outside his knee? He pushes off it to change direction. That’s the <em>break</em>.</p>
-<p>Start at Z on the <span class="g" data-g="route-tree">route tree</span> below. Trace the slant (2) and the dig (6). Both break left. Which one looks like a straight run downfield for longer?</p>
+<p>Start at the receiver marked Z. Trace the two gold paths on the <span class="g" data-g="route-tree">route tree</span> below. The slant (2) and the dig (6) both break left. Which one keeps Z running straight for longer?</p>
 </div>
-<div id="f-tree"></div>
+<figure class="study route-tree" id="f-tree">
+  <div class="tree-intro">
+    <h3>The route <em>tree.</em></h3>
+    <p>Choose a route name to follow it from the snap. Choose it again to see all nine.</p>
+  </div>
+  <div class="tree-map" role="group" aria-label="Routes for a receiver on the right. The middle of the field is to the left, the sideline to the right.">
+    <svg viewBox="0 0 640 620" aria-hidden="true"></svg>
+  </div>
+  <figcaption>
+    <div class="tree-read" role="status" aria-atomic="true">
+      <div>
+        <h4>Slant or dig?</h4>
+        <p>The dots mark the breaks. Z cuts after three yards on the slant. On the dig, he goes ten yards farther before he turns.</p>
+      </div>
+    </div>
+    <p>In this numbering system, even numbers break toward the middle and odd numbers toward the sideline. The exception is 9, straight ahead.</p>
+    <p>A call of <b>896</b> could send three receivers on a post, a go and a dig. Other teams use different numbers and depths.</p>
+  </figcaption>
+</figure>
 <figure class="study dilemma" id="smash-study">
   <div class="study-intro"><span class="eyebrow">Your call · Cornerback</span>
   <h3>One corner. <em>Two throws.</em></h3>
@@ -2007,6 +2068,7 @@ main{container-type:inline-size}
           <li><a href="https://static.www.nfl.com/image/upload/fl_attachment/league/tqivdkzt9mu6wdgsh1ku.pdf#page=54">Rule 12, Section 2, Articles 6 and 7</a> cover illegal crackback and blindside blocks.</li>
         </ul>
         <h3>On the field</h3>
+        <p>Chapter 8 uses the numbering in Matt Bowen’s <a href="https://bleacherreport.com/articles/2016841-nfl-101-breaking-down-the-basics-of-the-route-tree">guide to the route tree</a>. The drawing shows example depths for a receiver on the right.</p>
         <p>Coaching examples include Cody Alexander on <a href="https://www.matchquarters.com/p/what-is-a-man-indicator-zone-detroit-lions-aaron-glenn-new-york-jets">man-indicator zone</a>, <a href="https://blogs.usafootball.com/blog/7324/here">USA Football on the high-low read</a>, <a href="https://www.si.com/nfl/colts/film/gus-glossary-breaking-down-roles-interior-defensive-line">defensive tackle alignments</a> and <a href="https://steelersdepot.com/2025/08/film-room-my-favorite-two-steelers-passing-concepts-against-buccaneers/">a fake pull on film</a>.</p>
         <h3 id="playbook-sources">Reading the playbook plates</h3>
         <ul>
@@ -3902,21 +3964,6 @@ const sc_gaps = {
     const b = sv('text', { x: X(10.4), y: Y(2.9), class: 'callout', 'text-anchor': 'start' }, g); b.textContent = 'Gaps';
   }
 };
-const sc_tree = {
-  title: 'The route tree', tag: 'Routes', static: true, los: 40, view: { y0: -3, y1: 24, x0: 14, x1: FW }, t: [0, 0], noSnap: true,
-  players: [pB('Z', 'Z', 36, -0.9, null, { kind: 'none' })],
-  extra: (g, X, Y) => {
-    const R = [
-      ['1 Flat', [[36, 1.5], [44.5, 2.8]]], ['2 Slant', [[36, 2.5], [29, 8]]], ['3 Comeback', [[36, 15], [38.6, 12.6]]], ['4 Curl', [[36, 12], [34.4, 10.4]]],
-      ['5 Out', [[36, 9.5], [43.6, 9.5]]], ['6 Dig', [[36, 12.5], [24, 12.5]]], ['7 Corner', [[36, 11], [43.4, 18]]], ['8 Post', [[36, 11], [28, 20.4]]], ['9 Go', [[36, 22]]]];
-    R.forEach(([lab, pts]) => {
-      const all = [[36, -0.9]].concat(pts);
-      sv('polyline', { points: all.map(p => X(p[0]) + ',' + Y(p[1])).join(' '), class: 'pth B route', style: 'opacity:.85' }, g);
-      const e = pts[pts.length - 1], dx = e[0] - 36;
-      const t = sv('text', { x: X(e[0] + (dx < -0.5 ? -0.6 : dx > 0.5 ? 0.6 : 0)), y: Y(e[1] + (Math.abs(dx) <= 0.5 ? 1.2 : 0)), class: 'callout', 'text-anchor': dx < -0.5 ? 'end' : (dx > 0.5 ? 'start' : 'middle'), 'dominant-baseline': 'central' }, g); t.textContent = lab;
-    });
-  }
-};
 /* ===================== QUIZ SCENES ===================== */
 const sc_q_motion = {
   generic: true,
@@ -5807,6 +5854,70 @@ const studies = (() => {
     svg.innerHTML=s+ball(at(MID,0));
   }
 
+  function routeTree(root) {
+    const map=root.querySelector('.tree-map'), svg=map.querySelector('svg');
+    const read=root.querySelector('.tree-read'), overview=read.firstElementChild;
+    // Break depth and endpoint in yards, relative to Z at the line. The sides
+    // mirror for a receiver split left. This is one example of a numbering system.
+    const routes=[
+      ['Flat',1.5, 7,2.4,'Z turns almost immediately and runs toward the sideline. Look for the quarterback to get the ball out quickly.'],
+      ['Slant',3, -4,5.5,'Z cuts diagonally inside. Watch him cross the corner’s face while he’s still gaining ground.'],
+      ['Comeback',15, 3,12,'Z sells a deep run, then comes back toward the sideline. Watch for the ball to leave before Z turns.'],
+      ['Curl',12, -2.75,9.25,'Z turns back toward the quarterback. Compare the comeback (3). The first steps look alike, but the curl finishes inside.'],
+      ['Out',8, 7,8,'Z makes a square turn toward the sideline. Compare the flat (1). See how much longer he runs straight first?'],
+      ['Dig',13, -7,13,'Z cuts straight across the field. A corner expecting a go may still be running deep when Z turns.'],
+      ['Corner',15, 6,21,'Z angles toward the back corner of the end zone. Watch how long this looks like the post (8).'],
+      ['Post',15, -6,21,'Z heads for the goalposts. Unlike the dig (6), he keeps gaining ground as he crosses toward the middle.'],
+      ['Go',null, 0,21.5,'There’s no planned turn. Z runs deep. Even without a throw, he can take a defender away from a shorter route.']
+    ];
+    const top=[[24,4],[616,4],[636,590],[4,590]];
+    const project=perspective(top,592/632);
+    const at=(x,y)=>project((x+16)/32,(25-y)/29);
+    let paint='', marks='';
+    for(let y=0;y<25;y++){
+      if(y%10===0) paint+=poly([at(-16,y),at(16,y),at(16,y+5),at(-16,y+5)],paper,'opacity=".06"');
+      if(y%5===0) marks+=line(at(-16,y),at(16,y),y?paper:'#80d2ff',y?1.5:3,y?'opacity=".29"':'');
+      for(const x of [-15.4,15]) marks+=line(at(x,y),at(x+.4,y),paper,2,'opacity=".65"');
+    }
+    const start=at(0,-1);
+    const branches=routes.map(([name,depth,x,y,cue],index)=>{
+      const end=at(x,y), cut=depth===null?null:at(0,depth);
+      const note=hx('div',{'aria-hidden':'true'},read,
+        `<h4>${index+1} · ${name}<span>${cut?'Break at '+depth+' yd':'No break'}</span></h4><p>${cue}</p>`);
+      const btn=hx('button',{type:'button','aria-pressed':false},map,
+        `<b>${index+1}</b> ${name}`);
+      // Use native buttons as the labels so the same drawing works by touch or keyboard.
+      btn.style.left=(end[0]+Math.sign(x)*8)/640*100+'%';
+      btn.style.top=(end[1]-(x?0:30))/620*100+'%';
+      btn.style.transform='translate('+(x<0?'-100%':x?'0':'-50%')+',-50%)';
+      btn.onclick=()=>select(btn.getAttribute('aria-pressed')==='true'?null:index);
+      return {btn,cut,end,note};
+    });
+    const direction='class="field-distance" letter-spacing="2"';
+    svg.innerHTML=turf(root.id,top,20,paint)+marks
+      +label(at(-9,-2),'← MIDDLE',paper,21,direction)+label(at(9,-2),'SIDELINE →',paper,21,direction)
+      +'<g class="tree-lines">'+branches.map(({cut,end})=>arrow([cut||start,end],paper,4)).join('')+'</g>'
+      +'<g class="tree-trace"></g>'+disc(start,'Z',false,24);
+    const trace=svg.querySelector('.tree-trace');
+    function select(index){
+      const all=index===null;
+      map.classList.toggle('isolated',!all);
+      overview.setAttribute('aria-hidden',String(!all));
+      let lines='',dots='';
+      branches.forEach(({btn,cut,end,note},i)=>{
+        const active=all ? i===1||i===5 : index===i;
+        btn.classList.toggle('traced',active);
+        btn.setAttribute('aria-pressed',String(index===i));
+        note.setAttribute('aria-hidden',String(index!==i));
+        if(!active) return;
+        lines+=arrow(cut?[start,cut,end]:[start,end],gold,6);
+        if(cut) dots+=ring(cut,8,gold,'stroke="#1c4639" stroke-width="3"');
+      });
+      trace.innerHTML=lines+dots;
+    }
+    select(null);
+  }
+
   function sideline(root) {
     // Use the very same smoothed player tracks as the full-field replay.
     // The top edge is x=0, oriented with the left pylon on the right.
@@ -5916,7 +6027,7 @@ const studies = (() => {
   }
 
   return {'source-example':sourceExample,'f-field':field,'motion-read':motion,'shade-study':shade,'shell-study':shells,
-    'rush-study':rush,'smash-study':smash,'sideline':sideline,'broadcast':broadcast};
+    'rush-study':rush,'f-tree':routeTree,'smash-study':smash,'sideline':sideline,'broadcast':broadcast};
 })();
 /* ===================== GLOSSARY ===================== */
 const GLOSS = {
@@ -6127,7 +6238,6 @@ function boot() {
   }, 'field');
   safe(() => mountPersonnel($('f-pers')), 'pers');
   safe(() => { const f = $('f-gaps'); Figure(f, [{ scene: sc_gaps }], { narrow: true }); f.querySelector('.fig-grid > div:last-child').innerHTML = '<div class="verdict"><h6>Two vocabularies</h6><p class="why"><b>Gaps</b> (letters) are spaces; defenders are assigned to them. <b>Techniques</b> (numbers) are alignments; defensive linemen are named by them. Even numbers are head-up on a blocker, odd numbers are on a shoulder, and an "i" marks an inside shoulder. A "3-technique" lines up on the outside shoulder of a guard beside the B-gap. His first step tells you whether he attacks it or slants across the guard. Numbering systems vary by staff.</p></div>'; }, 'gaps');
-  safe(() => { const f = $('f-tree'); Figure(f, [{ scene: sc_tree }], { narrow: true }); f.querySelector('.fig-grid > div:last-child').innerHTML = '<div class="verdict"><h6>Odd numbers break out, even numbers break in</h6><p class="why">In this common system, routes that break toward the sideline carry odd numbers and routes that break toward the middle carry even numbers, with the 9 (go) straight ahead. Depth matters as much as direction: a 5-yard out and a 15-yard out attack different defenders. A play call can combine numbers, so "896" tells three receivers to run a post, a go and a dig.</p></div>'; }, 'tree');
   safe(() => filmRead($('f-oz'),stretchRead), 'oz');
   safe(() => filmRead($('f-arc'),goalRead), 'arc');
   safe(() => Figure($('f-rpo'), [{ scene: sc_rpo }]), 'rpo');

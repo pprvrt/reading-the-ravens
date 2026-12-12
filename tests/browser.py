@@ -45,9 +45,17 @@ def scrub(pg, sel, t):
 
 
 def check_widths(pg):
-    for width in [320,390,630,631,720,721,768,1280,1600]:
+    for width in [320,390,630,631,720,721,768,850,851,1280,1600]:
         pg.set_viewport_size({'width':width,'height':844})
         assert pg.evaluate('document.documentElement.scrollWidth <= innerWidth'), width
+        assert pg.locator('#f-tree .tree-map').evaluate("""map=>{
+            const field=map.getBoundingClientRect();
+            const labels=[...map.querySelectorAll('button')].map(b=>b.getBoundingClientRect());
+            return labels.length===9 && labels.every((a,i)=>
+                a.left>=field.left && a.right<=field.right && a.top>=field.top && a.bottom<=field.bottom &&
+                a.width>=32 && a.height>=32 && labels.slice(i+1).every(b=>
+                    a.right<=b.left || b.right<=a.left || a.bottom<=b.top || b.bottom<=a.top));
+        }"""), width
         assert pg.locator('#lab .matrix').evaluate("""grid=>{
             const rect=el=>el.getBoundingClientRect();
             const cells=[...grid.querySelectorAll('button')].map(rect);
@@ -224,6 +232,23 @@ def interact():
                         new DOMPoint().matrixTransform(player.getCTM()).matrixTransform(inverse)));
                 });
             }""")==deep
+        tree=pg.locator('#f-tree')
+        trace=tree.locator('.tree-trace')
+        assert trace.locator('circle').count()==2
+        tree.scroll_into_view_if_needed()
+        frame=tree.bounding_box()
+        for i,name in enumerate(['Flat','Slant','Comeback','Curl','Out','Dig','Corner','Post','Go'],1):
+            route=tree.get_by_role('button',name=f'{i} {name}',exact=True)
+            route.click()
+            assert route.get_attribute('aria-pressed')=='true'
+            assert tree.locator('[aria-pressed=true]').count()==1
+            assert name in tree.get_by_role('status').inner_text()
+            assert trace.locator('polyline').count()==1
+            assert trace.locator('circle').count()==(0 if name=='Go' else 1)
+            assert tree.bounding_box()==frame
+        route.press('Enter')
+        assert tree.locator('[aria-pressed=true]').count()==0
+        assert trace.locator('circle').count()==2 and 'Slant or dig?' in tree.get_by_role('status').inner_text()
         click('#smash-study','Take the short throw')
         assert 'safety arrives late' in pg.inner_text('#smash-study figcaption')
         click('#smash-study','Sink deeper')

@@ -420,6 +420,70 @@ const studies = (() => {
     svg.innerHTML=s+ball(at(MID,0));
   }
 
+  function routeTree(root) {
+    const map=root.querySelector('.tree-map'), svg=map.querySelector('svg');
+    const read=root.querySelector('.tree-read'), overview=read.firstElementChild;
+    // Break depth and endpoint in yards, relative to Z at the line. The sides
+    // mirror for a receiver split left. This is one example of a numbering system.
+    const routes=[
+      ['Flat',1.5, 7,2.4,'Z turns almost immediately and runs toward the sideline. Look for the quarterback to get the ball out quickly.'],
+      ['Slant',3, -4,5.5,'Z cuts diagonally inside. Watch him cross the corner’s face while he’s still gaining ground.'],
+      ['Comeback',15, 3,12,'Z sells a deep run, then comes back toward the sideline. Watch for the ball to leave before Z turns.'],
+      ['Curl',12, -2.75,9.25,'Z turns back toward the quarterback. Compare the comeback (3). The first steps look alike, but the curl finishes inside.'],
+      ['Out',8, 7,8,'Z makes a square turn toward the sideline. Compare the flat (1). See how much longer he runs straight first?'],
+      ['Dig',13, -7,13,'Z cuts straight across the field. A corner expecting a go may still be running deep when Z turns.'],
+      ['Corner',15, 6,21,'Z angles toward the back corner of the end zone. Watch how long this looks like the post (8).'],
+      ['Post',15, -6,21,'Z heads for the goalposts. Unlike the dig (6), he keeps gaining ground as he crosses toward the middle.'],
+      ['Go',null, 0,21.5,'There’s no planned turn. Z runs deep. Even without a throw, he can take a defender away from a shorter route.']
+    ];
+    const top=[[24,4],[616,4],[636,590],[4,590]];
+    const project=perspective(top,592/632);
+    const at=(x,y)=>project((x+16)/32,(25-y)/29);
+    let paint='', marks='';
+    for(let y=0;y<25;y++){
+      if(y%10===0) paint+=poly([at(-16,y),at(16,y),at(16,y+5),at(-16,y+5)],paper,'opacity=".06"');
+      if(y%5===0) marks+=line(at(-16,y),at(16,y),y?paper:'#80d2ff',y?1.5:3,y?'opacity=".29"':'');
+      for(const x of [-15.4,15]) marks+=line(at(x,y),at(x+.4,y),paper,2,'opacity=".65"');
+    }
+    const start=at(0,-1);
+    const branches=routes.map(([name,depth,x,y,cue],index)=>{
+      const end=at(x,y), cut=depth===null?null:at(0,depth);
+      const note=hx('div',{'aria-hidden':'true'},read,
+        `<h4>${index+1} · ${name}<span>${cut?'Break at '+depth+' yd':'No break'}</span></h4><p>${cue}</p>`);
+      const btn=hx('button',{type:'button','aria-pressed':false},map,
+        `<b>${index+1}</b> ${name}`);
+      // Use native buttons as the labels so the same drawing works by touch or keyboard.
+      btn.style.left=(end[0]+Math.sign(x)*8)/640*100+'%';
+      btn.style.top=(end[1]-(x?0:30))/620*100+'%';
+      btn.style.transform='translate('+(x<0?'-100%':x?'0':'-50%')+',-50%)';
+      btn.onclick=()=>select(btn.getAttribute('aria-pressed')==='true'?null:index);
+      return {btn,cut,end,note};
+    });
+    const direction='class="field-distance" letter-spacing="2"';
+    svg.innerHTML=turf(root.id,top,20,paint)+marks
+      +label(at(-9,-2),'← MIDDLE',paper,21,direction)+label(at(9,-2),'SIDELINE →',paper,21,direction)
+      +'<g class="tree-lines">'+branches.map(({cut,end})=>arrow([cut||start,end],paper,4)).join('')+'</g>'
+      +'<g class="tree-trace"></g>'+disc(start,'Z',false,24);
+    const trace=svg.querySelector('.tree-trace');
+    function select(index){
+      const all=index===null;
+      map.classList.toggle('isolated',!all);
+      overview.setAttribute('aria-hidden',String(!all));
+      let lines='',dots='';
+      branches.forEach(({btn,cut,end,note},i)=>{
+        const active=all ? i===1||i===5 : index===i;
+        btn.classList.toggle('traced',active);
+        btn.setAttribute('aria-pressed',String(index===i));
+        note.setAttribute('aria-hidden',String(index!==i));
+        if(!active) return;
+        lines+=arrow(cut?[start,cut,end]:[start,end],gold,6);
+        if(cut) dots+=ring(cut,8,gold,'stroke="#1c4639" stroke-width="3"');
+      });
+      trace.innerHTML=lines+dots;
+    }
+    select(null);
+  }
+
   function sideline(root) {
     // Use the very same smoothed player tracks as the full-field replay.
     // The top edge is x=0, oriented with the left pylon on the right.
@@ -529,5 +593,5 @@ const studies = (() => {
   }
 
   return {'source-example':sourceExample,'f-field':field,'motion-read':motion,'shade-study':shade,'shell-study':shells,
-    'rush-study':rush,'smash-study':smash,'sideline':sideline,'broadcast':broadcast};
+    'rush-study':rush,'f-tree':routeTree,'smash-study':smash,'sideline':sideline,'broadcast':broadcast};
 })();
