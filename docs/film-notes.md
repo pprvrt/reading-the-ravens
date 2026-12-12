@@ -1,3 +1,15 @@
+# Stills in the article
+
+All eight WebP images in `src/art/film/` are crops of the supplied coaches film. The timestamps below are seconds into the individual recording. The game clock in the article identifies the snap. The gold circles and clocks are separate from the images.
+
+| Chapter | Play | Recording | Frame time | File |
+| --- | --- | --- | --- | --- |
+| 3 | Indianapolis · Q1 10:27 | 23.21.42 | 5.61 s | `fake.webp` |
+| 7 | Indianapolis · Q1 12:40 | 01.00.39 | 6.18 s | `pressure.webp` |
+| 11 | Cincinnati · Q1 13:45 | 10.44.59 | 11.63, 13.72 and 14.70 s | `catch.webp`, `cut.webp`, `escape.webp` |
+| 16 | Dallas · Q4 0:23 | 11.47.31 | 7.565 s | `back.webp` |
+| 16 | Dallas · Q4 0:14 | 11.49.37 | 8.32 and 9.05 s | `before.webp`, `front.webp` |
+
 # Baltimore at Indianapolis · September 13, 2026
 
 The opening board depicts Baltimore’s first offensive snap, first quarter, 10:27. [Play-by-play](https://nflmeta.org/games/22776) gives the start and spot. In the [nflverse 2026 play-by-play file](https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.csv.gz), game `2026_01_BAL_IND`, play `325`, the pass travels 21 yards downfield and gains 28 more after the catch. [Baltimore’s film review](https://www.baltimoreravens.com/news/ravens-declan-doyle-new-offense-colts-film-breakdown-week-1-2026) supplies the seven-defender observation. The [CBS replay](https://www.baltimoreravens.com/video/lamar-jackson-zay-flowers-huge-passing-play-ravens-colts-week-1-highlights) provides another angle.
@@ -136,7 +148,7 @@ The 10.44.59 recording looks out from Cincinnati’s end zone. Baltimore moves t
 | ~14.5 s | +4.9 s | Flowers reaches the Cincinnati 39. No. 38 is closing from the other side. |
 | ~18.65 s | +9.0 s | Flowers crosses the goal line to the right of the hash marks. |
 
-The positions are hand estimates. The other angle helps locate the receivers and identify blocks. The linemen overlap at midfield and the camera loses several trailing players. Their paths between sightings and after they leave the frame are approximate. The diagram shows the paths of the blocks without assigning a specific blocking rule. Only the marker data ships with the page.
+The positions are hand estimates. The other angle helps locate the receivers and identify blocks. The linemen overlap at midfield and the camera loses several trailing players. Their paths between sightings and after they leave the frame are approximate. The diagram shows the paths of the blocks without assigning a specific blocking rule. The three end-zone frames below the replay show the catch, the cut and the first down.
 
 # Baltimore at Dallas · September 27, 2026
 
@@ -154,4 +166,4 @@ The [NFL gamebook, page 16](https://www.nflgsis.com/2026/REG/03/60222/Gamebook.p
 
 **Baltimore at its 35.** Follow the yard stripes and hash marks as the sideline camera pans. The end-zone view places Flowers between Bateman and Andrews and shows the gap between the underneath defender and the deep safety. The completion at the Dallas 38 accounts for all 27 yards. The board ends with the [timeout Jackson called with one second left](https://www.baltimoreravens.com/news/lamar-jackson-zay-flowers-last-second-play-ravens-cowboys-week-3). Its on-screen timing is approximate.
 
-The markers interpolate between manually estimated waypoints. Bodies in the line, the far side of the field and the ends of routes outside the crop are less certain. An unreadable outside corner is labeled CB. The board separates overlapping markers, so the distance between two markers in contact is exaggerated. The recordings and stills are excluded from the build.
+The markers interpolate between manually estimated waypoints. Bodies in the line, the far side of the field and the ends of routes outside the crop are less certain. An unreadable outside corner is labeled CB. The board separates overlapping markers, so the distance between two markers in contact is exaggerated. The sideline stills are cropped to keep the corresponding pylon in view.

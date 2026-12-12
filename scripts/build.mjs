@@ -17,7 +17,7 @@ const head = read('src/head.html') + '\n<style>\n' + read('src/editorial.css')
   }) + "</style>";
 const body = charts(read('src/body.html'), JSON.parse(read('src/statistics.json')))
   .replace('src="art:ravens.svg"', 'src="data:image/svg+xml;base64,' + Buffer.from(read('src/art/ravens.svg')).toString('base64') + '"')
-  .replace(/src="art:(\w+)"/g, (_, key) => {
+  .replace(/src="art:((?:film\/)?\w+)"/g, (_, key) => {
     const bytes = readFileSync(new URL('src/art/'+key+'.webp', root));
     return 'src="data:image/webp;base64,' + bytes.toString('base64') + '"';
   });

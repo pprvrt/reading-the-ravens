@@ -2,9 +2,9 @@
 
 [Read the guide](https://pprvrt.github.io/reading-the-ravens/) · [Start with the opening snap](https://pprvrt.github.io/reading-the-ravens/#f-boot) · [Film notes](docs/film-notes.md)
 
-An interactive field guide to modern football through the 2026 Baltimore Ravens. Start with a play, make a prediction while the action is paused, then follow the players through the finish. The October 30 edition covers statistics through Week 7.
+**What to watch besides the ball.** Learn to read an NFL play with the 2026 Baltimore Ravens. Make a prediction while the action is paused, then follow the players through the finish. The October 30 edition covers statistics through Week 7.
 
-The build embeds the article, illustrations, roster portraits, CSS and JavaScript in one HTML file. It runs offline with system fonts. The only network requests on page load are for Google Fonts.
+The build embeds the article, illustrations, film stills, roster portraits, CSS and JavaScript in one HTML file. It runs offline with system fonts. The only network requests on page load are for Google Fonts.
 
 *Independent of the Baltimore Ravens and the NFL. The film studies use estimated positions. The guide identifies illustrative plays and simulations separately.*
 
@@ -25,6 +25,7 @@ src/
   head.html        <title>, meta, fonts, base CSS (theme tokens on :root, dark mode)
   editorial.css    cover, chapter spreads, responsive typography and field palettes
   art/             illustrations, vector masthead and local roster headshots
+    film/          eight cropped WebP frames for four photo features
   roster.json      official roster snapshot and source image URLs
   statistics.json  historical chart values, comparison groups and sources
   body.html        the article: chapters, figure mount points, glossary/sources sections
@@ -86,7 +87,7 @@ The raised [sideline view](https://pprvrt.github.io/reading-the-ravens/#sideline
 
 ### Plays traced from film
 
-Each link opens the interactive replay in the published guide. The [film notes](docs/film-notes.md) document the reference frames, timing and uncertainties. The project includes the estimated tracks and source links. The original recordings and game stills stay outside the build.
+Each link opens the interactive replay in the published guide. The [film notes](docs/film-notes.md) document the reference frames, timing and uncertainties. The build includes the estimated tracks and eight cropped frames from five plays. The video recordings stay outside the project.
 
 | Where | Game | Clock | What to watch |
 | --- | --- | --- | --- |
@@ -101,6 +102,12 @@ Each link opens the interactive replay in the published guide. The [film notes](
 | Chapter 16 | Week 3 · Dallas in Rio | Q4 0:23 | [Wiggins contests the fade](https://pprvrt.github.io/reading-the-ravens/#f-fade) |
 | Chapter 16 | Week 3 · Dallas in Rio | Q4 0:14 | [Pickens turns toward the front pylon](https://pprvrt.github.io/reading-the-ravens/#f-out) |
 | Chapter 16 | Week 3 · Dallas in Rio | Q4 0:07 | [Jackson finds Flowers with one timeout left](https://pprvrt.github.io/reading-the-ravens/#f-drive) |
+
+### Stills in the article
+
+The [opening fake](https://pprvrt.github.io/reading-the-ravens/#film-fake) in Chapter 3 and [pressure close-up](https://pprvrt.github.io/reading-the-ravens/#film-edge) in Chapter 7 connect the diagrams to the players’ body positions. Chapter 11 follows [Flowers’s cut](https://pprvrt.github.io/reading-the-ravens/#film-cut) through three frames. Chapter 16 pairs [the two throws to Pickens](https://pprvrt.github.io/reading-the-ravens/#film-pylons). The screen starts with the catch. The Dallas comparison starts just before Pickens breaks on third down. Answering the preceding question or scrolling past it reveals the finish in place.
+
+Keep the intrinsic image dimensions in `src/body.html` in sync with each WebP. The gold circles use percentage coordinates within each crop. Adjust `--x`, `--y` and `--size` on the corresponding frame if the crop changes.
 
 ### Playback and practice
 

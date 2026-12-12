@@ -2,7 +2,7 @@
   "name": "reading-the-ravens",
   "version": "1.0.0",
   "private": true,
-  "description": "An interactive, NYT-style field guide to modern football: animated plays, coverages, fronts and pre-snap reads, explained through the 2026 Baltimore Ravens.",
+  "description": "What to watch besides the ball. Learn to read an NFL play through film stills and interactive replays of the 2026 Baltimore Ravens.",
   "scripts": {
     "roster": "node scripts/roster.mjs",
     "build": "node scripts/build.mjs",

@@ -65,6 +65,12 @@ def interact():
             pg.locator(selector).get_by_role('button', name=label, exact=True).click()
 
         assert pg.locator('.deck:not([data-surface="Film"])').count() == 0
+        tagline = pg.locator('#now').text_content()
+        assert tagline == 'What to watch besides the ball' and tagline in pg.title()
+        assert pg.locator('.film-print').evaluate_all("""figures => figures.map(f =>
+            [f.closest('.chapter').id, f.querySelectorAll('img').length])""") == [
+                ['ch-formation', 1], ['ch-pressure', 1], ['ch-doyle', 3], ['ch-situations', 3]]
+        assert pg.locator('.film-row.pending').count() == 2
         portraits = pg.locator('img.portrait')
         assert portraits.count() == 3
         for portrait in portraits.all():
@@ -203,11 +209,24 @@ def interact():
             assert not pg.is_visible(sel+' .prompt .tools')
             assert pg.locator(sel+' .prompt > .action').inner_text() == 'Play the snap'
             assert pg.is_visible(sel+' .transport .btn')
+            recap = {'#f-screen':'#film-cut', '#f-out':'#film-pylons'}.get(sel)
+            if recap:
+                pg.locator(sel).evaluate('s => s.scrollIntoView()')
+                row = pg.locator(recap+' .film-row')
+                assert row.locator('img').first.is_visible()
+                assert not row.locator('img').last.is_visible()
+                if sel=='#f-out':
+                    assert row.locator('.film-before').is_visible()
+                reserved = row.evaluate('r=>r.offsetHeight')
             scrub(pg,sel,stop)
             assert not pg.is_visible(sel+' .prompt > .action')
             board = pg.locator(sel+' .board svg')
             view = board.get_attribute('viewBox')
             click(sel,answer)
+            if recap:
+                assert row.locator('img').last.is_visible() and reserved > 0
+                assert not row.locator('.film-before').is_visible()
+                assert reserved == row.evaluate('r=>r.offsetHeight')
             assert board.locator('.keeper').count() == (1 if sel == '#f-arc' else 0)
             if sel == '#f-screen':
                 assert board.locator('.ballc').is_visible()
@@ -412,6 +431,17 @@ def interact():
         assert pg.evaluate("cues.filter(b=>b.matches('#lab .drill [role=status] + .tools button')).length")==5
         click('#lab .drill','X')
         assert 'Your throw to X' in pg.inner_text('#lab .drill')
+        # A reader who skips the predictions can reach every image directly.
+        for figure in pg.locator('.film-print').all():
+            figure.evaluate("f=>f.scrollIntoView({behavior:'instant'})")
+            figure.locator('img').last.wait_for(state='visible')
+            assert figure.locator('img').evaluate_all("""async images => {
+                await Promise.all(images.map(i=>i.decode()));
+                return images.every(i=>i.alt && i.src.startsWith('data:image/webp;base64,') &&
+                    i.naturalWidth===+i.getAttribute('width') && i.naturalHeight===+i.getAttribute('height'));
+            }""")
+        pg.evaluate("window.scrollTo({top:0,behavior:'instant'})")
+        pg.wait_for_function("tag=>document.getElementById('now').textContent===tag", arg=tagline)
         assert pg.evaluate('document.documentElement.scrollWidth <= innerWidth')
         assert not errs, errs
         b.close()

@@ -285,7 +285,7 @@ function boot() {
     const o = hx('option', { value: c.id }, sel, (isNum ? n + '. ' : '') + c.dataset.title);
   });
   sel.onchange = () => { if (sel.value) { const t = $(sel.value); t.scrollIntoView({ behavior: RM ? 'auto' : 'smooth' }); sel.value = ''; } };
-  const now = $('now'), prog = $('progress');
+  const now = $('now'), tagline = now.textContent, prog = $('progress');
   const resume = $('resume');
   let saved;
   try { saved = localStorage.getItem('ravens-chapter'); } catch {}
@@ -294,17 +294,36 @@ function boot() {
     resume.textContent='Resume · '+$(saved).dataset.title;
     resume.hidden=false;
   }
+  // Keep the space for the stills. Readers who skip a question get the
+  // same recap once they scroll past its prompt, including via a deep link.
+  const recaps = new Map();
+  for (const [id,recap] of [['f-screen','film-cut'],['f-out','film-pylons']]) {
+    const host = $(id), prompt = host.querySelector('.prompt'), row = $(recap).querySelector('.film-row');
+    if (!prompt || !row) continue;
+    const show = () => {
+      row.classList.remove('pending');
+      recaps.delete(row);
+      host.removeEventListener('film-answer',show);
+    };
+    row.classList.add('pending');
+    recaps.set(row,{prompt,show});
+    host.addEventListener('film-answer',show);
+  }
+
   let previous;
   const onScroll = () => {
     const h = document.documentElement, max = h.scrollHeight - h.clientHeight;
     prog.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
     let cur = null; for (const c of chapters) { if (c.getBoundingClientRect().top < 120) cur = c; }
+    for (const [row,{prompt,show}] of recaps) {
+      if (prompt.getBoundingClientRect().top < 120 && row.getBoundingClientRect().bottom > 0) show();
+    }
     if (cur===previous) return;
     previous=cur;
     if (cur?.id) {
       try { localStorage.setItem('ravens-chapter',cur.id); } catch {}
     }
-    now.textContent = cur ? (cur.dataset.title || cur.dataset.part) : 'A field guide to modern football';
+    now.textContent = cur ? (cur.dataset.title || cur.dataset.part) : tagline;
   };
   window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
 }
