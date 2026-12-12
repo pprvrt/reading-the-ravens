@@ -67,6 +67,27 @@ def interact():
         assert pg.locator('.deck:not([data-surface="Film"])').count() == 0
         tagline = pg.locator('#now').text_content()
         assert tagline == 'What to watch besides the ball' and tagline in pg.title()
+        # The opening game is named above the first replay. Later studies
+        # carry their own away and home marks alongside the matchup text.
+        for game,ids in [
+            ('BAL IND', 'cover f-oz f-arc f-choice f-pressure film-fake film-edge'),
+            ('CIN BAL', 'f-screen film-cut'),
+            ('TEN BAL', 'f-pick f-strip'),
+            ('BAL DAL', 'f-fade f-out f-drive film-pylons')
+        ]:
+            for id in ids.split():
+                teams=pg.locator('#'+id+' .matchup [data-team]')
+                assert teams.evaluate_all('els=>els.map(e=>e.dataset.team)') == game.split(), id
+        assert pg.locator('.matchup [data-team]').evaluate_all("""async els=>{
+            const logos=new Set(els.map(e=>getComputedStyle(e,'::before').backgroundImage));
+            for (const url of logos) {
+                if (!url.startsWith('url("data:image/svg+xml;base64,')) return false;
+                const img=new Image();
+                img.src=url.slice(5,-2);
+                await img.decode();
+            }
+            return logos.size===5;
+        }""")
         assert pg.locator('.film-print').evaluate_all("""figures => figures.map(f =>
             [f.closest('.chapter').id, f.querySelectorAll('img').length])""") == [
                 ['ch-formation', 1], ['ch-pressure', 1], ['ch-doyle', 3], ['ch-situations', 3]]

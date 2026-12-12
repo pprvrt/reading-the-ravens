@@ -27,6 +27,7 @@ src/
   editorial.css    cover, chapter spreads, responsive typography and field palettes
   art/             illustrations, vector masthead and local roster headshots
     film/          eight cropped WebP frames for four photo features
+    teams/         opponent SVGs for the film matchup labels
   roster.json      official roster snapshot and source image URLs
   statistics.json  historical chart values, comparison groups and sources
   body.html        the article: chapters, figure mount points, glossary/sources sections
@@ -96,6 +97,8 @@ The raised [sideline view](https://pprvrt.github.io/reading-the-ravens/#sideline
 ### Plays traced from film
 
 Each link opens the interactive replay in the published guide. The [film notes](docs/film-notes.md) document the reference frames, timing and uncertainties. The build includes the estimated tracks and eight cropped frames from five plays. The video recordings stay outside the project.
+
+The matchup labels reuse the masthead raven and the NFL club marks from the [Ravens schedule](https://www.baltimoreravens.com/schedule/) for [Indianapolis](https://static.www.nfl.com/league/api/clubs/logos/IND.svg), [Dallas](https://static.www.nfl.com/league/api/clubs/logos/DAL.svg), [Tennessee](https://static.www.nfl.com/league/api/clubs/logos/TEN.svg) and [Cincinnati](https://static.www.nfl.com/league/api/clubs/logos/CIN.svg). All five marks are embedded in the page.
 
 | Where | Game | Clock | What to watch |
 | --- | --- | --- | --- |

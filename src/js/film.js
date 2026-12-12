@@ -186,7 +186,7 @@ const openingRead = {
 };
 
 const stretchRead = {
-  scene:sc_oz, situation:{down:'1st & 10', spot:'IND 32', clock:'Q2 5:12'}, showBall:true,
+  scene:sc_oz, situation:{game:['BAL','IND'], down:'1st & 10', spot:'IND 32', clock:'Q2 5:12'}, showBall:true,
   setup:'Henry is seven yards deep. The Colts have crowded the line, but two safeties are waiting behind it. Even if Henry breaks through, someone has to get in front of those two.',
   key:'FS', alt:'Henry runs left. Bateman meets the first safety. The other safety, No. 0, is angling across from the right.',
   intro:['Find the last safety.', 'Look for the white square marked 0. Follow his path toward Henry (22). Watch the purple jerseys between them.'],
@@ -204,7 +204,7 @@ const stretchRead = {
 };
 
 const choiceRead = {
-  scene:sc_choice, situation:{down:'2nd & 9', spot:'BAL 46', clock:'Q2 7:04'},
+  scene:sc_choice, situation:{game:['BAL','IND'], down:'2nd & 9', spot:'BAL 46', clock:'Q2 7:04'},
   setup:'Zay Flowers usually has a cornerback in front of him. This time he’s standing beside Lamar Jackson. He has a free release, but a safety upfield is watching for the quick throw.',
   key:'HAU', alt:'Flowers releases left from the backfield. Carlies rushes Jackson and the safety drives toward Flowers.',
   intro:['Watch the safety.', 'Find Flowers (4) beside Jackson (8) and the safety marked S in gold. Watch how much ground the safety covers as Jackson sets to throw.'],
@@ -223,7 +223,7 @@ const choiceRead = {
 };
 
 const screenRead = {
-  scene:sc_screen, situation:{game:'CIN at BAL', down:'3rd & 9', spot:'CIN 48', clock:'Q1 13:45'}, showBall:true,
+  scene:sc_screen, situation:{game:['CIN','BAL'], down:'3rd & 9', spot:'CIN 48', clock:'Q1 13:45'}, showBall:true,
   setup:'Third and nine. Tyler Huntley throws to Zay Flowers five yards behind the line. Now he needs fourteen yards just to keep the drive alive. Where can he find that much room?',
   key:'LG', alt:'Hill switches sides. Huntley throws right to Flowers. The left guard, 74, crosses the formation and the right tackle, 70, heads toward the sideline.',
   intro:['Follow the guard.', 'Find John Simpson (74), outlined in gold just left of the center. Watch where he goes as Huntley throws to the right.'],
@@ -243,7 +243,7 @@ const screenRead = {
 };
 
 const goalRead = {
-  scene:sc_arc, keeper:true, situation:{down:'2nd & 5', spot:'IND 5', clock:'Q1 8:25'},
+  scene:sc_arc, keeper:true, situation:{game:['BAL','IND'], down:'2nd & 5', spot:'IND 5', clock:'Q1 8:25'},
   setup:'Back to Baltimore’s opening drive. Five yards to the end zone. This time you’re Lamar Jackson. Your left tackle has lined up on the right, and the defender on your left has a clear path into the backfield.',
   key:'KEY', alt:'Arden Key comes in from the left edge toward Henry as Smythe crosses behind the line.',
   intro:['Find the end marked E.', 'That’s Arden Key. You’re holding the ball out for Derrick Henry (22). Key’s first two steps will tell you whether to let go.'],
@@ -260,7 +260,7 @@ const goalRead = {
 };
 
 const pickRead = {
-  scene:sc_pick, situation:{game:'TEN at BAL', down:'1st & 10', spot:'BAL 43', clock:'Q1 14:18'}, showBall:true,
+  scene:sc_pick, situation:{game:['TEN','BAL'], down:'1st & 10', spot:'BAL 43', clock:'Q1 14:18'}, showBall:true,
   setup:'Tennessee is already in Baltimore territory on its second play. Cam Ward turns to fake the handoff. By the time he looks downfield again, Mike Green is coming around his left tackle.',
   key:'RB', alt:'Green closes from the left. Pollard releases into the middle, underneath the linebackers.',
   intro:['Find the easy throw.', 'Watch Tony Pollard, the white 20 in gold. Follow him after the fake. Who’s waiting for him in the middle?'],
@@ -279,7 +279,7 @@ const pickRead = {
 };
 
 const stripRead = {
-  scene:sc_strip, situation:{game:'TEN at BAL', down:'2nd & 10', spot:'TEN 30', clock:'Q2 0:46'}, showBall:true,
+  scene:sc_strip, situation:{game:['TEN','BAL'], down:'2nd & 10', spot:'TEN 30', clock:'Q2 0:46'}, showBall:true,
   setup:'Forty-six seconds before halftime. Watch the two players wearing 14. Tennessee’s Carnell Tate is the white circle on the left. Baltimore’s Kyle Hamilton is the purple square on the right.',
   key:'TATE', alt:'Tate crosses to the right, past Hawkins. Hamilton trails the catch and Starks is deeper near the sideline.',
   intro:['Follow the white 14.', 'Tate has the whole field to cross. Watch the safety marked S as Ward throws toward the right sideline.'],
@@ -297,7 +297,7 @@ const stripRead = {
 };
 
 const fadeRead = {
-  scene:sc_fade, situation:{game:'BAL at DAL', down:'1st & Goal', spot:'BAL 2', clock:'Q4 0:23'}, showBall:true,
+  scene:sc_fade, situation:{game:['BAL','DAL'], down:'1st & Goal', spot:'BAL 2', clock:'Q4 0:23'}, showBall:true,
   setup:'Baltimore leads 31–28. A pass interference call against Nate Wiggins just gave Dallas the ball at the two. Now he faces the only wide receiver on the field, George Pickens.',
   key:'MS', alt:'Pickens (3) and Wiggins (2) are on the right. Malaki Starks (24) is moving inside toward the linemen.',
   intro:['Find the nearest safety.', 'Find Malaki Starks (24), the safety closest to Pickens (3). As Dak Prescott takes the snap, watch which way Starks steps.'],
@@ -313,7 +313,7 @@ const fadeRead = {
 };
 
 const outRead = {
-  scene:sc_out, situation:{game:'BAL at DAL', down:'3rd & Goal', spot:'BAL 5', clock:'Q4 0:14'}, showBall:true,
+  scene:sc_out, situation:{game:['BAL','DAL'], down:'3rd & Goal', spot:'BAL 5', clock:'Q4 0:14'}, showBall:true,
   setup:'A false start costs Dallas five yards. Prescott scrambles for two and Dallas spends its last timeout. A tackle in bounds could cost the Cowboys their tying kick. On the right, Pickens is facing Wiggins again.',
   key:'GP', alt:'Pickens (3) runs at Wiggins (2) on the right. They reach the goal line together as Prescott sets to throw.',
   intro:['Same two players.', 'Last time, Pickens took Wiggins deep into the end zone. Watch how much room Wiggins gives him as they approach the goal line this time.'],
@@ -329,7 +329,7 @@ const outRead = {
 };
 
 const driveRead = {
-  scene:sc_drive, situation:{game:'BAL at DAL', down:'1st & 10', spot:'BAL 35', clock:'Q4 0:07'}, showBall:true,
+  scene:sc_drive, situation:{game:['BAL','DAL'], down:'1st & 10', spot:'BAL 35', clock:'Q4 0:07'}, showBall:true,
   setup:'Brandon Aubrey ties it at 31. The kickoff goes for a touchback. Baltimore has seven seconds, one timeout and a long way to go for a field goal. You’re Lamar Jackson. Where can you put the ball?',
   key:'ZF', alt:'Jackson slides to his right. Walker (81) heads for the left sideline. Flowers (4) has passed midfield with a defender outside him.',
   intro:['Find Flowers in the slot.', 'Zay Flowers (4) starts between Mark Andrews (89) and Rashod Bateman (7). Follow him past midfield, then find the deepest defender.'],
@@ -346,7 +346,7 @@ const driveRead = {
 };
 
 const pressureRead = {
-  scene:sc_pressure, situation:{down:'2nd & 8', spot:'BAL 31', clock:'Q1 12:40'},
+  scene:sc_pressure, situation:{game:['BAL','IND'], down:'2nd & 8', spot:'BAL 31', clock:'Q1 12:40'},
   setup:'Indianapolis has sent all five receivers out wide. Daniel Jones is alone in the backfield. You’re his right tackle, and a safety is creeping toward the gap on your inside shoulder.',
   key:'RT', alt:'The right tackle steps inside toward Hamilton (14). Robinson (95) is outside the tackle.',
   intro:['Watch the right tackle.', 'Find RT in white. Tavius Robinson (95) is outside you. Kyle Hamilton (14) is walking down. Watch where your first step takes you.'],
@@ -370,7 +370,13 @@ function filmRead(host,read) {
   const prompt = hx('div',{class:'prompt'},grid);
   const {game,down,spot,clock} = read.situation;
   const line = hx('div',{class:'kicker'},prompt);
-  if (game) hx('span',{class:'matchup'},line,game);
+  if (game) {
+    const [away,home] = game;
+    const matchup = hx('span',{class:'matchup'},line);
+    hx('span',{'data-team':away},matchup,away);
+    matchup.append(' at ');
+    hx('span',{'data-team':home},matchup,home);
+  }
   hx('strong',null,line,down);
   line.append(' · ');
   hx('span',{class:'spot'},line,spot);
