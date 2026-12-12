@@ -392,6 +392,98 @@ const sc_pressure = {
   recon:'Film reconstruction · Colts, Week 1, Q1 12:40. The end-zone replay checks the alignment. Paths and timing are estimated from the sideline view. The coverage call is unknown. <a href="https://www.filmstudybaltimore.com/defensive-notes-week-1-2026/">Filmstudy Baltimore’s defensive notes</a>.'
 };
 
+/* Titans at Ravens, play 93. The offense attacks screen left in the recording.
+   On this board the near sideline is x=0, including on the return. */
+const sc_pick = {
+  title:'The outlet under pressure', tag:'Tennessee at Baltimore',
+  los:57, first:67, view:{y0:-23,y1:27}, t:[-1.6,9.3], rest:-1.6, end:9.3,
+  spacing:1.8, trailSeconds:1.1, pathUntil:4.85,
+  alt:'Green beats the left tackle. Ward’s pass glances off Pollard to Simpson, who returns it down the left side to the Tennessee 37.',
+  moments:[[3.65,'Find the outlet'],[4.3,'Tip'],[4.85,'Interception'],[7.25,'Midfield'],[9.25,'TEN 37']],
+  players:[
+    pO('LT','LT',20,-1,[[18.8,-2,1],[19,-4,2],[20,-5.7,3.3],[21,-5,4.7],[19,-3,6],[15,-7,7.5],[10,-14,9.3]],{kind:'pp'}),
+    pO('LG','LG',21.8,-.9,[[21,-1.7,1],[21,-3.4,2],[22,-4.6,3.5],[22,-3.2,5],[19,-1,6],[15,-4,7.5],[11,-11,9.3]],{kind:'pp'}),
+    pO('C','51',23.6,-.6,[[23,-1.3,1],[23,-2.6,2],[23.6,-4.5,3.6],[23,-3.7,4.8],[19,-3.7,5.7],[14.5,-6,6.5],[10,-10.3,7.3],[6,-14,8],[3.5,-18.3,8.85],[3.3,-20.4,9.3]],{kind:'pp',name:'Austin Schlottmann'}),
+    pO('RG','RG',25.4,-.9,[[25,-1.9,1],[25,-3.5,2],[25.5,-5.3,3.6],[25,-4,5],[21,-5,6.2],[15,-10,7.6],[12,-18,9.3]],{kind:'pp'}),
+    pO('RT','RT',27.2,-1,[[27.5,-1.8,1],[27.5,-3.7,2],[27,-5.2,3.6],[27,-4,5],[24,-6,6.3],[19,-12,7.6],[16,-19,9.3]],{kind:'pp'}),
+    pO('Y','Y',29,-.9,[[30,-1,1],[30,-2,2],[30,-2.4,3.5],[29,-1.7,5],[26,-4,6.4],[24,-9,7.8],[22,-15,9.3]],{kind:'block'}),
+    pO('U','82',19.2,-2.8,[[28,-2,.6],[29,-1,1.3],[29,-.5,2.4],[31,-1,3.7],[32,0,4.9],[29,-2,6],[25,-7,7.5],[21,-13,9.3]],{kind:'block',pre:{t0:-1.6,pts:[[21,-2.5,-.9],[26,-2.6,0]]}}),
+    pO('QB','1',23.6,-2,[[23.7,-3.8,.65],[23,-5,1.15],[22.5,-6.8,1.9],[22.5,-8,2.6],[23,-7.3,3.35],[23,-6.6,3.85],[23,-7.4,4.65],[23,-7.7,5.8],[21,-8,7.3],[19,-12,9.3]],{kind:'none',name:'Cam Ward'}),
+    pO('RB','20',23.7,-7.4,[[23,-6,.65],[23.5,-4.7,1.1],[24,-2.9,1.8],[25,-1.2,2.5],[26,.2,3.1],[26.5,1.4,3.65],[26,2.4,4.3],[24.6,3,4.85],[22,3.4,5.6],[20,3.3,6.3],[20,3,7.4],[19,2,9.3]],{kind:'route',name:'Tony Pollard'}),
+    pO('X','X',11,-1,[[11,.7,1],[11.3,5.6,2],[11.5,12,3],[14,16,4],[17,16,5],[18,11,6],[15,5,7],[12,-1,8],[10,-8,9.3]],{kind:'route'}),
+    pO('Z','Z',38,-1.6,[[39,1.5,1],[40,7,2],[39,13,3],[36,15,4],[34,14,5],[33,10,6],[33,4,7],[32,-2,8],[30,-9,9.3]],{kind:'route'}),
+    pBD('MG','15',17.2,.9,[[16.8,-2,1],[17.6,-5.4,1.85],[19,-7.6,2.6],[20.7,-7.5,3.3],[21.5,-7,3.85],[22,-8.6,4.5],[22,-8.7,5.6],[21,-10,7],[17,-16,9.3]],{kind:'rush',name:'Mike Green'}),
+    pBD('T1','T',21,.8,[[21,-.3,1],[21,-1.6,2],[21.4,-3,3.7],[20,-1.6,5],[18,1.4,6],[14,0,7],[13,-5,8],[12,-11,9.3]],{kind:'rush'}),
+    pBD('NT','N',23.6,.9,[[23,.3,1],[23,-1,2],[24,-2.8,3.7],[24,-1.5,5],[22,0,6],[19,-3,7],[16,-7,8],[14,-12,9.3]],{kind:'rush'}),
+    pBD('T2','T',26.3,.8,[[26,-.1,1],[26,-2,2],[26.6,-3.4,3.7],[26,-2,5],[24,-1,6],[21,-4,7],[18,-9,8],[15,-15,9.3]],{kind:'rush'}),
+    pBD('E','E',29.5,.9,[[30,.7,1],[31,1,2],[31.5,2.6,3.1],[31,3,4],[29,3.4,5],[26,2,6],[23,-2,7],[20,-7,8],[18,-14,9.3]]),
+    pBD('TS','32',24.5,4.5,[[24.8,4,1],[25,4.8,2],[24.8,7,3],[25,7.2,3.65],[24.1,5.6,4.3],[23.1,3.45,4.85],[20.7,2.8,5.3],[17.4,1,5.85],[14.4,-2.1,6.45],[11.3,-5.7,7],[8.2,-10,7.65],[5.3,-14,8.25],[3,-17,8.8],[1.3,-20.55,9.3]],{name:'Trenton Simpson',pathUntil:9.3}),
+    pBD('W','W',27,4.5,[[28,3.4,1],[29,5.8,2],[31,9,3],[33,12,4],[32,11,5],[29,7,6],[25,4,7],[22,0,8],[18,-5,9.3]]),
+    pBD('SS','24',19,11,[[20,7.6,1],[20.4,5,2],[19,7,3],[16,8,4],[16,8,5],[15,4.3,6],[12,-1.7,7],[8,-9,8],[5,-18.5,9.3]],{name:'Malaki Starks'}),
+    pBD('FS','S',30,13,[[30,16,1],[29,20,2],[27,23,3],[26,24,4],[24,22,5],[22,17,6],[20,12,7],[17,7,8],[15,0,9.3]]),
+    pBD('LC','CB',11,2,[[10.3,2.5,1],[10,6,2],[10,12,3],[12.5,15,4],[15,14,5],[16,9,6],[13,3,7],[10,-3,8],[7,-12,9.3]]),
+    pBD('RC','CB',39,2.4,[[41,3,1],[42,8,2],[41,13,3],[38,15,4],[36,14,5],[35,9,6],[35,3,7],[34,-3,8],[32,-10,9.3]])
+  ],
+  ball:[{t:3.85,pass:'TS',at:4.85,tip:{id:'RB',t:4.3}}],
+  rings:[[0,3.85,'MG'],[3.85,4.3,'RB'],[4.3,6,'TS'],[7.25,9.3,'C']],
+  beats:[
+    [-1.6,'Watch 82 cross behind the line. Tony Pollard (20) is deep behind Cam Ward (1).'],
+    [0,'Ward turns toward Pollard. Mike Green (15) takes the outside shoulder of the left tackle.'],
+    [1.8,'Pollard slips into the middle. Trenton Simpson (32) gains depth behind him.'],
+    [3.65,'Green is closing on Ward. Simpson starts forward as Ward looks for Pollard.'],
+    [4.3,'The throw glances off Pollard’s hands.'],
+    [4.85,'Simpson intercepts at the Baltimore 39 and turns toward the left sideline.'],
+    [7.25,'Simpson crosses midfield. Tennessee’s center (51) is chasing from inside.'],
+    [9.25,'Austin Schlottmann forces Simpson out at the Tennessee 37 after a 24-yard return.']
+  ],
+  recon:'Film reconstruction · Tennessee at Baltimore, Q1 14:18. <a href="https://www.filmstudybaltimore.com/defensive-notes-week-4-2026/">Filmstudy Baltimore</a> identifies Green’s pressure and Pollard’s deflection. The tip, contact and paths away from the ball are estimates.'
+};
+
+/* Titans at Ravens, play 2079. The right sideline is now the near side. */
+const sc_strip = {
+  title:'The pursuit after the catch', tag:'Tennessee at Baltimore', gun:true,
+  los:30, first:40, view:{y0:-14,y1:46}, t:[-1,9.3], rest:-1, end:9.3,
+  spacing:1.85, trailSeconds:1.2, pathUntil:5.75,
+  alt:'Tate crosses to the right and catches near the Baltimore 47. Hamilton catches him from behind, forces a fumble and Starks recovers at the 35.',
+  moments:[[5.95,'Find the pursuit'],[5.75,'Catch'],[8.2,'Fumble'],[8.8,'Recovery']],
+  players:[
+    pO('LT','LT',25.5,-1,[[24,-3,1],[24,-5.7,2],[25,-7,3.4],[24,-5,4.7],[23,-3,6],[24,-2,7.5],[26,1,9.3]],{kind:'pp'}),
+    pO('LG','LG',27.3,-1,[[27,-2.8,1],[26.5,-4,2],[27,-5.7,3.4],[27,-5.2,4.7],[27,-3,6],[28,-1,7.5],[29,2,9.3]],{kind:'pp'}),
+    pO('C','C',29,-.6,[[29,-2,1],[28.8,-3.6,2],[29,-5.5,3.4],[29,-4.5,4.7],[29,-2,6],[30,.5,7.5],[32,4,9.3]],{kind:'pp'}),
+    pO('RG','RG',30.8,-1,[[31,-2.9,1],[30.6,-4.4,2],[31,-6,3.4],[31,-4,4.7],[31.5,-2,6],[32,1,7.5],[34,4,9.3]],{kind:'pp'}),
+    pO('RT','RT',32.6,-1,[[34,-3,1],[33.5,-5.5,2],[33,-6,3.4],[34,-4,4.7],[34,-1,6],[35,2,7.5],[37,5,9.3]],{kind:'pp'}),
+    pO('QB','1',29,-4.8,[[29,-5.4,.6],[29.5,-7.7,1.4],[30,-9,2],[32,-10,2.7],[35,-10.3,3.4],[36,-9.6,3.75],[38,-8,4.6],[40,-6,6],[40,-3,7.5],[41,0,9.3]],{kind:'none',name:'Cam Ward'}),
+    pO('TATE','14',22,-.7,[[21.2,2,.8],[20.7,6,1.5],[22.5,10,2.1],[25,14,2.8],[29,17.4,3.5],[34,19,4.2],[39,20,4.9],[43,21.1,5.4],[45.5,22.45,5.75],[46.8,23,5.95],[48.5,24.5,6.45],[49.6,27.1,7],[50.3,30,7.6],[50.4,32.45,8.2],[50,33.5,8.8],[50,33.5,9.3]],{kind:'route',name:'Carnell Tate · Tennessee',pathUntil:8.2}),
+    pO('X','X',19.8,-1.7,[[20,-.5,.9],[24,1.4,1.7],[29,2.5,2.4],[35,3.4,3.4],[40,4,4.3],[43,4,5.5],[43,6,7],[44,11,8.2],[45,16,9.3]],{kind:'route'}),
+    pO('Z','5',40,-1.6,[[40,2.5,1],[41,9,2],[42,16,3],[46,22,4],[49,29,5],[50,34,6],[48,37,7],[46,38.5,8],[45,38,9.3]],{kind:'route'}),
+    pO('H','H',26,-4,[[23,-1,1],[21,1,1.7],[17,1.5,2.5],[13,1,3.4],[10,2,4.5],[9,5,5.7],[11,8,7],[15,11,8],[18,14,9.3]],{kind:'route'}),
+    pO('RB','RB',32,-5,[[30,-3,1],[26,-2,1.9],[21,-2,2.7],[15,-2,3.6],[10,0,4.7],[8,1,5.8],[8,3,7],[9,5,8],[10,8,9.3]],{kind:'route'}),
+    pBD('E','E',23,.8,[[23,-2.6,1],[22,-6,2],[23.5,-8,3.4],[23,-7,4.7],[23,-5,6],[24,-4,7.5],[25,-2,9.3]],{kind:'rush'}),
+    pBD('T','T',27,.7,[[27,-1,1],[28,-2.3,2],[28,-4,3.4],[29,-2.4,4.7],[31,0,6],[34,3,7.5],[38,6,9.3]],{kind:'rush'}),
+    pBD('N','N',31,.8,[[31,-1.2,1],[31,-2.5,2],[32,-4,3.4],[33,-2,4.7],[35,1,6],[38,4,7.5],[41,9,9.3]],{kind:'rush'}),
+    pBD('DE','95',34.8,1,[[35,-1.8,1],[35,-5,2],[36,-7.3,3.4],[37,-6,4.7],[39,-4,6],[42,-2,7.5],[45,2,9.3]],{kind:'rush'}),
+    pBD('LC','CB',17,8,[[16,9,1],[15,10,2],[14,9,3],[12,8,4],[10,8,5],[9,10,6],[10,12,7],[13,13,8],[16,16,9.3]]),
+    pBD('W','W',23,4,[[22,5,1],[22,7.5,2],[22,9,3],[23,10,4],[26,12,5],[29,15,6],[32,19,7],[35,22,8],[38,26,9.3]]),
+    pBD('M','M',28,5,[[27,8,1],[25,12,2],[23,16,3],[22,20,4],[22,24,5],[23,27,6],[26,31,7],[30,35,8],[34,38,9.3]]),
+    pBD('KH','14',33.7,4,[[33,7,1],[33,10.5,2],[33,13,3],[34,14,3.8],[37,15,4.6],[41,16.3,5.3],[44,19,5.95],[46,22,6.5],[47.6,25.3,7],[48.6,28.8,7.6],[49.5,31.4,8.2],[51,32,8.8],[51,32,9.3]],{name:'Kyle Hamilton · Baltimore',pathUntil:8.2}),
+    pBD('JH','S',23.5,15,[[25,17,1],[28,20,2],[30,22,3],[34,22,4],[39,21,4.8],[43.5,20.2,5.4],[46,20,5.75],[47,20,6],[47,21,6.5],[47,23,7],[47,27,8],[48,32,9.3]],{name:'Jaylinn Hawkins'}),
+    pBD('RC','2',40,1.4,[[41,2,1],[42,4,2],[42,6,3],[43,7,4],[45,11,5],[46,15,6],[48,19,7],[50,23,8],[51,28,9.3]]),
+    pBD('MS','24',36.5,10.5,[[37,13,1],[38,17,2],[40,22,3],[44,26,4],[48,31,5],[50,35,6],[50,37.5,7],[49,36.4,7.7],[48,35.6,8.2],[48.6,34.45,8.8],[48.6,34.45,9.3]],{name:'Malaki Starks',pathUntil:8.8})
+  ],
+  ball:[{t:3.75,pass:'TATE',at:5.75},{t:8.2,loose:'MS',from:'TATE',at:8.8,hold:''},{t:8.8,hold:'MS'}],
+  rings:[[0,3.75,'TATE'],[4,5.75,'JH'],[5.95,8.2,'KH'],[8.2,9.3,'MS']],
+  beats:[
+    [-1,'Tennessee has two receivers close together on the left. Watch the white 14 cross the formation.'],
+    [0,'Carnell Tate releases upfield and bends toward the right sideline.'],
+    [3.75,'Ward lets go. Jaylinn Hawkins (S) breaks toward the passing lane.'],
+    [5.75,'The pass gets past Hawkins. Tate catches near the Baltimore 47.'],
+    [5.95,'Kyle Hamilton (purple 14) is behind Tate. Malaki Starks (24) is deeper along the boundary.'],
+    [8.2,'After a 33-yard gain, Hamilton punches the ball free at the Baltimore 37.'],
+    [8.8,'Starks recovers at the Baltimore 35. Baltimore takes possession.']
+  ],
+  recon:'Film reconstruction · Tennessee at Baltimore, Q2 0:46. <a href="https://www.filmstudybaltimore.com/defensive-notes-week-4-2026/">Filmstudy Baltimore</a> identifies Hawkins, Hamilton and Starks. The play record supplies the catch depth and turnover spots. The loose ball’s path is approximate.'
+};
+
 /* ---------- Ravens defense: big nickel run fit ---------- */
 const sc_fit = {
   generic: true,

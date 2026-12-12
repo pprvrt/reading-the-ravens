@@ -83,3 +83,36 @@ Play 1648, first and ten at the Indianapolis 32. In the 01.20.17 recording, the 
 | ~14.50 s | +7.20 s | Henry crosses just inside the pylon. |
 
 Baltimore’s review credits both receivers. The play record describes the run as left tackle. Interior assignments, contact points and trailing paths after players leave the sideline view are estimates. Both touchdown boards use timed waypoints for all 22 players and stop shortly after the scoring frame.
+
+# Tennessee at Baltimore · Week 4
+
+The two recordings show the sideline angle. The [nflverse play record](https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.csv.gz) for game `2026_04_TEN_BAL` supplies the spots and possession changes. [Filmstudy Baltimore’s review](https://www.filmstudybaltimore.com/defensive-notes-week-4-2026/) identifies the pressure, deflection, missed interception and recovery. As above, board time follows the recording from the estimated snap. It does not measure real-time player speed.
+
+## Simpson interception · Q1 14:18
+
+Play 93, first and ten at the Baltimore 43. Tennessee attacks screen left in the 01.25.29 recording. The near sideline maps to x = 0. Keep that axis fixed after the interception. At 15.77 s in a 1080 × 580 frame, the near hash row intersects the Baltimore 40 near (580, 299) and midfield near (920, 321). The center is near that hash. Follow the return with the yard stripes and near sideline as the camera pans.
+
+| Recording | Board | Evidence |
+| --- | --- | --- |
+| ~15.92 s | Snap | No. 82 is crossing behind the line. Ward turns to Pollard. |
+| 19.57 s | +3.65 s | Green is outside the left tackle. Simpson closes from behind Pollard. |
+| ~19.77 s | +3.85 s | Ward flips the ball toward the middle under pressure. |
+| ~20.22 s | +4.30 s | The pass glances off Pollard. The ball changes direction without a reception. |
+| ~20.77 s | +4.85 s | Simpson takes possession at the Baltimore 39. |
+| 23.17 s | +7.25 s | The return crosses midfield toward the near boundary. |
+| 25.22 s | +9.30 s | Schlottmann forces Simpson out at the Tennessee 37, a 24-yard return. |
+
+## Hamilton forced fumble · Q2 0:46
+
+Play 2079, second and ten at the Tennessee 30. Tennessee attacks screen right in the 01.31.27 recording, so the near sideline is the offense’s right. Use the Tennessee 30 at the snap, the midfield logo during Tate’s crossing route and the Baltimore 40 and 35 at the boundary. The two No. 14s are Tate in white and Hamilton in purple.
+
+| Recording | Board | Evidence |
+| --- | --- | --- |
+| ~9.95 s | Snap | Ward in shotgun. Tate releases from the left. |
+| ~13.70 s | +3.75 s | Ward throws across the field as Hawkins drives toward the route. |
+| ~15.70 s | +5.75 s | Tate has the ball near the Baltimore 47. The play record splits the gain into 23 air yards and 10 after the catch. Filmstudy estimates 22 and 11. |
+| 15.90 s | +5.95 s | Hamilton trails Tate. Starks is deeper along the boundary. |
+| ~18.15 s | +8.20 s | Hamilton forces the ball out at the Baltimore 37 after a 33-yard gain. |
+| ~18.75 s | +8.80 s | Starks recovers at the Baltimore 35. |
+
+The wide shot cannot resolve the exact instant of each touch or the bounce under the players. The board interpolates the tip and loose ball between visible players using the recorded spots. Routes away from the action, overlapping linemen and individual assignments are less certain.

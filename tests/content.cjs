@@ -11,13 +11,37 @@ for (const chart of Object.values(data.charts)) {
   assert(chart.rows.every(r=>r.definition && r.name));
 }
 eval(SOURCE + `
-// Week 1 film reads. Check the rendered tracks after marker separation.
-for (const scene of [sc_arc,sc_pressure,sc_oz,sc_choice]) {
+// Film reads. Check the rendered tracks after marker separation.
+for (const scene of [sc_arc,sc_pressure,sc_oz,sc_choice,sc_pick,sc_strip]) {
   finalize(scene);
   for (const side of ['off','def']) assert.equal(scene.players.filter(p=>p.side===side).length,11);
   const roster = Object.fromEntries(scene.players.map(p=>[p.id,p]));
   const xy = (id,t) => posAt(roster[id].kf,t);
-  if (scene === sc_oz) {
+  if (scene === sc_pick || scene === sc_strip) {
+    // Scrubbing back across a turnover must reproduce the same ball path.
+    const ball = t => ballAt(scene,roster,t);
+    const gap = (a,b) => Math.hypot(a.x-b.x,a.y-b.y);
+    for (const t of scene === sc_pick ? [3.85,4.3,4.85] : [3.75,5.75,8.2,8.8]) {
+      assert(gap(ball(t+.001),ball(t-.001)) < .05);
+    }
+    if (scene === sc_pick) {
+      assert.deepEqual([scene.los,scene.first],[57,67]);
+      assert(ball(4.3).air && ball(4.31).air);
+      const [x,y] = ballAnchor(roster.RB,4.3);
+      assert(gap(ball(4.3),{x,y}) < .01);
+      assert(!ball(4.85).air && Math.abs(ball(4.85).y-4)<.2);
+      assert(xy('TS',9.3)[0]>=1 && ball(9.3).x<2.1 && Math.abs(ball(9.3).y+20)<.2);
+    } else {
+      assert.deepEqual([scene.los,scene.first],[30,40]);
+      assert(Math.abs(ball(5.75).y-23)<.2);
+      assert(xy('KH',5.95)[1] < xy('TATE',5.95)[1]);
+      assert(xy('MS',5.95)[1] > xy('TATE',5.95)[1]);
+      assert(Math.abs(ball(8.2).y-33)<.3 && ball(8.5).loose);
+      assert(!ball(8.8).loose && Math.abs(ball(8.8).y-35)<.2);
+      const [x,y] = ballAnchor(roster.MS,8.8);
+      assert(gap(ball(8.8),{x,y}) < .01);
+    }
+  } else if (scene === sc_oz) {
     assert.deepEqual([scene.los,scene.first],[68,78]);
     assert(xy('U',-1.3)[0] > xy('U',0)[0]+4);
     assert(xy('RB',2.15)[0] < xy('C',0)[0]-6);

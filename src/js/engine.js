@@ -220,12 +220,22 @@ function ballAt(sc, P, t) {
   const ev = sc._ev; let holder = null, fl = null;
   for (const e of ev) {
     if (e.t > t) break;
+    // A fumble leaves both teams without possession until the recovery.
+    if (e.loose && t < e.at) {
+      const a = ballAnchor(P[e.from],e.t), b = ballAnchor(P[e.loose],e.at);
+      const u = (t-e.t)/(e.at-e.t);
+      return {x:a[0]+(b[0]-a[0])*u, y:a[1]+(b[1]-a[1])*u, air:false, loose:true};
+    }
     if (e.hold != null) { holder = e.hold; fl = null; }
     if (e.pass) { if (t < e.at) { fl = e; } else { holder = e.pass; fl = null; } }
   }
   if (fl) {
-    const from = ballAnchor(P[fl.from || holder], fl.t), to = ballAnchor(P[fl.pass], fl.at);
-    const u = (t - fl.t) / (fl.at - fl.t);
+    // A deflection changes the flight path without awarding a reception.
+    const tip = fl.tip;
+    const start = tip && t >= tip.t ? tip : {id:fl.from || holder,t:fl.t};
+    const end = tip && t < tip.t ? tip : {id:fl.pass,t:fl.at};
+    const from = ballAnchor(P[start.id],start.t), to = ballAnchor(P[end.id],end.t);
+    const u = (t - start.t) / (end.t - start.t);
     return { x: from[0] + (to[0] - from[0]) * u, y: from[1] + (to[1] - from[1]) * u, air: !fl.snap, u };
   }
   if (!holder || !P[holder]) return null;
@@ -370,7 +380,10 @@ function Board(host, scene, o) {
         const holderAt = (() => { let h = null; for (const x of sc._ev) { if (x.t > e.t) break; if (x.hold != null) h = x.hold; if (x.pass && x !== e && x.at <= e.t) h = x.pass; } return e.from || h; })();
         if (!holderAt || !P[holderAt]) return;
         const a = ballAnchor(P[holderAt], e.t), b = ballAnchor(P[e.pass], e.at);
-        if (Math.hypot(a[0] - b[0], a[1] - b[1]) > 3) sv('line', { x1: X(a[0]), y1: Y(a[1]), x2: X(b[0]), y2: Y(b[1]), class: 'ballpath' }, gBallP);
+        if (e.tip) {
+          const tip = ballAnchor(P[e.tip.id],e.tip.t);
+          sv('polyline',{points:[a,tip,b].map(([x,y])=>X(x)+','+Y(y)).join(' '),fill:'none',class:'ballpath'},gBallP);
+        } else if (Math.hypot(a[0] - b[0], a[1] - b[1]) > 3) sv('line', { x1: X(a[0]), y1: Y(a[1]), x2: X(b[0]), y2: Y(b[1]), class: 'ballpath' }, gBallP);
       }
     });
     self.ballEl = sv('ellipse', { rx: 4.2, ry: 2.8, class: 'ballc' }, svg);

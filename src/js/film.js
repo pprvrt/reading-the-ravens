@@ -222,6 +222,43 @@ const goalRead = {
   }
 };
 
+const pickRead = {
+  scene:sc_pick, kicker:'TEN at BAL · 1st &amp; 10 · BAL 43 · Q1 14:18', showBall:true,
+  setup:'Tennessee is already in Baltimore territory on its second play. Cam Ward turns to fake the handoff. By the time he looks downfield again, Mike Green is coming around his left tackle.',
+  key:'RB', alt:'Green closes from the left. Pollard releases into the middle, underneath the linebackers.',
+  intro:['Find the easy throw.', 'Watch Tony Pollard, the white 20 in gold. Press Play and follow him after the fake. Who’s waiting for him in the middle?'],
+  question:['Who can close on Pollard?', 'Green (15) is a step from Ward. Pollard is just past the blue line. Which Raven has the shortest path to the ball if Ward dumps it off?'],
+  options:['Simpson (32)','Starks (24)'], correct:0,
+  results:['Starks is farther outside.','You found Simpson.'],
+  reveal:'Trenton Simpson (32) is coming downhill directly behind Pollard. Keep your eyes on the space between them as the pass arrives.',
+  story(t,stop,tell) {
+    if (t < 1.8) tell('Watch the fake.', 'Ward turns to Pollard. Green is already working around the left tackle.');
+    else if (t < stop) tell('The pocket closes.', 'Pollard slips into the middle. Simpson has room to see both the back and the quarterback.');
+    else if (t < 4.85) tell('Watch Pollard’s hands.', 'Green reaches Ward as the ball comes out. The pass is about to change direction.');
+    else if (t < 7.25) tell('Interception.', 'The ball glances off Pollard’s hands. Simpson catches it at the Baltimore 39 and turns toward the left sideline.');
+    else if (t < 9.25) tell('Back across midfield.', 'Look for 51. Tennessee’s center started the play snapping the ball. Now he’s chasing the man who caught it.');
+    else tell('A 24-yard return.', 'Austin Schlottmann forces Simpson out at the Tennessee 37. Baltimore’s offense starts in scoring range.');
+  }
+};
+
+const stripRead = {
+  scene:sc_strip, kicker:'TEN at BAL · 2nd &amp; 10 · TEN 30 · Q2 0:46', showBall:true,
+  setup:'Forty-six seconds before halftime. Watch the two players wearing 14. Tennessee’s Carnell Tate is the white circle on the left. Baltimore’s Kyle Hamilton is the purple square on the right.',
+  key:'TATE', alt:'Tate crosses to the right, past Hawkins. Hamilton trails the catch and Starks is deeper near the sideline.',
+  intro:['Follow the white 14.', 'Tate has the whole field to cross. Press Play and watch the safety marked S as Ward throws toward the right sideline.'],
+  question:['Who’s still ahead?', 'Hawkins tried to cut in front of the pass. Tate has it and Hamilton is chasing. Which Raven can meet Tate farther down the sideline?'],
+  options:['Hawkins (S)','Starks (24)'], correct:1,
+  results:['Hawkins is trailing now.','You spotted Starks.'],
+  reveal:'Starks (24) is turning back toward Tate. Watch the purple 14 close from behind while Starks comes the other way.',
+  story(t,stop,tell) {
+    if (t < 3.75) tell('Two paths converge.', 'Tate crosses the field. Hawkins comes down from deep in the middle.');
+    else if (t < stop) tell('A step too late.', 'Hawkins tries to get between Ward and Tate. The ball passes him near midfield.');
+    else if (t < 8.2) tell('Keep chasing.', 'Hamilton is gaining on Tate from behind. Starks is coming back toward the ball.');
+    else if (t < 8.8) tell('Ball loose.', 'Hamilton punches the ball out at the Baltimore 37.');
+    else tell('Baltimore ball.', 'Tate gained 33 yards before Hamilton knocked the ball loose. Starks recovers two yards farther downfield at the 35.');
+  }
+};
+
 const pressureRead = {
   scene:sc_pressure, kicker:'2nd &amp; 8 · BAL 31 · Q1 12:40',
   setup:'Indianapolis has sent all five receivers out wide. Daniel Jones is alone in the backfield. You’re his right tackle, and a safety is creeping toward the gap on your inside shoulder.',

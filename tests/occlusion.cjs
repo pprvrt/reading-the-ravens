@@ -2,7 +2,7 @@
 // players hidden under callout labels (tags sit above the field). Run: node tests/occlusion.cjs
 const { SOURCE } = require('./_load.cjs');
 eval(SOURCE + `
-const L={sc_boot,sc_arc,sc_choice,sc_oz,sc_screen,sc_rpo,sc_disguise,sc_pressure,sc_fit,sc_rush3,sc_q_motion,sc_q_box,sc_q_mug,sc_field,sc_gaps,sc_tree,prog_check:progScene('check'),prog_scr:progScene('scramble')};
+const L={sc_boot,sc_arc,sc_choice,sc_oz,sc_screen,sc_rpo,sc_disguise,sc_pressure,sc_pick,sc_strip,sc_fit,sc_rush3,sc_q_motion,sc_q_box,sc_q_mug,sc_field,sc_gaps,sc_tree,prog_check:progScene('check'),prog_scr:progScene('scramble')};
 ['run','pass','pa','screen','gap'].forEach(k=>L['line-'+k]=lineScene(k));
 for(const k in PERS) L['pers'+k]=persScene(k);
 for(const c in COVS) for(const r in ROUTES) L['lab-'+c+'-'+r]=buildLab(c,r);
