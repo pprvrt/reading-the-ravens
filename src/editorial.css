@@ -1,7 +1,7 @@
 /* The cover is printed on the same warm stock in both reading themes. */
 .topbar-in{height:3.5rem;gap:1.75rem}
 .topbar .brand{display:flex;align-items:center;font:700 1.35rem/1 var(--serif-d);letter-spacing:-.04em;text-decoration:none;color:var(--ink)}
-.brand svg{height:1.9rem;margin-right:.45rem;color:var(--purple-ink)}
+.brand svg{height:1.9rem;width:auto;flex:none;margin-right:.45rem}
 .brand span{margin-left:.22em;font-style:italic}
 .topbar .now{border-left:1px solid var(--rule);padding-left:1.5rem;font:500 .68rem var(--mono);letter-spacing:.04em;text-transform:uppercase}
 .topbar select{border:0;border-bottom:1px solid var(--ink);border-radius:0;font-weight:600;min-height:2.2rem;cursor:pointer}
