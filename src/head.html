@@ -376,12 +376,21 @@ footer{border-top:1px solid var(--rule);margin-top:3rem;padding-block:2rem 3rem;
 .plate .pyard{stroke:var(--rule);stroke-width:1}
 .plate .pgoal{stroke:var(--ink);stroke-width:1.6}
 .plate .pez{fill:var(--wash)}
+.plate .pband{fill:var(--rush);fill-opacity:.07}
+.plate .ptarget{fill:var(--rush);stroke:var(--paper);stroke-width:2}
 .plate .ptx{font-family:var(--sans);font-size:calc(10.5px*var(--s));fill:var(--muted);paint-order:stroke;stroke:var(--paper);stroke-width:3px;stroke-linejoin:round}
 .plate .ptx.pacc{fill:var(--rush);font-weight:600}
 .plate .ptx.pdk-t{font-family:var(--sans);font-size:calc(9px*var(--s));font-weight:700;fill:var(--rush)}
 .plate .pnum{fill:var(--paper);stroke:var(--rush);stroke-width:1.4}
 .plate .pnumt{font-family:var(--sans);font-size:calc(9px*var(--s));font-weight:700;fill:var(--rush)}
 .plate-key{grid-column:1/-1;font-family:var(--sans);font-size:.74rem;color:var(--muted);margin-top:-.6rem}
+/* Keep the two Cover 2 calls together above the three Cover 3 rotations.
+   The same layout pairs the twists above the three different rush counts. */
+@media (min-width:901px){
+  .plates:is([data-plates="covs"],[data-plates="pressure"]){grid-template-columns:repeat(6,minmax(0,1fr))}
+  .plates:is([data-plates="covs"],[data-plates="pressure"]) .plate{grid-column:span 2}
+  .plates:is([data-plates="covs"],[data-plates="pressure"]) .plate:first-of-type{grid-column:2/span 2}
+}
 @media (max-width:900px){.plates{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:560px){.plates{grid-template-columns:1fr;gap:1.5rem}.plates-head{flex-direction:column;gap:.1rem}}
 /* ---- QB clock ---- */

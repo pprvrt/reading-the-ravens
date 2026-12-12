@@ -43,7 +43,7 @@ const GLOSS = {
   'route-tree': ['Route tree', 'A numbered set of basic routes a receiver can run. Numbering varies between teams.'],
   concept: ['Concept', 'A combination of routes designed to work together against a coverage, such as smash, flood, mesh or dagger.'],
   conflict: ['Conflict defender', 'A defender asked to handle two threats at once. His choice can open a throwing lane.'],
-  rub: ['Rub (pick)', 'Receivers crossing close together so man defenders are slowed by traffic. Legal as long as the receiver does not deliberately block a defender before the pass.'],
+  rub: ['Rub', 'Two routes cross close together so a defender must take a detour. In the NFL, blocking a defender more than a yard downfield clearly before the throw can draw offensive pass interference.'],
   'zone-run': ['Zone run', 'Linemen work together to secure areas along the line. Their steps depend on the front. The back reads the blocks for a crease.'],
   'inside-zone': ['Inside zone', 'A zone run aimed between the guard and tackle, with the back reading the defensive linemen for a cutback.'],
   'outside-zone': ['Outside zone', 'A zone run aimed outside the tight end. Linemen try to reach the defender to their play-side; the back presses the edge, then bends, bangs (cuts up) or bounces outside.'],

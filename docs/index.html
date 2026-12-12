@@ -381,12 +381,21 @@ footer{border-top:1px solid var(--rule);margin-top:3rem;padding-block:2rem 3rem;
 .plate .pyard{stroke:var(--rule);stroke-width:1}
 .plate .pgoal{stroke:var(--ink);stroke-width:1.6}
 .plate .pez{fill:var(--wash)}
+.plate .pband{fill:var(--rush);fill-opacity:.07}
+.plate .ptarget{fill:var(--rush);stroke:var(--paper);stroke-width:2}
 .plate .ptx{font-family:var(--sans);font-size:calc(10.5px*var(--s));fill:var(--muted);paint-order:stroke;stroke:var(--paper);stroke-width:3px;stroke-linejoin:round}
 .plate .ptx.pacc{fill:var(--rush);font-weight:600}
 .plate .ptx.pdk-t{font-family:var(--sans);font-size:calc(9px*var(--s));font-weight:700;fill:var(--rush)}
 .plate .pnum{fill:var(--paper);stroke:var(--rush);stroke-width:1.4}
 .plate .pnumt{font-family:var(--sans);font-size:calc(9px*var(--s));font-weight:700;fill:var(--rush)}
 .plate-key{grid-column:1/-1;font-family:var(--sans);font-size:.74rem;color:var(--muted);margin-top:-.6rem}
+/* Keep the two Cover 2 calls together above the three Cover 3 rotations.
+   The same layout pairs the twists above the three different rush counts. */
+@media (min-width:901px){
+  .plates:is([data-plates="covs"],[data-plates="pressure"]){grid-template-columns:repeat(6,minmax(0,1fr))}
+  .plates:is([data-plates="covs"],[data-plates="pressure"]) .plate{grid-column:span 2}
+  .plates:is([data-plates="covs"],[data-plates="pressure"]) .plate:first-of-type{grid-column:2/span 2}
+}
 @media (max-width:900px){.plates{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:560px){.plates{grid-template-columns:1fr;gap:1.5rem}.plates-head{flex-direction:column;gap:.1rem}}
 /* ---- QB clock ---- */
@@ -1240,9 +1249,9 @@ main{container-type:inline-size}
 <div id="f-oddiz"></div>
 <div class="col">
 <h3>Box or spill: where the defense sends the run</h3>
-<p>A front also decides what to do with a run once it reaches the edge: squeeze it back inside, or push it outside. The decision belongs to the edge defender who meets the first pulling or kick-out blocker. In a <span class="g" data-g="box-spill">box</span> (or "squeeze") technique he takes the blocker on with his inside shoulder and keeps his outside arm free, turning the run back toward the linebackers. In a spill technique he dives underneath the blocker, wrecking the kick-out and forcing the puller and runner to bounce wide, where faster linebackers and safeties run the play down. Neither is correct in the abstract. Spilling rewards speed behind the line; boxing rewards size and discipline at the point of attack. On a power run, watch the end meet the kick-out block: if he squeezes it down and turns the ball inside, the defense is boxing; if he ducks inside the block and forces the puller and runner to bounce around him, it is spilling.</p>
+<p>Watch the end when the fullback comes to kick him out. Does the end keep his outside arm free and turn the runner back in? That’s a <span class="g" data-g="box-spill">box</span> fit. Or does he attack the inside half of the block and force the runner wide? That’s a spill. Both can work. Look at where the next tackler is coming from.</p>
 </div>
-<div data-plates="fits" data-title="Playbook · Run fits" data-sub="The same power run against two edge techniques" data-key></div>
+<div data-plates="fits" id="plates-run-fits" data-title="Playbook · Run fits" data-sub="The same power run against two edge techniques" data-key></div>
 </section>
 
 <section class="chapter" id="ch-coverage" data-title="Coverage">
@@ -1291,10 +1300,10 @@ main{container-type:inline-size}
       <p>Values preserved from the October edition. Retrieval dates and underlying counts were not archived unless noted. Live sources may show later weeks.</p><p>Live trackers · <a href="https://www.sharpfootballanalysis.com/stats-nfl/nfl-coverage-schemes/">coverage schemes</a></p>
       Middle of field open · 61.4%<br>Zone coverage · 78.6%<br>Man coverage · 15.9%</details></figure>
 <h3>Where the help comes from</h3>
-<p>In <span class="g" data-g="tampa2">Tampa 2</span>, a linebacker carries a route deep to help between the safeties. In <span class="g" data-g="cover2-man">Cover 2 man</span>, two safeties still play deep, with man coverage underneath.</p>
+<p>In <span class="g" data-g="tampa2">Tampa 2</span>, a middle linebacker can carry a receiver deep between the safeties. In <span class="g" data-g="cover2-man">2-Man</span>, two safeties still play deep, with man coverage underneath.</p>
 <p>In Cover 3, find the defender in the flat. In <span class="g" data-g="sky">sky</span> it’s often a safety. In buzz a safety drops inside and a linebacker can widen. In cloud a corner takes the flat. Names vary by team. The useful question stays the same. Who can get underneath the throw?</p>
 </div>
-<div data-plates="covs" data-title="Playbook · Coverage variations" data-sub="Dashed ovals are zones; red marks the defender who makes the variation"></div>
+<div data-plates="covs" id="plates-coverage" data-title="Playbook · Coverage variations" data-sub="Dashed ovals show approximate areas. Red marks the key defenders. Only the relevant players are shown."></div>
 </section>
 
 <section class="chapter" id="ch-pressure" data-title="Pressure and protection">
@@ -1315,10 +1324,10 @@ main{container-type:inline-size}
 </figure>
 <div class="col">
 <h3>Pressure families</h3>
-<p>Four rushers can beat five blockers if two blockers turn toward the same threat. A <span class="g" data-g="stunt">stunt</span> tests their timing by sending two rushers across each other’s paths. The second drawing shows an exchange. One defender drops and another takes his place. A <span class="g" data-g="sim">simulated pressure</span> can also threaten a blitz by crowding the line, then rush just four. You’ll see the distinction in <a href="#f-pressure">Chapter 12</a>.</p>
+<p>Four rushers can beat five blockers if two blockers turn toward the same threat. On a <span class="g" data-g="stunt">stunt</span>, rushers cross paths. In a creeper, one lineman drops out and a linebacker or defensive back rushes from depth. Some coaches use <span class="g" data-g="sim">simulated pressure</span> for both a creeper and a look that crowds the line before sending four. We use it for the crowded look. Compare the exchange above with <a href="#f-pressure">Hamilton’s rush in Chapter 12</a>.</p>
 <p>Send five or more and we’ll call it a <span class="g" data-g="blitz">blitz</span>. A common <span class="g" data-g="fire-zone">fire zone</span> sends five, drops a lineman and plays three deep with three underneath. <span class="g" data-g="cover-0">Cover 0</span> puts defenders in man coverage without a deep helper, freeing more players to rush.</p>
 </div>
-<div data-plates="pressure" data-title="Playbook · Pressure families" data-sub="Red: the rushers who create the problem"></div>
+<div data-plates="pressure" id="plates-pressure" data-title="Playbook · Pressure families" data-sub="Follow the red defenders. Count the arrows that cross the line toward the quarterback."></div>
 <div class="col">
 <h3>How offenses protect</h3>
 <p>The quarterback and line work out who is responsible for each threat. Identifying the <span class="g" data-g="mike-id">“Mike”</span> gives them a reference point for the count. The protection call tells them what to do with it.</p>
@@ -1338,7 +1347,7 @@ main{container-type:inline-size}
 <div class="col">
 <p>What if a rusher comes free? One answer is a <span class="g" data-g="hot">hot route</span>. The quarterback and receiver recognize the same threat and connect on a quick throw before the rusher gets home.</p>
 </div>
-<div data-plates="protect" data-title="Playbook · Protections" data-sub="T-bars are blocks; red marks the back's job or the hot throw"></div>
+<div data-plates="protect" id="plates-protection" data-title="Playbook · Protections" data-sub="Bars show blocks. Red highlights the back’s assignment, the routes downfield or the hot throw."></div>
 <div class="col">
 <p>The Ravens' defensive answer in this contest is to disguise four rushers more often than to add a fifth, as Minter's chapter shows. On offense, protection also depends on the quarterback. One who can escape a collapsing pocket turns a lost one-on-one into a scramble instead of a sack, which is part of why Lamar Jackson holds the ball longer than almost anyone in the league.</p>
 </div>
@@ -1369,7 +1378,7 @@ main{container-type:inline-size}
   <li data-n="1"><b>Vertical stretch (high-low).</b> Two receivers on the same side at different depths. How far can the underneath defender sink and still reach the short throw? <em>Smash</em> and <em>flood</em> work this way.</li>
   <li data-n="2"><b>Horizontal stretch.</b> Receivers spread across the field at the same depth, so the zone defenders run out of width. Quick out-and-slant combinations, and the crossing routes of <em>mesh</em> against zone.</li>
   <li data-n="3"><b>Clearing and filling.</b> One route pulls a defender away; the next route runs into the space he left. <em>Dagger</em> clears the seam to open the deep dig.</li>
-  <li data-n="4"><b>Traffic.</b> Against man coverage, receivers cross close together so defenders collide with each other or with the receivers. This is a <span class="g" data-g="rub">rub</span>; <em>mesh</em> is the classic.</li>
+  <li data-n="4"><b>Traffic.</b> Against man coverage, two routes can cross so closely that a defender has to go around another player. This is a <span class="g" data-g="rub">rub</span>. Watch for it on <em>mesh</em>.</li>
 </ol>
 <p>Try the same concept against different coverages below. When a safety closes the deep window, where can the quarterback go next?</p>
 <h3>Five concepts every viewer should know</h3>
@@ -1403,15 +1412,16 @@ main{container-type:inline-size}
 <div id="f-concepts"></div>
 <div class="col">
 <p>Each concept above is animated against the coverage it was built to beat. The <a href="#ch-lab">matchup lab</a> runs all five against every coverage.</p>
-<h3>The quick game</h3>
-<p>Those five are dropback concepts that take two to three seconds to develop. The <span class="g" data-g="quick-game">quick game</span> is built to be faster: short routes thrown in rhythm off a short drop, the ball out in about two seconds. It beats blitzes, keeps the offense on schedule on third-and-short and gives a pass rush no time to matter. The same principles apply at shallower depth. <span class="g" data-g="stick">Stick</span> and slant-flat are high-low or inside-outside reads on one defender; spacing is a horizontal stretch; <span class="g" data-g="drive">drive</span> and <span class="g" data-g="y-cross">Y-cross</span> are cousins of dagger, with one route holding a defender and the next running into the space behind him.</p>
+<h3>Quick throws and deeper crossers</h3>
+<p>On the first three plays, watch how quickly a receiver turns for the ball. That’s the <span class="g" data-g="quick-game">quick game</span>. On <span class="g" data-g="stick">stick</span> and slant–flat, one defender has to choose between two routes. Spacing spreads three targets across the field.</p>
+<p>Give the quarterback another beat and the picture changes. On <span class="g" data-g="drive">Drive</span> a second route comes across behind the first. On <span class="g" data-g="y-cross">Y-Cross</span>, a receiver travels all the way from the far side. Can you see which defender he’s trying to get behind?</p>
 </div>
-<div data-plates="quick" data-title="Playbook · The quick game" data-sub="Circled numbers: the order of the reads" data-key></div>
+<div data-plates="quick" id="plates-routes" data-title="Playbook · Quick throws and crossers" data-sub="Circled numbers show one possible order of reads. Coverage can change it." data-key></div>
 <div class="col">
 <h3>Play-action concepts</h3>
-<p>Play-action works the other way. It takes longer, protected by extra blockers and sold by a run fake that pulls the linebackers and safeties forward, and it throws into the space the fake empties. <span class="g" data-g="yankee">Yankee</span> is the classic shot: two deep routes from opposite sides against one deep safety. <span class="g" data-g="drift">Drift</span> is the safer cousin, a skinny post behind the linebackers. The keeper, or bootleg, moves the quarterback away from the fake toward a flood of receivers, the play the 2026 Ravens opened their season with.</p>
+<p>Now watch the backfield. A run fake can draw defenders forward. <span class="g" data-g="yankee">Yankee</span> sends two deep routes at a single safety. <span class="g" data-g="drift">Drift</span> attacks the space just behind the linebackers. On a keeper, or bootleg, the quarterback rolls away from the fake toward a flood of receivers. You saw that on <a href="#f-boot">Baltimore’s opening snap</a>.</p>
 </div>
-<div data-plates="pa" data-title="Playbook · Play-action" data-sub="Dotted line: the quarterback's fake and path"></div>
+<div data-plates="pa" id="plates-play-action" data-title="Playbook · Play-action" data-sub="Dotted lines show the run fake and the quarterback’s path."></div>
 </section>
 
 <section class="chapter" id="ch-qb" data-title="Quarterback reads and timing">
@@ -1519,9 +1529,9 @@ main{container-type:inline-size}
 <p>Replay the opening boot and watch the end on Jackson’s left. If he chases Henry, Jackson has room to turn the corner. If he waits for Jackson, Henry has one fewer pursuer when he plants and cuts back. Watch the same defender on the next handoff. Does his first step change after he’s seen the keeper?</p></div>
 <div class="col">
 <h3>Beyond zone and power</h3>
-<p>Three more runs appear in nearly every playbook, and each punishes a different defensive habit. <span class="g" data-g="duo">Duo</span> is power without a puller: two double-teams and a back running straight downhill at defenders who want to play fast. <span class="g" data-g="trap">Trap</span> leaves an aggressive defensive tackle unblocked at the snap, lets him charge upfield, then blocks him from the side with a pulling lineman, opening the hole he just left. <span class="g" data-g="toss">Toss</span> and sweep race the ball to the edge before a pinching defense can get there, and pair naturally with the boot: same start, opposite finish.</p>
+<p>Find the guard in each drawing. On <span class="g" data-g="duo">duo</span> he can work with his neighbor on a double-team. On <span class="g" data-g="trap">trap</span> he pulls across the formation to catch a tackle coming upfield. On this <span class="g" data-g="toss">toss sweep</span> he races to the edge ahead of the back.</p>
 </div>
-<div data-plates="runs" data-title="Playbook · More runs" data-sub="Thick line: the ball carrier · red: the defender the play is built around"></div>
+<div data-plates="runs" id="plates-runs" data-title="Playbook · More runs" data-sub="Follow the thick line for the runner. Red marks a key defender."></div>
 
 <div class="col">
 <h3>The quarterback as the extra blocker</h3>
@@ -1535,9 +1545,10 @@ main{container-type:inline-size}
 <div id="f-rpo"></div>
 <div class="col">
 <h3>Designed quarterback runs</h3>
-<p>The read option makes the quarterback a <em>possible</em> runner. A <span class="g" data-g="qb-run">designed quarterback run</span> makes him the ball carrier from the start, and the running back becomes a blocker. The arithmetic is direct: a back who blocks instead of carrying adds a blocker, and a quarterback who carries instead of handing off erases the defense's free tackler. Few offenses can afford the hits on their quarterback. The Ravens have built around these plays since Jackson's 2019 MVP season, when he ran for 1,206 yards, the single-season record for a quarterback. QB power and counter are gap runs with the quarterback carrying; the QB draw punishes rushers who fly upfield; the <span class="g" data-g="inverted-veer">inverted veer</span> turns the read option inside out.</p>
+<p>On a <span class="g" data-g="qb-run">designed quarterback run</span>, the quarterback is the intended runner from the start. The back can block, carry out a fake or lead him through a gap. Baltimore has built around Jackson’s running ability since his 2019 MVP season, when he ran for 1,206 yards.</p>
+<p>Look at the first and last drawings. On QB power, the back blocks the end. On power read, also called the <span class="g" data-g="inverted-veer">inverted veer</span>, the end goes unblocked and the quarterback can still give the ball to the back. Which way does that end move?</p>
 </div>
-<div data-plates="qbruns" data-title="Playbook · The quarterback as the runner" data-sub="Red: the quarterback's path"></div>
+<div data-plates="qbruns" id="plates-qb-runs" data-title="Playbook · The quarterback as a runner" data-sub="Red traces the quarterback. On the last play he also has the option to hand off."></div>
 
 <div class="col">
 <h3>Play-action and the boot</h3>
@@ -1818,7 +1829,7 @@ main{container-type:inline-size}
 <div class="col">
 <p>Tyler Loop <a href="https://www.baltimoreravens.com/news/lamar-jackson-zay-flowers-last-second-play-ravens-cowboys-week-3">made the 56-yarder</a>. Baltimore won 34–31. Think about what a deep <span class="g" data-g="prevent">prevent</span> defense is willing to give up. A catch in the middle can run out the clock against a team with no timeouts. With one left, Baltimore could use the whole width of the field.</p>
 </div>
-<div data-plates="redzone" data-title="Playbook · Red zone and two-minute" data-sub="Shaded: the end zone"></div>
+<div data-plates="redzone" id="plates-situations" data-title="Playbook · Red zone and two-minute" data-sub="Shading marks the end zone. The red dots show two possible throws."></div>
 <div class="col">
 <h3>Fourth down</h3>
 <p>Analytics changed fourth-down strategy more than any other part of the game. Win-probability models compare the expected outcome of going for it, kicking and punting; conservative decisions (punting on fourth-and-1, kicking short field goals when ahead) cost teams wins across a season. Minter's first big call came in the second quarter of Week 1: fourth-and-goal from the 3, he kept the offense on the field. Filmstudy Baltimore's model rated it essentially break-even, with a slight win-probability gain of 0.4 percentage points. In Week 7, trailing 14–13 in the fourth quarter, he passed on a short go-ahead field goal; Huntley's fourth-down throw fell incomplete and Cincinnati turned the stop into a touchdown. Two aggressive decisions, two different outcomes; judging them requires separating the quality of the decision from the result.</p>
@@ -1832,12 +1843,13 @@ main{container-type:inline-size}
 <h2>The third phase, and the yards nobody counts</h2>
 <p>Kickoffs, punts, field goals and extra points add up to roughly two dozen plays a game. They rarely make highlights, but they set the starting point of every drive, and starting point is most of what decides whether a drive scores. Coaches call special teams the third phase of the game, after offense and defense.</p>
 <h3>The kickoff</h3>
-<p>The kickoff was redesigned in 2024 to cut down high-speed collisions while bringing back returns. The kicker lines up alone at his own 35. His ten teammates line up at the receiving team's 40, facing at least nine opponents in a setup zone between the receiving 30 and 35, with up to two returners deeper. Apart from the kicker and the returners, nobody may move until the ball hits the ground or a player in the landing zone or end zone. With nine in the setup zone, at least five must have a front foot on the 35. With ten or eleven, at least six must. The kicking team can declare an onside kick at any point in the game. A kick is aimed at the <span class="g" data-g="landing-zone">landing zone</span>, between the goal line and the 20. One that lands there must be returned; if it lands there and rolls into the end zone, it can be returned or downed for a <span class="g" data-g="touchback">touchback</span> at the 20. On a standard kick from the 35, a kick that lands in the end zone can be returned or downed for a touchback at the 35, and one that goes out the back of the end zone is also a touchback at the 35. A kick that falls short of the landing zone gives the receiving team the ball at its 40. The result is a return that looks more like a run play than a collision: blockers engaged almost at once and a returner picking a crease.</p>
+<p>On a standard kickoff, the kicker starts alone at his own 35. His ten teammates line up at the receiving 40. At least nine opponents face them in the setup zone between the 30 and 35. With nine, at least five must have a front foot on the 35. With ten or eleven, at least six must. These two groups keep their feet planted until the ball hits the ground or a player in the <span class="g" data-g="landing-zone">landing zone</span> or end zone.</p>
+<p>Watch where the ball first lands. Between the goal line and the 20 it’s live, so either team can recover it. If it then rolls into the end zone and is downed there, the <span class="g" data-g="touchback">touchback</span> comes out to the 20. A kick straight into the end zone that’s downed or goes out the back comes out to the 35. A kick from midfield is an exception. Its touchbacks come out to the 20. A team can declare an onside kick at any point in the game.</p>
 <h3>Punts and field goals</h3>
-<p>The punt is the hardest play in football to protect. The snapper throws the ball 14 to 15 yards back to the punter; a <span class="g" data-g="personal-protector">personal protector</span> sets the protection; the <span class="g" data-g="gunner">gunners</span> split wide and race for the returner while one or two "jammers" fight to slow each of them. Distance is only part of a good punt. <span class="g" data-g="hang-time">Hang time</span> gives the coverage time to arrive, and directional punts pin a returner against the sideline. Baltimore's punter in 2026 is a rookie, Ryan Eckley, who won the job in the preseason. The special teams coordinator, in his first year in the role, is Anthony Levine Sr., for years one of the Ravens' own core special-teams players.</p>
-<p>A field goal takes about 1.3 seconds from snap to kick, which is the window a block must fit into. Range shapes strategy: a kicker who makes 55-yard kicks turns the opponent's 37 into scoring territory. Tyler Loop's 56-yarder to beat Dallas came from just outside that line.</p>
+<p>On a punt the snapper sends the ball 14 to 15 yards back. A <span class="g" data-g="personal-protector">personal protector</span> sets the protection. The <span class="g" data-g="gunner">gunners</span> split wide and race for the returner while one or two "jammers" fight to slow each of them. Distance is only part of a good punt. <span class="g" data-g="hang-time">Hang time</span> gives the coverage time to arrive, and directional punts pin a returner against the sideline. Baltimore's punter in 2026 is a rookie, Ryan Eckley, who won the job in the preseason. The special teams coordinator, in his first year in the role, is Anthony Levine Sr., for years one of the Ravens' own core special-teams players.</p>
+<p>A field goal takes about 1.3 seconds from snap to kick. To estimate the distance, add the ten-yard end zone and about seven or eight yards for the hold. That’s how <a href="#f-drive">Flowers reaching the Dallas 38</a> set up Tyler Loop’s 56-yard winner.</p>
 </div>
-<div data-plates="st" data-cols="3" data-title="Playbook · Special teams" data-sub="The three units at alignment"></div>
+<div data-plates="st" id="plates-special-teams" data-cols="3" data-title="Playbook · Special teams" data-sub="The kickoff travels down the page. The punt and field goal go up."></div>
 <div class="col">
 <h3>Field position</h3>
 <p>Coaches think of the field in zones. Backed up inside its own 20, an offense plays conservatively. Between the 20s it runs its normal game. Past the opponent's 40 or so it enters four-down territory, where analytics models usually favor going for it on fourth-and-short, and inside the 20 it is in the red zone. Every punt, return and touchback moves the next drive's start between those zones. That is why a punter who lands the ball inside the 10 has often done more for his team than one who kicks it ten yards farther into the end zone.</p>
@@ -1924,11 +1936,21 @@ main{container-type:inline-size}
         <h3>2026 NFL Rulebook</h3>
         <ul>
           <li><a href="https://media.nfl.com/content/dam/communications/Official%20Playing%20Rules/2026%20Official%20Playing%20Rules.pdf#page=29">Rule 6</a> covers kickoff alignments, onside kicks and the special touchback spot on kicks from midfield.</li>
+          <li>The 2026 rulebook covers <a href="https://media.nfl.com/content/dam/communications/Official%20Playing%20Rules/2026%20Official%20Playing%20Rules.pdf#page=40">downfield blocks on pass plays</a> in Rule 8, Section 5, and <a href="https://media.nfl.com/content/dam/communications/Official%20Playing%20Rules/2026%20Official%20Playing%20Rules.pdf#page=43">punt and field goal formations</a> in Rule 9.</li>
           <li><a href="https://static.www.nfl.com/image/upload/fl_attachment/league/tqivdkzt9mu6wdgsh1ku.pdf#page=39">Rule 8, Section 3</a> covers ineligible players downfield.</li>
           <li><a href="https://static.www.nfl.com/image/upload/fl_attachment/league/tqivdkzt9mu6wdgsh1ku.pdf#page=54">Rule 12, Section 2, Articles 6 and 7</a> cover illegal crackback and blindside blocks.</li>
         </ul>
         <h3>On the field</h3>
         <p>Coaching examples include Cody Alexander on <a href="https://www.matchquarters.com/p/what-is-a-man-indicator-zone-detroit-lions-aaron-glenn-new-york-jets">man-indicator zone</a>, <a href="https://blogs.usafootball.com/blog/7324/here">USA Football on the high-low read</a>, <a href="https://www.si.com/nfl/colts/film/gus-glossary-breaking-down-roles-interior-defensive-line">defensive tackle alignments</a> and <a href="https://steelersdepot.com/2025/08/film-room-my-favorite-two-steelers-passing-concepts-against-buccaneers/">a fake pull on film</a>.</p>
+        <h3 id="playbook-sources">Reading the playbook plates</h3>
+        <ul>
+          <li><a href="https://steelersdepot.com/2015/08/steelers-film-room-tampa-2-mike-rules/">Steelers Depot on the middle linebacker in Tampa 2</a> and <a href="https://www.acmepackingcompany.com/2024/8/15/24208954/green-bay-packers-analysis-jeff-hafley-primary-pass-coverages-defense-scheme-2024">Rich Madrid on Sky, Buzz and Cloud</a> explain where the extra help goes.</li>
+          <li><a href="https://coachhoover.blogspot.com/2019/08/creepers-vs-simulated-pressures.html">Coach Hoover</a> distinguishes creepers from simulated pressures. <a href="https://www.matchquarters.com/p/aranda-creeper-manual-simulated-pressures">MatchQuarters</a> shows how those terms overlap. <a href="https://alexbyrne.substack.com/p/jet-protection">Alex Byrne</a> diagrams three protection calls.</li>
+          <li>Compare <a href="https://techsideline.com/article/2025/07/14/box-and-fill-or-spill-and-kill">box and spill</a>, <a href="https://www.footballfilmroom.com/p/duo">the back’s read on Duo</a> and <a href="https://blogs.usafootball.com/blog/4488/variations-of-the-power-option-play">power read</a>.</li>
+          <li>Passing examples include <a href="https://blogs.usafootball.com/blog/7510/detailing-the-spacing-concept">Spacing</a>, <a href="https://www.watchingfilm.org/home/2019/6/23/x-amp-os-using-highlows-to-win-in-the-passing-game">Drive</a>, <a href="https://scoutingacademy.com/itp-glossary-yankee-concept/">Yankee</a>, <a href="https://www.ninersnation.com/2020/10/29/21538618/anatomy-of-a-play-detailing-the-49ers-play-action-drift-concept">Drift</a> and <a href="https://sumersports.com/the-zone/shanahan-schemes/">the keeper</a>.</li>
+          <li>On Y-Cross, <a href="https://www.spokesman.com/stories/2019/aug/29/breaking-down-four-foundational-air-raid-plays-wit/">former Washington State quarterback Alex Brink</a> describes checking the go and out before the cross, as drawn here. <a href="https://www.cougcenter.com/2013/4/18/4211630/air-raid-playbook-y-cross">CougCenter’s breakdown</a> reads the cross before the flat.</li>
+          <li>See how the underneath assignments change on <a href="https://steelersdepot.com/2015/06/steelers-all-22-dick-lebeaus-fire-x-blitz/">Dick LeBeau’s Fire X blitz</a> and how the <a href="https://www.latimes.com/sports/story/2024-12-16/breaking-down-nfl-field-goals">Rams time a field goal</a>.</li>
+        </ul>
       </div>
     </details>
     <details>
@@ -4071,7 +4093,7 @@ function threeVariant(variant) {
 }
 /* ===================== PLAYBOOK PLATES =====================
    Small static diagrams in the style of a coach's whiteboard: ink on paper, O's for the offense,
-   letters for the defense, one accent colour reserved for the read or the key action.
+   squares for the defense, one accent colour reserved for the read or the key action.
    Coordinates: x = yards from the ball (left negative), y = yards from the line of scrimmage. */
 let PLATE_ID = 0;
 function plateSVG(sp) {
@@ -4080,7 +4102,7 @@ function plateSVG(sp) {
   const cmp = sp.cmp != null ? sp.cmp : (v.x1 - v.x0) > 30, CB = 7, CF = 0.5;
   const fx = x => !cmp || Math.abs(x) <= CB ? x : Math.sign(x) * (CB + (Math.abs(x) - CB) * CF);
   const vx0 = fx(v.x0), vx1 = fx(v.x1);
-  const K = 480 / (vx1 - vx0), W = 480, H = Math.round((v.y1 - v.y0) * K), sc = sp.s || Math.min(1.35, Math.max(0.8, K / 11));
+  const K = 480 / (vx1 - vx0), W = 480, H = Math.round((v.y1 - v.y0) * K), sc = sp.s || Math.min(1.35, Math.max(0.8, K / 12));
   const X = x => ((fx(x) - vx0) * K).toFixed(1), Y = y => ((v.y1 - y) * K).toFixed(1);
   const id = 'pl' + (++PLATE_ID);
   let h = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${sp.t.replace(/"/g, '')} diagram" style="--s:${sc.toFixed(2)}">`;
@@ -4088,6 +4110,10 @@ function plateSVG(sp) {
   h += `<marker id="${id}k" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="${(10 * sc).toFixed(1)}" markerHeight="${(10 * sc).toFixed(1)}" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0,0L10,5L0,10z" class="pk"/></marker></defs>`;
   if (sp.ez != null) h += `<rect x="0" y="0" width="${W}" height="${Y(sp.ez)}" class="pez"/><line x1="0" x2="${W}" y1="${Y(sp.ez)}" y2="${Y(sp.ez)}" class="pgoal"/>`;
   if (sp.ezb != null) h += `<rect x="0" y="${Y(sp.ezb)}" width="${W}" height="${(H - +Y(sp.ezb)).toFixed(1)}" class="pez"/><line x1="0" x2="${W}" y1="${Y(sp.ezb)}" y2="${Y(sp.ezb)}" class="pgoal"/>`;
+  // Rulebook areas span the field. Coverage ovals are approximate landmarks.
+  for (const [low, high] of sp.bands || []) {
+    h += `<rect x="0" y="${Y(high)}" width="${W}" height="${Y(low)-Y(high)}" class="pband"/>`;
+  }
   (sp.lines || []).forEach(l => { h += `<line x1="0" x2="${W}" y1="${Y(l[0])}" y2="${Y(l[0])}" class="pyard"/>` + (l[1] ? `<text x="${W - 4}" y="${(+Y(l[0]) - 4).toFixed(1)}" class="ptx" text-anchor="end">${l[1]}</text>` : ''); });
   if (sp.los !== false) h += `<line x1="0" x2="${W}" y1="${Y(0)}" y2="${Y(0)}" class="plos"/>`;
   (sp.z || []).forEach(z => { const zl = +X(z[0] - z[2]), zr = +X(z[0] + z[2]); h += `<ellipse cx="${((zl + zr) / 2).toFixed(1)}" cy="${Y(z[1])}" rx="${((zr - zl) / 2).toFixed(1)}" ry="${(z[3] * K).toFixed(1)}" class="pz"/>`; if (z[4]) h += `<text x="${((zl + zr) / 2).toFixed(1)}" y="${Y(z[1])}" class="pzl" text-anchor="middle" dominant-baseline="central">${z[4]}</text>`; });
@@ -4098,11 +4124,14 @@ function plateSVG(sp) {
     const mk = (k === 'b' || k === 'kb' || k === 'm') ? '' : ` marker-end="url(#${id}${k === 'k' || k === 'kr' ? 'k' : 'a'})"`;
     h += `<polyline points="${P}" class="${cls}"${mk}/>`;
     if (k === 'b' || k === 'kb') {
-      const a = pts[pts.length - 2], b = pts[pts.length - 1], dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1, nx = -dy / L * .8, ny = dx / L * .8;
+      const a = pts[pts.length - 2], b = pts[pts.length - 1], dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1, nx = -dy / L * .52, ny = dx / L * .52;
       h += `<line x1="${X(b[0] + nx)}" y1="${Y(b[1] + ny)}" x2="${X(b[0] - nx)}" y2="${Y(b[1] - ny)}" class="${k === 'kb' ? 'pkey' : 'pr'}" style="stroke-width:2.2"/>`;
     }
     if (lab) { const e = pts[pts.length - 1]; h += `<text x="${X(e[0] + (lab[1] || 0))}" y="${Y(e[1] + (lab[2] || 0.9))}" class="ptx" text-anchor="middle">${lab[0]}</text>`; }
   });
+  for (const [x, y] of sp.targets || []) {
+    h += `<circle cx="${X(x)}" cy="${Y(y)}" r="${6*sc}" class="ptarget"/>`;
+  }
   (sp.o || []).forEach(o => {
     const [x, y, f, lab] = o;
     const rr = 9.5 * sc;
@@ -4124,7 +4153,7 @@ function mountPlates(host, list) {
   const wideSet = list.some(sp => sp.v && (sp.v.x1 - sp.v.x0) > 30 || !sp.v);
   host.classList.add(host.dataset.cols === '3' || !wideSet ? 'cols3' : 'cols2');
   if (host.dataset.title) hx('div', { class: 'plates-head' }, host, '<b>' + host.dataset.title + '</b>' + (host.dataset.sub ? '<span>' + host.dataset.sub + '</span>' : ''));
-  if (host.dataset.key != null) hx('p', { class: 'plate-key' }, host, 'Circles (◯): offense (filled: the ball carrier or key player). Squares (▢): defense. Red: the read, the key defender or the decisive action. Dashed grey: defender movement and zones. Circled numbers: the order of the quarterback\'s reads.');
+  if (host.dataset.key != null) hx('p', { class: 'plate-key' }, host, 'Circles show the offense and squares show the defense. Red marks the key action or player. A line ending in a bar shows a block. Some drawings show only the players involved.');
   list.forEach(sp => {
     const f = hx('figure', { class: 'plate' + (sp.tall ? ' tall' : '') }, host);
     f.innerHTML = plateSVG(sp) + `<figcaption><b>${sp.t}</b>${sp.c}</figcaption>`;
@@ -4132,259 +4161,319 @@ function mountPlates(host, list) {
 }
 
 /* ---- building blocks ---- */
-const OLp = (y) => [[-4, y || -0.8], [-2, y || -0.8], [0, y || -0.8, 'C'], [2, y || -0.8], [4, y || -0.8]];
-const GUN = (rb) => [[0, -4.6, 0, 'Q'], [rb == null ? 1.8 : rb, -4.6, 0, 'R']];
-const UC = (rbY) => [[0, -2.4, 0, 'Q'], [0, rbY || -6.5, 0, 'R']];
-const DL4 = [[-5, 1.2, 'E'], [-1, 1.2, 'T'], [3, 1.2, 'T'], [5.6, 1.2, 'E']];
+const OLp = () => [[-4,-.8], [-2,-.8], [0,-.8,'C'], [2,-.8], [4,-.8]];
+const GUN = (rb=2.2) => [[0,-4.6,0,'Q'], [rb,-4.6,0,'R']];
+const UC = (rbY=-6.5) => [[0,-2.8,0,'Q'], [0,rbY,0,'R']];
+const spread = [...OLp(), ...GUN(), [-20,-.8], [-12,-1.7], [12,-1.7], [20,-.8]];
+const halves = [[-12.5,19,11.8,3.8,'deep ½'], [12.5,19,11.8,3.8,'deep ½']];
+const thirds = [[-17,17.4,7.8,3.4,'⅓'], [0,18,8,3.4,'⅓'], [17,17.4,7.8,3.4,'⅓']];
+
+// Change the fit, not the pre-snap look. F kicks out and the left guard pulls.
+const edgeFit = {
+  v: {x0:-11, x1:14, y0:-7.7, y1:7.7},
+  o: [...OLp(), [6.2,-.8,0,'Y'], [4,-4.4,0,'F'], ...UC()],
+  d: [[-5,1.2,'E'], [-1,1.2,'T'], [3,1.2,'T'], [8.6,1.4,'E',1], [-2,4.8,'M'], [4.8,4.8,'W'], [12,5,'S']],
+};
+const powerBlocks = [
+  ['b',[[-4,-.8],[-4.7,.35]]], ['b',[[0,-.8],[-.8,.35]]],
+  ['b',[[2,-.8],[1,1.3],[-1.4,3.8]]], ['b',[[4,-.8],[3.35,.35]]],
+  ['b',[[6.2,-.8],[3.9,.8]]]
+];
+
+// Keep the same shell in all three rotations. Only the near corner, safety
+// and linebacker change jobs. Omit the rest of the front and underneath help.
+function coverThree(title, key, drops, zone, label, caption) {
+  return {
+    t: 'Cover 3 '+title, v: {x0:-25, x1:25, y0:-7.8, y1:22},
+    o: [...OLp(), ...UC(), [6.2,-.8,0,'Y'], [-20,-.8], [-12,-1.7], [20,-1.7]],
+    z: [...thirds, zone],
+    d: [[-11,12,'F'], [11,12,'S',key==='S'], [-20,6,'C'], [16.8,4.8,'C',key==='C'], [5,4,'L']],
+    r: [['d',[[-11,12],[0,16.4]]], ['d',[[-20,6],[-18,15.8]]], ...drops],
+    tx: [label], c: caption
+  };
+}
+const rightThird = ['d',[[16.8,4.8],[19,10],[18,15.8]]];
+const hookDrop = ['d',[[5,4],[4,8]]];
+const middleRush = [
+  ['x',[[-5.8,1.2],[-6,-2]]], ['x',[[-1,1.2],[-1,-2]]], ['x',[[3,1.2],[3,-2]]],
+  ['k',[[-2,4.6],[-3,1.4],[-3,-2.4]]], ['k',[[2.4,4.6],[1,1.4],[1,-2.4]]]
+];
 
 const PLATES = {
-  /* ---------- run fits: box or spill ---------- */
   fits: [
-    { t: 'Box ("squeeze")', v: { x0: -11, x1: 13, y0: -7, y1: 7 },
-      o: [...OLp(), [6.2, -1, 0, 'Y'], [3.2, -3.8, 0, 'F'], ...UC(-6.5)],
-      d: [[-4.6, 1.2, 'E'], [-1, 1.2, 'T'], [2.9, 1.2, 'T'], [8.4, 1.4, 'E', 1], [-1.6, 4.6, 'M'], [3.6, 4.6, 'W']],
-      r: [['b', [[2, -0.8], [1, 0.4]]], ['b', [[4, -0.8], [3.2, 0.4]]], ['b', [[6.2, -1], [3.8, 3.2]]], ['b', [[3.2, -3.8], [6.8, -0.4], [7.4, 0.2]]], ['b', [[-2, -0.8], [-1.2, -3.2], [4.2, -2.8], [5.2, 1.8]]], ['run', [[0, -6.5], [3.6, -3.4], [5.6, -0.4], [5.4, 3.4]]], ['d', [[8.4, 1.4], [7.6, 0.4]]], ['d', [[3.6, 4.6], [5.4, 2.8]]]],
-      tx: [[9.4, -3.6, 'outside arm free'], [5.4, 5.4, 'ball turned inside', 'pacc']],
-      c: 'The end attacks the kick-out block with his inside shoulder and keeps his outside arm free. The run is squeezed back inside, where the pulling guard and linebackers meet in the hole.' },
-    { t: 'Spill', v: { x0: -11, x1: 13, y0: -7, y1: 7 },
-      o: [...OLp(), [6.2, -1, 0, 'Y'], [3.2, -3.8, 0, 'F'], ...UC(-6.5)],
-      d: [[-4.6, 1.2, 'E'], [-1, 1.2, 'T'], [2.9, 1.2, 'T'], [7.4, 1.2, 'E', 1], [-1.6, 4.6, 'M'], [3.6, 4.6, 'W'], [12.2, 5.2, 'S']],
-      r: [['b', [[2, -0.8], [1, 0.4]]], ['b', [[4, -0.8], [3.2, 0.4]]], ['b', [[6.2, -1], [3.8, 3.2]]], ['b', [[3.2, -3.8], [5.8, -1.0]]], ['b', [[-2, -0.8], [-1.2, -3.2], [5.4, -2.8], [8.8, 0.2]]], ['run', [[0, -6.5], [3.6, -3.4], [7.4, -2.2], [10.2, 0.6], [10.8, 3.2]]], ['d', [[7.4, 1.2], [6.2, -0.6]]], ['d', [[3.6, 4.6], [9.6, 3.8]]], ['d', [[12.2, 5.2], [11.6, 3.4]]]],
-      tx: [[5.2, 2.4, '"wrong arm"'], [8.2, 6.4, 'ball forced wide', 'pacc']],
-      c: 'The end dives inside the kick-out blocker ("wrong-arms" him) and blows up the inside gap. Both the pulling guard and the runner must bounce outside, where fast linebackers and a safety run the play down.' },
+    { ...edgeFit, t: 'Box',
+      r: [...powerBlocks, ['kb',[[4,-4.4],[7.7,-.3]]], ['b',[[-2,-.8],[-1.6,-2.1],[4.9,-2.1],[5,3.6]]],
+          ['run',[[0,-6.5],[2.2,-4],[5.1,-2.7],[7.1,-.9],[6.1,2],[5.9,4.8]]], ['k',[[8.6,1.4],[8,-.25]]]],
+      tx: [[10,-2.1,'outside arm free'], [5.4,6.6,'back inside','pacc']],
+      c: 'Watch the red end meet the fullback (F). He takes on the block with his inside shoulder and keeps his outside arm free. The runner has to cut back toward the linebackers.' },
+    { ...edgeFit, t: 'Spill',
+      r: [...powerBlocks, ['kb',[[4,-4.4],[7.9,-1.3]]], ['b',[[-2,-.8],[-1.6,-2.1],[4,-2.1],[8,-3],[10,1.8]]],
+          ['run',[[0,-6.5],[2.5,-6.1],[7.8,-3.6],[11.3,.8],[11.4,3.3]]],
+          ['k',[[8.6,1.4],[7.5,.4],[7,-1.5]]], ['d',[[4.8,4.8],[9.4,3.5]]], ['d',[[12,5],[11.7,3.4]]]],
+      tx: [[10.5,-4.5,'wrong arm','pacc'], [7.6,6.6,'force it wide','pacc']],
+      c: 'Same kick-out block. This time the end drives his outside shoulder into the inside half of F. That’s a “wrong arm.” The runner bounces wide, where the safety and a scraping linebacker can close.' },
   ],
-  /* ---------- coverage additions ---------- */
   covs: [
-    { t: 'Tampa 2', v: { x0: -25, x1: 25, y0: -6.5, y1: 22 },
-      o: [...OLp(), ...GUN(), [-20, -0.8], [-12, -1.4], [12, -1.4], [20, -0.8]],
-      z: [[-12, 18, 11, 3.6, 'deep ½'], [12, 18, 11, 3.6, 'deep ½'], [0, 13, 5, 3, 'hole'], [-20, 4, 4, 2.4], [20, 4, 4, 2.4], [-9, 8, 4, 2.4], [9, 8, 4, 2.4]],
-      d: [[-19, 4.5, 'C'], [19, 4.5, 'C'], [-9, 7.5, 'W'], [0, 4.4, 'M', 1], [9, 7.5, 'S'], [-12, 12, 'S'], [12, 12, 'S']],
-      r: [['k', [[0, 5.4], [0, 12]]]],
-      c: 'Cover 2 with a twist: the middle linebacker sprints to the deep hole between the two safeties. Built by Tony Dungy and Monte Kiffin, it closes the seam that normal Cover 2 leaves open.' },
-    { t: 'Cover 2 man', v: { x0: -25, x1: 25, y0: -6.5, y1: 22 },
-      o: [...OLp(), ...GUN(), [-20, -0.8], [-12, -1.4], [12, -1.4], [20, -0.8]],
-      z: [[-12, 18, 11, 3.6, 'deep ½'], [12, 18, 11, 3.6, 'deep ½']],
-      d: [[-20, 1.6, 'C', 1], [20, 1.6, 'C', 1], [-12, 2.2, 'N', 1], [12, 3, 'S', 1], [2.4, 4.4, 'M', 1], [-11, 12, 'S'], [11, 12, 'S']],
-      r: [['k', [[-20, 1.6], [-20.2, 6]]], ['k', [[20, 1.6], [20.2, 6]]], ['k', [[-12, 2.2], [-12.2, 6]]], ['k', [[12, 3], [12, 6.4]]], ['k', [[2.4, 4.4], [2.4, 1.6]]]],
-      tx: [[0, 8.6, 'man underneath, trailing', 'pacc']],
-      c: 'Two safeties split the deep field, so the five defenders underneath can play tight man coverage from a "trail" position, undercutting every short route. A third-down favorite.' },
-    { t: 'Cover 3 sky', v: { x0: -25, x1: 25, y0: -7.5, y1: 22 },
-      o: [...OLp(), ...UC(), [6.2, -1, 0, 'Y'], [-20, -0.8], [-12, -1.4], [20, -1.4]],
-      z: [[-17, 17, 8, 3.4, '⅓'], [0, 18.4, 8, 3.4, '⅓'], [17, 17, 8, 3.4, '⅓']],
-      d: [[-11, 13, 'F'], [11, 12.5, 'S', 1], [-19.6, 7, 'C'], [19.6, 7, 'C']],
-      r: [['d', [[-11, 13], [0, 17]]], ['d', [[-19.6, 7], [-18, 15.6]]], ['d', [[19.6, 7], [18, 15.6]]], ['k', [[11, 12.5], [14.4, 5.4]]]],
-      tx: [[15.6, 4, 'safety to the flat', 'pacc']],
-      c: 'From two-high, a safety ("sky") rotates down to the curl-flat area and the other takes the deep middle. The rotation the Ravens showed in the disguise diagram.' },
-    { t: 'Cover 3 buzz', v: { x0: -25, x1: 25, y0: -7.5, y1: 22 },
-      o: [...OLp(), ...UC(), [6.2, -1, 0, 'Y'], [-20, -0.8], [-12, -1.4], [20, -1.4]],
-      z: [[-17, 17, 8, 3.4, '⅓'], [0, 18.4, 8, 3.4, '⅓'], [17, 17, 8, 3.4, '⅓']],
-      d: [[-11, 13, 'F'], [11, 12.5, 'S', 1], [9, 4.6, 'W'], [-19.6, 7, 'C'], [19.6, 7, 'C']],
-      r: [['d', [[-11, 13], [0, 17]]], ['d', [[-19.6, 7], [-18, 15.6]]], ['d', [[19.6, 7], [18, 15.6]]], ['k', [[11, 12.5], [8, 8.4]]], ['d', [[9, 4.6], [15.4, 4.2]]]],
-      tx: [[7.4, 10, 'safety to the hook', 'pacc']],
-      c: 'The rotating safety drops into the hook-curl window instead ("buzz"), and a linebacker runs out to the flat. Inside throws find a safety in the window.' },
-    { t: 'Cover 3 cloud', v: { x0: -25, x1: 25, y0: -7.5, y1: 22 },
-      o: [...OLp(), ...UC(), [6.2, -1, 0, 'Y'], [-20, -0.8], [-12, -1.4], [20, -1.4]],
-      z: [[-17, 17, 8, 3.4, '⅓'], [0, 18.4, 8, 3.4, '⅓'], [17, 17, 8, 3.4, '⅓']],
-      d: [[-11, 13, 'F'], [11, 12.5, 'S'], [19.6, 6, 'C', 1], [-19.6, 7, 'C']],
-      r: [['d', [[-11, 13], [0, 17]]], ['d', [[-19.6, 7], [-18, 15.6]]], ['d', [[11, 12.5], [17, 16]]], ['k', [[19.6, 6], [18.4, 3.6]]]],
-      tx: [[18, 1.4, 'corner squats', 'pacc']],
-      c: 'The corner stays low in the flat ("cloud") and a safety rotates over the top of him. Outside throws meet a corner sitting on them.' },
+    { t: 'Tampa 2', v: {x0:-25, x1:25, y0:-6.5, y1:24}, o: spread,
+      z: [...halves, [0,15,4,3.4], [-20,5,4,2.4], [20,5,4,2.4], [-9,9,4,2.6], [9,9,4,2.6]],
+      d: [[-19,4.5,'C'], [19,4.5,'C'], [-9,5,'W'], [0,4.4,'M',1], [9,5,'L'], [-12,12,'S'], [12,12,'S']],
+      r: [['r',[[12,-1.7],[6,7],[2.6,16.6]]], ['k',[[0,4.4],[0,9],[1,15.4]]],
+          ['d',[[-9,5],[-9,9]]], ['d',[[9,5],[9,9]]], ['d',[[-12,12],[-12,16.6]]], ['d',[[12,12],[12,16.6]]]],
+      tx: [[-4,11.8,'carry','pacc']],
+      c: 'Follow the inside receiver up the seam. The middle linebacker (M) runs deep with him between the two safeties. That helps protect the middle but leaves room for a shorter throw underneath.' },
+    { t: '2-Man (Cover 2 Man)', v: {x0:-25, x1:25, y0:-6.5, y1:24}, o: spread, z: halves,
+      d: [[-18,2,'C',1], [18,2,'C',1], [-10,2,'N',1], [10,3.5,'L',1], [3,4.4,'M',1], [-11,12,'S'], [11,12,'S']],
+      r: [['r',[[-20,-.8],[-20,10]]], ['r',[[20,-.8],[20,10]]], ['r',[[-12,-1.7],[-12,5],[-4,8]]],
+          ['r',[[12,-1.7],[12,5],[4,8]]], ['r',[[2.2,-4.6],[10,-3.6],[15,-1.7]]],
+          ['k',[[-18,2],[-18,8]]], ['k',[[18,2],[18,8]]], ['k',[[-10,2],[-10,4],[-5,6.2]]],
+          ['k',[[10,3.5],[9,4.9],[5,6.2]]], ['k',[[3,4.4],[6,1.5],[13,.1]]]],
+      tx: [[0,12,'man underneath','pacc']],
+      c: 'Two safeties split the deep field. Each of the five red defenders has a man, including M on the running back. With help over the top, defenders can trail their receivers and play underneath the throw.' },
+    coverThree('Sky', 'S', [rightThird, hookDrop, ['k',[[11,12],[13.3,5.9]]]],
+      [15,5.5,5.5,2.2], [15,2,'safety to the flat','pacc'],
+      'Both corners drop deep. The far safety takes the middle third. Watch the red safety come down outside to cover the curl and flat.'),
+    coverThree('Buzz', 'S', [rightThird, ['k',[[11,12],[5,8]]], ['d',[[5,4],[13.3,5.9]]]],
+      [5,8,4.6,2.3], [0,11,'safety to the hook','pacc'],
+      'The same three defenders go deep. Now the red safety drops inside to the hook, where he can cut off a crossing route. The linebacker (L) widens to the flat.'),
+    coverThree('Cloud', 'C', [hookDrop, ['d',[[11,12],[17,15.8]]], ['k',[[16.8,4.8],[21.5,4.6]]]],
+      [19,4.7,5.5,2.3], [15.4,1.1,'corner in the flat','pacc'],
+      'This time the red corner stays low to take the flat. The safety on his side takes the outside third over him. Two safeties and one corner now divide the deep field.'),
   ],
-  /* ---------- pressure ---------- */
   pressure: [
-    { t: 'T-E twist', v: { x0: -10, x1: 10, y0: -6, y1: 5 },
-      o: [...OLp(), [0, -4.6, 0, 'Q']], d: [[3, 1.4, 'T', 1], [6, 1.4, 'E', 1], [-1, 1.4, 'T'], [-5, 1.4, 'E']],
-      r: [['k', [[3, 1.4], [4.8, -1.6]]], ['k', [[6, 1.4], [5.4, 0.6], [2.8, -0.2], [1.6, -3]]], ['x', [[-1, 1.4], [-1.2, -1]]], ['x', [[-5, 1.4], [-5.4, -1.2]]]],
-      tx: [[5.4, -3, '1st', 'pacc'], [1, -4, '2nd', 'pacc']],
-      c: 'The defensive tackle crashes outside into the offensive tackle\'s path; the end loops behind him into the inside gap. If the guard and tackle do not pass the rushers off, someone comes free.' },
-    { t: 'E-T twist', v: { x0: -10, x1: 10, y0: -6, y1: 5 },
-      o: [...OLp(), [0, -4.6, 0, 'Q']], d: [[3, 1.4, 'T', 1], [6, 1.4, 'E', 1], [-1, 1.4, 'T'], [-5, 1.4, 'E']],
-      r: [['k', [[6, 1.4], [3.2, -1.4]]], ['k', [[3, 1.4], [4, 0.6], [6.6, 0], [5.2, -3]]], ['x', [[-1, 1.4], [-1.2, -1]]], ['x', [[-5, 1.4], [-5.4, -1.2]]]],
-      tx: [[2.6, -3, '1st', 'pacc'], [6.4, -4, '2nd', 'pacc']],
-      c: 'The reverse: the end pinches inside first, the tackle loops around the edge. In Week 1 the Ravens ran 12 stunts on Daniel Jones\'s 33 dropbacks.' },
-    { t: 'Fire zone', v: { x0: -25, x1: 25, y0: -6.5, y1: 19 },
-      o: [...OLp(), ...GUN(), [-20, -0.8], [-12, -1.4], [12, -1.4], [20, -0.8]],
-      z: [[-17, 16, 8, 3.2, '⅓'], [0, 17, 8, 3.2, '⅓'], [17, 16, 8, 3.2, '⅓'], [-13, 6, 5, 2.4, ''], [0, 7, 4, 2.4, ''], [13, 6, 5, 2.4, '']],
-      d: [[-5, 1.2, 'E'], [-1, 1.2, 'T'], [3, 1.2, 'T'], [6, 1.2, 'E', 1], [-2, 4.6, 'M', 1], [2.4, 4.6, 'W', 1], [11, 5, 'N'], [-12, 5, 'S'], [0, 13, 'F'], [-20, 7, 'C'], [20, 7, 'C']],
-      r: [['x', [[-5, 1.2], [-5.4, -1.6]]], ['x', [[-1, 1.2], [-1, -1.6]]], ['x', [[3, 1.2], [3, -1.6]]], ['k', [[-2, 4.6], [-3, -1.8]]], ['k', [[2.4, 4.6], [1, -1.8]]], ['d', [[11, 5], [1.6, 6.8]]], ['k', [[6, 1.2], [9.5, 4.4], [12.5, 6]]]],
-      tx: [[13.6, 8.6, 'end drops', 'pacc']],
-      c: 'Five rushers, including two linebackers, with three deep and three underneath behind them. The dropping end is the surprise. Dick LeBeau\'s Steelers made it famous as the zone blitz.' },
-    { t: 'Cover 0 blitz', v: { x0: -25, x1: 25, y0: -6.5, y1: 14 },
-      o: [...OLp(), ...GUN(), [-20, -0.8], [-12, -1.4], [12, -1.4], [20, -0.8]],
-      d: [[-5, 1.2, 'E'], [-1, 1.2, 'T'], [3, 1.2, 'T'], [6, 1.2, 'E'], [-2, 3.6, 'M', 1], [2.4, 3.6, 'W', 1], [-20, 1.6, 'C'], [20, 1.6, 'C'], [-12, 2.2, 'N'], [12, 2.6, 'S'], [4.8, 4.6, 'S']],
-      r: [['x', [[-5, 1.2], [-5.4, -1.6]]], ['x', [[-1, 1.2], [-1, -1.6]]], ['x', [[3, 1.2], [3, -1.6]]], ['x', [[6, 1.2], [6.2, -1.6]]], ['k', [[-2, 3.6], [-3, -2]]], ['k', [[2.4, 3.6], [1, -2]]]],
-      tx: [[0, 10.4, 'nobody deep', 'pacc']],
-      c: 'Six rushers, every receiver covered man-to-man and no safety behind them. The ball must come out before the free rusher arrives, and any win is a touchdown.' },
-    { t: 'Creeper (simulated pressure)', v: { x0: -25, x1: 25, y0: -6.5, y1: 14 },
-      o: [...OLp(), ...GUN(), [-20, -0.8], [-12, -1.4], [12, -1.4], [20, -0.8]],
-      d: [[-5, 1.2, 'E', 1], [-1, 1.2, 'T'], [3, 1.2, 'T'], [6, 1.2, 'E'], [2.4, 4.4, 'W', 1], [-2, 4.6, 'M'], [-12, 5, 'N'], [12, 5, 'S'], [0, 12.6, 'F'], [-20, 7, 'C'], [20, 7, 'C']],
-      r: [['k', [[-5, 1.2], [-7.4, 4.2], [-8, 6.2]]], ['x', [[-1, 1.2], [-1, -1.6]]], ['x', [[3, 1.2], [3, -1.6]]], ['x', [[6, 1.2], [6.2, -1.6]]], ['k', [[2.4, 4.4], [1, -1.8]]]],
-      tx: [[-9.6, 8, 'end drops', 'pacc']],
-      c: 'Still four rushers, but one is a linebacker and one lineman drops into the hook. The protection is built for the wrong four, as in the Week 1 play animated in Minter\'s chapter.' },
+    { t: 'T–E twist', v: {x0:-10, x1:10, y0:-6, y1:5},
+      o: [...OLp(), [0,-4.6,0,'Q']], d: [[3,1.4,'T',1], [6,1.4,'E',1], [-1,1.4,'T'], [-5,1.4,'E']],
+      r: [['k',[[3,1.4],[5.3,-1.7]]], ['k',[[6,1.4],[5.3,.5],[1.2,.35],[1,-2.8]]],
+          ['x',[[-1,1.4],[-1,-1.7]]], ['x',[[-5,1.4],[-5.5,-1.7]]]],
+      tx: [[5.6,-2.9,'1st','pacc'], [2,-3.5,'2nd','pacc']],
+      c: 'Read the letters in order. The tackle (T) goes first, driving outside to occupy the blockers. The end (E) loops behind him and attacks inside. Watch whether the guard and tackle trade assignments.' },
+    { t: 'E–T twist', v: {x0:-10, x1:10, y0:-6, y1:5},
+      o: [...OLp(), [0,-4.6,0,'Q']], d: [[3,1.4,'T',1], [6,1.4,'E',1], [-1,1.4,'T'], [-5,1.4,'E']],
+      r: [['k',[[6,1.4],[3,-.25],[3,-1.7]]], ['k',[[3,1.4],[4,.5],[6.8,.1],[5.6,-2.8]]],
+          ['x',[[-1,1.4],[-1,-1.7]]], ['x',[[-5,1.4],[-5.5,-1.7]]]],
+      tx: [[2.6,-2.9,'1st','pacc'], [6.4,-3.8,'2nd','pacc']],
+      c: 'Reverse the order. The end cuts inside first, between the guard and tackle. If the offensive tackle follows him in, the defensive tackle can loop around the open edge.' },
+    { t: 'Fire zone', v: {x0:-25, x1:25, y0:-6.5, y1:22}, o: spread,
+      z: [...thirds, [-13,6,5,2.4], [0,7,4,2.4], [13,6,5,2.4]],
+      d: [[-5.8,1.2,'E'], [-1,1.2,'T'], [3,1.2,'T'], [6,1.2,'E',1], [-2,4.6,'M',1], [2.4,4.6,'W',1],
+          [12,5,'N'], [-12,5,'S'], [0,12,'F'], [-20,7,'C'], [20,7,'C']],
+      r: [...middleRush, ['k',[[6,1.2],[5.5,5.5],[1,7.4]]],
+          ['d',[[-20,7],[-18,15.8]]], ['d',[[0,12],[0,16.3]]], ['d',[[20,7],[18,15.8]]]],
+      tx: [[5,9.5,'end drops','pacc']],
+      c: 'Count the arrows crossing the line. Three linemen and two linebackers rush. The right end drops into the middle between the safety and nickel (N). That leaves three underneath and three deep.' },
+    { t: 'Cover 0 blitz', v: {x0:-25, x1:25, y0:-6.5, y1:14}, o: spread,
+      d: [[-5.8,1.2,'E'], [-1,1.2,'T'], [3,1.2,'T'], [6,1.2,'E'], [-2,4.6,'M',1], [2.4,4.6,'W',1],
+          [-20,2,'C'], [20,2,'C'], [-12,2.2,'N'], [12,2.6,'S'], [5.4,5.5,'S']],
+      r: [...middleRush, ['x',[[6,1.2],[6.2,-2]]]],
+      tx: [[0,10,'no deep help','pacc']],
+      c: 'The same linebackers come, but this time both ends rush too. That makes six. Five defenders take the five eligible receivers man-to-man. The zero means no deep help if a receiver gets free.' },
+    { t: 'Creeper', v: {x0:-25, x1:25, y0:-6.5, y1:14}, o: spread,
+      d: [[-5.8,1.2,'E',1], [-1,1.2,'T'], [3,1.2,'T'], [6,1.2,'E'], [2.4,4.6,'W',1], [-2,4.6,'M'],
+          [-12,5,'N'], [12,5,'S'], [0,12.6,'F'], [-20,7,'C'], [20,7,'C']],
+      r: [['k',[[-5.8,1.2],[-6.3,4],[-6,7]]], ['d',[[-2,4.6],[2,8.2]]], ['x',[[-1,1.2],[-1,-2]]], ['x',[[3,1.2],[3,-2]]],
+          ['x',[[6,1.2],[6.2,-2]]], ['k',[[2.4,4.6],[1,1.4],[1,-2.4]]]],
+      tx: [[-6,9,'end drops','pacc'], [5.8,4.4,'rush','pacc']],
+      c: 'Four linemen show rush. The left end drops into coverage and the linebacker marked W attacks from depth. Count again. Still four. The offense has to account for a rusher coming from a different place.' },
   ],
-  /* ---------- protection ---------- */
   protect: [
-    { t: 'Slide protection', v: { x0: -11, x1: 11, y0: -7, y1: 6 },
-      o: [...OLp(), ...GUN(-1.8)], d: [[-6.6, 1.4, 'E'], [-1, 1.4, 'T'], [3, 1.4, 'T'], [6.6, 1.4, 'E'], [-2.6, 4.6, 'M'], [2.6, 4.6, 'W']],
-      r: [['b', [[-4, -0.8], [-2.8, -1.8]]], ['b', [[-2, -0.8], [-0.8, -1.8]]], ['b', [[0, -0.8], [1.2, -1.8]]], ['b', [[2, -0.8], [3.2, -1.8]]], ['b', [[4, -0.8], [5.4, -1.9]]], ['kb', [[-1.8, -4.6], [-5.6, -2.8]]]],
-      tx: [[3, -4.4, 'slide right →', 'pacc']],
-      c: 'All five linemen step the same way and block the gap to that side, zone-style. The back takes the edge rusher on the other side. Stunts are easy to pass off; the back must win his one-on-one.' },
-    { t: 'Man ("big on big")', v: { x0: -11, x1: 11, y0: -7, y1: 6 },
-      o: [...OLp(), ...GUN(-1.8)], d: [[-6.6, 1.4, 'E'], [-2.6, 1.4, 'T'], [2.6, 1.4, 'T'], [6.6, 1.4, 'E'], [-1.2, 4.6, 'M', 1], [2.8, 4.6, 'W']],
-      r: [['b', [[-4, -0.8], [-5.6, -0.4]]], ['b', [[-2, -0.8], [-2.4, 0.2]]], ['b', [[0, -0.8], [-1.6, 0.2]]], ['b', [[2, -0.8], [2.4, 0.2]]], ['b', [[4, -0.8], [5.6, -0.4]]], ['kb', [[-1.8, -4.6], [-1, -2.4], [-1.1, 3.3]]]],
-      tx: [[-6.4, 3.6, 'back takes the Mike', 'pacc']],
-      c: 'Each covered lineman blocks the defensive lineman over him, the uncovered center helps inside, and the back takes the Mike linebacker. Strong against power, vulnerable to stunts and to linebackers who swap.' },
-    { t: 'Half-slide', v: { x0: -11, x1: 11, y0: -7, y1: 6 },
-      o: [...OLp(), ...GUN(-1.8)], d: [[-6.6, 1.4, 'E'], [-1.2, 1.4, 'T'], [3, 1.4, 'T'], [6.6, 1.4, 'E'], [-3.4, 4.6, 'M', 1], [2.6, 4.6, 'W']],
-      r: [['b', [[-4, -0.8], [-5.6, -0.4]]], ['b', [[-2, -0.8], [-1.4, 0.2]]], ['b', [[0, -0.8], [1.2, -1.8]]], ['b', [[2, -0.8], [3.2, -1.8]]], ['b', [[4, -0.8], [5.4, -1.9]]], ['kb', [[-1.8, -4.6], [-3, -2.6], [-3.3, 3.3]]]],
-      tx: [[4, -4.4, 'slide side', 'pacc'], [-6, -4.4, 'man side', 'pacc']],
-      c: 'The center and one side slide. The other side blocks man. The back works from the inside out on the man side. The quarterback and line can identify a “Mike” as the starting point for their count.' },
-    { t: 'Max protect', v: { x0: -13, x1: 13, y0: -8, y1: 7 },
-      o: [...OLp(), ...UC(-6.4), [6.2, -1, 0, 'Y'], [-6.2, -1.4, 0, 'F'], [-12, -0.8], [12, -1.4]],
-      d: [[-5.6, 1.4, 'E'], [-1, 1.4, 'T'], [3, 1.4, 'T'], [8.4, 1.4, 'E'], [-2.4, 4.6, 'M'], [3.6, 4.6, 'W']],
-      r: [['b', [[-4, -0.8], [-4.8, 0.2]]], ['b', [[-2, -0.8], [-1.4, 0.2]]], ['b', [[0, -0.8], [-0.6, 0.4]]], ['b', [[2, -0.8], [2.6, 0.2]]], ['b', [[4, -0.8], [4.2, 0.2]]], ['b', [[6.2, -1], [7.6, 0.4]]], ['b', [[-6.2, -1.4], [-3, 3.2]]], ['b', [[0, -6.4], [3.2, 3.2]]], ['k', [[-12, -0.8], [-12, 6.4]]], ['k', [[12, -1.4], [12, 6.4]]]],
-      tx: [[-8, -6, 'max protect', 'pacc'], [0, -7.6, 'two go deep', 'ptx']],
-      c: 'The tight end and backs stay in, giving seven or eight blockers against any rush. Only two or three receivers go out, usually deep: the protection buys the time a shot needs.' },
-    { t: 'Hot route', v: { x0: -17, x1: 9, y0: -6.5, y1: 9 },
-      o: [...OLp(), ...GUN(1.8), [-15.5, -0.8], [-10.5, -1.4, 'K', 'H'], [7.8, -0.8]],
-      d: [[-6.2, 1.2, 'E'], [-1.4, 1.2, 'T'], [2.6, 1.2, 'T'], [6.2, 1.2, 'E'], [0.8, 3.8, 'M'], [-9, 4.8, 'S', 1], [-15.5, 5.4, 'C']],
-      r: [['b', [[-4, -0.8], [-5.4, 0]]], ['b', [[-2, -0.8], [-1.6, 0.2]]], ['b', [[0, -0.8], [0.6, 0.4]]], ['b', [[2, -0.8], [2.4, 0.2]]], ['b', [[4, -0.8], [5.4, 0]]], ['r', [[1.8, -4.6], [6, -3]]], ['x', [[-6.2, 1.2], [-5.8, -0.8]]], ['x', [[-1.4, 1.2], [-1.5, -0.6]]], ['x', [[0.8, 3.8], [0.6, 0.8]]], ['x', [[2.6, 1.2], [2.5, -0.6]]], ['x', [[6.2, 1.2], [5.8, -0.8]]], ['x', [[-9, 4.8], [-6.8, 0.6], [-3.2, -3.8]]], ['k', [[-10.5, -1.4], [-10.5, 0.8], [-5.6, 6]]]],
-      tx: [[-11.8, 6.6, 'unblocked', 'pacc'], [-4, 7.4, 'hot', 'pacc']],
-      c: 'Six rushers against five blockers: one is free by design. The receiver on his side "sight adjusts" to a quick slant into the space the blitzer left, and the quarterback throws it before the free rusher arrives.' },
+    { t: 'Full slide', v: {x0:-11, x1:11, y0:-7, y1:6},
+      o: [...OLp(), ...GUN(-2.2)], d: [[-6.6,1.4,'E',1], [-1,1.4,'T'], [3,1.4,'T'], [6.6,1.4,'E'], [-2.6,4.6,'M'], [2.6,4.6,'W']],
+      r: [...OLp().map(([x,y])=>['b',[[x,y],[x+1.25,-1.8]]]), ['kb',[[-2.2,-4.6],[-5.4,-3],[-6.2,-1.2]]]],
+      tx: [[3.8,-4.4,'slide right →','pacc']],
+      c: 'All five linemen step right. Each takes the threat in the gap to his right. Follow the back (R) the other way. He protects the edge the left tackle just left.' },
+    { t: 'Man protection (big on big)', v: {x0:-11, x1:11, y0:-7, y1:6},
+      o: [...OLp(), ...GUN(-2.2)], d: [[-6.6,1.4,'E'], [-1.9,1.4,'T'], [2.6,1.4,'T'], [6.6,1.4,'E'], [0,4.6,'M'], [-3.6,4.6,'W',1]],
+      r: [['b',[[-4,-.8],[-5.9,.05]]], ['b',[[-2,-.8],[-1.9,.35]]], ['b',[[0,-.8],[0,.35]]], ['d',[[0,4.6],[0,.85]]],
+          ['b',[[2,-.8],[2.5,.35]]], ['b',[[4,-.8],[5.9,.05]]], ['kb',[[-2.2,-4.6],[-3,-2.6],[-3.1,-1.5]]], ['d',[[-3.6,4.6],[-3.1,1],[-3.1,-1]]]],
+      tx: [[-7,3.6,'back on W','pacc']],
+      c: 'The two guards and two tackles take the four defensive linemen. In this call the center takes the Mike (M) if he rushes. The back checks the other linebacker (W) and meets him in the backfield.' },
+    { t: 'Half-slide', v: {x0:-11, x1:11, y0:-7, y1:6},
+      o: [...OLp(), ...GUN(-2.2)], d: [[-6.6,1.4,'E'], [-1.9,1.4,'T'], [3,1.4,'T'], [6.6,1.4,'E'], [-3.6,4.6,'M',1], [2.6,4.6,'W']],
+      r: [['b',[[-4,-.8],[-5.9,.05]]], ['b',[[-2,-.8],[-1.9,.35]]], ...OLp().slice(2).map(([x,y])=>['b',[[x,y],[x+1.25,-1.8]]]),
+          ['kb',[[-2.2,-4.6],[-3,-2.6],[-3.1,-1.5]]], ['d',[[-3.6,4.6],[-3.1,1],[-3.1,-1]]]],
+      tx: [[4,-4.4,'slide side','pacc'], [-6,-4.4,'man side','pacc']],
+      c: 'Start at the center. He slides right with the right guard and tackle. On the left, the guard and tackle take the two linemen. The back checks for a blitz on that side, starting inside.' },
+    { t: 'Max protection', v: {x0:-13, x1:13, y0:-8, y1:7},
+      o: [...OLp(), ...UC(-6.4), [6.2,-.8,0,'Y'], [-6.2,-1.7,0,'F'], [-12,-.8], [12,-1.7]],
+      d: [[-5.6,1.4,'E'], [-1,1.4,'T'], [3,1.4,'T'], [8.4,1.4,'E'], [-2.4,4.6,'M'], [3.6,4.6,'W']],
+      r: [['b',[[-4,-.8],[-4.8,.2]]], ['b',[[-2,-.8],[-1.45,.2]]], ['b',[[0,-.8],[-.55,.2]]],
+          ['b',[[2,-.8],[2.55,.2]]], ['b',[[4,-.8],[3.45,.2]]], ['b',[[6.2,-.8],[7.6,.4]]],
+          ['b',[[-6.2,-1.7],[-7.1,-.3]]], ['b',[[0,-6.4],[2.8,-3.2],[3,-1.7]]],
+          ['k',[[-12,-.8],[-12,6.2]]], ['k',[[12,-1.7],[12,6.2]]]],
+      tx: [[-7,-5,'eight protect'], [7,-5,'two release','pacc']],
+      c: 'Only the two wide receivers release. The tight end (Y), fullback (F) and running back stay with the five linemen. Eight protect the quarterback, buying time for two deep routes.' },
+    { t: 'Hot route (sight adjustment)', v: {x0:-17,x1:9,y0:-6.5,y1:9},
+      o: [...OLp(), ...GUN(), [-15.5,-.8], [-10.5,-1.7,'K','H'], [7.8,-1.7]],
+      d: [[-6.2,1.2,'E'], [-1.4,1.2,'T'], [2.6,1.2,'T'], [6.2,1.2,'E'], [.8,3.8,'M'], [-9,4.8,'S',1], [-15.5,5.4,'C']],
+      r: [['b',[[-4,-.8],[-5.4,0]]], ['b',[[-2,-.8],[-1.6,.2]]], ['b',[[0,-.8],[.6,.4]]], ['b',[[2,-.8],[2.4,.2]]], ['b',[[4,-.8],[5.4,0]]],
+          ['r',[[2.2,-4.6],[7,-3]]], ['x',[[-6.2,1.2],[-5.8,-.8]]], ['x',[[-1.4,1.2],[-1.4,-.23]]],
+          ['x',[[.8,3.8],[.6,.8]]], ['x',[[2.6,1.2],[2.6,-.23]]], ['x',[[6.2,1.2],[5.8,-.8]]],
+          ['x',[[-9,4.8],[-7.6,-1.5],[-3.2,-3.8]]], ['k',[[-10.5,-1.7],[-10.5,.8],[-5.6,6]]]],
+      tx: [[-11.8,6.6,'unblocked','pacc'], [-4,7.4,'hot','pacc']],
+      c: 'Six rushers, five blockers. The back releases to the right, leaving the safety on the left unblocked. The slot (H) sees him coming and breaks inside. A quick throw into the space he vacated can beat the rush.' },
   ],
-  /* ---------- quick game ---------- */
   quick: [
-    { t: 'Stick', o: [...OLp(), ...GUN(), [-20, -0.8], [8, -1.4], [14, -1.4], [20, -0.8]],
-      d: [[14, 5.6, 'S', 1], [6, 6, 'W'], [20, 7, 'C']],
-      r: [['r', [[20, -0.8], [20, 12]]], ['k', [[14, -1.4], [16, 0.6], [22, 1.4]]], ['k', [[8, -1.4], [8, 5.6], [7.2, 5.2]]], ['r', [[-20, -0.8], [-20, 5], [-20.6, 4.4]]]],
-      n: [[23.4, 2.6, '1'], [9.8, 7.6, '2']],
-      c: 'From trips: a clear-out go, a quick out to the flat, and a "stick" that stops at six yards and faces the quarterback. If the flat defender widens, throw the stick; if he sits, throw the flat. A third-and-short staple.' },
-    { t: 'Slant-flat', o: [...OLp(), ...GUN(), [-20, -0.8], [-12, -1.4], [14, -1.4], [20, -0.8]],
-      d: [[16.8, 4.8, 'S', 1], [20.6, 6.4, 'C'], [5, 5, 'W']],
-      r: [['k', [[20, -0.8], [20, 1.6], [14, 6.4]]], ['k', [[14, -1.4], [17.6, 0.4], [22, 1]]], ['r', [[-20, -0.8], [-20, 2], [-14, 6]]], ['r', [[-12, -1.4], [-15.6, 0.4], [-20, 1]]]],
-      n: [[22.6, 2.4, '1'], [12.4, 7.4, '2']],
-      c: 'The outside receiver runs a three-step slant, the inside one runs to the flat underneath him. The same defender cannot take both. Thrown in rhythm off a quick drop, it beats blitzes.' },
-    { t: 'Spacing', o: [...OLp(), ...GUN(-1.8), [-20, -0.8], [7, -1.4], [13, -1.4], [20, -0.8]],
-      d: [[-14, 5, 'N'], [-3, 5.4, 'M'], [7, 5.8, 'W', 1], [15, 5.8, 'S', 1], [20, 7, 'C']],
-      r: [['k', [[20, -0.8], [16, 5.6], [15.6, 5]]], ['k', [[13, -1.4], [9.8, 5.6], [9.4, 5]]], ['k', [[7, -1.4], [3.6, 5.6], [3.2, 5]]], ['r', [[-1.8, -4.6], [-9, -2.6], [-16, 0]]], ['r', [[-20, -0.8], [-20, 5], [-20.6, 4.4]]]],
-      n: [[3.2, 8.2, '1'], [9.4, 8.2, '2'], [15.6, 8.2, '3']],
-      c: 'Receivers settle five or six yards apart across the field, so underneath zone defenders run out of width. A horizontal stretch: the quarterback works across the windows and throws to the one left open.' },
-    { t: 'Drive (shallow cross)', o: [...OLp(), ...GUN(), [-20, -0.8], [-12, -1.4], [12, -1.4], [20, -0.8]],
-      d: [[1, 6.4, 'M', 1], [-12, 6, 'N'], [12, 6, 'S'], [0, 14, 'F']],
-      r: [['k', [[-12, -1.4], [-8, 2.4], [6, 3], [15, 3.4]]], ['k', [[-20, -0.8], [-20, 10.6], [-1, 11.2], [5, 11.2]]], ['r', [[12, -1.4], [12, 14]]], ['r', [[20, -0.8], [20, 14]]]],
-      n: [[6, 1.2, '1'], [7, 12.4, '2']],
-      c: 'A shallow cross at two or three yards and a dig at 10 to 12 behind it travel in the same direction, putting the middle linebacker in a high-low bind. He jumps the shallow, the dig opens; he sinks, the shallow runs free.' },
-    { t: 'Y-cross', v: { x0: -25, x1: 25, y0: -6.5, y1: 21 },
-      o: [...OLp(), ...GUN(), [-20, -1.4], [-6.2, -1, 0, 'Y'], [12, -1.4], [20, -0.8]],
-      d: [[-11, 6, 'W'], [11, 8, 'S', 1], [0, 15, 'F'], [20, 9, 'C']],
-      r: [['k', [[-6.2, -1], [-4.6, 8], [14, 16], [20, 17]]], ['r', [[-20, -1.4], [-20, 10], [-12, 19]]], ['r', [[20, -0.8], [20, 21]]], ['r', [[12, -1.4], [15, 4], [21, 5]]], ['r', [[1.8, -4.6], [6, -1], [10, 1.2]]]],
-      n: [[17, 18.6, '1'], [-11.4, 19.6, '2'], [11.4, 2.4, '3']],
-      c: 'The tight end crosses the whole field at 15 to 18 yards, from one side to the far sideline, behind the underneath zones. A post and a clear-out go hold the safeties. The signature of Air Coryell and the Jon Gruden offenses.' },
+    { t: 'Stick', o: [...OLp(), ...GUN(), [-20,-.8], [8,-1.7], [14,-1.7], [20,-.8]],
+      d: [[14,5.6,'S',1], [4,6,'W'], [18,7,'C']],
+      r: [['r',[[20,-.8],[20,12]]], ['k',[[14,-1.7],[16,.6],[22,1.4]]],
+          ['k',[[8,-1.7],[8,6],[9.4,5.2]]], ['r',[[-20,-.8],[-20,5],[-20.6,4.4]]]],
+      n: [[23,3.1,'1'], [9.5,7.6,'2']],
+      c: 'Three receivers line up right. The widest runs deep. The next races to the flat. The innermost stops at six yards and turns to the quarterback. If the safety follows the flat route, throw the stick. If he stays inside, take the flat.' },
+    { t: 'Slant–flat', o: [...OLp(), ...GUN(), [-20,-.8], [-12,-1.7], [14,-1.7], [20,-.8]],
+      d: [[13.4,3.5,'S',1], [21,6.4,'C'], [5,5,'W']],
+      r: [['k',[[20,-.8],[20,2],[13.6,7]]], ['k',[[14,-1.7],[17,.2],[22,1]]],
+          ['r',[[-20,-.8],[-20,2],[-13.6,7]]], ['r',[[-12,-1.7],[-16,.2],[-22,1]]]],
+      n: [[22.6,2.7,'1'], [12,8.4,'2']],
+      c: 'Watch the two receivers switch lanes. The inside receiver runs to the flat. If the safety goes with him, the outside receiver can catch the slant behind him. If the safety sits under the slant, look outside.' },
+    { t: 'Spacing', o: [...OLp(), ...GUN(-2.2), [-20,-.8], [7,-1.7], [13,-1.7], [20,-.8]],
+      d: [[-14,5,'N'], [-3,5.4,'M'], [5.2,6.7,'W',1], [15.2,6.7,'S',1], [22.8,9,'C']],
+      r: [['k',[[20,-.8],[16,2],[10,5.8],[10,4.6]]], ['k',[[13,-1.7],[15,.5],[22.5,2.2]]],
+          ['k',[[7,-1.7],[4,2],[1,5.8],[1,4.6]]], ['r',[[-2.2,-4.6],[-9,-2.6],[-22,1]]], ['r',[[-20,-.8],[-12,5],[-12,4]]]],
+      n: [[22,4,'1'], [10,8,'2'], [1,8,'3']],
+      c: 'Two receivers settle about six yards deep while a third stretches the defense toward the flat. Watch the two red defenders try to cover three short windows. If both widen, look back over the ball.' },
+    { t: 'Drive', o: spread,
+      d: [[1,6.4,'M',1], [-12,6,'N'], [9,7,'S'], [0,13.6,'F']],
+      r: [['k',[[-12,-1.7],[-8,2.4],[6,3],[15,3.4]]], ['k',[[-20,-.8],[-20,10.6],[-1,11.2],[5,11.2]]],
+          ['r',[[12,-1.7],[12,14]]], ['r',[[20,-.8],[20,14]]]],
+      n: [[6,1.2,'1'], [7,12.4,'2']],
+      c: 'Both routes start on the same side. A shallow cross runs underneath a deeper in-breaking route, the dig. If the middle linebacker jumps the shallow, look behind him for the dig. If he sinks, take the short throw.' },
+    { t: 'Y-Cross', v: {x0:-25,x1:25,y0:-6.5,y1:22},
+      o: [...OLp(), ...GUN(-2.2), [-20,-1.7], [-6.2,-.8,0,'Y'], [12,-1.7], [20,-.8]],
+      d: [[-11,6,'W'], [11,8,'S',1], [0,16,'F'], [17,9,'C']],
+      r: [['k',[[-6.2,-.8],[-5,6],[0,10],[14,15],[18,16]]], ['r',[[-20,-1.7],[-20,12],[-12,14],[-14,12]]],
+          ['r',[[20,-.8],[20,20]]], ['r',[[12,-1.7],[13,3],[21,4]]], ['r',[[-2.2,-4.6],[-10,-2],[-18,1]]]],
+      n: [[22.6,19,'1'], [22.6,5.5,'2'], [15.5,17.6,'3']],
+      c: 'An Air Raid staple. Check the deep ball on the right, then the short out. As the safety steps toward the out, look behind him for Y crossing from the far side. The longer route needs time to arrive.' },
   ],
   pa: [
-    { t: 'Yankee (play-action)', v: { x0: -25, x1: 25, y0: -8, y1: 24 },
-      o: [...OLp(), ...UC(-6.4), [6.2, -1, 0, 'Y'], [-6.2, -1.4, 0, 'F'], [-20, -0.8], [20, -1.4]],
-      d: [[0, 14, 'F', 1], [-20, 7, 'C'], [20, 7, 'C'], [-3, 5, 'M'], [3, 5, 'W']],
-      r: [['m', [[0, -2.4], [1.6, -3.6], [0.4, -7]]], ['m', [[0, -6.4], [2, -2.6]]], ['b', [[-6.2, -1.4], [-7, -0.2]]], ['b', [[6.2, -1], [7, 0.2]]], ['k', [[-20, -0.8], [-20, 10], [-5, 21.5]]], ['k', [[20, -1.4], [20, 6], [-15, 16.5]]]],
-      n: [[-2.4, 22.8, '1'], [-18, 17.4, '2']],
-      c: 'Max protection, a hard run fake and two deep routes: a post from one side and a deep over route from the other, crossing beneath it. The single middle safety cannot carry both. The classic under-center shot play.' },
-    { t: 'Drift', v: { x0: -25, x1: 25, y0: -8, y1: 20 },
-      o: [...OLp(), ...UC(-6.4), [6.2, -1, 0, 'Y'], [-20, -0.8], [14, -1.4], [20, -1.4]],
-      d: [[-3, 5, 'M', 1], [3, 5, 'W', 1], [0, 15, 'F'], [20, 7, 'C'], [14, 6, 'S']],
-      r: [['m', [[0, -2.4], [1.6, -3.6], [0.4, -6.4]]], ['m', [[0, -6.4], [2.2, -2.4]]], ['d', [[-3, 5], [-2.4, 2]]], ['d', [[3, 5], [3.4, 2]]], ['k', [[14, -1.4], [12, 6], [4, 13]]], ['r', [[20, -1.4], [20, 16]]], ['r', [[-20, -0.8], [-20, 12], [-8, 13]]]],
-      n: [[2.4, 14.4, '1']],
-      c: 'A run fake pulls the linebackers forward; the slot "drifts" in behind them on a skinny post at 12 to 15 yards. The window is the space the linebackers left. Low risk, often a big gain.' },
-    { t: 'Keeper (bootleg)', v: { x0: -25, x1: 25, y0: -10, y1: 20 },
-      o: [...OLp(), ...UC(-6.4), [6.2, -1, 0, 'Y'], [3.2, -3.6, 0, 'F'], [-20, -0.8], [20, -1.4]],
-      d: [[-3, 5, 'M'], [3, 5, 'W'], [0, 15, 'F'], [-20, 7, 'C'], [20, 7, 'C']],
-      r: [['m', [[0, -2.4], [2, -4], [-4, -7], [-10, -6]]], ['m', [[0, -6.4], [4.6, -2.4]]], ['k', [[3.2, -3.6], [-2, -1.6], [-12, 2.6]]], ['k', [[20, -1.4], [18, 9], [-12, 13]]], ['r', [[-20, -0.8], [-20, 18]]], ['b', [[6.2, -1], [7, 0.2]]]],
-      n: [[-14, 4, '1'], [-14, 14.6, '2']],
-      tx: [[-11, -8.4, 'QB boots', 'pacc']],
-      c: 'The quarterback fakes one way and rolls the other, with three receivers flooding his side at three depths: a drag in the flat, a deep crosser, a clear-out. The Week 1 opener is this family.' },
+    { t: 'Yankee (post–over)', v: {x0:-25,x1:25,y0:-8,y1:26},
+      o: [...OLp(), ...UC(-6.4), [6.2,-.8,0,'Y'], [-6.2,-1.7,0,'F'], [-20,-.8], [20,-1.7]],
+      d: [[0,18.5,'F',1], [-17,7,'C'], [17,7,'C'], [-3,5,'M'], [3,5,'W']],
+      r: [['m',[[0,-2.8],[1.6,-4],[1.5,-7]]], ['m',[[0,-6.4],[1.6,-4],[3.4,-2]]],
+          ['b',[[-6.2,-1.7],[-7.6,-.2]]], ['b',[[6.2,-.8],[7.6,.2]]],
+          ['k',[[-20,-.8],[-20,11],[-5,21],[4,24]]], ['k',[[20,-1.7],[20,10],[0,15],[-16,17]]]],
+      n: [[5.6,24.2,'1'], [-19.5,18.3,'2']],
+      c: 'The run fake gives two deep routes time to cross. The post angles toward the goalposts over the top of a deep crossing route, the “over.” If the lone deep safety stays with the post, look underneath him for the over.' },
+    { t: 'Drift', v: {x0:-25,x1:25,y0:-8,y1:20},
+      o: [...OLp(), ...UC(-6.4), [6.2,-.8,0,'Y'], [-17,-.8,'K','X'], [14,-1.7], [20,-1.7]],
+      d: [[-3,5,'M',1], [3,5,'W',1], [0,16,'F'], [17,7,'C'], [-20,7,'C']],
+      r: [['m',[[0,-2.8],[1.6,-4],[1.5,-6.8]]], ['m',[[0,-6.4],[1.6,-4],[5,-1.8]]],
+          ['d',[[-3,5],[-1,2]]], ['d',[[3,5],[5,2]]], ['k',[[-17,-.8],[-15,8],[-9,11.5],[-1,12]]],
+          ['r',[[20,-1.7],[20,18]]], ['b',[[6.2,-.8],[7.6,.2]]], ['r',[[14,-1.7],[14,4],[22,5]]]],
+      tx: [[-6,14,'behind the linebackers','pacc']],
+      c: 'Watch the linebackers step toward the run fake on the right. From the other side, X breaks in behind them and flattens across the open space. The quarterback wants the ball there before they recover.' },
+    { t: 'Keeper (bootleg)', v: {x0:-25,x1:25,y0:-10,y1:20},
+      o: [...OLp(), ...UC(-6.4), [6.2,-.8,0,'Y'], [5.4,-3.5,0,'F'], [-20,-.8], [20,-1.7]],
+      d: [[-3,5,'M'], [3,5,'W'], [0,15,'F'], [-17,7,'C'], [15,7,'C']],
+      r: [['m',[[0,-2.8],[1.7,-4.3],[-4,-7],[-10,-6]]], ['m',[[0,-6.4],[1.7,-4.3],[5.2,-1.8]]],
+          ['k',[[5.4,-3.5],[2.2,-1.87],[-5,-2],[-12,2.6]]], ['k',[[20,-1.7],[18,9],[-12,13]]],
+          ['r',[[-20,-.8],[-20,18]]], ['b',[[6.2,-.8],[7.6,.2]]]],
+      n: [[-14,4,'1'], [-14,14.6,'2']], tx: [[-11,-8.4,'QB rolls left','pacc']],
+      c: 'Fake right, roll left. A deep route clears space, a crosser comes underneath it and the fullback (F) slips into the flat. The quarterback can check the short and intermediate throws on the move. Think back to Baltimore’s opening snap.' },
   ],
-  /* ---------- more runs ---------- */
   runs: [
-    { t: 'Duo', v: { x0: -9.5, x1: 10.5, y0: -7.6, y1: 6.6 },
-      o: [...OLp(), [6.2, -1, 0, 'Y'], ...UC(-6.6)], d: [[-4.6, 1.2, 'E'], [-1, 1.2, 'T'], [3, 1.2, 'T'], [7.4, 1.2, 'E'], [-1.6, 4.8, 'M', 1], [3.4, 4.8, 'W', 1]],
-      r: [['b', [[-2, -0.8], [-1.4, 0.2]]], ['b', [[0, -0.8], [-0.6, 0.2]]], ['b', [[2, -0.8], [2.6, 0.2]]], ['b', [[4, -0.8], [3.4, 0.2]]], ['b', [[-4, -0.8], [-4.4, 0.2]]], ['b', [[6.2, -1], [7, 0.2]]], ['run', [[0, -6.6], [0.6, -2], [1, 2.4], [0.6, 6]]]],
-      tx: [[-1, -3.4, 'double', 'pacc'], [3, -3.4, 'double', 'pacc']],
-      c: 'Two double-teams, no pullers, and a back running straight downhill. The doubles drive the linemen back, then a blocker comes off to the linebacker the back is reading. Power football without a puller.' },
-    { t: 'Trap', v: { x0: -9.5, x1: 10.5, y0: -7.6, y1: 6.6 },
-      o: [...OLp(), ...UC(-6.6)], d: [[-4.6, 1.2, 'E'], [-1, 1.2, 'T'], [3, 1.2, 'T', 1], [6, 1.2, 'E'], [-1.6, 4.8, 'M'], [3.4, 4.8, 'W']],
-      r: [['b', [[-2, -0.8], [-2.4, -2], [1.8, -2], [2.4, 0.2]]], ['b', [[0, -0.8], [-0.8, 0.2]]], ['b', [[2, -0.8], [3, 3.6]]], ['b', [[4, -0.8], [5.4, 0.2]]], ['b', [[-4, -0.8], [-4.4, 0.2]]], ['d', [[3, 1.2], [2.7, 0.2]]], ['run', [[0, -6.6], [0.8, -2], [1.4, 1.6], [1.2, 6]]]],
-      tx: [[4.4, 2.6, 'trapped', 'pacc', 'start']],
-      c: 'The defensive tackle is left by the play-side guard (who climbs to the linebacker), charges upfield into the backfield, and is trapped from the side by a pulling guard—opening the hole he just vacated.' },
-    { t: 'Toss / sweep', v: { x0: -9.5, x1: 14, y0: -7.6, y1: 6.6 },
-      o: [...OLp(), [6.2, -1, 0, 'Y'], ...UC(-6.6)], d: [[-4.6, 1.2, 'E'], [-1, 1.2, 'T'], [3, 1.2, 'T'], [7.4, 1.2, 'E', 1], [-1.6, 4.8, 'M'], [3.4, 4.8, 'W'], [11, 4, 'S']],
-      r: [['b', [[2, -0.8], [3, -2.2], [8, -2], [11, 2.6]]], ['b', [[4, -0.8], [4.4, 0.4]]], ['b', [[6.2, -1], [7.8, 0.4]]], ['b', [[0, -0.8], [1.6, 0.4]]], ['b', [[-2, -0.8], [-0.6, 0.4]]], ['b', [[-4, -0.8], [-3.2, 0.4]]], ['run', [[0, -6.6], [4, -6], [10, -3.6], [12, 1], [12.6, 6]]], ['m', [[0, -2.4], [2.2, -5.6]]]],
-      tx: [[2, -7.6, 'pitch', 'pacc']],
-      c: 'The ball is pitched to the back, who races for the edge behind a pulling lineman. It attacks defenses that pinch inside, and pairs with the boot: same start, opposite finish.' },
+    { t: 'Duo', v: {x0:-9.5,x1:10.5,y0:-7.6,y1:7.6},
+      o: [...OLp(), [6.2,-.8,0,'Y'], ...UC(-6.6)],
+      d: [[-5,1.4,'E'], [-1,1.4,'T'], [3,1.4,'T'], [7.4,1.4,'E'], [-1.6,4.8,'W'], [3.4,4.8,'M',1]],
+      r: [['b',[[-2,-.8],[-1.45,.4]]], ['b',[[0,-.8],[-.55,.4]]], ['b',[[2,-.8],[2.55,.4]]],
+          ['b',[[4,-.8],[3.45,.4]]], ['b',[[-4,-.8],[-4.8,.4]]], ['b',[[6.2,-.8],[7,.4]]],
+          ['run',[[0,-6.6],[1.2,-3.6],[1.2,2.4],[.6,6]]]],
+      tx: [[-2.8,-3.3,'double'], [3.8,-3.3,'double'], [3.5,6.6,'read M','pacc']],
+      c: 'Find the two pairs of linemen working together. Nobody pulls. The back presses downhill and reads the Mike (M). Here he cuts inside. If the Mike plugs that lane, the back can bounce outside.' },
+    { t: 'Trap', v: {x0:-9.5,x1:10.5,y0:-7.6,y1:6.8},
+      o: [...OLp(), ...UC(-6.6)],
+      d: [[-4.6,1.2,'E'], [-1,1.2,'T'], [3.5,1.6,'T',1], [6,1.2,'E'], [-.7,4.8,'M'], [5.1,4.8,'W']],
+      r: [['b',[[-2,-.8],[-2.4,-1.9],[1.6,-2.25],[3,-.6]]], ['b',[[0,-.8],[-.8,.2]]], ['b',[[2,-.8],[1,1.6],[-.5,3.8]]],
+          ['b',[[4,-.8],[4.8,1],[5,3.8]]], ['b',[[-4,-.8],[-4.4,.2]]], ['d',[[3.5,1.6],[3.4,-.5]]],
+          ['run',[[0,-6.6],[1.1,-3],[1.7,1.6],[1.3,6]]]],
+      tx: [[6.4,3.2,'trap','pacc','start']],
+      c: 'The right guard slips past the red tackle to reach a linebacker. As the tackle charges through, the left guard pulls across and catches him from the side. The runner cuts just inside that block.' },
+    { t: 'Toss sweep', v: {x0:-9.5,x1:14.5,y0:-8.5,y1:7},
+      o: [...OLp(), [6.2,-.8,0,'Y'], ...UC(-6.6)],
+      d: [[-4.6,1.2,'E'], [-1,1.2,'T'], [3,1.2,'T'], [7.4,1.2,'E',1], [-1.6,4.8,'M'], [3.4,4.8,'W'], [11,4,'S']],
+      r: [['b',[[2,-.8],[3,-2.2],[8,-2],[11,2.8]]], ['b',[[4,-.8],[3.3,.25]]], ['b',[[6.2,-.8],[7.8,.4]]],
+          ['b',[[0,-.8],[1.2,1.3],[2.8,3.8]]], ['b',[[-2,-.8],[-.8,.4]]], ['b',[[-4,-.8],[-4.3,.4]]],
+          ['run',[[0,-6.6],[3.5,-6],[10,-3.6],[12.5,1],[12.6,6]]], ['m',[[0,-2.8],[3.5,-6]]]],
+      tx: [[3,-7.3,'pitch','pacc']],
+      c: 'The dotted line is the toss, a backward pitch. The sweep is the path around the end. Watch the right guard pull wide to lead the back toward the safety. Other sweeps start with a handoff.' },
   ],
   qbruns: [
-    { t: 'QB power', v: { x0: -9.5, x1: 10.5, y0: -7.6, y1: 6.6 },
-      o: [...OLp(), [6.2, -1, 0, 'Y'], [0, -4.6, 'K', 'Q'], [1.8, -4.6, 0, 'R']], d: [[-4.6, 1.2, 'E'], [-1, 1.2, 'T'], [3, 1.2, 'T'], [7.4, 1.2, 'E'], [-1.6, 4.8, 'M'], [3.4, 4.8, 'W']],
-      r: [['b', [[-2, -0.8], [-2.4, -2.2], [2.6, -2], [4, 2.4]]], ['b', [[2, -0.8], [1, 0.4]]], ['b', [[4, -0.8], [3.2, 0.4]]], ['b', [[0, -0.8], [-0.8, 0.4]]], ['b', [[1.8, -4.6], [6.4, -0.6], [7.4, 0.2]]], ['kr', [[0, -4.6], [2.4, -2.6], [4.4, 1.2], [4.2, 6]]]],
-      tx: [[6, -4.4, 'back kicks out', 'pacc']],
-      c: 'The quarterback is the ball carrier. The back becomes a blocker and kicks out the end; the backside guard pulls through the hole for the linebacker. The offense gains a blocker and the box count evens up.' },
-    { t: 'QB counter', v: { x0: -9.5, x1: 10.5, y0: -7.6, y1: 6.6 },
-      o: [...OLp(), [6.2, -1, 0, 'Y'], [0, -4.6, 'K', 'Q'], [1.8, -4.6, 0, 'R']], d: [[-4.6, 1.2, 'E'], [-1, 1.2, 'T'], [3, 1.2, 'T'], [7.4, 1.2, 'E'], [-1.6, 4.8, 'M'], [3.4, 4.8, 'W']],
-      r: [['b', [[2, -0.8], [1.6, -2.2], [-3.6, -2.4], [-5.4, 0.6]]], ['b', [[4, -0.8], [3.6, -2.6], [-2.2, -2.8], [-2, 3]]], ['b', [[-2, -0.8], [-1.2, 0.4]]], ['b', [[0, -0.8], [1, 0.4]]], ['m', [[1.8, -4.6], [5, -3]]], ['kr', [[0, -4.6], [1.2, -5], [-1.6, -3.2], [-3.4, 0.8], [-3.2, 6]]]],
-      tx: [[5.6, -2, 'fake', 'pacc']],
-      c: 'The quarterback takes a step one way, then follows two pullers the other way: the guard kicks out the end, the tackle leads up through the hole. Designed misdirection for a quarterback who runs like a back.' },
-    { t: 'QB draw', v: { x0: -9.5, x1: 10.5, y0: -7.6, y1: 6.6 },
-      o: [...OLp(), [0, -4.6, 'K', 'Q'], [1.8, -4.6, 0, 'R']], d: [[-6.4, 1.2, 'E'], [-1, 1.2, 'T'], [3, 1.2, 'T'], [6.4, 1.2, 'E'], [-1.6, 4.8, 'M'], [3.4, 4.8, 'W']],
-      r: [['x', [[-6.4, 1.2], [-6, -3.2]]], ['x', [[6.4, 1.2], [6, -3.2]]], ['b', [[-2, -0.8], [-1.4, -1.6]]], ['b', [[0, -0.8], [-0.6, -1.5]]], ['b', [[2, -0.8], [2.6, -1.6]]], ['b', [[-4, -0.8], [-5.2, -1.8]]], ['b', [[4, -0.8], [5.2, -1.8]]], ['b', [[1.8, -4.6], [-1.4, 3.6]]], ['kr', [[0, -4.6], [0, -5.6], [1, -2.2], [1, 6]]]],
-      c: 'The line sets as if to pass and lets the edge rushers run upfield. The quarterback shows pass, then runs through the space they vacated. Deadly against rushers who fly upfield and coverage that turns its back.' },
-    { t: 'Inverted veer', v: { x0: -9.5, x1: 14, y0: -7.6, y1: 6.6 },
-      o: [...OLp(), [6.2, -1, 0, 'Y'], [0, -4.6, 'K', 'Q'], [-1.8, -4.6, 0, 'R']], d: [[-4.6, 1.2, 'E'], [-1, 1.2, 'T'], [3, 1.2, 'T'], [7.4, 1.2, 'E', 1], [-1.6, 4.8, 'M'], [3.4, 4.8, 'W']],
-      r: [['b', [[-2, -0.8], [-2.4, -2.2], [3, -2], [4.2, 2.6]]], ['b', [[4, -0.8], [3.4, 0.4]]], ['b', [[2, -0.8], [1, 0.4]]], ['b', [[0, -0.8], [-0.8, 0.4]]], ['run', [[-1.8, -4.6], [4, -4.4], [10, -2.6], [12, 2]]], ['kr', [[0, -4.6], [2.6, -2.4], [4.6, 1.4], [4.4, 6]]]],
-      tx: [[9, 2.8, 'read', 'pacc']],
-      c: 'An option in reverse: the back sweeps outside, the quarterback runs inside. The end is unblocked and read. If he widens with the back, the quarterback keeps; if he squeezes inside, the back gets it on the edge.' },
+    { t: 'QB power', v: {x0:-9.5,x1:14,y0:-7.6,y1:7},
+      o: [...OLp(), [0,-4.6,'K','Q'], [2.2,-4.6,0,'R']],
+      d: [[-5,1.4,'E'], [-1,1.4,'T'], [3,1.4,'T'], [6.6,1.4,'E'], [-1.6,4.8,'M'], [4.6,4.8,'W']],
+      r: [['b',[[-2,-.8],[-2.4,-2.2],[3.5,-2.2],[4.95,-1.7],[4.9,.4],[4.6,3.6]]],
+          ['b',[[-4,-.8],[-4.6,.4]]], ['b',[[2,-.8],[1,1.2],[-1,3.8]]], ['b',[[4,-.8],[3.2,.4]]], ['b',[[0,-.8],[-.8,.4]]],
+          ['b',[[2.2,-4.6],[5.6,-1.6],[6.4,.4]]], ['kr',[[0,-4.6],[2,-2.8],[4.4,-2.3],[5.6,-1.2],[5.9,6]]]],
+      tx: [[6.2,-4.6,'back kicks out','pacc']],
+      c: 'The quarterback keeps the snap. The back kicks the end out and the left guard pulls through to the linebacker. Follow the red path between the kick-out and the blocks inside.' },
+    { t: 'QB counter (GT)', v: {x0:-9.5,x1:10.5,y0:-7.6,y1:7},
+      o: [...OLp(), [6.2,-.8,0,'Y'], [0,-4.6,'K','Q'], [2.2,-4.6,0,'R']],
+      d: [[-6,1.4,'E'], [-3,1.4,'T'], [1,1.4,'T'], [7,1.4,'E'], [-4.6,4.8,'M'], [3.4,4.8,'W']],
+      r: [['b',[[2,-.8],[1.6,-1.9],[-5.2,-1.9],[-5.9,.4]]], ['b',[[4,-.8],[3.6,-2.8],[-4.9,-2.8],[-4.9,3.6]]],
+          ['b',[[-4,-.8],[-3.4,.4]]], ['b',[[-2,-.8],[-2.6,.4]]], ['b',[[0,-.8],[.8,.4]]], ['b',[[6.2,-.8],[6.8,.4]]],
+          ['m',[[2.2,-4.6],[6,-3.2]]], ['kr',[[0,-4.6],[1,-5.7],[-2.4,-4.1],[-5.5,-2.6],[-5.4,-.4],[-3.6,2],[-3.4,6]]]],
+      tx: [[6.6,-4.4,'fake','pacc']],
+      c: 'Watch the two pullers. The right guard (G) kicks out the end on the left. The right tackle (T) wraps inside him to the linebacker. The quarterback steps right to sell the fake, then follows them left.' },
+    { t: 'QB draw', v: {x0:-9.5,x1:10.5,y0:-7.6,y1:7},
+      o: [...OLp(), [0,-4.6,'K','Q'], [-2.2,-4.6,0,'R']],
+      d: [[-6.4,1.2,'E'], [-1,1.2,'T'], [3,1.2,'T'], [6.4,1.2,'E'], [-3,4.8,'M'], [3.4,4.8,'W']],
+      r: [['x',[[-6.4,1.2],[-6,-3.2]]], ['x',[[6.4,1.2],[6,-3.2]]],
+          ['b',[[-2,-.8],[-1.55,-1.8]]], ['b',[[0,-.8],[-.45,-1.8]]], ['b',[[2,-.8],[2.8,-1.8]]],
+          ['b',[[-4,-.8],[-5.2,-1.8]]], ['b',[[4,-.8],[5.2,-1.8]]], ['b',[[-2.2,-4.6],[-3,-2.4],[-3,3.6]]],
+          ['kr',[[0,-4.6],[0,-6],[1.1,-3],[1.1,6]]]],
+      tx: [[3.5,-5.8,'show pass','pacc']],
+      c: 'The linemen set up to pass block and the quarterback drops back. The ends rush past the tackles. Once the rush spreads out, the quarterback steps up and runs through the middle.' },
+    { t: 'Power read (inverted veer)', v: {x0:-9.5,x1:14,y0:-7.6,y1:7},
+      o: [...OLp(), [0,-4.6,'K','Q'], [-2.4,-4.2,0,'R']],
+      d: [[-5,1.4,'E'], [-1,1.4,'T'], [3,1.4,'T'], [6.6,1.4,'E',1], [-1.6,4.8,'M'], [4.6,4.8,'W']],
+      r: [['b',[[-2,-.8],[-2.4,-2.2],[3.5,-2.2],[4.95,-1.7],[4.9,.4],[4.6,3.6]]],
+          ['b',[[-4,-.8],[-4.6,.4]]], ['b',[[4,-.8],[3.2,.4]]], ['b',[[2,-.8],[1,1.2],[-1,3.8]]], ['b',[[0,-.8],[-.8,.4]]],
+          ['run',[[-2.4,-4.2],[0,-3.4],[2.4,-3.6],[8,-3],[12,2]]], ['kr',[[0,-4.6],[2.4,-3.6],[4.6,-2.4],[5.6,-1.2],[5.9,6]]]],
+      tx: [[9,2.8,'read the end','pacc']],
+      c: 'Compare QB power. Instead of blocking the end, the back sweeps past him. If the end widens, the quarterback keeps and follows the pulling guard inside. If the end squeezes down, give the ball to the back.' },
   ],
-  /* ---------- red zone and two-minute ---------- */
   redzone: [
-    { t: 'Fade and back-shoulder', v: { x0: -26, x1: 5.5, y0: -6, y1: 18 }, ez: 8,
-      o: [...OLp(), ...GUN(), [-21, -0.8, 'K', 'X'], [-12, -1.4]],
-      d: [[-20.4, 1.4, 'C', 1], [-8, 12, 'S']],
-      r: [['k', [[-21, -0.8], [-22.6, 6], [-23, 15]]], ['d', [[-20.4, 1.4], [-21.4, 13]]], ['r', [[-12, -1.4], [-12, 4], [-7, 7]]]],
-      tx: [[-17, 15.6, 'ball to the back shoulder', 'pacc']],
-      c: 'One-on-one outside near the goal line. On a fade the ball drops over the defender; on a back-shoulder throw it is thrown behind the receiver, who turns back for it while the defender is still running.' },
-    { t: 'Rub (stack release)', v: { x0: -24, x1: 5.5, y0: -6, y1: 13 }, ez: 6,
-      o: [...OLp(), ...GUN(), [-14.4, -0.8], [-13.8, -2.8, 'K']],
-      d: [[-15.2, 2.2, 'C'], [-12.2, 3.8, 'N', 1]],
-      r: [['r', [[-14.4, -0.8], [-12.4, 2.4], [-7, 8.6]]], ['k', [[-13.8, -2.8], [-13.2, 0.6], [-20, 3.8]]], ['d', [[-12.2, 3.8], [-13.3, 1.8]]]],
-      tx: [[-16.4, -3.8, 'stacked', 'pacc']],
-      c: 'Two receivers line up stacked, one behind the other. Their routes cross at the release, and a man defender is caught in the traffic. Contact must come from running the route; a deliberate block before the pass is offensive pass interference.' },
-    { t: 'Prevent', v: { x0: -25, x1: 25, y0: -6.5, y1: 30 },
-      o: [...OLp(), ...GUN(), [-20, -0.8], [-12, -1.4], [12, -1.4], [20, -0.8]],
-      d: [[-4, 1.2, 'E'], [0, 1.2, 'T'], [4, 1.2, 'E'], [-14, 10, 'N'], [0, 9, 'M'], [14, 10, 'S'], [-20, 15, 'C'], [20, 15, 'C'], [-8, 22, 'S', 1], [8, 22, 'S', 1], [0, 25, 'F', 1]],
-      r: [['x', [[-4, 1.2], [-4.2, -1.2]]], ['x', [[0, 1.2], [0, -1.2]]], ['x', [[4, 1.2], [4.2, -1.2]]], ['d', [[-20, 15], [-20, 21]]], ['d', [[20, 15], [20, 21]]], ['d', [[-8, 22], [-9, 27]]], ['d', [[8, 22], [9, 27]]], ['d', [[0, 25], [0, 29]]]],
-      lines: [[10, '10'], [20, '20']],
-      tx: [[0, 4.6, 'short throws conceded', 'pacc']],
-      c: 'At the end of a half, the defense rushes three or four and drops everyone else deep, giving up short completions in exchange for time and keeping everything in front.' },
+    { t: 'Fade vs. back shoulder', v: {x0:-26.6,x1:6,y0:-6.5,y1:18}, ez: 8,
+      o: [...OLp(), ...GUN(), [-19,-.8,'K','X'], [-10,-1.7]],
+      d: [[-17,1.8,'C',1], [-3,10,'S']],
+      r: [['r',[[-19,-.8],[-22,6],[-22,16]]], ['d',[[-17,1.8],[-19.5,6],[-19.5,13.3]]],
+          ['r',[[-10,-1.7],[-10,3],[-5,6]]]],
+      targets: [[-23.7,15.8],[-23.7,9.7]],
+      tx: [[-17,15.6,'fade','pacc','start'], [-17,9.6,'back shoulder','pacc','start']],
+      c: 'One outside release, two possible targets in red. If X gets a step, lead him toward the back corner. If the defender runs even with him, throw shorter toward the sideline so X can turn back for the ball.' },
+    { t: 'Rub from a stack', v: {x0:-24,x1:5.5,y0:-6.5,y1:14}, ez: 6,
+      o: [...OLp(), ...GUN(), [-14.4,-.8], [-14.4,-3,'K']],
+      d: [[-17.8,3.8,'C'], [-10,4,'N',1]],
+      r: [['r',[[-14.4,-.8],[-12.4,2.4],[-7,8.6]]], ['k',[[-14.4,-3],[-12,.6],[-12.6,2],[-20,7.2]]],
+          ['d',[[-10,4],[-11,1.2],[-13.5,1.4],[-16,3.2]]]],
+      tx: [[-14.4,-4.8,'stack','pacc']],
+      c: 'Two receivers start one behind the other. The front man breaks inside and the trailing receiver cuts out. The nickel (N) has to detour. In the NFL, blocking a defender more than a yard downfield clearly before the throw risks offensive pass interference.' },
+    { t: 'Prevent defense', v: {x0:-25,x1:25,y0:-6.5,y1:31}, o: spread,
+      d: [[-4,1.2,'E'], [0,1.2,'T'], [4,1.2,'E'], [-14,10,'N'], [0,9,'M'], [14,10,'S'], [-20,15,'C'], [20,15,'C'], [-8,22,'S',1], [8,22,'S',1], [0,25,'F',1]],
+      r: [['x',[[-4,1.2],[-5.6,.2],[-6,-2.2]]], ['x',[[0,1.2],[1,.15],[1,-2.2]]], ['x',[[4,1.2],[5.6,.2],[6,-2.2]]],
+          ['d',[[-20,15],[-20,21]]], ['d',[[20,15],[20,21]]], ['d',[[-8,22],[-9,27]]], ['d',[[8,22],[9,27]]], ['d',[[0,25],[0,29]]]],
+      lines: [[10,'10'], [20,'20']], tx: [[0,4.6,'room underneath','pacc']],
+      c: 'One late-game look. Three rush, three patrol underneath and five protect against the deep ball. A short catch inbounds can burn the last seconds. With a timeout left, the offense can still use that space.' },
   ],
-  /* ---------- special teams ---------- */
   st: [
-    { t: 'Kickoff (2026)', tall: true, s: 1.55, cmp: false, los: false, v: { x0: -27, x1: 27, y0: -6, y1: 68 }, ezb: 0,
-      lines: [[20, 'R 20'], [30, 'R 30'], [35, 'R 35'], [40, 'R 40'], [65, 'K 35']],
-      z: [[0, 10, 26, 10, 'landing zone']],
-      o: [[0, 65, 'K', 'K'], ...[-20, -15.5, -11, -6.8, -2.4, 2.4, 6.8, 11, 15.5, 20].map(x => [x, 40.6])],
-      d: [...[-21.6, -10.8, 0, 10.8, 21.6].map(x => [x, 35, 'R']), ...[-16.2, -5.4, 5.4, 16.2].map(x => [x, 31.5, 'R']), [-4, 2, 'R', 1], [4, 2, 'R', 1]],
-      r: [['d', [[0.6, 63.4], [2.4, 12]]]],
-      tx: [[0, 45, 'setup zone (R 30–35)', 'pacc'], [7.6, 48, 'kick', 'ptx', 'start']],
-      c: 'The kicker alone at his own 35; his ten teammates at the receiving 40; five return blockers on the 35 and four behind them in this alignment; apart from the kicker and returners, nobody moves until the ball hits the ground or a player in the landing zone or end zone. A kick that lands in the landing zone must be returned; one that lands in the end zone can be returned or downed for a touchback at the 35.' },
-    { t: 'Punt (spread punt)', tall: true, s: 1.1, cmp: false, v: { x0: -27, x1: 27, y0: -18, y1: 44 }, los: true,
-      o: [[-7.2, -0.8], [-4.8, -0.8], [-2.4, -0.8], [0, -0.8, 'C'], [2.4, -0.8], [4.8, -0.8], [7.2, -0.8], [-23, -0.8, 0, 'G'], [23, -0.8, 0, 'G'], [2.4, -5, 0, 'PP'], [0, -14, 'K', 'P']],
-      d: [[-25, 2.4, 'J'], [-21, 2.4, 'J'], [21, 2.4, 'J'], [25, 2.4, 'J'], [-6, 2.6, 'R'], [-2, 2.6, 'R'], [2, 2.6, 'R'], [6, 2.6, 'R'], [-9, 7, 'R'], [9, 7, 'R'], [0, 40, 'PR', 1]],
-      r: [['m', [[0, -0.8], [0, -12.6]]], ['k', [[-23, -0.8], [-22, 20], [-6, 36]]], ['k', [[23, -0.8], [22, 20], [6, 36]]]],
-      tx: [[4.4, -5.6, 'personal protector', 'pacc', 'start'], [-14, 22, 'gunner', 'pacc'], [14, 22, 'gunner', 'pacc'], [2.4, -14.4, 'punter, 14–15 yards deep', 'ptx', 'start']],
-      c: 'The snapper fires the ball 14 to 15 yards to the punter. A "personal protector" calls the protection; the "gunners" split wide and sprint at the returner while two "jammers" try to slow each of them. Hang time buys the coverage its time.' },
-    { t: 'Field goal', v: { x0: -14, x1: 14, y0: -11, y1: 6 },
-      o: [[-6, -0.8], [-4, -0.8], [-2, -0.8], [0, -0.8, 'C'], [2, -0.8], [4, -0.8], [6, -0.8], [-7.6, -1.8, 0, 'W'], [7.6, -1.8, 0, 'W'], [1.8, -7, 0, 'H'], [-1.4, -9.4, 'K', 'K']],
-      d: [[-10.4, 1.4, 'R'], [-8.6, 1.2, 'E', 1], [-5, 1.2, 'T'], [-3, 1.2, 'T'], [-1, 1.4, 'T'], [1, 1.4, 'T'], [3, 1.2, 'T'], [5, 1.2, 'T'], [8.6, 1.2, 'E', 1], [10.4, 1.4, 'R'], [0, 3.2, 'M']],
-      r: [['m', [[0, -0.8], [0, -7.2]]], ['x', [[-8.6, 1.2], [-6.4, -5.6]]], ['x', [[8.6, 1.2], [6.4, -5.6]]], ['r', [[-1.4, -9.4], [0, -7.4], [0, 4]]]],
-      tx: [[2.2, -10.2, '≈1.3 s snap to kick', 'pacc', 'start']],
-      c: 'The holder spots the ball seven yards deep; snap, hold and kick take about 1.3 seconds. Rushers come off the edges, where the angle to the kick point is shortest, and push through the middle, where tall linemen leap for a hand on the ball. Tyler Loop\'s 56-yarder beat Dallas as time expired in Week 3.' },
+    { t: 'Dynamic kickoff (2026)', tall:true, s:1.28, cmp:false, los:false, v: {x0:-27,x1:27,y0:-6,y1:68}, ezb:0,
+      bands: [[0,20],[30,35]], lines: [[20,'R 20'], [30,'R 30'], [35,'R 35'], [40,'R 40'], [65,'K 35']],
+      o: [[0,65,'K','K'], ...[-21,-15.5,-11,-6.8,-2.4,2.4,6.8,11,15.5,21].map(x=>[x,40])],
+      d: [...[-20.5,-10.8,0,10.8,20.5].map(x=>[x,35,'R']), ...[-16.2,-7.8,7.8,16.2].map(x=>[x,31.5,'R']), [-5,3,'R',1], [5,3,'R',1]],
+      r: [['r',[[0,65],[9.6,12]]]],
+      tx: [[-1,31.2,'setup','pacc'], [4,51,'kick','ptx','start'], [-7,9,'landing zone','pacc'], [0,-2.6,'end zone']],
+      c: 'The kick travels down the page. Ten kicking-team players start at the receiving 40. In this example five blockers line up on the 35 and four more behind them. Those 19 players keep their feet planted until the ball hits the ground or a player in the landing zone or end zone.' },
+    { t: 'Spread punt', tall:true, s:1.02, cmp:false, v: {x0:-27,x1:27,y0:-18,y1:44},
+      o: [[-7.5,-2.2], [-5,-.8], [-2.5,-.8], [0,-.8,'C'], [2.5,-.8], [5,-.8], [7.5,-2.2], [-23,-.8,0,'G'], [23,-.8,0,'G'], [2.4,-5,0,'PP'], [0,-14,'K','P']],
+      d: [[-25,2.4,'J'], [-21,2.4,'J'], [21,2.4,'J'], [25,2.4,'J'], [-6,2.6,'R'], [-2,2.6,'R'], [2,2.6,'R'], [6,2.6,'R'], [-9,7,'R'], [9,7,'R'], [0,40,'PR',1]],
+      r: [['m',[[0,-.8],[0,-12.7]]], ['k',[[-23,-.8],[-22,20],[-6,36]]], ['k',[[23,-.8],[22,20],[6,36]]]],
+      tx: [[4.4,-5.6,'personal protector','pacc','start'], [-14,22,'gunner','pacc'], [14,22,'gunner','pacc'], [2.4,-14.4,'punter, 14 yards deep','ptx','start']],
+      c: 'The personal protector (PP) sets the blocking assignments. At the snap the two wide gunners (G) can release downfield. Here each faces two jammers (J). They have to get past them before the punt returner (PR) gets moving.' },
+    { t: 'Field goal', v: {x0:-14,x1:14,y0:-13,y1:6},
+      o: [[-6,-.8], [-4,-.8], [-2,-.8], [0,-.8,'C'], [2,-.8], [4,-.8], [6,-.8], [-7.8,-1.8,0,'W'], [7.8,-1.8,0,'W'], [1.65,-8,0,'H'], [-2,-11,'K','K']],
+      d: [[-10.6,1.4,'R'], [-8.6,1.2,'E',1], [-5,1.2,'T'], [-3,1.2,'T'], [-1,1.4,'T'], [1,1.4,'T'], [3,1.2,'T'], [5,1.2,'T'], [8.6,1.2,'E',1], [10.6,1.4,'R'], [0,3.6,'M']],
+      r: [['m',[[0,-.8],[0,-8]]], ['k',[[-8.6,1.2],[-9,-2.4],[-4.2,-7]]], ['k',[[8.6,1.2],[9,-2.4],[4.2,-7]]], ['r',[[-2,-11],[0,-8]]]],
+      targets: [[0,-8]], tx: [[-3,-8.7,'spot','pacc'], [3,-11,'≈1.3 s snap to kick','pacc','start']],
+      c: 'Here the holder (H) sets the ball eight yards behind the line. Add ten for the end zone. That makes a kick from the 38 a 56-yard attempt. An inside rusher has the shorter path, but the rushers outside the wings (W) can build up speed.' },
   ],
 };
 
@@ -4471,9 +4560,9 @@ const GLOSS_ADD = {
   'no-huddle': ['No-huddle', 'The offense lines up without huddling, calling the play at the line. It prevents the defense from substituting and limits its disguises. Run at full speed it is the hurry-up.'],
   cadence: ['Cadence', 'The quarterback\'s snap count. Varying it keeps rushers from timing the snap.'],
   'hard-count': ['Hard count', 'A sudden, loud call meant to draw defenders offside without snapping the ball.'],
-  'box-spill': ['Box and spill', 'Two ways to fit a run at the edge. Boxing (squeezing) turns the run back inside to the linebackers; spilling forces it outside to faster pursuers.'],
-  tampa2: ['Tampa 2', 'Cover 2 in which the middle linebacker sprints to the deep middle between the two safeties, helping close the seam. Associated with Tony Dungy and Monte Kiffin.'],
-  'cover2-man': ['Cover 2 man', 'Two deep safeties split the field in halves while the defenders underneath play man coverage, often from a trail position.'],
+  'box-spill': ['Box and spill', 'Two ways to fit a run at the edge. The end can keep his outside arm free and turn the run inside (box) or attack the inside half of a kick-out block and send the run wide (spill).'],
+  tampa2: ['Tampa 2', 'The middle linebacker drops deep between two safeties and can carry an inside receiver up the seam. Tony Dungy and Monte Kiffin popularized it in Tampa.'],
+  'cover2-man': ['2-Man (Cover 2 Man)', 'Two deep safeties split the field in halves while the defenders underneath play man coverage, often from a trail position.'],
   sky: ['Sky, buzz and cloud', 'Common Cover 3 variations. Look for who takes the flat — a safety (sky), a linebacker with a safety to the hook (buzz), or the cornerback (cloud).'],
   stunt: ['Stunt (twist)', 'Two or more pass rushers exchange gaps after the snap so blockers must pass them off. T-E: the tackle goes first and the end loops; E-T: the reverse.'],
   blitz: ['Blitz', 'We count five or more rushers as a blitz. Some charting services also track individual blitzes by linebackers and defensive backs.'],
@@ -4481,32 +4570,32 @@ const GLOSS_ADD = {
   'cover-0': ['Cover 0', 'Man coverage with no deep safety. The defining feature is the absence of deep help; it usually, but not always, comes with a rush of six or more.'],
   'mike-id': ['Mike identification', 'Naming a defender as a reference point for the protection count. The quarterback and line use that point along with the protection rules to sort out threats.'],
   slide: ['Slide protection', 'Linemen step the same direction and block gaps rather than men. Strong against stunts.'],
-  'man-pro': ['Man protection', 'Each blocker is assigned a specific rusher ("big on big"). Strong against power, vulnerable to stunts.'],
+  'man-pro': ['Man protection', 'Blockers account for specific defenders. In a common “big on big” call the linemen take the defensive line and one linebacker, and the back checks another.'],
   'half-slide': ['Half-slide', 'The center and one side slide while the other side blocks man; the most common NFL protection.'],
   'max-pro': ['Max protection', 'Seven or eight blockers, with the tight end and back staying in. Used for deep shots.'],
   chip: ['Chip', 'A back or tight end hits an edge rusher on his way out to a route, helping the tackle without staying in to block.'],
   hot: ['Hot route', 'A quick answer to an unblocked rusher. The pass can be built into the play or come from a receiver adjusting his route.'],
   'quick-game': ['Quick game', 'Short passes thrown in rhythm off a quick drop, about two seconds after the snap: stick, slant-flat, spacing.'],
   stick: ['Stick', 'A quick concept: a six-yard route that stops and faces the quarterback, paired with a quick out to the flat.'],
-  drive: ['Drive', 'A shallow cross at two or three yards with a dig behind it at 10 to 12, putting the middle linebacker in a high-low bind.'],
-  'y-cross': ['Y-cross', 'The tight end runs a deep crossing route across the field at 15 to 18 yards behind the underneath zones.'],
+  drive: ['Drive', 'A shallow cross and a deeper dig from the same side. The two routes put a high-low stretch on a linebacker.'],
+  'y-cross': ['Y-Cross', 'A deep crossing route by Y, often a tight end or slot. A vertical route clears space and a shorter route stretches the coverage toward the sideline.'],
   yankee: ['Yankee', 'A max-protection play-action shot with a post and a deep crosser from opposite sides, attacking a single-high safety.'],
-  drift: ['Drift', 'A play-action route in which a slot receiver runs a skinny post behind linebackers pulled forward by the fake.'],
+  drift: ['Drift', 'A play-action pass. A receiver breaks inside and flattens behind linebackers who step toward the run fake.'],
   progression: ['Progression', 'The order in which the quarterback checks his receivers, moving to the next when one is covered.'],
   'half-field': ['Half-field and full-field reads', 'A half-field read checks only one side of the field; a full-field read sweeps both and takes longer.'],
   checkdown: ['Checkdown', 'The last, shortest option in a progression, usually the back or tight end in front of the linebackers.'],
   'scramble-drill': ['Scramble drill', 'The rules receivers follow when the quarterback leaves the pocket: short receivers work toward the scramble side, deep receivers come back toward it, nobody runs back at the quarterback.'],
   'time-to-throw': ['Time to throw', 'The time from snap to release, measured by Next Gen Stats. The 2026 league average is about 2.9 seconds.'],
-  duo: ['Duo', 'A downhill run with two double-teams and no pullers.'],
+  duo: ['Duo', 'A downhill run built around double-teams without a puller. The defensive front determines where the doubles form. The back often reads the middle linebacker.'],
   trap: ['Trap', 'A run that leaves a defensive lineman unblocked at the snap, invites him upfield, and blocks him from the side with a pulling lineman.'],
-  toss: ['Toss and sweep', 'Outside runs that race the ball to the edge behind pulling or reach blockers.'],
+  toss: ['Toss and sweep', 'Toss describes a backward pitch. Sweep describes a run around the edge. A toss sweep combines the two.'],
   'qb-run': ['Designed quarterback run', 'A run in which the quarterback is the intended ball carrier from the start: QB power, QB counter, QB draw.'],
-  'inverted-veer': ['Inverted veer', 'An option in which the back runs outside and the quarterback inside, reading an unblocked end.'],
-  fade: ['Fade and back-shoulder', 'A deep outside route against tight coverage. On a back-shoulder throw the ball is thrown behind the receiver, who turns back to it.'],
+  'inverted-veer': ['Power read (inverted veer)', 'The quarterback reads the play-side end. The back threatens a sweep outside and the quarterback can keep inside behind a pulling guard.'],
+  fade: ['Fade and back-shoulder', 'On a fade the quarterback can lead the receiver deep outside. A shorter throw toward the receiver’s back shoulder lets him turn back while the defender runs past.'],
   stack: ['Stack', 'Two receivers aligned one behind the other, creating a free release and natural rubs.'],
   prevent: ['Prevent', 'A late-half defense that rushes three or four and drops deep, trading short completions for time.'],
-  'landing-zone': ['Landing zone', 'Under the kickoff rules adopted in 2024, the area between the receiving team\'s goal line and 20 where a kick must land.'],
-  touchback: ['Touchback', 'A dead ball awarded at a set yard line without a return. On a kickoff downed in the end zone or kicked out of its back, the 35; on one that lands in the landing zone and rolls into the end zone before being downed, the 20.'],
+  'landing-zone': ['Landing zone', 'The full width of the field between the receiving team’s 20 and its goal line. A kickoff that lands here is live.'],
+  touchback: ['Touchback', 'On a standard kickoff, a touchback gives the receiving team the ball at the 35, or the 20 if the ball first touched down or hit a player in the landing zone. A kickoff from midfield gives the 20 on either touchback.'],
   gunner: ['Gunner', 'A punt-coverage player split wide who sprints at the returner. The jammers try to slow him.'],
   'personal-protector': ['Personal protector', 'The upback who calls the punt protection and blocks in front of the punter.'],
   'hang-time': ['Hang time', 'The time a punt or kick spends in the air. It gives the coverage time to reach the returner.'],
@@ -5806,7 +5895,7 @@ const GLOSS = {
   'route-tree': ['Route tree', 'A numbered set of basic routes a receiver can run. Numbering varies between teams.'],
   concept: ['Concept', 'A combination of routes designed to work together against a coverage, such as smash, flood, mesh or dagger.'],
   conflict: ['Conflict defender', 'A defender asked to handle two threats at once. His choice can open a throwing lane.'],
-  rub: ['Rub (pick)', 'Receivers crossing close together so man defenders are slowed by traffic. Legal as long as the receiver does not deliberately block a defender before the pass.'],
+  rub: ['Rub', 'Two routes cross close together so a defender must take a detour. In the NFL, blocking a defender more than a yard downfield clearly before the throw can draw offensive pass interference.'],
   'zone-run': ['Zone run', 'Linemen work together to secure areas along the line. Their steps depend on the front. The back reads the blocks for a crease.'],
   'inside-zone': ['Inside zone', 'A zone run aimed between the guard and tackle, with the back reading the defensive linemen for a cutback.'],
   'outside-zone': ['Outside zone', 'A zone run aimed outside the tight end. Linemen try to reach the defender to their play-side; the back presses the edge, then bends, bangs (cuts up) or bounces outside.'],

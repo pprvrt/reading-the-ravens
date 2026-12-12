@@ -388,6 +388,17 @@ def interact():
         check_widths(pg)
         assert pg.evaluate("[...document.querySelectorAll('.g')].every(e=>GLOSS[e.dataset.g])")
         assert pg.locator('.plate').count()==38
+        pg.evaluate("document.fonts.ready")
+        # SVGs clip their contents at the viewBox. Check computed type sizes
+        # and zone extents, which pure player-coordinate checks cannot catch.
+        clipped = pg.locator('.plate svg').evaluate_all("""svgs=>svgs.flatMap(svg=>{
+            const {width,height}=svg.viewBox.baseVal;
+            return [...svg.querySelectorAll('text,ellipse,circle,rect.pdr')].filter(el=>{
+                const b=el.getBBox();
+                return b.x<-.1 || b.y<-.1 || b.x+b.width>width+.1 || b.y+b.height>height+.1;
+            }).map(el=>[svg.getAttribute('aria-label'),el.textContent || el.tagName]);
+        })""")
+        assert not clipped, clipped
         assert pg.locator('.matrix button').count()==30
         # The source guide pairs the same still with the paused replay and
         # links back to each reconstructed play, including the opening fake.

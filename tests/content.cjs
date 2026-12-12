@@ -202,9 +202,40 @@ assert(catchX<9 && endX>catchX+7);
 assert.equal(Math.round(catchY),21);
 assert.equal(Math.round(endY-catchY),28);
 assert.equal(Math.round(100-boot.los-endY),2);
-const kickoff = PLATES.st[0];
-assert.equal(kickoff.o.length,11);
-assert.equal(kickoff.d.length,11);
+// The black-and-red plates show selected players. Every path still has to
+// start on a player, and the illustrations must agree with the counts in print.
+const plateList = Object.values(PLATES).flat();
+assert.equal(plateList.length,38);
+for (const plate of plateList) {
+  const players = [...plate.o,...plate.d];
+  assert(plate.o.length<=11 && plate.d.length<=11,plate.t);
+  for (const [kind,points] of plate.r) {
+    const [x,y]=points[0];
+    assert(players.some(([u,v])=>x===u && y===v),plate.t+' detached '+kind);
+  }
+}
+const [tampa,man,...rotations] = PLATES.covs;
+const drops = p=>p.r.filter(([,a])=>a[0][1]>0 && a.at(-1)[1]>=15);
+assert.equal(drops(tampa).length,3);
+assert.equal(man.d.filter(d=>d[3]).length,5);
+assert.equal(man.z.length,2);
+for(const p of rotations) {
+  assert.deepEqual(p.d.map(d=>d.slice(0,3)),rotations[0].d.map(d=>d.slice(0,3)),p.t);
+  assert.equal(drops(p).length,3,p.t);
+}
+const rushCount = p=>p.r.filter(([,a])=>a[0][1]>0 && a.at(-1)[1]<0).length;
+assert.deepEqual(PLATES.pressure.map(rushCount),[4,4,5,6,4]);
+for (const p of PLATES.protect) {
+  for(const [kind,path] of p.r) if(kind==='b'||kind==='kb')
+    assert(path.every(([,y])=>y<=1),p.t+' downfield pass block');
+}
+assert.deepEqual(PLATES.protect.map(p=>p.r.filter(([k])=>k==='b'||k==='kb').length),[6,6,6,8,5]);
+const [kickoff,punt,fieldGoal] = PLATES.st;
+for(const p of PLATES.st) assert.deepEqual([p.o.length,p.d.length],[11,11],p.t);
+assert.deepEqual(kickoff.bands,[[0,20],[30,35]]);
+assert.equal(kickoff.o.filter(([,y])=>y===40).length,10);
+assert.equal(punt.o.filter(([,y])=>y===-.8).length,7);
+assert.equal(38+10-fieldGoal.targets[0][1],56);
 const setup=kickoff.d.filter(([,y])=>y>=30 && y<=35);
 assert(setup.length>=9);
 assert(setup.filter(([,y])=>y===35).length>=(setup.length===9?5:6));

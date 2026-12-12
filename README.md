@@ -179,10 +179,10 @@ Mount a set with `<div data-plates="key" data-title="Playbook · …" data-sub="
 |---|---|
 | `t`, `c` | title and caption |
 | `v {x0,x1,y0,y1}` | view in yards from the ball; views wider than 30 yd are compressed outside the tackle box |
-| `o` | offense `[x, y, fill, label]`: `fill` = `'C'` for the center square, `'K'` for a filled (key) player |
+| `o` | offense `[x, y, fill, label]` drawn as circles. `'C'` labels the center and `'K'` fills a key player |
 | `d` | defense `[x, y, letter, key]` |
-| `r` | lines `[kind, points, label]`: `r` route, `k` key route (red), `b` block (T-bar), `run`/`kr` ball carrier, `m` motion/fake (dotted), `d` defender movement (dashed), `x` rush |
-| `z` | zones `[cx, cy, rx, ry, label]` |
+| `r` | lines `[kind, points, label]` starting at a player. `r` route, `k` key movement (red), `b`/`kb` block (T-bar), `run`/`kr` ball carrier, `m` motion/fake (dotted), `d` defender movement (dashed), `x` rush |
+| `z`, `bands`, `targets` | coverage ovals `[cx, cy, rx, ry, label]`, full-width rulebook areas `[low, high]`, ball locations `[x, y]` |
 | `n`, `tx` | numbered reads `[x, y, n]`; text `[x, y, text, class, anchor]` |
 | `ez`, `ezb`, `lines`, `los`, `s`, `cmp` | end zone above/below, yard lines, line of scrimmage on/off, symbol scale, compression override |
 
@@ -190,6 +190,6 @@ Mount a set with `<div data-plates="key" data-title="Playbook · …" data-sub="
 
 The [source guide](https://pprvrt.github.io/reading-the-ravens/#sources) pairs a frame of the opening fake with the same instant in the replay. The diagram reuses the opening play’s estimated positions at 1.2 seconds, viewed from the sideline. The [film notes](docs/film-notes.md) document all eleven manual reconstructions. The matchup lab simulates coverage using simplified rules.
 
-Statistics come from Sharp Football Analysis, FTN Data via nflverse (as published by muffed.ai), NFL Next Gen Stats and team and press reporting. Six expandable sections group the references by topic.
+Statistics come from Sharp Football Analysis, FTN Data via nflverse (as published by muffed.ai), NFL Next Gen Stats and team and press reporting. Six expandable sections group the references by topic. The [playbook references](https://pprvrt.github.io/reading-the-ravens/#playbook-sources) include coaching examples and alternative reads. A plate illustrates one call. Terminology, assignments and progressions can vary by team.
 
 Further reading: Pat Kirwan, *Take Your Eye Off the Ball*; Chris B. Brown, *The Essential Smart Football* and *The Art of Smart Football*; Tim Layden, *Blood, Sweat and Chalk*; Bill Walsh, *Finding the Winning Edge*.
