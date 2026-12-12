@@ -942,7 +942,8 @@ function persScene(k) {
 const sc_field = {
   generic: true,
   title: 'The field as a coach sees it', tag: 'Anatomy', static: true, los: 35, first: 45, view: { x0: 0, x1: FW, y0: -12, y1: 18 }, t: [0, 0], noSnap: true,
-  players: formation('11'),
+  // Line the back up behind the right guard so both views have room for full-size markers.
+  players: formation('11').map(p => p.id === 'RB' ? { ...p, x: T(SP) } : p),
   extra: (g, X, Y) => {
     const box = sv('rect', { x: X(T(-7.5)), y: Y(7), width: 15 * S, height: 7 * S, style: 'fill:none;stroke:var(--rush);stroke-width:1.6;stroke-dasharray:6 4' }, g);
     const lab = (x, y, t, anchor) => { const e = sv('text', { x: X(x), y: Y(y), class: 'callout', 'text-anchor': anchor || 'middle' }, g); e.textContent = t; };

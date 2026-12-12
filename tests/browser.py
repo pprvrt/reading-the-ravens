@@ -142,6 +142,15 @@ def interact():
         # The raised formation and its overhead reference show the same eleven.
         roles = pg.locator('#f-field > svg .field-player text').all_text_contents()
         assert sorted(roles) == sorted('LT LG C RG RT QB RB X H Y Z'.split())
+        # All eleven discs have the same size, with a gap between their rims.
+        assert pg.locator('#f-field > svg .field-player circle:last-of-type').evaluate_all("""discs => {
+            const r = discs[0].r.baseVal.value;
+            const diameter = 2*r + parseFloat(getComputedStyle(discs[0]).strokeWidth);
+            const centers = discs.map(d => new DOMPoint(d.cx.baseVal.value, d.cy.baseVal.value)
+                .matrixTransform(d.parentNode.transform.baseVal.getItem(0).matrix));
+            return discs.length === 11 && discs.every(d => d.r.baseVal.value === r) &&
+                centers.every((a,i) => centers.slice(i+1).every(b => Math.hypot(a.x-b.x,a.y-b.y)>diameter));
+        }""")
         assert pg.locator('#field-overhead .board .pl').count() == len(roles)
         assert not pg.is_visible('#field-overhead')
         # Study prompts leave the original controls in place, even on a second guess.

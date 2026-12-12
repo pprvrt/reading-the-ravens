@@ -360,9 +360,9 @@ const studies = (() => {
       s+=ring([cx,cy],6.5,plum,'stroke="#fff9e9" stroke-width="3"');
       s+=label([cx+dir*60,base],text,plum,29,`class="field-script" style="text-anchor:${dir<0?'end':'start'}"`);
     }
+    const r=16;
     for(const p of players){
       const [x,y]=at(p.x,p.y);
-      const r=p.id==='QB'||p.id==='RB'?14:16;
       s+=`<g class="field-player" transform="translate(${x} ${y+3})">
         ${ring([-1,4],r+2,'#19261f','opacity=".48"')}
         ${ring([0,2],r+1,'#291143')}
