@@ -89,35 +89,44 @@ function mountLab(host) {
   const segR = hx('div', { class: 'seg', role: 'group', 'aria-label': 'Concept' }, c2);
   const grid = hx('div', { class: 'fig-grid' }, host);
   const left = hx('div', { style: 'min-width:0' }, grid), right = hx('div', { style: 'min-width:0' }, grid);
-  const ver = hx('div', { class: 'verdict' }, right);
+  // Keep the grid above the variable-length notes so it stays put on selection.
+  hx('p', { class: 'seg-label', id: 'matrix-title' }, right, 'All 30 matchups · choose a cell');
+  const mx = hx('div', { class: 'matrix', role: 'group', 'aria-labelledby': 'matrix-title' }, right);
+  const grades = { win: 'Offense wins', ok: 'Playable', loss: 'Defense wins' };
+  const symbols = { win: 'M3 8l3.5 3.5L13 4.5', ok: 'M2 9Q5 5 8 8T14 7', loss: 'M4 4l8 8M12 4l-8 8' };
+  const icon = g => `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="${symbols[g]}"/></svg>`;
+  const cells = [], columns = {}, rows = {};
+  hx('span', { class: 'rh' }, mx, 'Concept');
+  Object.keys(COVS).forEach(c => {
+    columns[c] = hx('span', { class: 'h', title: COVS[c].name }, mx, 'C' + COVS[c].short);
+  });
+  Object.keys(ROUTES).forEach(r => {
+    rows[r] = hx('span', { class: 'rh' }, mx, ROUTES[r].name);
+    Object.keys(COVS).forEach(c => {
+      const g = VERDICT[r][c][0];
+      const b = hx('button', { type: 'button', class: g, 'aria-label': ROUTES[r].name + ' against ' + COVS[c].name + ': ' + grades[g].toLowerCase() }, mx, icon(g));
+      b.onclick = () => { cov = c; conc = r; update(true); };
+      cells.push({ r, c, b });
+    });
+  });
+  const key = hx('div', { class: 'matrix-key' }, right);
+  for (const [g, label] of Object.entries(grades)) hx('span', { class: g }, key, icon(g) + label);
+  hx('p', { class: 'matrix-note' }, right, 'Playable means a short gain or a one-on-one chance. These are coaching judgments for the simulated matchups. Alignment, leverage, timing and individual skill can change the outcome.');
+  const ver = hx('div', { class: 'verdict', role: 'status' }, right);
   const beats = hx('div', { style: 'margin-top:1rem' }, right);
   let cov = 'C2', conc = 'smash';
   const B = Board(left, buildLab(cov, conc), { beatsHost: beats });
   legend(left);
-  hx('p', { class: 'seg-label', style: 'margin-top:1.1rem' }, right, 'All 30 matchups · click a cell');
-  const mx = hx('div', { class: 'matrix' }, right);
-  const sym = { win: '✓', ok: '~', loss: '✗' };
-  const cells = {};
-  mx.appendChild(hx('div', { class: 'h' }));
-  Object.keys(COVS).forEach(c => hx('div', { class: 'h' }, mx, COVS[c].short === '4' ? 'C4' : 'C' + COVS[c].short));
-  Object.keys(ROUTES).forEach(r => {
-    hx('div', { class: 'rh' }, mx, ROUTES[r].name);
-    Object.keys(COVS).forEach(c => {
-      const g = VERDICT[r][c][0], wrap = hx('div', { style: 'padding:0;background:transparent' }, mx);
-      const b = hx('button', { type: 'button', class: g, 'aria-label': ROUTES[r].name + ' against ' + COVS[c].name + ': ' + ({ win: 'offense wins', ok: 'playable', loss: 'defense wins' })[g] }, wrap, sym[g]);
-      b.onclick = () => { cov = c; conc = r; update(true); };
-      cells[r + c] = b;
-    });
-  });
-  hx('p', { class: 'recon', style: 'margin-top:.5rem' }, right, '✓ concept beats the coverage · ~ playable, small gain or one-on-one · ✗ coverage takes it away. Verdicts describe this simulated, textbook version of each matchup; on the field, alignment, leverage, timing and individual talent can change the answer.');
   const btnsC = Object.keys(COVS).map(c => { const b = hx('button', { type: 'button' }, segC, COVS[c].name); b.onclick = () => { cov = c; update(true); }; return [c, b]; });
   const btnsR = Object.keys(ROUTES).map(r => { const b = hx('button', { type: 'button' }, segR, ROUTES[r].name); b.onclick = () => { conc = r; update(true); }; return [r, b]; });
   function update(play) {
     btnsC.forEach(([c, b]) => b.setAttribute('aria-pressed', c === cov ? 'true' : 'false'));
     btnsR.forEach(([r, b]) => b.setAttribute('aria-pressed', r === conc ? 'true' : 'false'));
-    Object.keys(cells).forEach(k => cells[k].classList.toggle('cur', k === conc + cov));
+    for (const [c, el] of Object.entries(columns)) el.classList.toggle('cur', c === cov);
+    for (const [r, el] of Object.entries(rows)) el.classList.toggle('cur', r === conc);
+    for (const { r, c, b } of cells) b.setAttribute('aria-pressed', r === conc && c === cov);
     const V = VERDICT[conc][cov];
-    ver.innerHTML = `<span class="pill ${V[0]}">${({ win: 'Offense wins', ok: 'Playable', loss: 'Defense wins' })[V[0]]}</span><h6>${V[3]}</h6><p class="why">${V[4]}</p><p class="recon">This is a coaching judgment for the illustrated assignments. The animation does not calculate the verdict.</p>`;
+    ver.innerHTML = `<span class="pill ${V[0]}">${grades[V[0]]}</span><h6>${V[3]}</h6><p class="why">${V[4]}</p>`;
     B.setScene(buildLab(cov, conc));
     if (play && !RM) B.play();
   }

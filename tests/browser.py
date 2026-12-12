@@ -48,6 +48,14 @@ def check_widths(pg):
     for width in [320,390,630,631,768,1280,1600]:
         pg.set_viewport_size({'width':width,'height':844})
         assert pg.evaluate('document.documentElement.scrollWidth <= innerWidth'), width
+        assert pg.locator('#lab .matrix').evaluate("""grid=>{
+            const rect=el=>el.getBoundingClientRect();
+            const cells=[...grid.querySelectorAll('button')].map(rect);
+            return cells.length===30 && cells.every((cell,i)=>
+                cell.width>=24 && cell.height>=24 && cell.bottom<=rect(grid).bottom+.1 &&
+                (i<6 || cell.top>cells[i-6].bottom)) &&
+                rect(grid.nextElementSibling).top-cells.at(-1).bottom>=15;
+        }"""), width
         assert pg.evaluate("""() => {
             const spreads = [...document.querySelectorAll('.cover-spread,.part-open,.study.broad')];
             return spreads.length === 9 && spreads.every(el => {
@@ -304,6 +312,23 @@ def interact():
             assert label and not any(x in label for x in ['12 personnel','Cover 1','Cover 3','Dropback pass'])
         click('#q3','Replay motion')
         assert pg.locator('#q3 .scrub').get_attribute('max')=='-0.15'
+        # Mouse, keyboard and the two selectors share the same active matchup.
+        matrix=pg.locator('#lab .matrix')
+        selected=matrix.locator('button[aria-pressed=true]')
+        assert selected.count()==1 and 'Smash against Cover 2' in selected.get_attribute('aria-label')
+        last=matrix.locator('button').last
+        last.click()
+        assert selected.count()==1 and 'Dagger against Cover 6' in selected.get_attribute('aria-label')
+        assert matrix.locator('.rh.cur').inner_text()=='Dagger'
+        assert matrix.locator('.h.cur').inner_text()=='C6'
+        assert pg.locator('#lab .seg button[aria-pressed=true]').all_text_contents()==['Cover 6','Dagger']
+        last.press('Shift+Tab')
+        assert matrix.locator(':focus-visible').evaluate('el=>parseFloat(getComputedStyle(el).outlineOffset)<0')
+        pg.keyboard.press('Enter')
+        assert 'Dagger against Cover 4' in selected.get_attribute('aria-label')
+        click('#lab .seg[aria-label=Concept]','Smash')
+        click('#lab .seg[aria-label=Coverage]','Cover 2')
+        assert 'Smash against Cover 2' in selected.get_attribute('aria-label')
         click('#lab','Try a blind read')
         assert not pg.is_visible('#lab .matrix')
         click('#lab .drill','Cover 2')

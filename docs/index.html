@@ -234,14 +234,44 @@ figure{margin:2rem auto}
 .verdict h6{font-family:var(--serif-d);font-size:1.3rem;font-weight:600;margin:.55rem 0 .35rem;line-height:1.25}
 .verdict p{font-size:1rem;line-height:1.55}
 .verdict .why{font-family:var(--sans);font-size:.82rem;color:var(--ink-2);line-height:1.5}
-.matrix{display:grid;grid-template-columns:auto repeat(6,minmax(0,1fr));gap:2px;font-family:var(--sans);font-size:.66rem;margin-top:1rem}
-.matrix div{padding:.3rem .2rem;text-align:center;background:var(--wash)}
-.matrix .h{background:transparent;color:var(--muted);font-weight:700;letter-spacing:.04em}
-.matrix .rh{background:transparent;text-align:left;font-weight:700;color:var(--ink-2);padding-left:0;white-space:nowrap}
-.matrix button{all:unset;cursor:pointer;display:block;width:100%;height:100%;padding:.32rem 0;text-align:center;font-weight:800;color:var(--paper);border-radius:1px}
-.matrix button.win{background:var(--good)} .matrix button.ok{background:var(--warn)} .matrix button.loss{background:var(--bad)}
-.matrix button.cur{outline:2px solid var(--ink);outline-offset:1px}
-.matrix button:focus-visible{outline:2px solid var(--purple)}
+#matrix-title{border-top:2px solid var(--ink);padding-top:.75rem;margin-bottom:.65rem}
+.matrix{display:grid;grid-template-columns:auto repeat(6,minmax(0,1fr));gap:3px;font:600 .75rem/1.2 var(--sans)}
+.matrix span{display:flex;align-items:center;color:var(--ink-2)}
+.matrix .rh{padding-inline:.35rem;font-weight:700}
+.matrix .h,.matrix .rh:first-child{color:var(--muted);font:600 .74rem/1 var(--mono);padding-block:.5rem}
+.matrix .h{justify-content:center}
+.matrix .cur{color:var(--purple-ink);background:var(--purple-wash);border-radius:2px}
+:is(.matrix,.matrix-key) .win{--grade:var(--good)}
+:is(.matrix,.matrix-key) .ok{--grade:color-mix(in srgb,var(--warn) 82%,var(--ink))}
+:is(.matrix,.matrix-key) .loss{--grade:var(--bad)}
+:is(.matrix,.matrix-key) svg{width:1rem;height:1rem;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.matrix button{display:grid;place-items:center;min-width:0;min-height:2.25rem;padding:0;border:0;border-radius:2px;cursor:pointer;
+  background:color-mix(in srgb,var(--grade) 12%,var(--paper));color:var(--grade)}
+.matrix button:hover{background:color-mix(in srgb,var(--grade) 24%,var(--paper))}
+.matrix button[aria-pressed=true]{background:var(--grade);color:var(--paper);box-shadow:inset 0 0 0 2px var(--ink)}
+.matrix button:focus-visible{outline:2px solid var(--purple-ink);outline-offset:-2px}
+.matrix button[aria-pressed=true]:focus-visible{outline-color:var(--paper);outline-offset:-4px}
+.matrix-key{display:flex;flex-wrap:wrap;gap:.45rem 1rem;margin-top:1rem;font:600 .74rem/1.4 var(--sans);color:var(--ink-2)}
+.matrix-key span{display:inline-flex;align-items:center;gap:.25rem}
+.matrix-key svg{color:var(--grade)}
+.matrix-note{font:400 .75rem/1.5 var(--sans);color:var(--muted);margin:.55rem 0 1.15rem;text-wrap:pretty}
+/* Reserve space for the changing play note above the grid on small screens. */
+@media (max-width:820px){
+  #lab>.fig-grid .live-note:not(:empty){min-height:calc(2lh + 1.3rem);display:flex;align-items:center}
+}
+@media (max-width:560px){
+  #lab>.fig-grid .live-note:not(:empty){min-height:calc(3lh + 1.3rem)}
+  .matrix{font-size:.7rem}
+  .matrix button{min-height:2.625rem}
+  .matrix-key{font-size:.69rem;column-gap:.6rem;justify-content:space-between}
+}
+@media (max-width:389px){
+  #lab>.fig-grid .live-note:not(:empty){min-height:calc(4lh + 1.3rem)}
+}
+@media (forced-colors:active){
+  .matrix button{border:1px solid ButtonText}
+  .matrix button[aria-pressed=true]{border:3px solid Highlight}
+}
 
 /* quiz */
 .quiz{border:1px solid var(--rule);border-radius:4px;padding:1.1rem;margin:2rem auto;max-width:var(--wide)}
@@ -3747,7 +3777,9 @@ function buildLab(cov, conc, o) {
   });
   const tag = C.name + ' vs ' + R.name;
   const sc = {
-    title: tag, tag, gun: true, generic: true, los: 40, view: { y0: -9, y1: 32 },
+    // Compare calls from a fixed sideline-to-sideline view. Auto-cropping each
+    // route would resize the field and displace the matchup picker on phones.
+    title: tag, tag, gun: true, generic: true, los: 40, view: { x0: 0, x1: FW, y0: -9, y1: 32 },
     t: [o.t0 != null ? o.t0 : -0.8, T1], rest: o.rest != null ? o.rest : -0.8,
     players: off.concat(defP),
     zones: (C.zones || []).map(z => Object.assign({ t0: 0.5, team: 'O' }, z)),
@@ -5941,35 +5973,44 @@ function mountLab(host) {
   const segR = hx('div', { class: 'seg', role: 'group', 'aria-label': 'Concept' }, c2);
   const grid = hx('div', { class: 'fig-grid' }, host);
   const left = hx('div', { style: 'min-width:0' }, grid), right = hx('div', { style: 'min-width:0' }, grid);
-  const ver = hx('div', { class: 'verdict' }, right);
+  // Keep the grid above the variable-length notes so it stays put on selection.
+  hx('p', { class: 'seg-label', id: 'matrix-title' }, right, 'All 30 matchups · choose a cell');
+  const mx = hx('div', { class: 'matrix', role: 'group', 'aria-labelledby': 'matrix-title' }, right);
+  const grades = { win: 'Offense wins', ok: 'Playable', loss: 'Defense wins' };
+  const symbols = { win: 'M3 8l3.5 3.5L13 4.5', ok: 'M2 9Q5 5 8 8T14 7', loss: 'M4 4l8 8M12 4l-8 8' };
+  const icon = g => `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="${symbols[g]}"/></svg>`;
+  const cells = [], columns = {}, rows = {};
+  hx('span', { class: 'rh' }, mx, 'Concept');
+  Object.keys(COVS).forEach(c => {
+    columns[c] = hx('span', { class: 'h', title: COVS[c].name }, mx, 'C' + COVS[c].short);
+  });
+  Object.keys(ROUTES).forEach(r => {
+    rows[r] = hx('span', { class: 'rh' }, mx, ROUTES[r].name);
+    Object.keys(COVS).forEach(c => {
+      const g = VERDICT[r][c][0];
+      const b = hx('button', { type: 'button', class: g, 'aria-label': ROUTES[r].name + ' against ' + COVS[c].name + ': ' + grades[g].toLowerCase() }, mx, icon(g));
+      b.onclick = () => { cov = c; conc = r; update(true); };
+      cells.push({ r, c, b });
+    });
+  });
+  const key = hx('div', { class: 'matrix-key' }, right);
+  for (const [g, label] of Object.entries(grades)) hx('span', { class: g }, key, icon(g) + label);
+  hx('p', { class: 'matrix-note' }, right, 'Playable means a short gain or a one-on-one chance. These are coaching judgments for the simulated matchups. Alignment, leverage, timing and individual skill can change the outcome.');
+  const ver = hx('div', { class: 'verdict', role: 'status' }, right);
   const beats = hx('div', { style: 'margin-top:1rem' }, right);
   let cov = 'C2', conc = 'smash';
   const B = Board(left, buildLab(cov, conc), { beatsHost: beats });
   legend(left);
-  hx('p', { class: 'seg-label', style: 'margin-top:1.1rem' }, right, 'All 30 matchups · click a cell');
-  const mx = hx('div', { class: 'matrix' }, right);
-  const sym = { win: '✓', ok: '~', loss: '✗' };
-  const cells = {};
-  mx.appendChild(hx('div', { class: 'h' }));
-  Object.keys(COVS).forEach(c => hx('div', { class: 'h' }, mx, COVS[c].short === '4' ? 'C4' : 'C' + COVS[c].short));
-  Object.keys(ROUTES).forEach(r => {
-    hx('div', { class: 'rh' }, mx, ROUTES[r].name);
-    Object.keys(COVS).forEach(c => {
-      const g = VERDICT[r][c][0], wrap = hx('div', { style: 'padding:0;background:transparent' }, mx);
-      const b = hx('button', { type: 'button', class: g, 'aria-label': ROUTES[r].name + ' against ' + COVS[c].name + ': ' + ({ win: 'offense wins', ok: 'playable', loss: 'defense wins' })[g] }, wrap, sym[g]);
-      b.onclick = () => { cov = c; conc = r; update(true); };
-      cells[r + c] = b;
-    });
-  });
-  hx('p', { class: 'recon', style: 'margin-top:.5rem' }, right, '✓ concept beats the coverage · ~ playable, small gain or one-on-one · ✗ coverage takes it away. Verdicts describe this simulated, textbook version of each matchup; on the field, alignment, leverage, timing and individual talent can change the answer.');
   const btnsC = Object.keys(COVS).map(c => { const b = hx('button', { type: 'button' }, segC, COVS[c].name); b.onclick = () => { cov = c; update(true); }; return [c, b]; });
   const btnsR = Object.keys(ROUTES).map(r => { const b = hx('button', { type: 'button' }, segR, ROUTES[r].name); b.onclick = () => { conc = r; update(true); }; return [r, b]; });
   function update(play) {
     btnsC.forEach(([c, b]) => b.setAttribute('aria-pressed', c === cov ? 'true' : 'false'));
     btnsR.forEach(([r, b]) => b.setAttribute('aria-pressed', r === conc ? 'true' : 'false'));
-    Object.keys(cells).forEach(k => cells[k].classList.toggle('cur', k === conc + cov));
+    for (const [c, el] of Object.entries(columns)) el.classList.toggle('cur', c === cov);
+    for (const [r, el] of Object.entries(rows)) el.classList.toggle('cur', r === conc);
+    for (const { r, c, b } of cells) b.setAttribute('aria-pressed', r === conc && c === cov);
     const V = VERDICT[conc][cov];
-    ver.innerHTML = `<span class="pill ${V[0]}">${({ win: 'Offense wins', ok: 'Playable', loss: 'Defense wins' })[V[0]]}</span><h6>${V[3]}</h6><p class="why">${V[4]}</p><p class="recon">This is a coaching judgment for the illustrated assignments. The animation does not calculate the verdict.</p>`;
+    ver.innerHTML = `<span class="pill ${V[0]}">${grades[V[0]]}</span><h6>${V[3]}</h6><p class="why">${V[4]}</p>`;
     B.setScene(buildLab(cov, conc));
     if (play && !RM) B.play();
   }

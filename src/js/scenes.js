@@ -1021,7 +1021,9 @@ function buildLab(cov, conc, o) {
   });
   const tag = C.name + ' vs ' + R.name;
   const sc = {
-    title: tag, tag, gun: true, generic: true, los: 40, view: { y0: -9, y1: 32 },
+    // Compare calls from a fixed sideline-to-sideline view. Auto-cropping each
+    // route would resize the field and displace the matchup picker on phones.
+    title: tag, tag, gun: true, generic: true, los: 40, view: { x0: 0, x1: FW, y0: -9, y1: 32 },
     t: [o.t0 != null ? o.t0 : -0.8, T1], rest: o.rest != null ? o.rest : -0.8,
     players: off.concat(defP),
     zones: (C.zones || []).map(z => Object.assign({ t0: 0.5, team: 'O' }, z)),
