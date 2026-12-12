@@ -116,3 +116,24 @@ Play 2079, second and ten at the Tennessee 30. Tennessee attacks screen right in
 | ~18.75 s | +8.80 s | Starks recovers at the Baltimore 35. |
 
 The wide shot cannot resolve the exact instant of each touch or the bounce under the players. The board interpolates the tip and loose ball between visible players using the recorded spots. Routes away from the action, overlapping linemen and individual assignments are less certain.
+
+# Cincinnati at Baltimore · October 25, 2026
+
+## Flowers’ screen · Q1 13:45
+
+Third and nine at the Cincinnati 48. The [NFL gamebook](https://www.nflgsis.com/2026/REG/07/60274/Gamebook.pdf#page=14) identifies Huntley’s short pass to the right. The [nflverse play record](https://github.com/nflverse/nflverse-data/releases/tag/pbp), game `2026_07_CIN_BAL`, play `132`, credits Flowers with 53 yards after the catch on a 48-yard touchdown. That puts the catch near the Baltimore 47, fourteen yards short of the line to gain at the Cincinnati 39.
+
+The 10.44.59 recording looks out from Cincinnati’s end zone. Baltimore moves toward the camera. Reverse both axes for the board, with Baltimore’s right on the right and the Cincinnati 48 at zero depth. In a 1000 × 556 frame just before the snap, the ball is near (404, 295). The hash rows cross midfield near x = 60 and x = 405. Follow the hash marks and five-yard stripes as the camera pans and zooms. The [Ravens’ highlight](https://www.baltimoreravens.com/video/zay-flowers-highlight-touchdown-ravens-bengals-screen-2026) shows the receivers outside the initial crop. Align the two views at the snap and the catch. The broadcast replay runs at a different speed.
+
+| Recording | Board | Evidence |
+| --- | --- | --- |
+| ~5.7–7.8 s | −3.9 to −1.8 s | Hill (43) crosses behind Huntley (5) and sets to his left. |
+| ~9.62 s | Snap | Shotgun on the left hash. Flowers (4) starts behind Walker (81) on the right. |
+| ~11.0 s | +1.4 s | Huntley releases. Rosengarten (70) and John Simpson (74) move to the right. |
+| ~11.6 s | +2.0 s | Flowers takes the pass behind the line and turns upfield. |
+| ~13.17 s | +3.55 s | Pause as Rosengarten meets Cook (6) outside. Knight (44) and Battle (27) are moving across the field. |
+| ~13.7 s | +4.1 s | Flowers emerges inside his guard near the right hash. |
+| ~14.5 s | +4.9 s | Flowers reaches the Cincinnati 39. No. 38 is closing from the other side. |
+| ~18.65 s | +9.0 s | Flowers crosses the goal line to the right of the hash marks. |
+
+The positions are hand estimates. The other angle helps locate the receivers and identify blocks. The linemen overlap at midfield and the camera loses several trailing players. Their paths between sightings and after they leave the frame are approximate. The diagram shows the paths of the blocks without assigning a specific blocking rule. Only the marker data ships with the page.

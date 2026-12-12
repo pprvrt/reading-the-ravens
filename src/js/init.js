@@ -203,7 +203,7 @@ function boot() {
   safe(() => filmRead($('f-arc'),goalRead), 'arc');
   safe(() => Figure($('f-rpo'), [{ scene: sc_rpo }]), 'rpo');
   safe(() => filmRead($('f-choice'),choiceRead), 'choice');
-  safe(() => Figure($('f-screen'), [{ scene: sc_screen }]), 'screen');
+  safe(() => filmRead($('f-screen'),screenRead), 'screen');
   safe(() => Figure($('f-disguise'), [{ scene: sc_disguise }]), 'disguise');
   safe(() => filmRead($('f-pressure'),pressureRead), 'pressure');
   safe(() => filmRead($('f-pick'),pickRead), 'pick');

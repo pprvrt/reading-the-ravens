@@ -79,7 +79,7 @@ See the [design notes](design/field-study/notes.md) and [coverage and blocking r
 
 Use the layer menu to isolate routes, coverage or protection. The TV crop is an illustrative view centered on the line. Switching calls in the coverage and line galleries preserves the current time. Expand opens a zoomable dialog. Escape returns to the article.
 
-The seven film studies share one timeline between “Play the snap” in the prompt and the controls below the field. At the pause, the choices take the button’s place. Answering holds the frame until the reader continues. Each set of choices glows briefly when it comes into view, unless the reader prefers reduced motion.
+The eight film studies share one timeline between “Play the snap” in the prompt and the controls below the field. At the pause, the choices take the button’s place. Answering holds the frame until the reader continues. Each set of choices glows briefly when it comes into view, unless the reader prefers reduced motion.
 
 The film studies and quizzes restrict the timeline and hide coaching overlays until the prediction. The quiz score records first attempts for this page visit. The browser stores only the most recent chapter ID for the resume link.
 

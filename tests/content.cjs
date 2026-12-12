@@ -39,7 +39,7 @@ for(const t of [0,.25,.5]){
 }
 assert(pulls[0].at('LG',2.4)[1]>1 && pulls[1].at('LG',2.4)[1]<0);
 // Film reads. Check the rendered tracks after marker separation.
-for (const scene of [sc_arc,sc_pressure,sc_oz,sc_choice,sc_pick,sc_strip]) {
+for (const scene of [sc_arc,sc_pressure,sc_oz,sc_choice,sc_screen,sc_pick,sc_strip]) {
   finalize(scene);
   for (const side of ['off','def']) assert.equal(scene.players.filter(p=>p.side===side).length,11);
   const roster = Object.fromEntries(scene.players.map(p=>[p.id,p]));
@@ -85,6 +85,20 @@ for (const scene of [sc_arc,sc_pressure,sc_oz,sc_choice,sc_pick,sc_strip]) {
     assert(Math.hypot(before.x-caught.x,before.y-caught.y)<.03);
     assert(xy('ZF',5)[0] > 29 && xy('ZF',9)[0] < 14);
     assert(ballAt(scene,roster,10.4).y < 54 && ballAt(scene,roster,10.5).y >= 54);
+  } else if (scene === sc_screen) {
+    // Week 7, play 132. Hill switches sides. The screen goes right.
+    assert.deepEqual([scene.los,scene.first],[52,61]);
+    assert(xy('RB',scene.rest)[0] > xy('QB',0)[0] && xy('RB',0)[0] < xy('QB',0)[0]);
+    const ball = t => ballAt(scene,roster,t);
+    const caught = ball(2);
+    assert(ball(1.4).air && !caught.air && caught.x > ball(1.4).x+9);
+    assert(Math.abs(caught.y+5)<.2 && Math.hypot(ball(1.999).x-caught.x,ball(1.999).y-caught.y)<.03);
+    // Flowers starts between the two blockers and slips inside the guard.
+    const stop = scene.moments[0][0];
+    assert(xy('LG',stop)[0] < xy('ZF',stop)[0] && xy('ZF',stop)[0] < xy('RT',stop)[0]);
+    assert(xy('ZF',4.2)[0] < xy('LG',4.2)[0]-2);
+    assert(ball(4.8).y < 9 && ball(5).y >= 9);
+    assert(ball(8.9).y < 48 && ball(9).y >= 48);
   } else if (scene === sc_arc) {
     assert.deepEqual([scene.los,scene.first],[95,100]);
     assert(xy('LT',0)[0] > xy('RT',0)[0]);

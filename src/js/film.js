@@ -222,6 +222,26 @@ const choiceRead = {
   }
 };
 
+const screenRead = {
+  scene:sc_screen, situation:{game:'CIN at BAL', down:'3rd & 9', spot:'CIN 48', clock:'Q1 13:45'}, showBall:true,
+  setup:'Third and nine. Tyler Huntley throws to Zay Flowers five yards behind the line. Now he needs fourteen yards just to keep the drive alive. Where can he find that much room?',
+  key:'LG', alt:'Hill switches sides. Huntley throws right to Flowers. The left guard, 74, crosses the formation and the right tackle, 70, heads toward the sideline.',
+  intro:['Follow the guard.', 'Find John Simpson (74), outlined in gold just left of the center. Watch where he goes as Huntley throws to the right.'],
+  question:['Where would you cut?', 'Your tackle (70) has the safety outside. Look at 44 and 27 racing toward the sideline. Do you follow 70 or slip behind your guard (74)?'],
+  options:['Keep going wide','Cut back inside'], correct:1,
+  results:['Traffic outside.','That’s the cut.'],
+  reveal:'Flowers waits for John Simpson (74) to cross his path, then cuts behind him. The faster 44 and 27 chase the screen, the harder it is to turn back.',
+  story(t,stop,tell) {
+    if (t < 0) tell('The back switches sides.', 'Justice Hill moves to Huntley’s left. Look right for Flowers, a step behind Devontez Walker.');
+    else if (t < 2) tell('The line opens up.', 'Huntley gets the ball out as two linemen leave the rush behind. Roger Rosengarten (70) is out in front. John Simpson (74) follows.');
+    else if (t < stop) tell('Fourteen yards to go.', 'Flowers catches the screen at his own 47. Look at the white jerseys closing on the right.');
+    else if (t < 4.9) tell('Back inside.', 'The defenders keep moving toward the sideline. Flowers cuts behind his guard and heads straight for the first down.');
+    else if (t < 7) tell('Past the sticks.', 'Find 38 on the left. He started on the opposite side of the formation and still has an angle on Flowers.');
+    else if (t < 9) tell('A race to the line.', 'Flowers bends away to his right. No. 38 is running out of room to catch him.');
+    else tell('Touchdown.', 'A 48-yard score, with 53 yards after the catch. On the replay, follow 74 from the left side of the line to the spot where Flowers cuts.');
+  }
+};
+
 const goalRead = {
   scene:sc_arc, keeper:true, situation:{down:'2nd & 5', spot:'IND 5', clock:'Q1 8:25'},
   setup:'Back to Baltimore’s opening drive. Five yards to the end zone. This time you’re Lamar Jackson. Your left tackle has lined up on the right, and the defender on your left has a clear path into the backfield.',
@@ -375,7 +395,7 @@ function filmRead(host,read) {
     }
     primary.hidden = !B.limited || !choices.hidden;
     if (!primary.hidden && !B.playing) syncPrimary();
-    B.P.QB.g.classList.toggle('keeper',frozen && answered && read.keeper);
+    B.P.QB.g.classList.toggle('keeper',frozen && answered && read.keeper === true);
     if (B.limited) {
       if (!frozen) tell(...read.intro);
       else if (answered) tell(result,read.reveal);
