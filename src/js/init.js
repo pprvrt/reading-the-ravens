@@ -220,7 +220,8 @@ function boot() {
   safe(() => filmRead($('f-out'),outRead), 'out');
   safe(() => filmRead($('f-drive'),driveRead), 'drive');
   safe(() => Figure($('f-fit'), [{ scene: sc_fit }]), 'fit');
-  safe(() => Figure($('f-rush3'), [{ scene: sc_rush3 }]), 'rush3');
+  safe(() => filmRead($('f-rush3'),londonRead), 'rush3');
+  safe(() => filmRead($('f-higgins'),higginsRead), 'higgins');
   safe(() => Figure($('f-lines'), [['Run (zone)', 'run'], ['Pass', 'pass'], ['Play-action', 'pa'], ['Screen', 'screen'], ['Gap (pull)', 'gap'], ['Fake pull', 'fakePull']].map(([l, k]) => ({ label: l, scene: lineScene(k) })),
     { title: 'Six plays from the same formation', src: 'Ravens 12 personnel, under center', segLabel: 'Compare the first step', noAuto:true }), 'lines');
   safe(() => {

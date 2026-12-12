@@ -54,6 +54,38 @@ for(const t of [0,.25,.5]){
   assert(Math.hypot(a.x-b.x,a.y-b.y)<.25);
 }
 assert(pulls[0].at('LG',2.4)[1]>1 && pulls[1].at('LG',2.4)[1]<0);
+// Chapter 13. Both receivers wear 5. Their breaks, pressure and catch spots differ.
+for (const scene of [sc_rush3,sc_higgins]) {
+  finalize(scene);
+  const atl = scene === sc_rush3;
+  const roster = Object.fromEntries(scene.players.map(p=>[p.id,p]));
+  const xy = (id,t) => posAt(roster[id].kf,t);
+  const distance = (a,b,t) => Math.hypot(...xy(a,t).map((x,i)=>x-xy(b,t)[i]));
+  const ball = t => ballAt(scene,roster,t);
+  const {t,at,pass} = scene.ball[0];
+  assert.equal(roster[pass].lab,'5');
+  assert.deepEqual([scene.los,scene.first],atl ? [29,32] : [33,39]);
+  const rushers = scene.players.filter(p=>p.side==='def' && xy(p.id,2)[1]<-1);
+  assert.deepEqual(rushers.map(p=>p.lab).sort(),atl ? ['15','93','95'] : ['15','32','92','93']);
+  assert(scene.moments[0][0]<t && ball(t).air && ball(at-.001).air && !ball(at).air);
+  for (const time of [t,at]) {
+    const a=ball(time-.001), b=ball(time);
+    assert(Math.hypot(a.x-b.x,a.y-b.y)<.04);
+  }
+  assert(Math.abs(ball(at).y-(atl ? 21 : 28))<.2);
+  assert(Math.abs(ball(scene.end).y-(atl ? 25 : 44))<.2);
+  if (atl) {
+    assert(xy(pass,0)[0]<HL && xy(pass,t)[0]>HR);
+    assert(xy('KH',t)[1]<xy(pass,t)[1] && xy('MS',t)[1]>xy(pass,t)[1]);
+    assert(distance(pass,'NW',at)<2.4 && Math.abs(ball(scene.end).x-FW)<.4);
+  } else {
+    assert(xy('THD',2)[1]>5 && distance('QB','TS',2.8)<2);
+    assert(xy('QB',t)[0]<HL && xy('QB',t)[1]<0);
+    assert(xy(pass,4.55)[0]>MID && xy(pass,at)[0]<HL);
+    assert(distance(pass,'MH',7.8)<2 && distance(pass,'MH',9)>5);
+    for (const id of ['KM','KH']) assert(distance(pass,id,scene.end)<2);
+  }
+}
 // Film reads. Check the rendered tracks after marker separation.
 for (const scene of [sc_arc,sc_pressure,sc_oz,sc_choice,sc_screen,sc_pick,sc_strip]) {
   finalize(scene);

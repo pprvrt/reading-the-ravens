@@ -87,7 +87,8 @@ def interact():
         # carry their own away and home marks alongside the matchup text.
         for game,ids in [
             ('BAL IND', 'cover f-oz f-arc f-choice f-pressure film-fake film-edge'),
-            ('CIN BAL', 'f-screen film-cut'),
+            ('CIN BAL', 'f-screen film-cut f-higgins film-dive'),
+            ('BAL ATL', 'f-rush3'),
             ('TEN BAL', 'f-pick f-strip'),
             ('BAL DAL', 'f-fade f-out f-drive film-pylons')
         ]:
@@ -102,11 +103,12 @@ def interact():
                 img.src=url.slice(5,-2);
                 await img.decode();
             }
-            return logos.size===5;
+            return logos.size===6;
         }""")
         assert pg.locator('.film-print').evaluate_all("""figures => figures.map(f =>
             [f.closest('.chapter').id, f.querySelectorAll('img').length])""") == [
-                ['ch-formation', 1], ['ch-pressure', 1], ['ch-doyle', 3], ['ch-situations', 3]]
+                ['ch-formation', 1], ['ch-pressure', 1], ['ch-doyle', 3],
+                ['ch-attack', 2], ['ch-attack', 1], ['ch-situations', 3]]
         assert pg.locator('.film-row.pending').count() == 2
         portraits = pg.locator('img.portrait')
         assert portraits.count() == 4
@@ -272,6 +274,8 @@ def interact():
             ('#f-screen', 3.55, 'Cut back inside', 9.25, 'Touchdown.'),
             ('#f-arc', .9, 'Give to Henry', 4.85, 'Touchdown.'),
             ('#f-pick', 3.65, 'Simpson (32)', 9.3, 'A 24-yard return.'),
+            ('#f-rush3', 3, 'Toward the right sideline', 5.9, 'Three yards needed. 25 gained.'),
+            ('#f-higgins', 4.1, 'Bend back left', 10.8, 'A 44-yard gain.'),
             ('#f-strip', 5.95, 'Hawkins (S)', 9.3, 'Baltimore ball.'),
             ('#f-fade', 1.15, 'Wiggins alone', 3.35, 'Wiggins breaks it up.'),
             ('#f-out', 1.65, 'Front pylon', 3.35, 'The throw is gone.'),
@@ -315,6 +319,11 @@ def interact():
             assert board.get_attribute('viewBox') == view
             assert pg.is_visible(sel+' .snap-review')
             scrub(pg,sel,finish)
+            if sel == '#f-rush3':
+                assert board.evaluate("""svg=>{
+                    const ball=svg.querySelector('.ballc').getBBox(), view=svg.viewBox.baseVal;
+                    return ball.x+ball.width < view.x+view.width;
+                }""")
             if sel == '#f-oz':
                 assert pg.is_visible('#sideline')
                 assert 'Moore' in pg.locator('#sideline svg').text_content()

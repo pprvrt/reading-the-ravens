@@ -16,7 +16,7 @@ The build embeds the article, illustrations, film stills, roster portraits, CSS 
 - **Part IV · Reading the game.** Chapters 14–17: before the snap, at the snap, situations (including the red zone and the two-minute drill) and special teams.
 - **Glossary and sources.** The glossary lists 116 terms. Hover, focus or tap a marked term for its definition, or a player’s name for a roster card.
 
-The guide spans 17 chapters and includes [eleven film studies](#plays-traced-from-film), 38 playbook plates, a matchup lab with six coverages and five concepts, blind quarterback practice and seven scored reads with five alternate looks.
+The guide spans 17 chapters and includes [thirteen film studies](#plays-traced-from-film), 38 playbook plates, a matchup lab with six coverages and five concepts, blind quarterback practice and seven scored reads with five alternate looks.
 
 ## Layout
 
@@ -26,7 +26,7 @@ src/
   share.html       social card layout using the cover portrait and brush edges
   editorial.css    cover, chapter spreads, responsive typography and field palettes
   art/             illustrations, vector masthead and local roster headshots
-    film/          eight cropped WebP frames for four photo features
+    film/          eleven cropped WebP frames for six photo features
     teams/         opponent SVGs for the film matchup labels
   roster.json      official roster snapshot and source image URLs
   statistics.json  historical chart values, comparison groups and sources
@@ -98,9 +98,9 @@ The raised [sideline view](https://pprvrt.github.io/reading-the-ravens/#sideline
 
 ### Plays traced from film
 
-Each link opens the interactive replay in the published guide. The [film notes](docs/film-notes.md) document the reference frames, timing and uncertainties. The build includes the estimated tracks and eight cropped frames from five plays. The video recordings stay outside the project.
+Each link opens the interactive replay in the published guide. The [film notes](docs/film-notes.md) document the reference frames, timing and uncertainties. The build includes the estimated tracks and eleven cropped frames from seven plays. The video recordings stay outside the project.
 
-The matchup labels reuse the masthead raven and the NFL club marks from the [Ravens schedule](https://www.baltimoreravens.com/schedule/) for [Indianapolis](https://static.www.nfl.com/league/api/clubs/logos/IND.svg), [Dallas](https://static.www.nfl.com/league/api/clubs/logos/DAL.svg), [Tennessee](https://static.www.nfl.com/league/api/clubs/logos/TEN.svg) and [Cincinnati](https://static.www.nfl.com/league/api/clubs/logos/CIN.svg). All five marks are embedded in the page.
+The matchup labels reuse the masthead raven and the NFL club marks from the [Ravens schedule](https://www.baltimoreravens.com/schedule/) for [Indianapolis](https://static.www.nfl.com/league/api/clubs/logos/IND.svg), [Dallas](https://static.www.nfl.com/league/api/clubs/logos/DAL.svg), [Tennessee](https://static.www.nfl.com/league/api/clubs/logos/TEN.svg), [Atlanta](https://static.www.nfl.com/league/api/clubs/logos/ATL.svg) and [Cincinnati](https://static.www.nfl.com/league/api/clubs/logos/CIN.svg). All six marks are embedded in the page.
 
 | Where | Game | Clock | What to watch |
 | --- | --- | --- | --- |
@@ -111,6 +111,8 @@ The matchup labels reuse the masthead raven and the NFL club marks from the [Rav
 | Chapter 11 | Week 7 · vs. Cincinnati | Q1 13:45 | [Flowers cuts inside on the screen](https://pprvrt.github.io/reading-the-ravens/#f-screen) |
 | Chapter 12 | Week 1 · at Indianapolis | Q1 12:40 | [Hamilton draws the tackle inside](https://pprvrt.github.io/reading-the-ravens/#f-pressure) |
 | Chapter 12 | Week 4 · vs. Tennessee | Q1 14:18 | [Simpson intercepts a deflection](https://pprvrt.github.io/reading-the-ravens/#f-pick) |
+| Chapter 13 | Week 5 · at Atlanta | Q2 6:30 | [Penix leads London past the underneath coverage](https://pprvrt.github.io/reading-the-ravens/#f-rush3) |
+| Chapter 13 | Week 7 · vs. Cincinnati | Q4 12:52 | [Burrow escapes and Higgins doubles back](https://pprvrt.github.io/reading-the-ravens/#f-higgins) |
 | Chapter 13 | Week 4 · vs. Tennessee | Q2 0:46 | [Hamilton forces a fumble](https://pprvrt.github.io/reading-the-ravens/#f-strip) |
 | Chapter 16 | Week 3 · Dallas in Rio | Q4 0:23 | [Wiggins contests the fade](https://pprvrt.github.io/reading-the-ravens/#f-fade) |
 | Chapter 16 | Week 3 · Dallas in Rio | Q4 0:14 | [Pickens turns toward the front pylon](https://pprvrt.github.io/reading-the-ravens/#f-out) |
@@ -119,6 +121,8 @@ The matchup labels reuse the masthead raven and the NFL club marks from the [Rav
 ### Stills in the article
 
 The [opening fake](https://pprvrt.github.io/reading-the-ravens/#film-fake) in Chapter 3 and [pressure close-up](https://pprvrt.github.io/reading-the-ravens/#film-edge) in Chapter 7 connect the diagrams to the players’ body positions. Chapter 11 follows [Flowers’s cut](https://pprvrt.github.io/reading-the-ravens/#film-cut) through three frames. Chapter 16 pairs [the two throws to Pickens](https://pprvrt.github.io/reading-the-ravens/#film-pylons). The screen starts with the catch. The Dallas comparison starts just before Pickens breaks on third down. Answering the preceding question or scrolling past it reveals the finish in place.
+
+Chapter 13 compares [London and Higgins at the catch](https://pprvrt.github.io/reading-the-ravens/#film-crossers) and shows [Simpson’s dive](https://pprvrt.github.io/reading-the-ravens/#film-dive) from the end zone. The film shows two missed tackles against Cincinnati. Baltimore’s exact coverage assignments remain uncertain.
 
 Keep the intrinsic image dimensions in `src/body.html` in sync with each WebP. The gold circles use percentage coordinates within each crop. Adjust `--x`, `--y` and `--size` on the corresponding frame if the crop changes.
 
@@ -190,7 +194,7 @@ Mount a set with `<div data-plates="key" data-title="Playbook · …" data-sub="
 
 ## Sources and method
 
-The [source guide](https://pprvrt.github.io/reading-the-ravens/#sources) pairs a frame of the opening fake with the same instant in the replay. The diagram reuses the opening play’s estimated positions at 1.2 seconds, viewed from the sideline. The [film notes](docs/film-notes.md) document all eleven manual reconstructions. The matchup lab simulates coverage using simplified rules.
+The [source guide](https://pprvrt.github.io/reading-the-ravens/#sources) pairs a frame of the opening fake with the same instant in the replay. The diagram reuses the opening play’s estimated positions at 1.2 seconds, viewed from the sideline. The [film notes](docs/film-notes.md) document all thirteen manual reconstructions. The matchup lab simulates coverage using simplified rules.
 
 Statistics come from Sharp Football Analysis, FTN Data via nflverse (as published by muffed.ai), NFL Next Gen Stats and team and press reporting. Six expandable sections group the references by topic. The [playbook references](https://pprvrt.github.io/reading-the-ravens/#playbook-sources) include coaching examples and alternative reads. A plate illustrates one call. Terminology, assignments and progressions can vary by team.
 

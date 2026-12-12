@@ -670,42 +670,99 @@ const sc_fit = {
   recon: 'Concept illustration of big-nickel run fits. The package counts come from Filmstudy Baltimore\'s Week 1 notes.'
 };
 
-/* ---------- Week 7: rush three, drop eight ---------- */
+/* Week 5, 2026_05_BAL_ATL, play 1444. Sideline snap ~7.7 s, end zone ~28.7 s.
+   Start after Robinson's shift. The far sideline is Atlanta's right. */
 const sc_rush3 = {
-  generic: true,
-  title: 'Week 7: why "rush three, drop eight" is not automatically safe',
-  src: 'Illustration of the second-half problem vs. Cincinnati',
-  tag: 'Three-man rush', gun: true,
-  los: 45, view: { y0: -9, y1: 23 }, t: [-0.6, 3.9], rest: -0.6, end: 3.7,
-  players: [
-    ...offense2x2('O', {
-      X: [[7, 8], [8, 18]], H: [[16, 12], [18, 21]],
-      Y: [[37.4, 6], [33.5, 8.5]], Z: [[46.3, 14.5], [40, 15.4], [31, 15.8], [27, 16]],
-      RB: [[T(3), -3.2]], QB: [[MID, -6.3, 0.6], { w: 2.3 }, [T(0.3), -6.6, 3.0]]
-    }),
-    pBD('E1', 'E', T(-7.6), 1, [[T(-6), -1.8], [T(-5.2), -2.8]], { kind: 'rush', v: 2 }),
-    pBD('NT', 'T', MID, 0.9, [[MID, -1.9]], { kind: 'rush', v: 1.5 }),
-    pBD('E2', 'E', T(7.6), 1, [[T(6), -1.8], [T(5.2), -3]], { kind: 'rush', v: 2 }),
-    pBD('L1', 'LB', T(-2.6), 5, [[T(-4), 10]], { v: 4.5 }),
-    pBD('KJ', 'KJ', T(3.2), 5.5, [[T(5.5), 10.6], [T(6.8), 11.2]], { v: 4.5, name: 'Keondre Jackson' }),
-    pBD('L3', 'LB', T(-0.4), 7, [[MID, 10.6]], { v: 4 }),
-    pBD('N', 'S', 16.5, 5.5, [[12, 9]], { v: 4.5 }),
-    pBD('O1', 'S', 39, 5.5, [[43.5, 9]], { v: 4.5 }),
-    pBD('CL', 'CB', 7.4, 7, [[7.6, 18]], { v: 6 }),
-    pBD('CR', 'CB', 46, 7, [[45.6, 19]], { v: 6 }),
-    pBD('FS', 'S', MID, 13, [[T(-3.5), 20]], { v: 5 }),
+  title:'London crosses the field', tag:'Three-man rush', gun:true, los:29, first:32,
+  alt:'Three Ravens rush. Drake London crosses from the left with Nate Wiggins in pursuit. London catches the pass near midfield and steps out at the Baltimore 46.',
+  view:{x0:3,x1:FW+2,y0:-13,y1:30}, t:[-.8,5.9], rest:-.8, end:5.9, spacing:1.75, trailSeconds:1.4,
+  extraBelow(g,X,Y) {
+    sv('rect',{x:X(FW),y:0,width:X(this.view.x1-FW),height:Y(this.view.y0),fill:'var(--paper)'},g);
+    sv('line',{x1:X(FW),x2:X(FW),y1:0,y2:Y(this.view.y0),stroke:'var(--ink)','stroke-width':3,opacity:.78},g);
+  },
+  moments:[[3,'Find the space'],[4.95,'Catch near midfield'],[5.9,'Right sideline']],
+  players:[
+    pO('LT','70',26.5,-1.4,[[25.9,-2,.6],[25,-3.6,1.3],[24.4,-5.7,1.9],[24.3,-8.6,2.4],[24,-9.6,2.9],[24.6,-9.8,3.55],[25,-9,4.35],[25.7,-8.6,5.9]],{kind:'pp'}),
+    pO('LG','65',28.1,-1.1,[[27.5,-2.1,.7],[27.1,-3.7,1.3],[28,-4.6,1.9],[29.8,-5.1,2.55],[30,-5.3,3.2],[31,-4.5,4.2],[31.4,-3.5,5.9]],{kind:'pp'}),
+    pO('C','64',29.75,-.7,[[30.5,-1.3,.6],[31.6,-2.2,1.3],[32.5,-3.2,2],[33.5,-3.6,2.5],[33,-3.7,3.3],[32,-2.2,4.1],[31.9,-1.6,5.9]],{kind:'pp'}),
+    pO('RG','63',31.4,-1.1,[[32,-2,.6],[33.3,-3.3,1.3],[32.4,-4.6,2.1],[31.5,-4.7,2.8],[30.4,-4.6,3.3],[29,-3.5,4.2],[28,-1.2,5.9]],{kind:'pp'}),
+    pO('RT','71',33,-1.45,[[33.9,-2,.6],[34.6,-3.9,1.3],[35.2,-5.4,2],[35.5,-6.2,2.7],[34.5,-6.4,3.4],[34.2,-5.6,4.2],[34,-3.8,5.9]],{kind:'pp'}),
+    pO('QB','9',30,-5.3,[[30,-5.5,.32],[30.2,-6.1,.7],[30.3,-8,1.3],[30.2,-9.6,1.9],[30,-9.7,2.4],[30,-9.3,2.85],[30,-8.5,3.1],[30.4,-8.1,3.55],[30.8,-8.6,4.6],[31,-9.5,5.9]],{kind:'none',name:'Michael Penix Jr.'}),
+    pO('RB','7',25.7,-2.6,[[25,-2.2,.65],[23.6,-1.2,1.3],[20.1,-.5,1.9],[14.8,.1,2.6],[10,.4,3.25],[8.2,.8,3.7],[7.6,1,4.1],[7.9,1.8,5.1],[8.7,2.6,5.9]],{name:'Bijan Robinson'}),
+    pO('DL','5',22.4,-2.2,[[22.5,-1.8,.3],[23,-.6,.7],[24.8,2.3,1.3],[26.8,5.7,1.9],[29.4,7.8,2.3],[31.7,9.4,2.6],[35.4,11.6,3.1],[39.2,13.8,3.6],[43,15.9,4.1],[46.8,18.1,4.6],[49.1,20.45,4.95],[50.1,21.3,5.2],[51.3,22.9,5.55],[52.55,24.45,5.9]],{name:'Drake London',keepTrail:true}),
+    pO('X','14',19.4,-1.1,[[19.6,.4,.7],[19.4,3.5,1.3],[21.4,6.6,1.9],[22.8,10.3,2.6],[24.6,14,3.2],[29,19.1,4.1],[35,22.9,5],[40.2,26.8,5.9]]),
+    pO('Z','4',17.6,-2.8,[[17.8,-1.6,.7],[15.4,.8,1.3],[12.3,2.8,1.9],[9.4,7.5,2.6],[9.2,11.8,3.2],[11.3,14.4,3.7],[13.8,16.3,4.1],[18.6,18.5,5],[23.8,19.5,5.9]]),
+    pO('Y','8',35,-1,[[35.6,-.6,.7],[35.8,-.8,1.3],[35,.1,1.9],[31.5,2.5,2.6],[27.6,3.2,3.2],[22.6,3.8,4.1],[20.8,3.5,5],[22.1,3.7,5.9]],{name:'Kyle Pitts'}),
+    pBD('MG','15',26.7,1,[[26.3,-.6,.6],[25,-3.1,1.3],[23.4,-6.5,1.9],[23.6,-9.5,2.45],[24.5,-10.6,2.9],[25,-11,3.5],[25.3,-10.5,4.1],[24,-8.3,5],[24.6,-6.5,5.9]],{kind:'rush',name:'Mike Green'}),
+    pBD('CC','93',29.75,1,[[30.4,-.4,.6],[32.6,-1.8,1.3],[33,-2.6,1.85],[32.1,-3.1,2.4],[30.9,-3.5,3.2],[27,-2.1,4.1],[27,.6,5],[28.5,3.5,5.9]],{kind:'rush',name:'Calais Campbell'}),
+    pBD('TR','95',32.7,1,[[32.7,-.6,.65],[34.7,-2.8,1.3],[35.5,-4.3,1.9],[35.6,-5.2,2.5],[35.5,-5.5,3.2],[34.7,-4.3,4.1],[35.6,-1,5],[37.8,3.4,5.9]],{kind:'rush',name:'Tavius Robinson'}),
+    pBD('NW','2',21.6,1,[[21.6,.9,.65],[23.3,2.1,1.3],[25.5,5.1,1.9],[28,7.1,2.3],[30,8.5,2.6],[34.1,10.8,3.1],[38.3,12.9,3.6],[42.2,15,4.1],[46.4,17.1,4.6],[49.4,18.7,4.95],[51,19.6,5.2],[52,20.8,5.55],[52.6,21.9,5.9]],{name:'Nate Wiggins'}),
+    pBD('RS','0',24.3,1.1,[[24.6,.7,.7],[24,.2,1.3],[21.5,0,1.9],[16.8,.3,2.6],[11.3,.6,3.2],[7.2,2.6,4.1],[6.5,4.7,5],[8.2,7.5,5.9]],{name:'Roquan Smith'}),
+    pBD('TS','32',22.6,4,[[22.2,4,.7],[20.9,4.1,1.3],[18.4,3.3,1.9],[14.9,3.3,2.6],[15.2,3,3.2],[19.8,3.3,4.1],[22.2,5.6,5],[25.4,9.4,5.9]],{name:'Trenton Simpson'}),
+    pBD('CR','29',18.2,4.4,[[18,4.6,.7],[18.2,5.4,1.3],[19.5,5.9,1.9],[23.4,8.6,2.6],[24.8,12.2,3.2],[29,17.7,4.1],[35.3,21.8,5],[41.2,25.6,5.9]]),
+    pBD('MH','44',17.2,1.1,[[16.8,1,.7],[15.6,1.7,1.3],[13.2,3.4,1.9],[10.8,7.4,2.6],[8.5,11.3,3.2],[11.7,16.7,4.1],[17.4,20.6,5],[21.4,25.1,5.9]]),
+    pBD('JH','21',36.2,5.6,[[35.9,5.6,1.3],[35.8,5.8,1.9],[33.4,5.8,2.55],[28,5.1,3.2],[21,5.4,4.1],[16.4,8,5],[14.8,12.1,5.9]]),
+    pBD('KH','14',35.9,1,[[35.9,.8,.6],[35.1,1.4,1.3],[34.7,3.1,1.9],[35.5,5.5,2.6],[37.8,7.5,3.1],[40.3,9,3.6],[43,10.9,4.1],[47.6,15.7,5],[50,19.2,5.45],[51.9,22.5,5.9]],{name:'Kyle Hamilton'}),
+    pBD('MS','24',26,13,[[26.6,14.6,1.3],[27.5,16.5,1.9],[30.2,18.8,2.6],[32.2,21.4,3.1],[37.2,24.6,4.1],[44.2,25.7,5],[48,25.3,5.45],[51.8,25.3,5.9]],{name:'Malaki Starks'})
   ],
-  zones: [{ t0: 1.2, poly: [[20, 12], [40, 12], [40, 17.5], [20, 17.5]], label: 'Open band', team: 'B' }],
-  ball: [{ t: 2.85, pass: 'Z', at: 3.15 }],
-  rings: [[0, 1.4, 'E1'], [0, 1.4, 'E2'], [2.2, 3.9, 'Z']],
-  beats: [
-    [-0.6, 'Pre-snap. A standard two-by-two set. The defense will rush three and drop eight into zone coverage.'],
-    [0, 'Snap. Three rushers against five linemen and a back: the protection can double-team two of them. The quarterback will have a clean pocket for three seconds or more.'],
-    [1.2, 'Zone defenders run to their landmarks and wait. Underneath defenders settle at 8 to 11 yards, deep defenders at 18 or more. Between those layers is a band of open grass.'],
-    [2.2, 'With time, the receiver can cross the whole field and settle in that band, next to whichever underneath defender the quarterback chooses to attack.'],
-    [3.2, 'Catch. In the second half Joe Burrow went 16-of-18 for 249 yards and four touchdowns as a 13–0 Ravens halftime lead became a 35–13 loss.']
+  ball:[{t:3.1,pass:'DL',at:4.95}],
+  rings:[[0,1.5,'MG'],[0,1.5,'CC'],[0,1.5,'TR'],[1.5,4.95,'DL'],[4.95,5.9,'MS']],
+  beats:[
+    [-.8,'Atlanta has an empty backfield. Drake London (5) starts just outside Bijan Robinson (7).'],
+    [0,'Mike Green (15), Calais Campbell (93) and Tavius Robinson (95) rush. Five Falcons stay in to block.'],
+    [1.9,'London angles across the field with Nate Wiggins (2) a step behind.'],
+    [3.1,'Penix leads London toward the right sideline, beyond Kyle Hamilton (14).'],
+    [4.95,'London brings the ball in near midfield. Wiggins reaches up but the pass gets through.'],
+    [5.9,'Malaki Starks (24) closes as London steps out at the Baltimore 46.']
   ],
-  recon: 'Illustration of the pattern described in Week 7 post-game analysis: three- and four-man rushes with extra droppers, a clean pocket, completions over the middle to Tee Higgins, and Keondre Jackson targeted in an expanded role. Not a reconstruction of a specific snap; the receiver is generic.'
+  recon:'Film reconstruction · Baltimore at Atlanta, Week 5, Q2 6:30. The sideline view gives the crossing route and the end-zone view shows the three rushers. The replay starts after Bijan Robinson (7) moves in from the left. The <a href="https://github.com/nflverse/nflverse-data/releases/tag/pbp">play record</a> credits 21 air yards and four after the catch. Positions in traffic are estimates.'
+};
+
+/* Week 7, 2026_07_CIN_BAL, play 2990. Sideline snap ~10.3 s, end zone ~38.3 s.
+   Cincinnati moves right on film. The far boundary is the offense's left. */
+const sc_higgins = {
+  title:'Higgins changes direction', tag:'Four-man rush', gun:true, los:33, first:39,
+  alt:'Burrow steps past Simpson and runs left. Higgins turns back across midfield, catches the throw at the Baltimore 39 and escapes Humphrey before Martin and Hamilton bring him down at the 23.',
+  view:{y0:-14,y1:48}, preview:{x0:0,x1:FW,y1:32}, followBall:true,
+  t:[-1,10.8], rest:-1, end:10.8, spacing:1.75, trailSeconds:1.6,
+  moments:[[4.1,'The turn'],[2.7,'Burrow escapes'],[6.85,'Catch · BAL 39'],[8.1,'First tackle slips']],
+  players:[
+    pO('LT','75',25.7,-1.45,[[25.2,-2.8,.7],[24.6,-4.4,1.3],[25.5,-5.7,2],[26.8,-7,2.7],[26.3,-7.3,3.3],[26,-8.6,4.2],[25.4,-9,5.3],[24,-9.6,6.6],[23.6,-9.3,8.5],[24.6,-9,10.8]],{kind:'pp'}),
+    pO('LG','63',27.7,-1.1,[[27,-2.2,.7],[26.9,-4.3,1.4],[26.6,-5.5,2],[27.2,-5.8,2.7],[26.3,-6,3.3],[25.7,-6.8,4.1],[22,-6,5.2],[20,-2,6.4],[19.4,0,7.6],[19.7,2,9],[20,3.5,10.8]],{kind:'pp'}),
+    pO('C','64',29.75,-.7,[[29.7,-1.6,.7],[30.4,-3.3,1.5],[30.5,-4,2],[30,-4.6,2.8],[29.6,-4.3,3.5],[30,-2.4,4.2],[29.5,-.4,5.4],[27.6,2.2,6.4],[26,5,7.6],[25,7.1,9.3],[25.3,9.1,10.8]],{kind:'pp'}),
+    pO('RG','66',31.8,-1.1,[[31.6,-2.4,.7],[31.7,-3.9,1.4],[32,-4.9,2],[32.5,-6.6,2.75],[32.4,-8.4,3.4],[32.5,-11,4.4],[32.7,-11,5.4],[32.4,-9,7],[32.8,-7.5,9],[33,-6,10.8]],{kind:'pp'}),
+    pO('RT','71',33.8,-1.5,[[35.6,-2.6,.7],[36,-5.4,1.3],[35.8,-8,2],[34.5,-10.9,2.7],[34.3,-11.2,3.35],[34.2,-10.4,4.3],[35,-10.3,5.4],[35,-9.2,7],[35.4,-6.3,9],[35.8,-4,10.8]],{kind:'pp'}),
+    pO('QB','9',29.75,-5.2,[[29.8,-5.3,.32],[30,-5.9,.7],[30.1,-8.4,1.45],[30.1,-9.7,2],[29.9,-9.6,2.42],[29.2,-8.7,2.7],[28,-7.4,3],[27.6,-6.2,3.35],[26.3,-3.8,4],[25,-2.7,4.4],[22,-2.4,4.85],[20.1,-1.75,5.2],[18.6,-1.1,5.5],[14.9,.6,6.2],[11.3,.5,7.1],[9.4,.2,8],[6,1.6,9.6],[3.5,2.4,10.8]],{kind:'none',name:'Joe Burrow'}),
+    pO('RB','30',33.9,-5,[[36,-5,.7],[39.9,-4.3,1.4],[40.1,-1.5,2],[39,1.4,2.7],[37,1.9,3.3],[33,3,4],[32.6,4,4.4],[36,6.9,5.4],[38.4,8.6,6.2],[39.9,9.3,7.1],[40,10.2,8.1],[35.8,15.2,9.6],[34,17,10.8]],{name:'Chase Brown'}),
+    pO('Y','89',32.4,-2.8,[[31,-2.6,.6],[30.3,-3.2,1.3],[29,-3.7,2],[29,-4.4,2.8],[30.3,-4.2,3.6],[30.1,-2.5,4.3],[30,-.1,5.4],[28,2.8,6.2],[25.7,5.8,7.1],[23.4,9.6,8.1],[22,14.4,9.5],[21,18,10.8]],{kind:'pp',name:'Drew Sample'}),
+    pO('TH','5',13.5,-1.55,[[13.4,-.9,.4],[13.2,.5,.75],[12.3,4.1,1.4],[12.2,8.7,2],[12.8,11.3,2.4],[14.7,12.9,2.7],[19.6,14.7,3.3],[24.5,15.6,3.9],[26.2,16.3,4.1],[27.3,17.1,4.3],[27.9,18.3,4.55],[27.7,20.2,4.95],[26.7,21.8,5.2],[25.4,23.2,5.5],[22.4,25.5,6],[19.4,27.1,6.4],[16.4,27.45,6.85],[15.4,27.5,7.15],[14.2,27.6,7.5],[13.7,27.5,7.8],[14.3,28.2,8.15],[15.2,29.8,8.55],[15.5,32,8.95],[14.8,36.8,9.6],[13.8,40.5,10.1],[13.4,42.9,10.5],[13.7,43.45,10.8]],{name:'Tee Higgins'}),
+    pO('H','81',18.5,-.85,[[18.4,1,.7],[17.6,4,1.4],[19.1,7.9,2],[21.5,12,2.7],[26.6,13.7,3.3],[34.6,14.1,4.2],[40.4,14.5,4.95],[42,15,5.4],[42.1,16.9,6.2],[40.6,18.5,7.1],[38.2,20.3,8.1],[33.3,23.2,9.6],[31.4,24.5,10.8]]),
+    pO('Z','1',40.8,-1,[[40,.9,.7],[38,4,1.35],[37.2,9.4,2],[37.9,14.8,2.7],[40.4,19.8,3.3],[44,27.1,4.2],[47.6,35.2,5.4],[47.6,37.1,6.2],[47.8,38.2,7.1],[46.3,37.5,8.1],[44.5,37,9.6],[43.5,36.8,10.8]],{name:'Ja’Marr Chase'}),
+    pBD('MG','15',37.4,1.1,[[37.4,-2.4,.7],[37.5,-5.8,1.3],[36.3,-9.1,2],[34.7,-12.1,2.65],[34.1,-11.9,3.35],[35,-7.2,4.2],[28,-2.8,5.4],[24,.8,6.2],[22.8,5.2,7.1],[21,10,8.1],[19,16,9.6],[18,21,10.8]],{kind:'rush',name:'Mike Green'}),
+    pBD('CC','93',33.8,1.1,[[33.1,-.6,.7],[31,-2,1.4],[30,-2.7,2],[31.4,-3,2.8],[31,-2.7,3.6],[31,-1.3,4.2],[24.5,2.5,5.4],[21.2,6.2,6.2],[20.8,9,7.1],[21.2,13,8.1],[21,19.6,9.6],[19.8,23,10.8]],{kind:'rush',name:'Calais Campbell'}),
+    pBD('NM','92',26.5,1,[[25,-1.4,.7],[24.4,-3.5,1.4],[25,-5.2,2],[26,-6.5,2.7],[27,-7,3.3],[25.2,-9.6,4.2],[21.1,-6.9,5.4],[19.3,-2.2,6.2],[15.7,3.8,7.1],[16.8,8,8.2],[17.2,14,9.6],[19.1,18.4,10.8]],{kind:'rush',name:'Nnamdi Madubuike'}),
+    pBD('TS','32',30.7,1.9,[[30.7,2.4,.5],[31.4,2.1,.85],[33.5,1,1.35],[34.4,-.5,1.6],[34.2,-3.5,2],[32.7,-6.7,2.45],[31,-8.5,2.7],[29.7,-9.5,2.9],[27.5,-11.5,3.3],[27,-10.6,4.2],[21.6,-7.5,5.4],[20.3,-3.3,6.2],[17.7,1,7.1],[16.4,6.1,8.1],[18,14.8,9.6],[20,19,10.8]],{kind:'rush',name:'Trenton Simpson'}),
+    pBD('THD','91',23,1.3,[[22,3,.7],[21.4,7.5,2],[20.4,10.3,2.7],[21.6,12.1,3.3],[21.8,13,4.2],[17.3,12.8,5.4],[16.6,13.6,6.2],[16,13.9,7.1],[14.5,15.8,8.1],[11.5,16.3,9.6],[10,20.8,10.8]],{name:'Trey Hendrickson'}),
+    pBD('TB','40',29.2,1,[[29.4,2.5,.7],[33.6,6.3,2],[34.5,7.1,2.7],[33.2,6.9,3.3],[29,5.8,4.2],[23.2,2.8,5.1],[20.6,2,5.4],[16.2,2.2,6.2],[11.3,3.7,7.1],[10.7,7.3,8.1],[9.1,11.5,9.6],[8.4,16,10.8]],{name:'Teddye Buchanan'}),
+    pBD('KM','38',20.5,1.6,[[18.8,2.1,.7],[16.2,4.2,1.4],[13.8,5.9,2],[12.8,6.9,2.7],[15.4,7.2,3.3],[16.3,8.2,4.2],[12.5,9.2,5.4],[11.4,13.4,6.2],[10.1,19.3,7.1],[12.3,26.8,8.1],[14,31.2,8.95],[13.6,35.5,9.6],[12.2,42.6,10.8]],{name:'Keyon Martin'}),
+    pBD('MH','44',12.6,8.4,[[13,9,.7],[11.7,13.4,2],[12.7,15.3,2.7],[17.4,17.1,3.3],[24.6,17.3,4.2],[26.8,17.8,4.7],[26.6,19,5.4],[23.4,22.7,6.2],[19.4,25.7,6.85],[16.8,27.1,7.2],[15.4,27.5,7.55],[13.3,26.5,7.95],[13,25.5,8.25],[13.6,25.6,8.9],[15.7,30.1,9.6],[16.2,36.7,10.8]],{name:'Marlon Humphrey'}),
+    pBD('NW','2',41.7,1.6,[[40.7,2.3,.7],[37.2,8.9,2],[37.6,13.5,2.7],[39.7,17.9,3.3],[44.3,24.8,4.2],[47.9,34.5,5.4],[48,38.7,6.2],[47.6,41.8,7.1],[44,42.1,8.1],[35.1,42,9.6],[26.3,43.6,10.8]],{name:'Nate Wiggins'}),
+    pBD('MS','24',20,9.3,[[19.6,10.5,.7],[24.1,17,2],[26,21.6,2.7],[31.2,25.5,3.3],[38.8,29.2,4.2],[43.5,36.2,5.4],[43.1,41,6.2],[40,45.5,7.1],[32.3,44.6,8.1],[22.8,41.4,9.6],[15.8,42.7,10.8]],{name:'Malaki Starks'}),
+    pBD('KH','14',39.4,12.7,[[40.5,10.9,.7],[42.8,5.2,2],[39.9,3.7,2.7],[37.2,3.2,3.3],[32.5,4.9,4.2],[30.7,6.7,5.4],[29.1,10.8,6.2],[28,16.2,7.1],[22,22.8,8.1],[19.6,29.8,8.95],[16.2,35.4,9.6],[14.6,41.9,10.8]],{name:'Kyle Hamilton'})
+  ],
+  ball:[{t:5.2,pass:'TH',at:6.85}],
+  rings:[[0,2.75,'TS'],[2.75,5.2,'TH'],[5.2,8.1,'MH'],[8.1,10.8,'KM'],[8.1,10.8,'KH']],
+  beats:[
+    [-1,'Tee Higgins (5) starts wide left. Marlon Humphrey (44) is eight yards off him.'],
+    [0,'Trey Hendrickson (91) drops. Trenton Simpson (32) hesitates, then comes through on Burrow’s right.'],
+    [2.7,'Simpson dives. Burrow steps past him and escapes left.'],
+    [4.1,'Higgins is crossing the midfield logo. He turns upfield and bends back toward Burrow’s side.'],
+    [5.2,'Burrow throws on the run with Teddye Buchanan (40) closing.'],
+    [6.85,'Higgins catches the ball at the Baltimore 39. Humphrey arrives from inside.'],
+    [8.1,'Higgins slips through the tackle and turns upfield.'],
+    [10.8,'Keyon Martin (38) and Kyle Hamilton (14) finish the tackle at the Baltimore 23.']
+  ],
+  recon:'Film reconstruction · Cincinnati at Baltimore, Week 7, Q4 12:52. The end-zone view shows Simpson’s dive and the missed tackle. The wide angle shows Higgins changing course. <a href="https://www.filmstudybaltimore.com/defensive-notes-week-7-2026/">Filmstudy Baltimore</a> charts both misses. The <a href="https://www.nflgsis.com/2026/REG/07/60274/Gamebook.pdf#page=12">gamebook</a> records the 44-yard gain. Paths in the pocket and away from the ball are estimates.'
 };
 
 /* ---------- "The line tells you": six variants from one pre-snap picture ---------- */

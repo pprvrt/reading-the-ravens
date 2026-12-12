@@ -1,12 +1,14 @@
 # Stills in the article
 
-All eight WebP images in `src/art/film/` are crops of the supplied coaches film. The timestamps below are seconds into the individual recording. The game clock in the article identifies the snap. The gold circles and clocks are separate from the images.
+All eleven WebP images in `src/art/film/` are crops of the supplied coaches film. The timestamps below are seconds into the individual recording. The game clock in the article identifies the snap. The gold circles and clocks are separate from the images.
 
 | Chapter | Play | Recording | Frame time | File |
 | --- | --- | --- | --- | --- |
 | 3 | Indianapolis · Q1 10:27 | 23.21.42 | 5.61 s | `fake.webp` |
 | 7 | Indianapolis · Q1 12:40 | 01.00.39 | 6.18 s | `pressure.webp` |
 | 11 | Cincinnati · Q1 13:45 | 10.44.59 | 11.63, 13.72 and 14.70 s | `catch.webp`, `cut.webp`, `escape.webp` |
+| 13 | Atlanta · Q2 6:30 | 16.27.52 | 33.67 s | `london.webp` |
+| 13 | Cincinnati · Q4 12:52 | 16.32.45 | 41.07 and 45.20 s | `dive.webp`, `higgins.webp` |
 | 16 | Dallas · Q4 0:23 | 11.47.31 | 7.565 s | `back.webp` |
 | 16 | Dallas · Q4 0:14 | 11.49.37 | 8.32 and 9.05 s | `before.webp`, `front.webp` |
 
@@ -129,6 +131,24 @@ Play 2079, second and ten at the Tennessee 30. Tennessee attacks screen right in
 
 The wide shot cannot resolve the exact instant of each touch or the bounce under the players. The board interpolates the tip and loose ball between visible players using the recorded spots. Routes away from the action, overlapping linemen and individual assignments are less certain.
 
+# Baltimore at Atlanta · October 11, 2026
+
+## London’s crossing route · Q2 6:30
+
+Third and three at the Atlanta 29. Match game `2026_05_BAL_ATL`, play `1444`, in the [nflverse play-by-play](https://github.com/nflverse/nflverse-data/releases/tag/pbp) and [FTN charting](https://github.com/nflverse/nflverse-data/releases/tag/ftn_charting). FTN records a shotgun snap on the right hash and three pass rushers. The play record splits the 25 yards into 21 through the air and four after the catch.
+
+In the 16.27.52 recording Atlanta moves left on the wide shot. The far sideline is the offense’s right. Use the hashes and five-yard stripes to map the field as the camera moves, then check the front against the view from behind Penix. The board starts 0.8 seconds before the snap, after Bijan Robinson (7) moves in from the left.
+
+| Sideline | End zone | Board | Evidence |
+| --- | --- | --- | --- |
+| ~7.7 s | ~28.7 s | Snap | Five linemen block Green (15), Campbell (93) and Robinson (95). London (5) starts left of the ball. |
+| ~10.7 s | ~31.7 s | +3.0 s | Pause as London crosses the right hash. Hamilton is underneath him and Starks is deeper inside. |
+| ~10.8 s | ~31.8 s | +3.1 s | Penix throws toward the right boundary. |
+| ~12.65 s | ~33.67 s | +4.95 s | London catches near midfield with Wiggins (2) reaching up beside him. |
+| ~13.6 s | ~34.6 s | +5.9 s | London steps out at the Baltimore 46. |
+
+The end-zone frame shows Wiggins in the air. FTN does not classify the pass as contested. The diagram estimates the separation between the two players and the paths of defenders outside the moving camera frame.
+
 # Cincinnati at Baltimore · October 25, 2026
 
 ## Flowers’ screen · Q1 13:45
@@ -149,6 +169,24 @@ The 10.44.59 recording looks out from Cincinnati’s end zone. Baltimore moves t
 | ~18.65 s | +9.0 s | Flowers crosses the goal line to the right of the hash marks. |
 
 The positions are hand estimates. The other angle helps locate the receivers and identify blocks. The linemen overlap at midfield and the camera loses several trailing players. Their paths between sightings and after they leave the frame are approximate. The diagram shows the paths of the blocks without assigning a specific blocking rule. The three end-zone frames below the replay show the catch, the cut and the first down.
+
+## Burrow escapes · Q4 12:52
+
+Second and six at the Cincinnati 33. The [gamebook](https://www.nflgsis.com/2026/REG/07/60274/Gamebook.pdf#page=12) records a 44-yard completion to Higgins. The [play record](https://github.com/nflverse/nflverse-data/releases/tag/pbp) for `2026_07_CIN_BAL`, play `2990`, credits 28 air yards and 16 after the catch. [FTN](https://github.com/nflverse/nflverse-data/releases/tag/ftn_charting) charts the right hash and four rushers. [Filmstudy Baltimore](https://www.filmstudybaltimore.com/defensive-notes-week-7-2026/) charts no three-man rushes in 31 Cincinnati dropbacks.
+
+Cincinnati moves right in the 16.32.45 sideline view. The far boundary is the offense’s left. Use the Cincinnati 30 and 35 for the pocket, the midfield stripe for Higgins’s turn and the Baltimore 40 for the catch. The end-zone camera faces Burrow, so his escape to the left appears to the right of that frame.
+
+| Sideline | End zone | Board | Evidence |
+| --- | --- | --- | --- |
+| ~10.3 s | ~38.3 s | Snap | Hendrickson (91) drops. Simpson (32) steps back, then loops to Burrow’s right as the fourth rusher. |
+| ~13.0 s | ~41.07 s | +2.7 s | Simpson dives near the Cincinnati 25. Burrow steps away to his left. |
+| ~14.4 s | ~42.4 s | +4.1 s | Pause as Higgins (5) crosses the midfield logo moving right. He turns upfield and bends left. |
+| ~15.5 s | ~43.5 s | +5.2 s | Burrow throws on the move. |
+| ~17.15 s | ~45.2 s | +6.85 s | Higgins gathers the pass near the Baltimore 39. Humphrey (44) closes from inside. |
+| ~18.4 s | ~46.4 s | +8.1 s | Higgins breaks free of Humphrey. |
+| ~21.1 s | ~49.1 s | +10.8 s | Martin (38) and Hamilton (14) finish the tackle at the Baltimore 23. |
+
+The two missed tackles and the count by half (one before halftime, ten after) come from Ken McKusick’s film review. [Baltimore’s Week 3 report](https://www.baltimoreravens.com/news/ravens-defense-chasing-consistency-through-week-3-jesse-minter-kyle-hamilton-missed-tackles-cowboys) gives Minter’s earlier comments on tackling technique. The angles show the escape and the contact at the catch. They cannot establish each defender’s assignment. The paths in both reconstructions are hand estimates, with small spacing adjustments where markers would overlap.
 
 # Baltimore at Dallas · September 27, 2026
 

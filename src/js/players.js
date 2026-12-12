@@ -107,9 +107,13 @@ function playerCards() {
   }
   card.onpointerenter = () => clearTimeout(timer);
   card.onpointerleave = leave;
-  document.addEventListener('pointerover',e=>{
+  // A new caption can put a name under a stationary pointer during playback.
+  document.addEventListener('pointermove',e=>{
+    if (e.pointerType!=='mouse' || pinned) return;
     const ref = e.target.closest('.player');
-    if (ref && e.pointerType==='mouse' && !pinned) show(ref);
+    if (ref) show(ref);
+  });
+  document.addEventListener('pointerover',e=>{
     if (e.target.closest('.g')) hide();
   });
   document.addEventListener('pointerout',e=>{

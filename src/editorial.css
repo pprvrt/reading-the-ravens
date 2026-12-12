@@ -95,6 +95,7 @@ body{--page-stock:var(--paper);--brush-top:brush(top);--brush-bottom:brush(botto
 .matchup [data-team="IND"]::before{background-image:url("art:teams/IND.svg");background-size:120%}
 .matchup [data-team="TEN"]::before{background-image:url("art:teams/TEN.svg");background-size:120%}
 .matchup [data-team="CIN"]::before{background-image:url("art:teams/CIN.svg");width:2em}
+.matchup [data-team="ATL"]::before{background-image:url("art:teams/ATL.svg");width:2em}
 .matchup [data-team="DAL"]::before{background-image:url("art:teams/DAL.svg")}
 .matchup :is([data-team="IND"],[data-team="DAL"])::before{filter:drop-shadow(0 0 .65px white)}
 .opening{border:0;padding:0;margin-top:1.45rem}
@@ -403,6 +404,9 @@ section#ch-routes{padding-top:0;border-top:0}
 }
 .film-row>div{flex:1;min-width:0}
 .film-row p{margin:.75rem .25rem 0 0}
+@media(max-width:600px){
+  .film-pair .film-row{flex-direction:column;gap:1.35rem}
+}
 @media(max-width:720px){
   .film-fake figcaption,.film-edge{display:block}
   .film-edge figcaption{margin-top:1.1rem}

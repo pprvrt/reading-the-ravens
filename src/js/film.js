@@ -278,6 +278,42 @@ const pickRead = {
   }
 };
 
+const londonRead = {
+  scene:sc_rush3, situation:{game:['BAL','ATL'], down:'3rd & 3', spot:'ATL 29', clock:'Q2 6:30'}, showBall:true,
+  setup:'Atlanta needs just three yards. Baltimore sends three men after Michael Penix Jr. That leaves eight to cover five receivers. How far can Drake London get before someone cuts him off?',
+  key:'DL', alt:'London (5) starts on the left and crosses the right hash. Wiggins (2) follows. Hamilton (14) is nearer the line and Starks (24) is deeper in the middle.',
+  intro:['Follow the white 5.', 'Start on the left with London. As he crosses, find Nate Wiggins behind him and Kyle Hamilton coming from the other side.'],
+  question:['Where’s the opening?', 'Wiggins is at London’s shoulder. Hamilton is underneath him, closer to the line. Malaki Starks is deep in the middle. Where would you lead London?'],
+  options:['Toward the middle','Toward the right sideline'], correct:1,
+  results:['Starks is waiting inside.','There’s room outside.'],
+  reveal:'Watch the patch of grass beyond Hamilton, near the right sideline. Can Wiggins reach a throw over his shoulder?',
+  story(t,stop,tell) {
+    if (t < stop) tell('Five against three.', 'With five linemen blocking three rushers, Penix can wait for London to cross the field.');
+    else if (t < 4.95) tell('Over Hamilton.', 'Penix leads London toward the boundary. Wiggins is close enough to reach for the ball.');
+    else if (t < 5.85) tell('Just out of reach.', 'London brings it in near midfield. Starks is closing from inside.');
+    else tell('Three yards needed. 25 gained.', 'London steps out at the Baltimore 46. Eight defenders were back, but the throw got beyond Hamilton before Starks could get across.');
+  }
+};
+
+const higginsRead = {
+  scene:sc_higgins, situation:{game:['CIN','BAL'], down:'2nd & 6', spot:'CIN 33', clock:'Q4 12:52'}, showBall:true,
+  setup:'Cincinnati leads 14–13. Watch the fourth rusher, Trenton Simpson (32), dive at Joe Burrow. Then find the white 5 again. This time it’s Tee Higgins, who starts wide left.',
+  key:'TH', alt:'Burrow steps past Simpson and moves left. Higgins has come in from the left and is crossing midfield with Humphrey close by.',
+  intro:['Stay with Higgins.', 'When Burrow slips away, look upfield. Which way is Higgins moving compared with his quarterback?'],
+  question:['Keep crossing?', 'Burrow is running left. Higgins is heading right across midfield with Marlon Humphrey on his heels. Which way can Higgins go to give Burrow a shorter throw?'],
+  options:['Bend back left','Keep going right'], correct:0,
+  results:['That stretches the throw.','Back toward Burrow.'],
+  reveal:'Higgins turns upfield, then bends left. Watch the space open between 5 and 44 as Humphrey has to turn too.',
+  story(t,stop,tell) {
+    if (t < 2.7) tell('A late rush.', 'Trey Hendrickson drops away from the line. Simpson loops around the other side.');
+    else if (t < stop) tell('Burrow escapes.', 'Simpson dives past. Burrow heads left while Higgins crosses midfield to the right.');
+    else if (t < 6.85) tell('Back toward the throw.', 'Higgins bends left. Burrow throws on the move and Humphrey has to chase back across the field.');
+    else if (t < 8.15) tell('At the Baltimore 39.', 'Humphrey gets his arms around Higgins. Can he hold on?');
+    else if (t < 10.6) tell('Higgins pulls free.', 'Keyon Martin and Kyle Hamilton are coming from opposite sides.');
+    else tell('A 44-yard gain.', 'Martin and Hamilton bring Higgins down at the 23. The first 28 yards came through the air. The last 16 came after the catch.');
+  }
+};
+
 const stripRead = {
   scene:sc_strip, situation:{game:['TEN','BAL'], down:'2nd & 10', spot:'TEN 30', clock:'Q2 0:46'}, showBall:true,
   setup:'Forty-six seconds before halftime. Watch the two players wearing 14. Tennessee’s Carnell Tate is the white circle on the left. Baltimore’s Kyle Hamilton is the purple square on the right.',
