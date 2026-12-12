@@ -283,10 +283,10 @@ function boot() {
   initTerms(document);
 
   const chapters = [...document.querySelectorAll('section.chapter, .part-open')];
-  const tocOl = document.querySelector('#toc ol'), sel = $('jump');
-  const [parts, numbered, reference] = sel.querySelectorAll('optgroup');
+  const tocOl = document.querySelector('#toc ol'), menu = $('jump');
+  const contents = menu.closest('details'), links = new Map();
   const navTitle = c => c.dataset.part || c.dataset.title;
-  let n = 0;
+  let n = 0, group;
   chapters.forEach(c => {
     const isPart = c.classList.contains('part-open');
     const isNum = !isPart && c.id !== 'glossary' && c.id !== 'sources';
@@ -294,10 +294,34 @@ function boot() {
     const li = hx('li', isPart ? { class: 'part' } : null, tocOl);
     if (!isPart) hx('span', null, li, isNum ? n : '');
     hx('a', { href: '#' + c.id }, li, navTitle(c));
-    const group = isPart ? parts : isNum ? numbered : reference;
-    hx('option', { value: c.id }, group, (isNum ? n + '. ' : '') + navTitle(c));
+    if (isPart || c.id === 'glossary') {
+      const label = isPart ? navTitle(c) : 'Reference';
+      group = hx('div', { role: 'group', 'aria-label': label }, menu);
+      if (!isPart) hx('div', { class: 'reference' }, group, label);
+    }
+    const link = hx('a', { href: '#' + c.id }, group);
+    if (isPart) link.className = 'part';
+    if (isNum) hx('span', null, link, n);
+    link.append(navTitle(c));
+    links.set(c, link);
   });
-  sel.onchange = () => { if (sel.value) { const t = $(sel.value); t.scrollIntoView({ behavior: RM ? 'auto' : 'smooth' }); sel.value = ''; } };
+  contents.addEventListener('toggle', () => {
+    if (!contents.open) return;
+    const current = menu.querySelector('[aria-current]');
+    menu.scrollTop = current ? current.offsetTop - (menu.clientHeight - current.offsetHeight) / 2 : 0;
+  });
+  contents.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && contents.open) {
+      contents.open = false;
+      contents.querySelector('summary').focus();
+    }
+  });
+  document.addEventListener('click', e => {
+    if (contents.open && (!contents.contains(e.target) || e.target.closest('a'))) contents.open = false;
+  });
+  document.addEventListener('focusin', e => {
+    if (contents.open && !contents.contains(e.target)) contents.open = false;
+  });
   const now = $('now'), tagline = now.textContent, prog = $('progress');
   const resume = $('resume');
   let saved;
@@ -332,6 +356,8 @@ function boot() {
       if (prompt.getBoundingClientRect().top < 120 && row.getBoundingClientRect().bottom > 0) show();
     }
     if (cur===previous) return;
+    links.get(previous)?.removeAttribute('aria-current');
+    links.get(cur)?.setAttribute('aria-current', 'location');
     previous=cur;
     if (cur?.id) {
       try { localStorage.setItem('ravens-chapter',cur.id); } catch {}

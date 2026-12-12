@@ -463,21 +463,39 @@ def interact():
         assert index.locator('details[open]').count()==0
         listed=index.locator('a[href^="#f-"]').evaluate_all('links=>links.map(a=>a.hash.slice(1))')
         assert sorted(listed)==sorted(pg.locator('.fig.opening').evaluate_all('plays=>plays.map(p=>p.id)'))
-        # Both menus should land on the illustrated opener, before its first chapter.
+        # The dropdown follows the article index, with each opener above its chapters.
+        pg.add_style_tag(content='.topbar{position:sticky!important}')
         parts=pg.locator('.part-open').evaluate_all('els=>els.map(e=>[e.id,e.dataset.part])')
         assert len(parts)==4 and all(key and title for key,title in parts)
-        assert pg.locator('#jump optgroup').evaluate_all(
-            'groups=>groups.map(g=>[g.label,g.children.length])'
-        )==[['Parts',4],['Chapters',17],['Reference',2]]
-        assert pg.locator('#jump optgroup[label="Parts"] option').evaluate_all(
-            'opts=>opts.map(o=>[o.value,o.textContent])'
-        )==parts
+        order='links=>links.map(a=>a.hash)'
+        assert pg.locator('#jump a').evaluate_all(order)==pg.locator('#toc a').evaluate_all(order)
+        assert pg.locator('#jump [role=group]').evaluate_all(
+            'groups=>groups.map(g=>g.querySelectorAll("a").length)'
+        )==[11,2,3,5,2]
+        assert pg.locator('#jump a.part').evaluate_all('links=>links.map(a=>[a.hash.slice(1),a.textContent])')==parts
         assert pg.locator('#toc .part a').evaluate_all('links=>links.map(a=>[a.hash.slice(1),a.textContent])')==parts
+        trigger=pg.locator('.contents summary')
+        menu=pg.locator('#jump')
         for key,title in parts:
-            pg.select_option('#jump',key)
+            trigger.click()
+            menu.locator(f'a[href="#{key}"]').click()
             pg.wait_for_function('t=>document.getElementById("now").textContent===t',arg=title)
             assert 0<=pg.locator('#'+key).bounding_box()['y']<120
-            assert pg.locator('#jump').input_value()==''
+            assert menu.is_hidden()
+        pg.set_viewport_size({'width':320,'height':568})
+        trigger.click()
+        assert menu.evaluate("""nav=>{
+            const r=nav.getBoundingClientRect();
+            return r.left>=0 && r.right<=innerWidth && r.bottom<=innerHeight && nav.scrollWidth<=nav.clientWidth &&
+                [...nav.querySelectorAll('.part')].every(a=>a.nextElementSibling.querySelector('span').getBoundingClientRect().left>
+                    a.getBoundingClientRect().left+parseFloat(getComputedStyle(a).paddingLeft));
+        }""")
+        menu.locator('a[href="#ch-presnap"]').click()
+        assert menu.is_hidden() and pg.url.endswith('#ch-presnap')
+        trigger.press('Enter')
+        menu.locator('a[aria-current="location"][href="#ch-presnap"]').wait_for()
+        pg.keyboard.press('Escape')
+        assert menu.is_hidden() and trigger.evaluate('s=>document.activeElement===s')
         pg.goto(PAGE+'#opening-source')
         pg.locator('#opening-source').wait_for(state='visible')
         assert index.locator('details').first.evaluate('d=>d.open')

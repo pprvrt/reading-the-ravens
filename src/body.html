@@ -4,12 +4,10 @@
     <a class="brand" href="#cover" aria-label="Reading the Ravens, return to cover">
       <img src="art:ravens.svg" alt="" width="1922" height="932">Reading the <span>Ravens</span></a>
     <div class="now" id="now">What to watch besides the ball</div>
-    <select id="jump" aria-label="Contents — jump to a part or chapter">
-      <option value="" selected disabled hidden>Contents</option>
-      <optgroup label="Parts"></optgroup>
-      <optgroup label="Chapters"></optgroup>
-      <optgroup label="Reference"></optgroup>
-    </select>
+    <details class="contents">
+      <summary>Contents</summary>
+      <nav id="jump" aria-label="Jump to a part or chapter"></nav>
+    </details>
   </div>
   <div class="progress" id="progress"></div>
 </div>
