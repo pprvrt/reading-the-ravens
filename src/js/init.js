@@ -36,7 +36,7 @@ const GLOSS = {
   bail: ['Bail', 'A cornerback turning his hips at the snap and running to a deep zone, typically a deep third in Cover 3.'],
   leverage: ['Leverage', 'Which side of a receiver a defender aligns on. Inside leverage takes away inside routes and invites outside ones; it often reveals where help is.'],
   mugged: ['Mugged A-gaps', 'Linebackers standing on the line of scrimmage in the A-gaps, threatening to blitz. A classic look for simulated pressures.'],
-  sim: ['Simulated pressure', 'A four-man rush that looks like a blitz: a linebacker or safety rushes while a lineman drops into coverage, confusing the protection without sacrificing coverage.'],
+  sim: ['Simulated pressure', 'The defense shows more than four potential rushers near the line, then sends only four. The extra threats can draw blockers away from the actual rushers.'],
   nickel: ['Nickel', 'A defense with five defensive backs, usually adding a cornerback to cover a slot receiver.'],
   'big-nickel': ['Big nickel', 'A nickel defense whose fifth defensive back is a safety rather than a cornerback. The Ravens\' primary package under Minter.'],
   dime: ['Dime', 'A defense with six defensive backs, used against obvious passing situations.'],
